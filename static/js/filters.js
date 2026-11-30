@@ -1,13 +1,14 @@
-export function bindFilterDrawer(root) {
+export function bindFilterDrawer(root, { alwaysDrawer = false } = {}) {
   const panel = root.querySelector(".filters-panel");
   const openButton = root.querySelector(".filter-open");
   const closeButton = root.querySelector(".filter-close");
   const compactLayout = window.matchMedia("(max-width: 880px)");
+  const usesDrawer = () => alwaysDrawer || compactLayout.matches;
   let isOpen = false;
 
   function syncAccessibility() {
     openButton?.setAttribute("aria-expanded", String(isOpen));
-    if (compactLayout.matches) {
+    if (usesDrawer()) {
       if (isOpen) panel.removeAttribute("inert");
       else panel.setAttribute("inert", "");
       panel.setAttribute("aria-hidden", String(!isOpen));
@@ -28,7 +29,7 @@ export function bindFilterDrawer(root) {
     isOpen = false;
     panel.classList.remove("is-open");
     syncAccessibility();
-    if (restoreFocus && compactLayout.matches) openButton?.focus();
+    if (restoreFocus && usesDrawer()) openButton?.focus();
   }
 
   openButton?.addEventListener("click", openDrawer);

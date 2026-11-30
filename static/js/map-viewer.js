@@ -4,7 +4,7 @@ import {
   bindFilterDrawer,
   bindFilterIndicators,
   withoutFilterValue,
-} from "./filters.js?v=20261105-1";
+} from "./filters.js?v=20261130-1";
 import {
   downloadFeatureCsv,
   featuresWithinBounds,
@@ -94,6 +94,15 @@ const initialMapState = mapStateFromParams(initialPageParams, defaultBasemap);
 const initialAnalysisState = analysisStateFromParams(initialPageParams);
 const initialFilterParams = filterParamsFromMapUrl(initialPageParams);
 const defaultVisibleLayers = ["assets", "state"];
+const explorer = root.querySelector("[data-explorer-v3]")
+  ? (await import("./experience-v3.js?v=20261130-1")).bindExplorer(root, (key, value) => {
+    const next = new URLSearchParams(activeFilterParams);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    hydrateForm(form, next);
+    updateFilterIndicators();
+    load(next);
+  }) : null;
 
 function selectedBasemap() {
   return basemapInputs.find((input) => input.checked)?.value || defaultBasemap;
@@ -121,9 +130,15 @@ function applyLayerToggleState(state) {
 applyLayerToggleState(initialMapState);
 const mapController = createMap(root);
 mapController.setBasemap(selectedBasemap());
-bindPanelResizers(root, { onResize: () => mapController.refresh() });
-const closeDrawer = bindFilterDrawer(root);
+if (!explorer) bindPanelResizers(root, { onResize: () => mapController.refresh() });
+const closeDrawer = bindFilterDrawer(root, { alwaysDrawer: Boolean(explorer) });
 const updateFilterIndicators = bindFilterIndicators(form);
+if (explorer) {
+  const switcher = document.querySelector(".experience-switch");
+  switcher?.addEventListener("submit", () => {
+    switcher.elements.next.value = window.location.pathname + window.location.search;
+  });
+}
 let activeFilterParams = initialFilterParams;
 let allFeatures = [];
 let fullResultCount = 0;
@@ -325,6 +340,7 @@ function renderFeatureCollection(
     showLabels: showSearchLabels,
   });
   renderResults(list, features, selectOnMap);
+  explorer?.renderMix(features, activeFilterParams.get("record_type"));
   count.textContent = String(resultCount);
   document.querySelector("[data-result-count-label]").textContent = resultCount === 1 ? "asset" : "assets";
   updateViewActions();
@@ -801,6 +817,7 @@ async function load(
   assetRequestController = new AbortController();
   const requestedFilterParams = filterParamsFromMapUrl(params);
   activeFilterParams = requestedFilterParams;
+  explorer?.syncFilters(activeFilterParams);
   setAssetsLoading(true);
   setAssetDataReady(false);
   directoryLink.href = requestedFilterParams.toString()
@@ -830,7 +847,7 @@ async function load(
     );
     if (changeUrl) {
       updateUrl(requestedFilterParams);
-      closeDrawer();
+      closeDrawer({ restoreFocus: Boolean(explorer) && form.contains(document.activeElement) });
     }
   } catch (error) {
     if (requestId !== loadRequestId) return;

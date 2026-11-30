@@ -25,6 +25,7 @@ class DesignPreviewTests(TestCase):
         page = self.client.get("/map/")
         self.assertNotContains(page, "is-v2")
         self.assertNotContains(page, "experience-v2.css")
+        self.assertNotContains(page, "experience-v3.css")
         self.assertContains(page, 'title="2.0 design preview"')
 
     def test_owner_can_toggle_both_ways_without_changing_inventory(self):
@@ -48,15 +49,37 @@ class DesignPreviewTests(TestCase):
     def test_others_cannot_enable_preview_even_with_old_session_or_admin_access(self):
         for user in (*self.others, self.guest):
             self.client.force_login(user)
-            session = self.client.session
-            session["design_preview"] = "2.0"
-            session.save()
-            self.assertNotContains(self.client.get("/map/"), "experience-v2.css")
-            self.assertNotContains(self.client.get("/map/"), "Site version")
-            self.assertEqual(self.client.post("/design-preview/", {
-                "experience": "2.0", "next": "/map/",
-            }).status_code, 404)
+            for experience in ("2.0", "3.0"):
+                session = self.client.session
+                session["design_preview"] = experience
+                session.save()
+                page = self.client.get("/map/")
+                self.assertNotContains(page, "experience-v2.css")
+                self.assertNotContains(page, "experience-v3.css")
+                self.assertNotContains(page, "Site version")
+                self.assertEqual(self.client.post("/design-preview/", {
+                    "experience": experience, "next": "/map/",
+                }).status_code, 404)
             self.assertEqual(self.client.get("/states/ohio/map/").status_code, 404)
+
+    def test_three_layouts_are_mutually_exclusive_and_use_the_same_catalog(self):
+        self.client.force_login(self.owner)
+        path = "/states/ohio/map/?q=facility&map_basemap=topo"
+        api = "/states/ohio/api/assets.geojson?q=facility"
+        before = self.client.get(api).json()
+        for experience in ("2.0", "3.0", "standard"):
+            response = self.client.post("/states/ohio/design-preview/", {
+                "experience": experience, "next": path,
+            })
+            self.assertRedirects(response, path)
+            self.assertEqual(response["Cache-Control"], "private, no-store")
+            page = self.client.get(path)
+            for version, suffix in (("2.0", "v2"), ("3.0", "v3")):
+                assertion = self.assertContains if experience == version else self.assertNotContains
+                assertion(page, f"experience-{suffix}.css")
+            self.assertEqual(self.client.get(api).json(), before)
+            detail = self.client.get("/states/ohio" + self.oh.get_absolute_url())
+            self.assertContains(detail, '<h1>Ohio facility</h1>')
 
     def test_preview_requires_post_and_does_not_redirect_to_another_site(self):
         self.client.force_login(self.owner)

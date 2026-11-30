@@ -103,7 +103,7 @@ def design_preview(request):
     if not can_preview_peer_states(request.user):
         raise Http404
     experience = request.POST.get("experience")
-    if experience not in {"standard", "2.0"}:
+    if experience not in {"standard", "2.0", "3.0"}:
         return HttpResponseBadRequest("Unknown experience.")
     request.session["design_preview"] = experience
     destination = request.POST.get("next", "")

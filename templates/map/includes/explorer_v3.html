@@ -1,0 +1,19 @@
+{% load static %}
+<section class="v3-explorer" aria-label="Explore the inventory" data-explorer-v3>
+  <div class="v3-explorer-title">
+    <h1>Explore {{ public_scope_name }}</h1>
+    {% include "includes/state_switcher.html" %}
+  </div>
+  <form class="v3-lookup" data-v3-lookup role="search">
+    <label class="visually-hidden" for="v3-search">Search assets</label>
+    <input id="v3-search" type="search" maxlength="200" placeholder="Name, capability, city" value="{{ request.GET.q }}">
+    <button type="submit" title="Search assets" aria-label="Search assets"><img src="{% static 'img/icons/interface/search.svg' %}" alt=""></button>
+  </form>
+  <div class="v3-presets" role="group" aria-label="Quick resource filters">
+    <button type="button" data-v3-purpose="" aria-pressed="true">All resources</button>
+    <button type="button" data-v3-purpose="testing" aria-pressed="false"><img src="{% static 'img/icons/legend/radar.svg' %}" alt="">Test sites</button>
+    <button type="button" data-v3-purpose="manufacturing" aria-pressed="false"><img src="{% static 'img/icons/legend/factory.svg' %}" alt="">Manufacturing</button>
+    <button type="button" data-v3-purpose="workforce" aria-pressed="false"><img src="{% static 'img/icons/legend/university.svg' %}" alt="">Workforce</button>
+  </div>
+  <button class="button compact filter-open" type="button" aria-label="Open filters" title="Open filters" aria-controls="asset-filters-panel" aria-expanded="false"><img src="{% static 'img/icons/interface/sliders-horizontal.svg' %}" alt="">Filters <span class="toolbar-filter-count" data-toolbar-filter-count hidden></span></button>
+</section>

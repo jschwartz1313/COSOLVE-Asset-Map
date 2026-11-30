@@ -33,12 +33,13 @@
       data-faa-security-info-url="https://faa.maps.arcgis.com/apps/webappviewer/index.html?id=9c2e4406710048e19806ebf6a06754ad"
       data-state-boundary-url="{% static state_boundary_path %}?v={{ boundary_version }}"
       data-icon-base-url="{% static 'img/icons/legend/' %}">
+  {% if design_v3 %}{% include 'map/includes/explorer_v3.html' %}{% endif %}
   <aside class="filters-panel" id="asset-filters-panel" aria-label="Asset filters">
     <div class="panel-heading">
-      <h1>{% if design_v2 %}Explore assets{% else %}Find assets{% endif %}</h1>
+      {% if design_v3 %}<h2>Asset filters</h2>{% else %}<h1>{% if design_v2 %}Explore assets{% else %}Find assets{% endif %}</h1>{% endif %}
       <button class="icon-button filter-close" type="button" aria-label="Close filters" title="Close filters">&times;</button>
     </div>
-    {% include "includes/state_switcher.html" %}
+    {% if not design_v3 %}{% include "includes/state_switcher.html" %}{% endif %}
     <form id="asset-filters" autocomplete="off">
       <div class="filter-fields-scroll">
         {% include "includes/filter_fields.html" %}
@@ -110,7 +111,7 @@
     <button class="button compact presentation-exit" id="exit-presentation" type="button" hidden>Exit presentation</button>
     <div class="map-toolbar">
       <div class="map-tools">
-        <button class="button compact filter-open" type="button" aria-label="Open filters" aria-controls="asset-filters-panel" aria-expanded="false">Filters <span class="toolbar-filter-count" data-toolbar-filter-count hidden></span></button>
+        {% if not design_v3 %}<button class="button compact filter-open" type="button" aria-label="Open filters" aria-controls="asset-filters-panel" aria-expanded="false">Filters <span class="toolbar-filter-count" data-toolbar-filter-count hidden></span></button>{% endif %}
         <button class="button compact" id="reset-view" type="button" aria-label="Reset map view">Reset</button>
         <details class="map-actions map-tool-details" data-map-tool-label="Save and export">
           <summary>Save / export</summary>
@@ -123,7 +124,7 @@
           </div>
         </details>
         <details class="map-analysis map-tool-details" data-map-tool-label="Analyze">
-          <summary>{% if design_v2 %}<img class="v2-icon" src="{% static 'img/icons/interface/scan.svg' %}" alt="">{% endif %}Analyze</summary>
+          <summary>{% if design_v2 or design_v3 %}<img class="{% if design_v3 %}v3-tool-icon{% else %}v2-icon{% endif %}" src="{% static 'img/icons/interface/scan.svg' %}" alt="">{% endif %}Analyze</summary>
           <div class="map-analysis-options">
             <fieldset>
               <legend>Nearby assets</legend>
@@ -151,7 +152,7 @@
           </div>
         </details>
         <details class="map-layers map-tool-details" data-map-tool-label="Layers">
-          <summary>{% if design_v2 %}<img class="v2-icon" src="{% static 'img/icons/interface/layers.svg' %}" alt="">{% endif %}Layers</summary>
+          <summary>{% if design_v2 or design_v3 %}<img class="{% if design_v3 %}v3-tool-icon{% else %}v2-icon{% endif %}" src="{% static 'img/icons/interface/layers.svg' %}" alt="">{% endif %}Layers</summary>
           <div class="map-layer-options">
             <strong>Map data</strong>
             <label title="Show mapped asset points"><input id="asset-layer-toggle" type="checkbox" checked><span>Asset points</span></label>
@@ -236,7 +237,7 @@
   <aside class="results-panel" id="map-results-panel" aria-label="Filtered assets">
     <section class="results-view asset-results-view" id="asset-results-view">
       <div class="results-heading">
-        {% if design_v2 %}<span class="v2-results-kicker">Inventory results</span>{% endif %}
+        {% if design_v2 %}<span class="v2-results-kicker">Inventory results</span>{% elif design_v3 %}<span class="v3-results-kicker">Catalog results</span>{% endif %}
         <h2 id="asset-results-title" tabindex="-1" aria-live="polite" aria-atomic="true"><span data-result-count-summary><strong id="result-count">{{ total_assets }}</strong> <span data-result-count-label>asset{{ total_assets|pluralize }}</span></span><span class="assets-loading-label" data-assets-loading hidden></span></h2>
         {% if user.is_staff %}<div class="results-actions"><a class="text-link" id="export-link" href="{% url 'imports:export' %}">Export CSV</a></div>{% endif %}
       </div>
@@ -245,7 +246,9 @@
         <div class="active-filter-chips" data-active-filter-chips></div>
         <button class="active-filter-clear" type="button" data-clear-active-filters>Clear all</button>
       </section>
-      <div id="result-list" class="result-list"></div>
+      {% if design_v3 %}<div class="v3-results-scroll">{% include 'map/includes/mix_v3.html' %}{% endif %}
+        <div id="result-list" class="result-list"></div>
+      {% if design_v3 %}</div>{% endif %}
     </section>
     <section class="results-view map-insight-panel" id="map-insight-panel" aria-labelledby="map-insight-title" hidden>
       <div class="results-heading insight-heading">
@@ -258,6 +261,6 @@
 </main>
 <script src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
 <script src="{% static 'vendor/leaflet-markercluster/leaflet.markercluster.js' %}"></script>
-<script type="module" src="{% static 'js/map-viewer.js' %}?v=20261124-4"></script>
+<script type="module" src="{% static 'js/map-viewer.js' %}?v=20261130-1"></script>
 {% endblock %}
 {% block site_footer %}{% endblock %}

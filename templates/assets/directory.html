@@ -20,7 +20,7 @@
   </aside>
   <section class="directory-results">
     <div class="directory-heading">
-      {% if design_v2 %}<span class="v2-results-kicker">{{ public_scope_name }} / Inventory</span>{% endif %}
+      {% if design_v2 %}<span class="v2-results-kicker">{{ public_scope_name }} / Inventory</span>{% elif design_v3 %}<span class="v3-results-kicker">{{ public_scope_name }} inventory</span>{% endif %}
       <h2>{{ result_count }} matching asset{{ result_count|pluralize }}</h2>
       <div class="heading-actions">
         {% if user.is_staff %}<a class="button secondary" href="{% url 'imports:export' %}?{{ request.GET.urlencode }}">Export CSV</a>{% endif %}
@@ -29,11 +29,13 @@
       </div>
     </div>
     {% include "includes/comparison_tray.html" %}
-    <div class="directory-columns" aria-hidden="true">{% if design_v2 %}<span>Asset and location</span><span>Purpose and focus</span><span></span>{% else %}<span>Asset</span><span>Classification</span><span>Location</span>{% endif %}</div>
+    {% if not design_v3 %}<div class="directory-columns" aria-hidden="true">{% if design_v2 %}<span>Asset and location</span><span>Purpose and focus</span><span></span>{% else %}<span>Asset</span><span>Classification</span><span>Location</span>{% endif %}</div>{% endif %}
     <div class="directory-list">
       {% for asset in page_obj %}
         {% if design_v2 %}
           {% include "assets/includes/directory_record_v2.html" %}
+        {% elif design_v3 %}
+          {% include "assets/includes/directory_record_v3.html" %}
         {% else %}
         <article class="directory-row">
           <div class="directory-row-main">
