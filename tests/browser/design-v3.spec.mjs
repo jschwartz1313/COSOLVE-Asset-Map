@@ -101,6 +101,19 @@ test('search, quick lenses, breakdown and filters use the same applied inventory
   await expect(page.locator('body')).not.toHaveClass(/is-v3/);
 });
 
+test('explorer controls fit a narrow phone and a short window', async ({page}) => {
+  await enterExplorer(page);
+  for (const [width, height] of [[320, 740], [720, 450], [1366, 768]]) {
+    await page.setViewportSize({width, height});
+    await page.goto('/states/north-carolina/map/');
+    await ready(page);
+    await fits(page);
+    const legend = await page.locator('.map-legend').boundingBox();
+    const basemaps = await page.locator('.basemap-picker').boundingBox();
+    expect(legend.y + legend.height).toBeLessThan(basemaps.y);
+  }
+});
+
 test('directory cards support comparison and a readable profile', async ({page}, info) => {
   await enterExplorer(page);
   await page.getByRole('link', {name:'Directory', exact:true}).first().click();

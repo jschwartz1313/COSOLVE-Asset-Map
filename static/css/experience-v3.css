@@ -176,6 +176,10 @@ body.is-v3 {
   .is-v3 .detail-header { padding: 15px; }
   .is-v3 .detail-header h1 { font-size: 27px; }
 }
+@media (max-width: 360px) {
+  .is-v3 .map-workspace { --v3-strip: 154px; }
+  .is-v3 .v3-presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-height: 720px) and (min-width: 651px) {
   .is-v3 .map-workspace { --v3-basemap-space: 153px; }
   .is-v3 .basemap-tiles { grid-template-columns: repeat(4, 34px); gap: 5px; }
