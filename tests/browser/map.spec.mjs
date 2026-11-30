@@ -391,6 +391,13 @@ test("Company filters map and directory results independently of Organization", 
   await expect(page.locator(".result-row .type-company").first()).toBeVisible();
   await expect(page.locator(".result-row .type-organization")).toHaveCount(0);
   await expect(page.locator(".legend-dot.company")).toBeVisible();
+  if (page.viewportSize().width <= 650) {
+    const legend = await page.locator(".map-legend").boundingBox();
+    const basemaps = await page.locator(".basemap-picker").boundingBox();
+    const boundary = await page.locator(".legend-line.state-boundary").boundingBox();
+    expect(legend.y + legend.height).toBeLessThanOrEqual(basemaps.y - 4);
+    expect(boundary.y + boundary.height).toBeLessThanOrEqual(legend.y + legend.height);
+  }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: info.outputPath("company-map.png"), animations: "disabled" });
 

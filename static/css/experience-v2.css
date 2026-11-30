@@ -198,13 +198,24 @@ body.is-v2 {
   .is-v2 .brand small span { font-size: 10px; line-height: 1.35; }
   .is-v2 .primary-nav { height: 48px; width: 100%; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); }
   .is-v2 .primary-nav > a, .is-v2 .navigation-menu > summary { padding-inline: 10px; }
-  .is-v2 .map-workspace { margin: 8px; height: auto; border-radius: 6px; }
+  .is-v2 .map-workspace {
+    --v2-map-stage-height: max(52vh, 472px);
+    margin: 8px;
+    height: auto;
+    grid-template-rows: var(--v2-map-stage-height) auto;
+    border-radius: 6px;
+  }
   .is-v2 .map-toolbar { padding-inline: 7px; }
   .is-v2 .map-tool-details > summary { padding-inline: 7px; font-size: 12px; }
   .is-v2 .map-tool-details .v2-icon { width: 14px; height: 14px; }
   .is-v2 .map-toolbar .button.compact { padding-inline: 7px; font-size: 12px; }
+  .is-v2 .filter-open { display: inline-flex; align-items: center; gap: 5px; }
   .is-v2 .map-legend { right: 8px; top: 66px; }
-  .is-v2 .map-legend[open] { width: 152px; max-height: 220px; }
+  .is-v2 .map-legend[open] { width: 152px; max-height: calc(var(--v2-map-stage-height) - 244px); }
+  .is-v2 .map-legend summary { padding-block: 7px; }
+  .is-v2 .legend-content { gap: 3px; padding-block: 3px 8px; }
+  .is-v2 .legend-dot { width: 16px; height: 16px; flex-basis: 16px; }
+  .is-v2 .legend-dot img { width: 10px; height: 10px; }
   .is-v2 .map-tool-details[open] { top: var(--header-height); right: 0; bottom: 0; border-radius: 0; }
   .is-v2 .map-tool-details[open] > div { max-height: calc(100dvh - var(--header-height) - 76px); }
   .is-v2 .results-panel { min-height: 400px; }
@@ -234,7 +245,7 @@ body.is-v2 {
   .is-v2 #map { top: 92px; height: calc(100% - 92px); }
   .is-v2 .map-toolbar { height: 92px; align-items: flex-start; }
   .is-v2 .map-legend { top: 104px; }
-  .is-v2 .map-legend[open] { max-height: 190px; }
+  .is-v2 .map-legend[open] { max-height: calc(var(--v2-map-stage-height) - 282px); }
 }
 .is-v2.presentation-mode { padding: 0; }
 .is-v2.presentation-mode .map-workspace { margin: 0; border: 0; border-radius: 0; height: 100dvh; }
