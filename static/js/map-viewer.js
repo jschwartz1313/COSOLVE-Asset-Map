@@ -4,7 +4,7 @@ import {
   bindFilterDrawer,
   bindFilterIndicators,
   withoutFilterValue,
-} from "./filters.js?v=20261130-1";
+} from "./filters.js?v=20261130-5";
 import {
   downloadFeatureCsv,
   featuresWithinBounds,
@@ -130,7 +130,11 @@ function applyLayerToggleState(state) {
 applyLayerToggleState(initialMapState);
 const mapController = createMap(root);
 mapController.setBasemap(selectedBasemap());
-if (!explorer) bindPanelResizers(root, { onResize: () => mapController.refresh() });
+if (explorer) {
+  new ResizeObserver(() => mapController.refresh()).observe(mapController.map.getContainer());
+} else {
+  bindPanelResizers(root, { onResize: () => mapController.refresh() });
+}
 const closeDrawer = bindFilterDrawer(root, { alwaysDrawer: Boolean(explorer) });
 const updateFilterIndicators = bindFilterIndicators(form);
 if (explorer) {

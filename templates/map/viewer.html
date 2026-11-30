@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">
   <link rel="stylesheet" href="{% static 'vendor/leaflet-markercluster/MarkerCluster.css' %}">
   <link rel="stylesheet" href="{% static 'vendor/leaflet-markercluster/MarkerCluster.Default.css' %}">
-  <link rel="stylesheet" href="{% static 'css/map.css' %}?v=20261124-4">
+  <link rel="stylesheet" href="{% static 'css/map.css' %}?v=20261130-5">
 {% endblock %}
 {% block content %}
 <main id="main-content" class="map-workspace" data-map-app
@@ -97,7 +97,6 @@
         {% if inventory_is_virginia %}
         <p><strong>Heliports:</strong> FAA Airports Feature Service records for operational private-use heliports.</p>
         <p><strong>Drone airspace:</strong> FAA UAS Facility Map, Class Airspace, Special Use Airspace, and National Security UAS Flight Restrictions feature services. Snapshot dates appear beside each layer. These are downloaded reference snapshots, not live restrictions or flight permissions.</p>
-        <p><strong>Refresh reviews:</strong> Airspace weekly, heliports every 28 days, and test-facility specifications every 90 days. A snapshot date records retrieval, not operational verification. Updated datasets are checked before publication.</p>
         <p><strong>UAS test facilities:</strong> Published specifications from the Virginia Spaceport Authority, NASA Langley Research Center, and Virginia Tech.</p>
         <p><strong>MAAP flight areas:</strong> Three operator-supplied reference outlines imported October 2, 2026. Central Virginia is labeled draft; no Blackstone outline was supplied. <a href="{% url 'core:maap-reference' %}">Sources and reported conditions</a>. These outlines are not current flight authorization.</p>
         {% else %}<p><strong>State inventory:</strong> A curated starter set, not an exhaustive inventory or a state ranking. Locality-level pins indicate the named locality, not a confirmed facility position. Virginia-specific overlays are not available for this state.</p>{% endif %}
@@ -261,6 +260,6 @@
 </main>
 <script src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
 <script src="{% static 'vendor/leaflet-markercluster/leaflet.markercluster.js' %}"></script>
-<script type="module" src="{% static 'js/map-viewer.js' %}?v=20261130-1"></script>
+<script type="module" src="{% static 'js/map-viewer.js' %}?v=20261130-5"></script>
 {% endblock %}
 {% block site_footer %}{% endblock %}

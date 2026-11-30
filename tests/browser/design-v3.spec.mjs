@@ -114,6 +114,39 @@ test('explorer controls fit a narrow phone and a short window', async ({page}) =
   }
 });
 
+test('open filters resize the map without covering it or the toolbar', async ({page}, info) => {
+  await enterExplorer(page);
+  await expect(page.locator('.leaflet-tile-loaded').first()).toBeVisible();
+  const map = page.locator('#map');
+  const trigger = page.getByRole('button', {name:'Open filters'});
+  const before = await map.boundingBox();
+  const results = await page.locator('#map-results-panel').boundingBox();
+  await trigger.click();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  const panel = await page.locator('#asset-filters-panel').boundingBox();
+  const after = await map.boundingBox();
+  const toolbar = await page.locator('.map-toolbar').boundingBox();
+  if (page.viewportSize().width >= 900) {
+    expect(after.x).toBeGreaterThan(before.x);
+    expect(after.width).toBeLessThan(before.width);
+    expect(panel.x + panel.width).toBeLessThanOrEqual(toolbar.x + 1);
+    expect((await page.locator('#map-results-panel').boundingBox()).x).toBe(results.x);
+  } else {
+    expect(toolbar.y).toBeGreaterThan(before.y);
+    expect(panel.y + panel.height).toBeLessThanOrEqual(toolbar.y + 1);
+    expect(after.width).toBe(before.width);
+  }
+  expect(toolbar.y + toolbar.height).toBeLessThanOrEqual(after.y + 1);
+  await fits(page);
+  await page.screenshot({path:info.outputPath('filters-open.png'), animations:'disabled'});
+  await trigger.click();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('#asset-filters-panel')).toBeHidden();
+  const restored = await map.boundingBox();
+  expect(restored.width).toBe(before.width);
+  expect(restored.y + await page.evaluate(() => window.scrollY)).toBeCloseTo(before.y, 0);
+});
+
 test('directory cards support comparison and a readable profile', async ({page}, info) => {
   await enterExplorer(page);
   await page.getByRole('link', {name:'Directory', exact:true}).first().click();
@@ -140,6 +173,9 @@ test('map tools, polygon controls, presentation and print remain usable', async 
   await enterExplorer(page);
   await page.locator('.map-layers > summary').click();
   await expect(page.getByLabel('County boundaries', {exact:true})).toBeVisible();
+  await expect(page.locator('.map-layer-options .layer-freshness time').first()).toBeVisible();
+  await expect(page.getByText('Refresh review due', {exact:true})).toHaveCount(0);
+  await expect(page.locator('.layer-reference-note')).toContainText('not live flight permissions');
   await page.locator('.map-layers > summary').click();
   await page.locator('.map-analysis > summary').click();
   await page.locator('#select-polygon').click();

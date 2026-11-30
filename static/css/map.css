@@ -52,7 +52,6 @@ body.is-resizing-map-panels, body.is-resizing-map-panels * { cursor: col-resize 
 .map-layer-options label:has(.layer-freshness) { padding-block: 7px; }
 .layer-freshness { display: block; margin-top: 3px; color: var(--ink-muted); font-size: 11px; line-height: 1.4; font-weight: 400; }
 .layer-freshness time { white-space: nowrap; }
-.layer-freshness.is-due > span { display: block; font-weight: 700; color: var(--brand-dark); }
 .layer-reference-note { margin: 6px 0 12px; color: var(--ink-muted); font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
 .basemap-picker { position: absolute; z-index: 700; right: 10px; bottom: 96px; margin: 0; padding: 0; border: 0; }
 .basemap-tiles { display: grid; grid-template-columns: 38px; gap: 6px; }

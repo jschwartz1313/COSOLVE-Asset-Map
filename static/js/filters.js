@@ -32,7 +32,10 @@ export function bindFilterDrawer(root, { alwaysDrawer = false } = {}) {
     if (restoreFocus && usesDrawer()) openButton?.focus();
   }
 
-  openButton?.addEventListener("click", openDrawer);
+  openButton?.addEventListener("click", () => {
+    if (alwaysDrawer && isOpen) closeDrawer({ restoreFocus: true });
+    else openDrawer();
+  });
   closeButton?.addEventListener("click", () => closeDrawer({ restoreFocus: true }));
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && isOpen) {

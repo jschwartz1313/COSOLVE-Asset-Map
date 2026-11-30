@@ -11,8 +11,8 @@ The maintainer must review, commit, and push accepted changes. A failed run leav
 the published files untouched; check Actions for failure notifications.
 
 The interface reads `metadata.generated_at` from the shipped GeoJSON and shows
-**Snapshot** beside each reference layer. Once the review interval elapses, it
-shows **Refresh review due**. Rebuilding the application cannot make an old
+**Snapshot** beside each reference layer. Review deadlines are maintainer
+information and are not shown in the viewer. Rebuilding the application cannot make an old
 snapshot appear new. Missing, malformed, and future dates are shown as unavailable.
 The cache version comes from the same date. A retrieval date does not establish
 that FAA records changed, that a facility is available, or that flight is permitted.

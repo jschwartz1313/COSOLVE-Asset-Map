@@ -6,7 +6,8 @@ preview access or require a particular version. No catalog data, roles, state
 permissions, database migrations or basemap defaults change.
 
 - Map: state selection, search and resource shortcuts sit above a wider map.
-  Full filters slide out on demand. The results breakdown groups loaded records,
+  Full filters open beside the map on wide screens and above it on narrow ones.
+  The results breakdown groups loaded records,
   including an area selection, by asset type and can apply a type filter.
 - Directory: responsive cards bring each record's description, classification,
   location and existing comparison control together.

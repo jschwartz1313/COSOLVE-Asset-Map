@@ -41,14 +41,19 @@ class LayerFreshnessTests(SimpleTestCase):
                 self.assertIsNone(snapshot_date(str(path), index))
             self.assertIsNone(snapshot_date(str(Path(directory) / "missing.json"), 0))
 
-    def test_dates_are_visible_next_to_the_layer_controls(self):
-        result = layer_freshness(today=date(2026, 9, 15))
+    def test_layer_controls_show_snapshot_dates_but_not_review_deadlines(self):
+        with patch("apps.core.map_layers.snapshot_date", return_value=date(2026, 9, 1)):
+            result = layer_freshness(today=date(2026, 9, 15))
+        self.assertTrue(result["uas_facility_map"]["review_due"])
         html = render_to_string("map/viewer.html", {
             "layer_freshness": result, "request": RequestFactory().get("/map/"),
         })
         self.assertEqual(html.count('class="layer-freshness'), 6)
-        self.assertIn("Snapshot", html)
+        self.assertIn('Snapshot <time datetime="2026-09-01">', html)
         self.assertIn("not live flight permissions", html)
+        self.assertNotIn("Refresh review due", html)
+        self.assertNotIn("Refresh reviews:", html)
+        self.assertNotIn("is-due", html)
         self.assertNotIn("retrieved August 12, 2026", html)
         self.assertIn(f'?v={result["uas_facility_map"]["version"]}', html)
 
