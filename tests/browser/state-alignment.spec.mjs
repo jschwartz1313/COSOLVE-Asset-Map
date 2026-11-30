@@ -51,7 +51,8 @@ for (const version of ['2.0', 'Beta']) {
     await signIn(page, version);
     for (const prefix of ['', '/states/california', '/states/north-dakota']) {
       await page.goto(`${prefix}/directory/`);
-      await expect(page.locator('.directory-row').first()).toBeVisible();
+      const record = version === 'Beta' ? '.v3-directory-record' : '.directory-row';
+      await expect(page.locator(record).first()).toBeVisible();
       await fits(page);
       if (await page.locator('.directory-columns').isVisible()) {
         const alignment = await page.locator('.directory-columns').evaluate(header => {
