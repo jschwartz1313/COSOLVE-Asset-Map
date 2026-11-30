@@ -134,6 +134,7 @@ body.is-resizing-map-panels, body.is-resizing-map-panels * { cursor: col-resize 
 .legend-precision.locality { border-color: #8c2d20; border-style: dotted; }
 .legend-dot.university, .asset-marker.university { background: #8b3f56; }
 .legend-dot.organization, .asset-marker.organization { background: #2f6f9f; }
+.legend-dot.company, .asset-marker.company { background: #536b24; }
 .legend-dot.facility, .asset-marker.facility { background: #147d78; }
 .legend-dot.program, .asset-marker.program { background: #b48216; }
 .legend-dot.infrastructure, .asset-marker.infrastructure { background: #c63f2b; }
@@ -237,6 +238,7 @@ body.is-resizing-map-panels, body.is-resizing-map-panels * { cursor: col-resize 
 .composition-cluster > span { display: flex; overflow: hidden; border-radius: 2px; }
 .cluster-segment.university { background: #8b3f56; }
 .cluster-segment.organization { background: #2f6f9f; }
+.cluster-segment.company { background: #536b24; }
 .cluster-segment.facility { background: #147d78; }
 .cluster-segment.program { background: #b48216; }
 .cluster-segment.infrastructure { background: #c63f2b; }

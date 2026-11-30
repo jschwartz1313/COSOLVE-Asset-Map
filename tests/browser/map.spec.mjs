@@ -19,7 +19,11 @@ test("map layers toggle without moving the reset control", async ({ page }) => {
   expect((await reset.boundingBox()).y).toBe(initialTop);
   await expect(page.locator(".legend-line.county-boundary")).toBeHidden();
   await expect(page.locator(".legend-content")).toContainText("County boundary");
-  await expect(page.locator(".legend-dot img")).toHaveCount(6);
+  await expect(page.locator(".legend-dot img")).toHaveCount(7);
+  await expect(page.locator(".legend-dot.company img")).toHaveAttribute(
+    "src",
+    /briefcase-business\.svg$/,
+  );
   await expect(page.locator(".legend-dot.university img")).toHaveAttribute(
     "src",
     /university\.svg$/,
@@ -352,14 +356,14 @@ test("print view opens the browser print or PDF workflow", async ({ page }) => {
 test("print view preserves asset marker and legend colors", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/map/?q=Adaptive%20Aerospace%20Group");
-  await expect(page.locator(".asset-marker.organization")).toHaveCount(1);
+  await expect(page.locator(".asset-marker.company")).toHaveCount(1);
   await page.emulateMedia({ media: "print" });
 
-  const marker = page.locator(".asset-marker.organization");
-  const legendDot = page.locator(".legend-dot.organization");
+  const marker = page.locator(".asset-marker.company");
+  const legendDot = page.locator(".legend-dot.company");
   await expect(page.locator(".skip-link")).toBeHidden();
-  await expect(marker).toHaveCSS("background-color", "rgb(47, 111, 159)");
-  await expect(legendDot).toHaveCSS("background-color", "rgb(47, 111, 159)");
+  await expect(marker).toHaveCSS("background-color", "rgb(83, 107, 36)");
+  await expect(legendDot).toHaveCSS("background-color", "rgb(83, 107, 36)");
   await expect(marker).toHaveCSS("print-color-adjust", "exact");
   await expect(legendDot).toHaveCSS("print-color-adjust", "exact");
 
@@ -369,6 +373,31 @@ test("print view preserves asset marker and legend colors", async ({ page }) => 
   expect(legendBox.y).toBeGreaterThanOrEqual(mapBox.y + 8);
   expect(legendBox.y).toBeGreaterThanOrEqual(headingBox.y + headingBox.height);
   expect(legendBox.y + legendBox.height).toBeLessThanOrEqual(mapBox.y + mapBox.height);
+});
+
+test("Company filters map and directory results independently of Organization", async ({ page }, info) => {
+  await page.goto("/map/");
+  await expect(page.locator("[data-map-app]")).toHaveAttribute("aria-busy", "false");
+  const allCount = Number(await page.locator("#result-count").textContent());
+  const filterButton = page.locator(".filter-open");
+  if (await filterButton.isVisible()) await filterButton.click();
+  await page.locator('#asset-filters select[name="record_type"]').selectOption("company");
+  await page.locator("#asset-filters button[type=submit]").click();
+  await expect(page).toHaveURL(/record_type=company/);
+  await expect(page.locator("[data-map-app]")).toHaveAttribute("aria-busy", "false");
+  const companyCount = Number(await page.locator("#result-count").textContent());
+  expect(companyCount).toBeGreaterThan(0);
+  expect(companyCount).toBeLessThan(allCount);
+  await expect(page.locator(".result-row .type-company").first()).toBeVisible();
+  await expect(page.locator(".result-row .type-organization")).toHaveCount(0);
+  await expect(page.locator(".legend-dot.company")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: info.outputPath("company-map.png"), animations: "disabled" });
+
+  await page.goto("/directory/?record_type=company");
+  await expect(page.locator(".type-company").first()).toHaveText("Company");
+  await expect(page.locator(".type-organization")).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
 test("empty filters preserve the complete map result set", async ({ page }) => {

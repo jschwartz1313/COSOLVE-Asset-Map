@@ -48,6 +48,7 @@ python manage.py seed_manufacturing_fit --apply --add-missing-sources
 python manage.py seed_peer_states --apply
 python manage.py correct_peer_websites --apply
 python manage.py enrich_peer_profiles --apply
+python manage.py classify_companies --apply
 python manage.py seed_profile_photos --apply
 python manage.py scan_asset_duplicates
 python manage.py populate_history --auto --batchsize 500

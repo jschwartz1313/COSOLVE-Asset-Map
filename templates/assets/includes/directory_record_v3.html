@@ -3,6 +3,7 @@
   <div class="v3-card-top">
     <span class="v3-card-icon type-{{ asset.record_type }}">
       {% if asset.record_type == 'university' %}<img src="{% static 'img/icons/legend/university.svg' %}" alt="">
+      {% elif asset.record_type == 'company' %}<img src="{% static 'img/icons/legend/briefcase-business.svg' %}" alt="">
       {% elif asset.record_type == 'facility' %}<img src="{% static 'img/icons/legend/factory.svg' %}" alt="">
       {% elif asset.record_type == 'infrastructure' %}<img src="{% static 'img/icons/legend/construction.svg' %}" alt="">
       {% elif asset.record_type == 'program' %}<img src="{% static 'img/icons/legend/clipboard-list.svg' %}" alt="">

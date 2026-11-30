@@ -3,6 +3,7 @@ import { buildPopup } from "./popups.js?v=20261028-1";
 const ICON_FILES = {
   university: "university.svg",
   organization: "building-2.svg",
+  company: "briefcase-business.svg",
   facility: "factory.svg",
   program: "clipboard-list.svg",
   infrastructure: "construction.svg",
@@ -12,6 +13,7 @@ const ICON_FILES = {
 const TYPE_ORDER = [
   "university",
   "organization",
+  "company",
   "facility",
   "program",
   "infrastructure",
@@ -21,6 +23,7 @@ const TYPE_ORDER = [
 const CLUSTER_TYPE_LABELS = {
   university: "Univ.",
   organization: "Org.",
+  company: "Co.",
   facility: "Facility",
   program: "Program",
   infrastructure: "Infra.",

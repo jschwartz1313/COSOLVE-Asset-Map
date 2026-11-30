@@ -70,6 +70,7 @@ class Asset(models.Model):
     class RecordType(models.TextChoices):
         UNIVERSITY = "university", "University"
         ORGANIZATION = "organization", "Organization"
+        COMPANY = "company", "Company"
         FACILITY = "facility", "Facility"
         PROGRAM = "program", "Program"
         INFRASTRUCTURE = "infrastructure", "Infrastructure"
