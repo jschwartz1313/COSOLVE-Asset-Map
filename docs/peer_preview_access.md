@@ -22,6 +22,12 @@ The selector is above the map and directory filters. Other pages keep it in More
 All new maps, including Virginia, start on Street. Explicitly saved basemap
 choices still win; Grey, Topographic and Aerial remain available.
 
+`VIRGINIA_PRESENTATION_MODE=true` temporarily hides the state selector and
+peer-state saved views, and disables peer-state viewer URLs even for the owner.
+Current, 2.0, and 3.0 still work. No records, saved views, or admin permissions
+are changed. Set it to `false` on Render (and in the local `.env` if used there)
+to restore the owner-only preview after the presentation.
+
 Website permissions do not make source files in a public GitHub repository private.
 Repository visibility must be managed separately before calling the research files
 confidential or unpublished.

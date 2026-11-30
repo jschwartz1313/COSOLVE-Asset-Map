@@ -16,7 +16,7 @@ from django.views.decorators.http import require_POST
 
 from apps.api.query import filter_public_assets
 from apps.api.search import PUBLIC_NAME_ORDER
-from apps.assets.access import can_preview_peer_states, restrict_peer_assets
+from apps.assets.access import can_browse_peer_states, can_preview_peer_states
 from apps.assets.discovery import RESOURCE_CHOICES
 from apps.assets.geography import BY_CODE, BY_SLUG, current_state, scoped_regions
 from apps.assets.manufacturing import compare_manufacturing
@@ -80,8 +80,7 @@ def select_state(request):
     state = BY_SLUG.get(request.GET.get("state", ""))
     if not state:
         raise Http404
-    if (state.code != "VA" and not settings.MULTISTATE_PUBLIC
-            and not can_preview_peer_states(request.user)):
+    if state.code != "VA" and not can_browse_peer_states(request.user):
         raise Http404
     view = request.GET.get("view", "map")
     if view not in {
@@ -271,6 +270,10 @@ def asset_detail(request, slug):
     )
 
 
+def _browsable_saved_views(queryset, user):
+    return queryset if can_browse_peer_states(user) else queryset.filter(state="VA")
+
+
 @login_required
 def saved_views(request):
     initial = {
@@ -295,7 +298,7 @@ def saved_views(request):
     return render(
         request,
         "saved_views/list.html",
-        {"form": form, "saved_views": restrict_peer_assets(
+        {"form": form, "saved_views": _browsable_saved_views(
             request.user.saved_asset_views.all(), request.user,
         )},
     )
@@ -303,7 +306,7 @@ def saved_views(request):
 
 def open_saved_view(request, token):
     saved_view = get_object_or_404(
-        restrict_peer_assets(SavedView.objects.all(), request.user), share_token=token,
+        _browsable_saved_views(SavedView.objects.all(), request.user), share_token=token,
     )
     if saved_view.owner_id != request.user.pk and not saved_view.is_shared:
         if not request.user.is_authenticated:
@@ -320,7 +323,7 @@ def open_saved_view(request, token):
 @require_POST
 def delete_saved_view(request, pk):
     saved_view = get_object_or_404(
-        restrict_peer_assets(SavedView.objects.all(), request.user), pk=pk, owner=request.user,
+        _browsable_saved_views(SavedView.objects.all(), request.user), pk=pk, owner=request.user,
     )
     name = saved_view.name
     saved_view.delete()

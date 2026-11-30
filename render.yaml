@@ -30,6 +30,8 @@ services:
         value: ""
       - key: MULTISTATE_PUBLIC
         value: "false"
+      - key: VIRGINIA_PRESENTATION_MODE
+        value: "true"
       - key: MULTISTATE_PREVIEW_USERS
         value: "jschwartz"
       - key: PUBLIC_SCOPE_NAME

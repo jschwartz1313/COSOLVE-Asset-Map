@@ -1,11 +1,10 @@
 from functools import lru_cache
 from types import ModuleType
 
-from django.conf import settings
 from django.http import HttpResponseNotFound
 from django.urls import get_urlconf, include, path, set_urlconf
 
-from apps.assets.access import can_preview_peer_states
+from apps.assets.access import can_browse_peer_states, can_preview_peer_states
 from apps.assets.geography import BY_SLUG, current_state, internal_preview
 
 
@@ -42,11 +41,9 @@ class StateScopeMiddleware:
         preview = False
         if is_scoped:
             state = BY_SLUG.get(request.path_info.split("/")[2])
-            if not state or state.code == "VA":
+            if not state or state.code == "VA" or not can_browse_peer_states(request.user):
                 return self.unavailable()
             preview = can_preview_peer_states(request.user)
-            if not settings.MULTISTATE_PUBLIC and not preview:
-                return self.unavailable()
             request.urlconf = state_urlconf(state.slug)
         # Administrative work remains cross-state; public endpoints are always scoped.
         administrative = request.path_info.startswith(("/admin/", "/auth/"))

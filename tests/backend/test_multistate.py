@@ -195,6 +195,38 @@ class MultiStateTests(TestCase):
         response = self.client.get("/states/ohio/saved-views/" + str(va.share_token) + "/")
         self.assertEqual(response.url, "/map/")
 
+    def test_presentation_mode_hides_peer_navigation_and_preserves_records(self):
+        self.client.force_login(self.staff)
+        peer_view = SavedView.objects.create(
+            owner=self.staff, name="Ohio research", view_type="map", state="OH",
+        )
+        SavedView.objects.create(owner=self.staff, name="Virginia research", view_type="map")
+        saved_link = reverse("core:open-saved-view", args=[peer_view.share_token])
+        with self.settings(VIRGINIA_PRESENTATION_MODE=True, MULTISTATE_PUBLIC=True):
+            for experience in ("standard", "2.0", "3.0"):
+                session = self.client.session
+                session["design_preview"] = experience
+                session.save()
+                for url in ("/map/", "/directory/", "/about-data/"):
+                    page = self.client.get(url)
+                    self.assertNotContains(page, "data-state-switcher")
+                    self.assertNotContains(page, 'value="ohio"')
+                    self.assertContains(page, 'value="3.0"')
+            for url in (
+                "/select-state/?state=ohio", "/states/ohio/map/", "/states/california/directory/",
+                "/states/ohio/api/assets.geojson", saved_link,
+            ):
+                self.assertEqual(self.client.get(url).status_code, 404)
+            page = self.client.get("/saved-views/")
+            self.assertContains(page, "Virginia research")
+            self.assertNotContains(page, "Ohio research")
+            self.assertEqual(self.client.get("/api/assets.geojson").json()["result_count"], 1)
+            admin = self.client.get(reverse("admin:assets_asset_changelist"))
+            self.assertContains(admin, self.oh.name)
+        self.assertTrue(Asset.objects.filter(pk=self.oh.pk).exists())
+        self.assertEqual(self.client.get(saved_link).url, "/states/ohio/map/")
+        self.assertContains(self.client.get("/map/"), "data-state-switcher")
+
     @override_settings(MULTISTATE_PUBLIC=True)
     def test_enabling_public_states_does_not_publish_internal_starters(self):
         self.assertEqual(

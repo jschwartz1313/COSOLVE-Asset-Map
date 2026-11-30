@@ -31,6 +31,10 @@ def can_access_all_states(user):
     return settings.MULTISTATE_PUBLIC or can_preview_peer_states(user)
 
 
+def can_browse_peer_states(user):
+    return not settings.VIRGINIA_PRESENTATION_MODE and can_access_all_states(user)
+
+
 def inventory_model_label(model):
     opts = model._meta
     return f"{opts.app_label}.{opts.model_name.removeprefix('historical')}"

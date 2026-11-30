@@ -2,7 +2,7 @@ from django.conf import settings
 from django.db.models import Max
 from django.db.utils import OperationalError, ProgrammingError
 
-from apps.assets.access import can_preview_peer_states
+from apps.assets.access import can_browse_peer_states, can_preview_peer_states
 from apps.assets.geography import BY_CODE, STATES, scoped_regions
 from apps.assets.models import Asset
 from apps.assets.scoping import public_region_slug
@@ -46,7 +46,7 @@ def map_settings(request):
         "design_v2": design == "2.0",
         "design_v3": design == "3.0",
         "boundary_version": "2025" if virginia else "20261117",
-        "inventory_states": STATES if can_preview or settings.MULTISTATE_PUBLIC else STATES[:1],
+        "inventory_states": STATES if can_browse_peer_states(request.user) else STATES[:1],
         "state_switch_in_filters": page_name in {"home", "map", "directory"},
         "state_boundary_path": (
             "data/virginia-state-boundary.geojson" if virginia
