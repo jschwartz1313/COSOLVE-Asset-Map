@@ -1,4 +1,5 @@
 import {expect, test} from '@playwright/test';
+import {switchBeta} from './helpers/beta.mjs';
 
 test.skip(!process.env.COSOLVE_MULTISTATE_QA_USERNAME || !process.env.COSOLVE_MULTISTATE_QA_PASSWORD,
   'Requires the isolated owner preview account.');
@@ -8,7 +9,7 @@ async function enterExplorer(page) {
   await page.locator('input[name="login"]').fill(process.env.COSOLVE_MULTISTATE_QA_USERNAME);
   await page.locator('input[name="password"]').fill(process.env.COSOLVE_MULTISTATE_QA_PASSWORD);
   await page.getByRole('button', {name:'Sign in', exact:true}).click();
-  await page.getByRole('button', {name:'3.0', exact:true}).click();
+  await switchBeta(page);
   await expect(page.locator('body')).toHaveClass(/\bis-v3\b/);
   await ready(page);
 }
@@ -19,7 +20,7 @@ async function ready(page) {
 
 async function fits(page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  expect(await page.locator('h1,h2,h3,.button,.v3-presets button,.experience-switch button')
+  expect(await page.locator('h1,h2,h3,.button,.v3-presets button')
     .evaluateAll(elements => elements.filter(element => element.getClientRects().length
       && element.scrollWidth > element.clientWidth + 2).map(element => element.textContent))).toEqual([]);
 }
@@ -44,16 +45,14 @@ test('explorer layout is separate and preserves state, query and selected basema
   await page.goto('/states/ohio/map/?q=airport&map_basemap=topo');
   await ready(page);
   await expect(page.getByRole('searchbox', {name:'Search assets'})).toHaveValue('airport');
-  for (const [name, design] of [['2.0', /is-v2/], ['Current', /map-page/]]) {
-    await page.getByRole('button', {name, exact:true}).click();
-    await ready(page);
-    await expect(page.locator('body')).toHaveClass(design);
-    await expect(page.locator('[data-explorer-v3]')).toHaveCount(0);
-    await expect(page.locator('link[href*="experience-v3.css"]')).toHaveCount(0);
-    await expect(page).toHaveURL(/\/states\/ohio\/map\/\?q=airport&map_basemap=topo/);
-    await expect(page.getByRole('radio', {name:'Topo', exact:true})).toBeChecked();
-    await fits(page);
-  }
+  await switchBeta(page,false);
+  await ready(page);
+  await expect(page.locator('body')).toHaveClass(/is-v2/);
+  await expect(page.locator('[data-explorer-v3]')).toHaveCount(0);
+  await expect(page.locator('link[href*="experience-v3.css"]')).toHaveCount(0);
+  await expect(page).toHaveURL(/\/states\/ohio\/map\/\?q=airport&map_basemap=topo/);
+  await expect(page.getByRole('radio', {name:'Topo', exact:true})).toBeChecked();
+  await fits(page);
 });
 
 test('search, quick lenses, breakdown and filters use the same applied inventory', async ({page}) => {
@@ -96,7 +95,7 @@ test('search, quick lenses, breakdown and filters use the same applied inventory
   await search.fill('airport');
   await search.press('Enter');
   await expect(page).toHaveURL(/q=airport/);
-  await page.getByRole('button', {name:'Current', exact:true}).click();
+  await switchBeta(page,false);
   await expect(page).toHaveURL(/q=airport/);
   await expect(page.locator('body')).not.toHaveClass(/is-v3/);
 });

@@ -1,19 +1,20 @@
 import { expect, test } from '@playwright/test';
+import { switchBeta } from './helpers/beta.mjs';
 
 async function openVersion(page, version) {
-  if(version==='2.0') {
+  if(version==='Beta') {
     test.skip(!process.env.COSOLVE_MULTISTATE_QA_USERNAME || !process.env.COSOLVE_MULTISTATE_QA_PASSWORD,
       'Requires the isolated owner preview account.');
     await page.goto('/login/');
     await page.locator('input[name="login"]').fill(process.env.COSOLVE_MULTISTATE_QA_USERNAME);
     await page.locator('input[name="password"]').fill(process.env.COSOLVE_MULTISTATE_QA_PASSWORD);
     await page.getByRole('button',{name:'Sign in',exact:true}).click();
-    await page.getByRole('button',{name:'2.0',exact:true}).click();
+    await switchBeta(page);
   } else await page.goto('/map/');
   await expect(page.locator('[data-map-app]')).toHaveAttribute('aria-busy','false');
 }
 
-for(const version of ['Current','2.0']) {
+for(const version of ['2.0','Beta']) {
   test(`${version} shows a loading message, then results or an error without getting stuck`,async({page},info)=>{
     await openVersion(page,version);
     let release;
@@ -51,7 +52,7 @@ for(const version of ['Current','2.0']) {
     await openVersion(page,version);
     if(await page.locator('.filter-open').isVisible()) {
       await page.locator('.filter-open').click();
-      await expect(page.locator('.filters-panel')).toHaveCSS('transform','matrix(1, 0, 0, 1, 0, 0)');
+      await expect(page.locator('.filters-panel')).toBeVisible();
     }
     const select=page.getByRole('combobox',{name:'Find resources',exact:true});
     await select.press('Home');

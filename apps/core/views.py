@@ -99,12 +99,15 @@ def select_state(request):
 @login_required
 @require_POST
 def design_preview(request):
-    if not can_preview_peer_states(request.user):
+    if settings.USE_LEGACY_SITE_LAYOUT or not can_preview_peer_states(request.user):
         raise Http404
     experience = request.POST.get("experience")
-    if experience not in {"standard", "2.0", "3.0"}:
+    if experience not in {"default", "beta"}:
         return HttpResponseBadRequest("Unknown experience.")
-    request.session["design_preview"] = experience
+    if experience == "beta":
+        request.session["design_preview"] = experience
+    else:
+        request.session.pop("design_preview", None)
     destination = request.POST.get("next", "")
     if not url_has_allowed_host_and_scheme(
         destination, allowed_hosts={request.get_host()}, require_https=request.is_secure(),

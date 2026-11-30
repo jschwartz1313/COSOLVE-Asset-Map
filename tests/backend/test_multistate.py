@@ -203,7 +203,7 @@ class MultiStateTests(TestCase):
         SavedView.objects.create(owner=self.staff, name="Virginia research", view_type="map")
         saved_link = reverse("core:open-saved-view", args=[peer_view.share_token])
         with self.settings(VIRGINIA_PRESENTATION_MODE=True, MULTISTATE_PUBLIC=True):
-            for experience in ("standard", "2.0", "3.0"):
+            for experience in ("default", "beta"):
                 session = self.client.session
                 session["design_preview"] = experience
                 session.save()
@@ -211,7 +211,7 @@ class MultiStateTests(TestCase):
                     page = self.client.get(url)
                     self.assertNotContains(page, "data-state-switcher")
                     self.assertNotContains(page, 'value="ohio"')
-                    self.assertContains(page, 'value="3.0"')
+                    self.assertContains(page, 'data-beta-switch')
             for url in (
                 "/select-state/?state=ohio", "/states/ohio/map/", "/states/california/directory/",
                 "/states/ohio/api/assets.geojson", saved_link,

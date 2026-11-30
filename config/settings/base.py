@@ -141,6 +141,7 @@ DEFAULT_MAP_LON = float(os.getenv("DEFAULT_MAP_LON", "-78.7"))
 DEFAULT_MAP_ZOOM = int(os.getenv("DEFAULT_MAP_ZOOM", "7"))
 MULTISTATE_PUBLIC = os.getenv("MULTISTATE_PUBLIC", "false").lower() == "true"
 VIRGINIA_PRESENTATION_MODE = os.getenv("VIRGINIA_PRESENTATION_MODE", "false").lower() == "true"
+USE_LEGACY_SITE_LAYOUT = os.getenv("USE_LEGACY_SITE_LAYOUT", "false").lower() == "true"
 MULTISTATE_PREVIEW_USERS = tuple(
     name.strip()
     for name in os.getenv("MULTISTATE_PREVIEW_USERS", "jschwartz").split(",")

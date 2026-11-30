@@ -26,10 +26,6 @@ body.is-v3 {
 .is-v3 .primary-nav > a::after { display: none; }
 .is-v3 .primary-nav > a:not([aria-current="page"]):hover, .is-v3 .navigation-menu > summary:hover,
 .is-v3 .navigation-menu[open] > summary { color: white; background: #314941; }
-.is-v3 .experience-switch { margin: 0; border-color: #526962; background: #203832; }
-.is-v3 .experience-switch button { color: #eef7f3; }
-.is-v3 .experience-switch button:hover { background: #466157; }
-.is-v3 .experience-switch button[aria-pressed="true"] { background: var(--v3-amber); color: #392a10; }
 .is-v3 .button, .is-v3 .icon-button { border-radius: 6px; }
 .is-v3 :is(.button, .v3-presets button, .v3-mix-option):focus-visible { outline-offset: -2px; }
 .is-v3 .v3-results-kicker { display: block; color: var(--brand-dark); font-size: 11px; font-weight: 750; text-transform: uppercase; }
@@ -177,7 +173,6 @@ body.is-v3 {
   .is-v3 .site-header { padding-inline: 12px; gap: 0; }
   .is-v3 .brand { gap: 6px; }
   .is-v3 .brand small { font-size: 11px; }
-  .is-v3 .experience-switch button { min-width: 32px; padding-inline: 6px; font-size: 11px; }
   .is-v3 .primary-nav { border-color: #415951; }
   .is-v3 .primary-nav > a, .is-v3 .navigation-menu > summary { padding-inline: 9px; font-size: 12px; }
   .is-v3 .map-workspace { --v3-strip: 116px; height: auto; grid-template: var(--v3-strip) var(--v3-filter-track) minmax(365px, 54dvh) auto / minmax(0, 1fr); }

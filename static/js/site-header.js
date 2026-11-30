@@ -1,4 +1,8 @@
 const menus = [...document.querySelectorAll("[data-header-menu]")];
+const betaSwitch = document.querySelector("[data-beta-switch]");
+betaSwitch?.addEventListener("submit", () => {
+  betaSwitch.elements.next.value = window.location.pathname + window.location.search + window.location.hash;
+});
 const stateSwitcher = document.querySelector("[data-state-switcher]");
 if (stateSwitcher) {
   stateSwitcher.querySelector("select").addEventListener("change", () => stateSwitcher.requestSubmit());

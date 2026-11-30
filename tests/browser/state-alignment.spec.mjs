@@ -1,5 +1,6 @@
 import {expect, test} from '@playwright/test';
 import {readFileSync} from 'node:fs';
+import {switchBeta} from './helpers/beta.mjs';
 
 const additions = JSON.parse(readFileSync(new URL(
   '../../data/multistate/expansion_2026_11_24_starter.json', import.meta.url,
@@ -21,7 +22,7 @@ async function signIn(page, version) {
   await page.locator('input[name="login"]').fill(process.env.COSOLVE_MULTISTATE_QA_USERNAME);
   await page.locator('input[name="password"]').fill(process.env.COSOLVE_MULTISTATE_QA_PASSWORD);
   await page.getByRole('button', {name:'Sign in', exact:true}).click();
-  if (version === '2.0') await page.getByRole('button', {name:'2.0', exact:true}).click();
+  if (version === 'Beta') await switchBeta(page);
 }
 
 async function fits(page) {
@@ -32,7 +33,7 @@ async function fits(page) {
       && el.scrollWidth > el.clientWidth + 2).map(el => el.textContent))).toEqual([]);
 }
 
-for (const version of ['Current', '2.0']) {
+for (const version of ['2.0', 'Beta']) {
   test(`${version} all new state maps start on Street and preserve explicit saved choices`, async ({page}) => {
     await signIn(page, version);
     for (const state of states) {

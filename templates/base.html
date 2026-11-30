@@ -10,11 +10,11 @@
   <link rel="icon" type="image/png" href="{% static 'img/cosolve-logo-black.png' %}">
   <link rel="apple-touch-icon" href="{% static 'img/cosolve-logo-black.png' %}">
   <link rel="stylesheet" href="{% static 'css/tokens.css' %}?v=20261119-1">
-  <link rel="stylesheet" href="{% static 'css/base.css' %}?v=20261124-3">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}?v=20261130-6">
   {% block extra_css %}{% endblock %}
-  {% if design_v2 %}<link rel="stylesheet" href="{% static 'css/experience-v2.css' %}?v=20261124-2">{% endif %}
-  {% if design_v3 %}<link rel="stylesheet" href="{% static 'css/experience-v3.css' %}?v=20261130-5">{% endif %}
-  <script type="module" src="{% static 'js/site-header.js' %}?v=20261117-1"></script>
+  {% if design_v2 %}<link rel="stylesheet" href="{% static 'css/experience-v2.css' %}?v=20261130-6">{% endif %}
+  {% if design_v3 %}<link rel="stylesheet" href="{% static 'css/experience-v3.css' %}?v=20261130-6">{% endif %}
+  <script type="module" src="{% static 'js/site-header.js' %}?v=20261130-6"></script>
 </head>
 <body class="{% if design_v2 %}is-v2 {% elif design_v3 %}is-v3 {% endif %}{% block body_class %}{% endblock %}" data-inventory-state="{{ inventory_state.code }}" data-site-prefix="{{ inventory_prefix }}">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -46,6 +46,13 @@
       <a href="{% url 'core:connect' %}" {% if request.resolver_match.url_name == 'connect' %}aria-current="page"{% endif %}>Get connected</a>
       {% if design_v2 or design_v3 %}<a href="{% url 'core:saved-views' %}">Saved views</a>{% endif %}
       {% if user.is_staff %}<a href="{% url 'admin:index' %}">Admin</a>{% endif %}
+      {% if can_preview_design %}
+        <form class="beta-switch" data-beta-switch action="{% url 'core:design-preview' %}" method="post">
+          {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+          {% if design_v3 %}<button type="submit" name="experience" value="default">Exit beta</button>
+          {% else %}<button type="submit" name="experience" value="beta">Beta version</button>{% endif %}
+        </form>
+      {% endif %}
       {% if user.is_authenticated %}
         <form method="post" action="{% url 'logout' %}" class="nav-logout">
           {% csrf_token %}
@@ -55,14 +62,6 @@
         </div>
       </details>
     </nav>
-    {% if can_preview_design %}
-    <form class="experience-switch" action="{% url 'core:design-preview' %}" method="post" aria-label="Site version">
-      {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
-      {% if design_v2 or design_v3 %}<button type="submit" name="experience" value="standard">Current</button>{% endif %}
-      <button type="submit" name="experience" value="2.0"{% if design_v2 %} aria-pressed="true"{% endif %} title="2.0 design preview">2.0</button>
-      <button type="submit" name="experience" value="3.0"{% if design_v3 %} aria-pressed="true"{% endif %} title="3.0 design preview">3.0</button>
-    </form>
-    {% endif %}
   </header>
   {% if messages %}
     <div class="messages" aria-live="polite">

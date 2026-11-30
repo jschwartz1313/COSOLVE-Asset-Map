@@ -1,9 +1,9 @@
 # 3.0 Explorer Preview
 
-The owner-only version switch enables 3.0 without replacing Current or 2.0.
-The choice is stored in the browser session; a saved map link does not grant
-preview access or require a particular version. No catalog data, roles, state
-permissions, database migrations or basemap defaults change.
+The owner-only **More > Beta version** command enables 3.0. **More > Exit beta**
+returns to the standard 2.0 layout. Previous version selections are ignored.
+The beta choice is stored in the session; a saved map link does not grant access
+or require a particular layout. Virginia-only presentation mode still applies.
 
 - Map: state selection, search and resource shortcuts sit above a wider map.
   Full filters open beside the map on wide screens and above it on narrow ones.

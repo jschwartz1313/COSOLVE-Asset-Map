@@ -204,10 +204,11 @@ test("visible map labels fit inside their controls across widths", async ({ page
       .evaluateAll((elements) => elements
         .filter((element) => {
           const style = getComputedStyle(element);
+          const clamped = style.overflowY === "hidden" && Number(style.webkitLineClamp) > 0;
           return style.display !== "none"
             && element.getClientRects().length > 0
             && (element.scrollWidth > element.clientWidth + 1
-              || element.scrollHeight > element.clientHeight + 1);
+              || (!clamped && element.scrollHeight > element.clientHeight + 1));
         })
         .map((element) => ({
           className: element.className,

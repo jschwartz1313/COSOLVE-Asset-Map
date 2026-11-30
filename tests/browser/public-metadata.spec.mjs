@@ -1,4 +1,5 @@
 import {test, expect} from '@playwright/test';
+import {switchBeta} from './helpers/beta.mjs';
 
 test('public pages omit maintenance dates without removing sources or breaking layout', async ({page}, testInfo) => {
   for (const path of [
@@ -25,17 +26,17 @@ test('public pages omit maintenance dates without removing sources or breaking l
   await page.screenshot({path:testInfo.outputPath('profile-without-maintenance-dates.png'),fullPage:true});
 });
 
-for (const version of ['Current', '2.0']) {
+for (const version of ['2.0', 'Beta']) {
   test(`${version} keeps verification private while map tools and old saved links still work`, async ({page}, info) => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    if (version === '2.0') {
+    if (version === 'Beta') {
       test.skip(!process.env.COSOLVE_MULTISTATE_QA_USERNAME, 'Requires an isolated owner account.');
       await page.goto('/login/');
       await page.locator('input[name="login"]').fill(process.env.COSOLVE_MULTISTATE_QA_USERNAME);
       await page.locator('input[name="password"]').fill(process.env.COSOLVE_MULTISTATE_QA_PASSWORD);
       await page.getByRole('button', {name:'Sign in', exact:true}).click();
-      await page.getByRole('button', {name:'2.0', exact:true}).click();
+      await switchBeta(page);
     }
     await page.goto('/map/?map_layers=assets,state,verification&map_layers_v=5');
     await expect(page.locator('[data-map-app]')).toHaveAttribute('aria-busy', 'false');

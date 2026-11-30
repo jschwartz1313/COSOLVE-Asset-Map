@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { switchBeta } from './helpers/beta.mjs';
 
 test.skip(!process.env.COSOLVE_MULTISTATE_QA_USERNAME || !process.env.COSOLVE_MULTISTATE_QA_PASSWORD,
   'Requires the isolated owner preview account.');
@@ -16,24 +17,22 @@ async function ready(page) {
 
 async function fits(page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  const bad = await page.locator('h1, h2, h3, .button, .experience-switch button, .primary-nav > a')
+  const bad = await page.locator('h1, h2, h3, .button, .primary-nav > a')
     .evaluateAll(elements => elements.filter(el => el.getClientRects().length
       && getComputedStyle(el).textOverflow !== 'ellipsis' && el.scrollWidth > el.clientWidth + 2)
       .map(el => el.textContent));
   expect(bad).toEqual([]);
 }
 
-test('2.0 is reversible, preserves data and loads its navigation assets', async ({page}, info) => {
+test('2.0 is the default, preserves data and loads its navigation assets', async ({page}, info) => {
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   await login(page);
   await ready(page);
   const original = await (await page.request.get('/api/assets.geojson')).json();
-  await expect(page.locator('body')).not.toHaveClass(/is-v2/);
-  await page.getByRole('button',{name:'2.0',exact:true}).click();
   await expect(page.locator('body')).toHaveClass(/is-v2/);
-  await ready(page);
-  expect((await (await page.request.get('/api/assets.geojson')).json()).features).toEqual(original.features);
+  await expect(page.getByRole('button',{name:'Beta version',exact:true})).toBeHidden();
+  await expect(page.getByRole('button',{name:'Current',exact:true})).toHaveCount(0);
   await expect(page.locator('#result-count')).toHaveText(String(original.result_count));
   for (const img of await page.locator('.v2-icon').all()) {
     expect(await img.evaluate(el=>el.complete && el.naturalWidth > 0)).toBe(true);
@@ -45,16 +44,18 @@ test('2.0 is reversible, preserves data and loads its navigation assets', async 
   const tools=await page.locator('.map-tools').boundingBox();
   expect(tools.y+tools.height).toBeLessThanOrEqual(toolbar.y+toolbar.height+1);
   await page.screenshot({path:info.outputPath('v2-map.png'),animations:'disabled'});
-  await page.getByRole('button',{name:'Current',exact:true}).click();
-  await expect(page.locator('body')).not.toHaveClass(/is-v2/);
-  await expect(page.locator('link[href*="experience-v2.css"]')).toHaveCount(0);
+  await switchBeta(page);
+  await expect(page.locator('body')).toHaveClass(/is-v3/);
+  await switchBeta(page,false);
+  await expect(page.locator('body')).toHaveClass(/is-v2/);
+  await ready(page);
+  expect((await (await page.request.get('/api/assets.geojson')).json()).features).toEqual(original.features);
   await expect(page.locator('#result-count')).toHaveText(String(original.result_count));
   expect(errors).toEqual([]);
 });
 
 test('2.0 keeps filters, right-side tools, peer states, directory and comparison working', async ({page},info)=>{
   await login(page);
-  await page.getByRole('button',{name:'2.0',exact:true}).click();
   await ready(page);
   if(await page.locator('.filter-open').isVisible()) await page.locator('.filter-open').click();
   await page.getByLabel('State inventory',{exact:true}).selectOption('ohio');
@@ -97,9 +98,11 @@ test('2.0 keeps filters, right-side tools, peer states, directory and comparison
   }
 });
 
-test('other accounts have neither state selection nor the 2.0 button',async({page})=>{
+test('other accounts use 2.0 without beta or state selection',async({page})=>{
   await login(page,'ui-denied');
-  await expect(page.locator('.experience-switch')).toHaveCount(0);
+  await expect(page.locator('body')).toHaveClass(/is-v2/);
+  await page.locator('.navigation-menu > summary').click();
+  await expect(page.locator('[data-beta-switch]')).toHaveCount(0);
   await expect(page.locator('[data-state-switcher]')).toHaveCount(0);
   expect((await page.request.get('/states/ohio/map/')).status()).toBe(404);
 });
@@ -122,7 +125,6 @@ test('information layout retains complete profile content, links and filtered ex
   }
   const original=await content();
   const description=await page.locator('.detail-header .lead').innerText();
-  await page.getByRole('button',{name:'2.0',exact:true}).click();
   expect(await content()).toEqual(original);
   const contact=await page.locator('.detail-sidebar').boundingBox();
   const overview=await page.locator('.overview-section').boundingBox();
@@ -136,13 +138,14 @@ test('information layout retains complete profile content, links and filtered ex
   expect(await record.locator('.v2-profile-link').getAttribute('href')).toBe(await name.getAttribute('href'));
   await name.click();
   expect(await content()).toEqual(original);
-  await page.getByRole('button',{name:'Current',exact:true}).click();
+  await switchBeta(page);
+  expect(await content()).toEqual(original);
+  await switchBeta(page,false);
   expect(await content()).toEqual(original);
 });
 
 test('2.0 print and presentation retain the map without the navigation rail',async({page},info)=>{
   await login(page);
-  await page.getByRole('button',{name:'2.0',exact:true}).click();
   await ready(page);
   await page.locator('.map-actions > summary').click();
   await page.locator('#presentation-view').click();
@@ -152,11 +155,10 @@ test('2.0 print and presentation retain the map without the navigation rail',asy
   expect(map.x).toBe(0);
   expect(Math.round(map.width)).toBe(page.viewportSize().width);
   await page.locator('#exit-presentation').click();
-  await expect(page.locator('.experience-switch')).toBeVisible();
+  await expect(page.locator('.primary-nav')).toBeVisible();
   await page.emulateMedia({media:'print'});
   await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
   await expect(page.locator('.primary-nav')).toBeHidden();
-  await expect(page.locator('.experience-switch')).toBeHidden();
   await expect(page.locator('.map-legend')).toBeVisible();
   const printedMap=await page.locator('#map').boundingBox();
   const legend=await page.locator('.map-legend').boundingBox();

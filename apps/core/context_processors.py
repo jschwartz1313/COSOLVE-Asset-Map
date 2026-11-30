@@ -14,7 +14,8 @@ def map_settings(request):
     public_scope_is_regional = bool(public_region_slug())
     scope_name = settings.PUBLIC_SCOPE_NAME if virginia else state.name
     can_preview = can_preview_peer_states(request.user)
-    design = request.session.get("design_preview") if can_preview else None
+    can_preview_design = can_preview and not settings.USE_LEGACY_SITE_LAYOUT
+    design_v3 = can_preview_design and request.session.get("design_preview") == "beta"
     page_name = request.resolver_match.url_name if request.resolver_match else ""
     context = {
         "state_switch_view": (
@@ -42,9 +43,9 @@ def map_settings(request):
         "inventory_has_regions": virginia or scoped_regions().exists(),
         "inventory_preview": getattr(request, "inventory_preview", False),
         "can_access_all_states": settings.MULTISTATE_PUBLIC or can_preview,
-        "can_preview_design": can_preview,
-        "design_v2": design == "2.0",
-        "design_v3": design == "3.0",
+        "can_preview_design": can_preview_design,
+        "design_v2": not settings.USE_LEGACY_SITE_LAYOUT and not design_v3,
+        "design_v3": design_v3,
         "boundary_version": "2025" if virginia else "20261117",
         "inventory_states": STATES if can_browse_peer_states(request.user) else STATES[:1],
         "state_switch_in_filters": page_name in {"home", "map", "directory"},

@@ -137,12 +137,6 @@ if (explorer) {
 }
 const closeDrawer = bindFilterDrawer(root, { alwaysDrawer: Boolean(explorer) });
 const updateFilterIndicators = bindFilterIndicators(form);
-if (explorer) {
-  const switcher = document.querySelector(".experience-switch");
-  switcher?.addEventListener("submit", () => {
-    switcher.elements.next.value = window.location.pathname + window.location.search;
-  });
-}
 let activeFilterParams = initialFilterParams;
 let allFeatures = [];
 let fullResultCount = 0;
