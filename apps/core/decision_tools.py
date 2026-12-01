@@ -66,7 +66,7 @@ def comparison_rows(assets, *, for_csv=False):
         (address, "; ".join(dict.fromkeys(filter(None, (
             asset.get_location_role_display(), asset.public_location_label,
         )))))
-        for asset, address in zip(assets, location["values"])
+        for asset, address in zip(assets, location["values"], strict=True)
     ]
     return [offer, location, *rows]
 
