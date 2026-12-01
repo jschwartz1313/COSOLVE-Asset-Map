@@ -44,9 +44,9 @@ body.is-v3 {
 .is-v3 .map-workspace:has(.filters-panel.is-open) { --v3-filter-track: var(--v3-filter-width); }
 .is-v3 .v3-explorer { grid-area: 1 / 1 / 2 / -1; display: grid; grid-template-columns: minmax(163px, auto) minmax(160px, 1fr) auto auto; align-items: center; gap: 18px; padding: 8px 20px; background: var(--paper); border-bottom: 1px solid var(--line-strong); }
 .is-v3 .v3-explorer h1 { margin: 0 0 2px; font-size: 17px; line-height: 1.22; overflow-wrap: anywhere; }
-.is-v3 .v3-explorer .state-switcher { width: min(170px, 100%); margin: 0; }
+.is-v3 .v3-explorer .state-switcher { --font-field: 650 12px/1.35 var(--font-ui); width: min(170px, 100%); margin: 0; }
 .is-v3 .v3-explorer .state-switcher label { display: none; }
-.is-v3 .v3-explorer .state-switcher select { height: 30px; border: 0; background: var(--surface); font-size: 12px; font-weight: 650; }
+.is-v3 .v3-explorer .state-switcher select { height: 30px; border: 0; background: var(--surface); }
 .is-v3 .v3-lookup { min-width: 0; position: relative; }
 .is-v3 .v3-lookup input { padding-right: 47px; border-radius: 6px; background: var(--surface-alt); }
 .is-v3 .v3-lookup button { position: absolute; inset: 4px 4px 4px auto; width: 35px; display: grid; place-items: center; border: 0; border-radius: 4px; background: var(--brand); cursor: pointer; }
@@ -68,11 +68,10 @@ body.is-v3 {
 .is-v3 .panel-resizer { display: none; }
 .is-v3 .map-stage { grid-area: 2 / 2; }
 .is-v3 #map { top: var(--v3-tools); height: calc(100% - var(--v3-tools)); }
-.is-v3 .map-toolbar { inset: 0 0 auto; height: var(--v3-tools); align-items: center; padding: 0 14px; background: var(--surface-alt); border-bottom: 1px solid var(--line); }
+.is-v3 .map-toolbar { --map-tool-label-size: 13px; inset: 0 0 auto; height: var(--v3-tools); align-items: center; padding: 0 14px; background: var(--surface-alt); border-bottom: 1px solid var(--line); }
 .is-v3 .map-toolbar .map-tools, .is-v3 .map-toolbar:has(.map-legend[open]) .map-tools { max-width: 100%; flex-wrap: nowrap; align-items: center; gap: 6px; }
 .is-v3 .map-tools > .button, .is-v3 .map-tool-details:not([open]) { background: transparent; border-color: transparent; box-shadow: none; }
 .is-v3 .map-tools > .button:hover, .is-v3 .map-tool-details:not([open]):hover { background: var(--surface-selected); }
-.is-v3 .map-tools > .button, .is-v3 .map-tool-details:not([open]) > summary { font-size: 13px; }
 .is-v3 .v3-tool-icon { vertical-align: -3px; width: 15px; height: 15px; margin-right: 6px; }
 .is-v3 .map-tool-details[open] .v3-tool-icon { display: none; }
 .is-v3 .map-tool-details[open] { position: absolute; inset: 0 auto auto 100%; height: calc(100dvh - var(--header-height) - var(--v3-strip)); min-height: calc(480px - var(--v3-strip)); border-left: 1px solid var(--line-strong); box-shadow: none; }

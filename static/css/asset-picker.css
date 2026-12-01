@@ -9,13 +9,13 @@ body.has-asset-picker { overflow: hidden; }
 .asset-picker-heading h2 { font-size: 20px; margin: 0; }
 .asset-picker-close { display: grid; place-items: center; width: 32px; height: 32px; flex: 0 0 32px; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); font-size: 23px; cursor: pointer; }
 .asset-picker-filters { display: grid; grid-template-columns: minmax(200px, 2fr) minmax(130px, 1fr) minmax(150px, 1fr) auto; align-items: end; gap: 14px; padding: 18px 22px; border-bottom: 1px solid var(--line); }
-.asset-picker-filters label { display: grid; gap: 6px; min-width: 0; font-size: 12px; font-weight: 600; }
+.asset-picker-filters label { display: grid; gap: 6px; min-width: 0; font: var(--font-field-label); }
 .asset-picker-search { min-width: 0; }
 .asset-picker-select { display: grid; gap: 6px; min-width: 0; }
 .asset-picker-search > div { display: flex; gap: 6px; }
 .asset-picker-search input { width: 100%; min-width: 0; }
 .asset-picker-search > label { margin-bottom: 6px; }
-.asset-picker-filters input, .asset-picker-filters select { height: 40px; font-size: 13px; }
+.asset-picker-filters input, .asset-picker-filters select { height: 40px; }
 .asset-picker .button { min-height: 40px; padding: 8px 14px; font-size: 13px; white-space: normal; }
 .asset-picker-clear { min-height: 40px; padding: 6px 0; border: 0; background: none; color: var(--ink-muted); font-size: 12px; text-decoration: underline; cursor: pointer; }
 .asset-picker-body { overflow: auto; overscroll-behavior: contain; min-height: 110px; padding: 16px 22px; }

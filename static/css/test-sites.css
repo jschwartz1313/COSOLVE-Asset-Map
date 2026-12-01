@@ -8,7 +8,7 @@
 .test-site-form { border-right: 1px solid var(--line); padding-right: 24px; min-width: 0; }
 .test-site-form h2, .test-site-results h2 { font-size: 18px; margin: 0 0 18px; }
 .test-site-field { display: grid; gap: 5px; margin-bottom: 12px; min-width: 0; }
-.test-site-form label { font-size: 13px; font-weight: 600; }
+.test-site-form label { font: var(--font-field-label); }
 .test-site-form input { width: 100%; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); }
 .test-site-form .errorlist, .test-search-errors { color: #a32d24; font-size: 13px; padding-left: 0; list-style: none; }
 .test-site-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }

@@ -1,15 +1,58 @@
 import { expect, test } from "@playwright/test";
 
-test("Reset stays regular weight and fits its button", async ({ page }, testInfo) => {
-  for (const width of [320, 390, 1440]) {
+function typography(locator) {
+  return locator.evaluate(element => {
+    const style = getComputedStyle(element);
+    return [style.fontFamily, style.fontSize, style.fontWeight, style.lineHeight];
+  });
+}
+
+test("toolbar labels use the same medium-weight typography and fit their controls", async ({ page }, testInfo) => {
+  for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/map/?q=Adaptive%20Aerospace%20Group");
     const reset = page.getByRole("button", { name: "Reset map view", exact: true });
-    await expect(reset).toHaveCSS("font-weight", "400");
-    expect(await reset.evaluate(el => el.scrollWidth <= el.clientWidth
-      && el.scrollHeight <= el.clientHeight)).toBe(true);
-    await reset.screenshot({ path: testInfo.outputPath(`reset-${width}.png`) });
+    await expect(reset).toHaveCSS("font-weight", "500");
+    const style = await typography(reset);
+    const tools = page.locator(".map-tools > .button:visible, .map-tool-details > summary");
+    for (const tool of await tools.all()) {
+      expect(await typography(tool)).toEqual(style);
+      expect(await tool.evaluate(el => el.scrollWidth <= el.clientWidth
+        && el.scrollHeight <= el.clientHeight)).toBe(true);
+    }
+    await page.locator(".map-toolbar").screenshot({ path: testInfo.outputPath(`toolbar-${width}.png`) });
   }
+});
+
+test("form values and labels follow the same typography across site tools", async ({ page }) => {
+  await page.goto("/map/");
+  const filters = page.locator("#asset-filters");
+  const field = await typography(filters.locator('input[name="q"]'));
+  const label = await typography(filters.locator(".search-field > span"));
+  const widget = filters.locator(".filter-select").first();
+  await expect(widget).toHaveClass(/is-enhanced/);
+  expect(await typography(widget.locator("select"))).toEqual(field);
+  expect(await typography(widget.locator(".filter-select-value"))).toEqual(field);
+  const compareFont = async (selector, expected) => {
+    const items = await page.locator(selector).all();
+    expect(items.length).toBeGreaterThan(0);
+    for (const item of items) expect(await typography(item)).toEqual(expected);
+  };
+
+  await page.goto("/directory/");
+  await compareFont("#directory-filters .search-field > span", label);
+  await compareFont('#directory-filters :is(input[type="search"], select)', field);
+  await page.goto("/compare/");
+  await page.getByRole("button", { name: "Add assets", exact: true }).click();
+  await compareFont(".asset-picker-filters label", label);
+  await compareFont(".asset-picker-filters :is(input, select)", field);
+  for (const path of ["/test-sites/", "/manufacturing/"]) {
+    await page.goto(path);
+    await compareFont(".test-site-field label", label);
+    await compareFont(".test-site-field :is(input, select)", field);
+  }
+  await page.goto("/login/");
+  await compareFont('.account-panel input:is([name="login"], [name="password"])', field);
 });
 
 test("map and list share one clear selection, including keyboard selection", async ({ page }) => {
@@ -65,7 +108,7 @@ test("restrained directory styles retain borders, readable text and responsive c
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/directory/");
     const rows = page.locator(".directory-row");
-    await expect(rows.first().locator("h3")).toHaveCSS("font-size", "16px");
+    await expect(rows.first().locator("h3")).toHaveCSS("font-size", width <= 650 ? "15px" : "16px");
     await expect(page.locator(".directory-list")).toHaveCSS("border-left-width", "1px");
     const backgrounds = await rows.evaluateAll(elements => elements.slice(0, 2).map(el => getComputedStyle(el).backgroundColor));
     expect(backgrounds[0]).not.toBe(backgrounds[1]);

@@ -6,7 +6,7 @@
 .compare-selection { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
 .compare-selection a { display: inline-flex; align-items: center; gap: 12px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 4px; max-width: 100%; overflow-wrap: anywhere; }
 .compare-search { max-width: 560px; margin-bottom: 20px; }
-.compare-search label, .decision-form label, .inquiry-draft label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+.compare-search label, .decision-form label, .inquiry-draft label { display: block; font: var(--font-field-label); margin-bottom: 6px; }
 .compare-search > div { display: flex; gap: 8px; }
 .compare-search input { min-width: 0; flex: 1; }
 .comparison-candidates { list-style: none; padding: 0; margin-bottom: 24px; max-width: 800px; }
@@ -21,8 +21,8 @@
 .asset-comparison:has(thead th:nth-child(5)) { min-width: 1150px; }
 .inquiry-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 40px; }
 .decision-form { display: grid; gap: 20px; }
-.decision-form input, .decision-form textarea, .inquiry-draft textarea { width: 100%; max-width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px; box-sizing: border-box; }
-.decision-form textarea, .inquiry-draft textarea { resize: vertical; }
+.decision-form input, .decision-form textarea, .inquiry-draft textarea { width: 100%; max-width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px; box-sizing: border-box; }
+.decision-form textarea, .inquiry-draft textarea { line-height: 1.5; resize: vertical; }
 .decision-form input[type="checkbox"] { width: auto; }
 .decision-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .inquiry-contact { list-style: none; padding: 0; }

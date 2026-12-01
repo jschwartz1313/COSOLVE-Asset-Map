@@ -33,6 +33,12 @@ test('2.0 is the default, preserves data and loads its navigation assets', async
   await expect(page.locator('body')).toHaveClass(/is-v2/);
   await expect(page.getByRole('button',{name:'Beta version',exact:true})).toBeHidden();
   await expect(page.getByRole('button',{name:'Current',exact:true})).toHaveCount(0);
+  const more = page.locator('.navigation-menu > summary');
+  await more.click();
+  const menuFonts = await page.locator('.header-menu-panel :is(a, .nav-logout button, .beta-switch button)')
+    .evaluateAll(items => [...new Set(items.map(item => getComputedStyle(item).font))]);
+  expect(menuFonts).toHaveLength(1);
+  await more.click();
   await expect(page.locator('#result-count')).toHaveText(String(original.result_count));
   for (const img of await page.locator('.v2-icon').all()) {
     expect(await img.evaluate(el=>el.complete && el.naturalWidth > 0)).toBe(true);
@@ -46,6 +52,9 @@ test('2.0 is the default, preserves data and loads its navigation assets', async
   await page.screenshot({path:info.outputPath('v2-map.png'),animations:'disabled'});
   await switchBeta(page);
   await expect(page.locator('body')).toHaveClass(/is-v3/);
+  const toolFonts = await page.locator('#reset-view, .map-tool-details > summary')
+    .evaluateAll(items => [...new Set(items.map(item => getComputedStyle(item).font))]);
+  expect(toolFonts).toHaveLength(1);
   await switchBeta(page,false);
   await expect(page.locator('body')).toHaveClass(/is-v2/);
   await ready(page);
