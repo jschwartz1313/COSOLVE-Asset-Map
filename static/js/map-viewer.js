@@ -326,9 +326,9 @@ for (const details of mapToolDetails) {
 
 function renderFeatureCollection(
   features,
-  { fit = false, resultCount = features.length, showSearchLabels = false } = {},
+  { fit = false, resultCount = features.length, showSearchLabels = false, revealResults = true } = {},
 ) {
-  showAssetResults();
+  if (revealResults) showAssetResults();
   const selectOnMap = (id) => {
     mapController.select(id);
     selectResult(list, id);
@@ -363,11 +363,11 @@ function clearAnalysis({ render = true } = {}) {
   }
 }
 
-function applyAnalysisSelection(features, definition = null) {
+function applyAnalysisSelection(features, definition = null, { revealResults = true } = {}) {
   analysisFeatures = features;
   analysisActive = true;
   analysisDefinition = definition;
-  renderFeatureCollection(analysisFeatures);
+  renderFeatureCollection(analysisFeatures, { revealResults });
   exportAreaButton.disabled = analysisFeatures.length === 0;
   clearAnalysisButton.hidden = false;
   analysisStatus.textContent = `${assetCountLabel(analysisFeatures.length)} selected`;
@@ -398,25 +398,25 @@ function restoreAnalysis(state) {
       type: state.type,
       label: "Saved rectangle",
       serialized: serializeRectangleAnalysis(state.bounds),
-    });
+    }, { revealResults: false });
   } else if (state?.type === "polygon") {
     mapController.showPolygonSelection(state.vertices);
     applyAnalysisSelection(featuresWithinPolygon(allFeatures, state.vertices), {
       type: state.type,
       label: "Saved polygon",
       serialized: serializePolygonAnalysis(state.vertices),
-    });
+    }, { revealResults: false });
   } else if (state?.type === "radius") {
-    applyNearbySelection(state.center, state.radius);
+    applyNearbySelection(state.center, state.radius, { revealResults: false });
   }
 }
 
-function applyNearbySelection(center, radius) {
+function applyNearbySelection(center, radius, { revealResults = true } = {}) {
   applyAnalysisSelection(featuresWithinRadius(allFeatures, center, radius), {
     type: "radius",
     label: `${radius}-mile radius`,
     serialized: serializeRadiusAnalysis(center, radius),
-  });
+  }, { revealResults });
   mapController.showNearbyRadius(radius, center);
   nearbyRadius.value = String(radius);
   analysisStatus.textContent = `${assetCountLabel(analysisFeatures.length)} within ${radius} miles`;
@@ -834,6 +834,7 @@ async function load(
       fit: true,
       resultCount: data.result_count,
       showSearchLabels: Boolean(requestedFilterParams.get("q")?.trim()),
+      revealResults: false,
     });
     mapController.setViewState(viewState);
     restoreAnalysis(analysisState);
@@ -851,7 +852,7 @@ async function load(
     if (requestId !== loadRequestId) return;
     allFeatures = [];
     fullResultCount = 0;
-    renderFeatureCollection([]);
+    renderFeatureCollection([], { revealResults: false });
     list.querySelector(".empty-state").textContent = "Asset results are temporarily unavailable.";
     root.setAttribute("aria-busy", "false");
     showStatus("The map data could not be loaded. The directory remains available.");

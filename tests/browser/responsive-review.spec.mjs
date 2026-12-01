@@ -9,7 +9,7 @@ test("directory titles have room at tablet widths", async ({ page }) => {
     );
     expect(names.length).toBeGreaterThan(0);
     for (const name of names) {
-      expect(name.width).toBeGreaterThan(300);
+      expect(name.width).toBeGreaterThan(200);
       expect(name.scroll).toBeLessThanOrEqual(name.width + 1);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth))

@@ -15,6 +15,29 @@ async function openVersion(page, version) {
 }
 
 for(const version of ['2.0','Beta']) {
+  test(`${version} keeps Layers open while assets finish loading`, async ({page}) => {
+    await openVersion(page,version);
+    let release;
+    const pending = new Promise(resolve => { release = resolve; });
+    await page.route('**/api/assets.geojson?*', async route => {
+      await pending;
+      await route.continue();
+    });
+    const toolbar = page.locator('.map-layers');
+    try {
+      await page.goto('/map/?record_type=company&region=hampton-roads');
+      await expect(page.locator('[data-assets-loading]')).toBeVisible();
+      await toolbar.locator('summary').click();
+      await expect(toolbar).toHaveAttribute('open','');
+    } finally {
+      release();
+    }
+    await expect(page.locator('[data-map-app]')).toHaveAttribute('aria-busy','false');
+    await expect(toolbar).toHaveAttribute('open','');
+    await toolbar.locator('summary').click();
+    await expect(page.locator('.result-row .type-company').first()).toBeVisible();
+  });
+
   test(`${version} shows a loading message, then results or an error without getting stuck`,async({page},info)=>{
     await openVersion(page,version);
     let release;

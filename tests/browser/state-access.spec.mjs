@@ -12,6 +12,7 @@ async function login(page, username) {
 }
 
 async function openFilters(page) {
+  await expect(page.locator("[data-map-app]")).toHaveAttribute("aria-busy", "false");
   if (await page.locator(".filter-open").isVisible()) await page.locator(".filter-open").click();
 }
 

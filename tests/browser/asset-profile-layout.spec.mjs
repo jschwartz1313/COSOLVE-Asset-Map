@@ -5,7 +5,7 @@ const course = "/assets/blue-ridge-community-college-unmanned-systems-courses/";
 test("profiles group descriptions and focus without oversized headings or boxed tags", async ({ page }) => {
   await page.goto(course);
   await expect(page.locator(".detail-header h1")).toHaveCSS(
-    "font-size", page.viewportSize().width <= 760 ? "26px" : "32px",
+    "font-size", page.viewportSize().width <= 650 ? "27px" : "34px",
   );
   expect((await page.locator(".detail-header").boundingBox()).height).toBeLessThan(300);
   await expect(page.locator(".overview-section h2")).toHaveText("About this asset");
@@ -25,7 +25,7 @@ test("profiles group descriptions and focus without oversized headings or boxed 
   await expect(page.locator(".location-section")).toContainText("Site or campus");
   await expect(page.getByRole("link", { name: "Visit website", exact: true })).toBeVisible();
   expect(await page.locator(".detail-page h2").allTextContents())
-    .toEqual(["About this asset", "Capabilities and uses", "Contact and location"]);
+    .toEqual(["Contact and location", "About this asset", "Capabilities and uses"]);
 });
 
 test("short and detailed profiles wrap cleanly at desktop, tablet and phone sizes", async ({ page }, testInfo) => {
@@ -50,7 +50,7 @@ test("short and detailed profiles wrap cleanly at desktop, tablet and phone size
   }
 });
 
-test("contact and location share a row below the description instead of a long sidebar", async ({ page }) => {
+test("contact and location appear before the overview without a long sidebar", async ({ page }) => {
   for (const width of [390, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     for (const slug of [
@@ -63,10 +63,10 @@ test("contact and location share a row below the description instead of a long s
       const contact = await page.locator(".contact-section").boundingBox();
       const location = await page.locator(".location-section").boundingBox();
       const supporting = await page.locator(".detail-supporting").boundingBox();
-      expect(details.y).toBeGreaterThanOrEqual(main.y + main.height);
+      expect(main.y).toBeGreaterThanOrEqual(details.y + details.height);
       expect(Math.abs(details.width - main.width)).toBeLessThan(2);
-      expect(supporting.y).toBeGreaterThanOrEqual(details.y + details.height);
-      if (width > 520) {
+      expect(supporting.y).toBeGreaterThanOrEqual(main.y + main.height);
+      if (width > 650) {
         expect(Math.abs(contact.y - location.y)).toBeLessThan(2);
         expect(location.x).toBeGreaterThanOrEqual(contact.x + contact.width);
       } else {
@@ -87,7 +87,7 @@ test("testing and site-readiness information remain visible inside capabilities"
   await expect(page.locator(".focus-section .activity-section")).toBeVisible();
   await expect(page.locator(".detail-sidebar .site-readiness-section")).toHaveCount(0);
   expect(await page.locator(".detail-page h2").allTextContents())
-    .toEqual(["About this asset", "Capabilities and uses", "Contact and location"]);
+    .toEqual(["Contact and location", "About this asset", "Capabilities and uses"]);
 });
 
 test("asset corrections have a separate bottom action outside classifications", async ({ page }) => {

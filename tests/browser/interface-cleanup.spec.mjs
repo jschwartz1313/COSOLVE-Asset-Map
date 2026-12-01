@@ -8,7 +8,7 @@ test("map headings stay concise and the legend follows visible overlays", async 
   await expect(page.locator("#asset-results-view #directory-link")).toHaveCount(0);
 
   await expect(page.locator(".map-legend")).toHaveAttribute("open", "");
-  await expect(page.locator("[data-legend-toggle]:visible")).toHaveCount(7);
+  await expect(page.locator("[data-legend-toggle]:visible")).toHaveCount(8);
   await expect(page.locator('[data-legend-toggle="state-boundary-toggle"]')).toBeVisible();
   await page.locator(".map-layers summary").click();
   for (const id of ["county-layer-toggle", "region-layer-toggle", "mpz-layer-toggle", "heliport-layer-toggle"]) {
@@ -177,11 +177,14 @@ test("simplified headings and unboxed profile sections fit the standard design",
   for (const section of await sections.all()) {
     await expect(section).toHaveCSS("border-left-width", "0px");
     await expect(section).toHaveCSS("border-right-width", "0px");
-    await expect(section).toHaveCSS("border-bottom-width", "0px");
     await expect(section).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   }
   await expect(sections.first()).toHaveCSS("border-top-width", "0px");
-  await expect(page.locator(".detail-sidebar")).toHaveCSS("border-top-width", "1px");
+  await expect(page.locator(".detail-sidebar .contact-section")).toHaveCSS(
+    "border-bottom-width", page.viewportSize().width <= 650 ? "1px" : "0px",
+  );
+  await expect(page.locator(".detail-sidebar .location-section")).toHaveCSS("border-bottom-width", "0px");
+  await expect(page.locator(".detail-sidebar")).toHaveCSS("border-bottom-width", "1px");
   await expect(page.locator(".detail-sidebar")).toHaveCSS("border-left-width", "0px");
   await expect(page.locator(".detail-sidebar")).toContainText("Contact and location");
   await expect(page.locator(".detail-sidebar")).toContainText("Location");

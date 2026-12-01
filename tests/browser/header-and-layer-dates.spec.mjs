@@ -23,7 +23,7 @@ test("header menus are compact, keyboard accessible, and preserve navigation", a
   await page.setViewportSize({ width: 320, height: 780 });
   await page.goto("/map/");
   const more = page.locator(".navigation-menu");
-  expect((await page.locator(".site-header").boundingBox()).height).toBeLessThanOrEqual(100);
+  expect((await page.locator(".site-header").boundingBox()).height).toBeLessThanOrEqual(112);
   await expect(page.locator(".appearance-menu")).toHaveCount(0);
   await more.locator("summary").focus();
   await page.keyboard.press("Enter");

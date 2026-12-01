@@ -33,7 +33,7 @@ test("expanded site details fit on phones and desktop without extra sections", a
       expect(overflow, `${slug} at ${width}px`).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       expect(await page.locator(".detail-page h2").allTextContents())
-        .toEqual(["About this asset", "Capabilities and uses", "Contact and location"]);
+        .toEqual(["Contact and location", "About this asset", "Capabilities and uses"]);
       await expect(page.locator(".skip-link")).not.toBeInViewport();
       if (slug === "nasa-langley-certain" && [390, 1280].includes(width)) {
         await page.evaluate(() => window.scrollTo(0, 0));
