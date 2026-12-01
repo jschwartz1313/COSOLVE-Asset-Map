@@ -161,11 +161,11 @@ test('draft selections survive type, region and search filters and confirm prese
   await expectDraft(page,[FULCRUM]);
   await optionsAfter(page,()=>search(page).fill('Kollmorgen'),{q:'Kollmorgen',record_type:'facility',region:'hampton-roads'});
   await expectDraft(page,[FULCRUM]);
-  await optionsAfter(page,()=>assetType(page).selectOption('organization'),{q:'Kollmorgen',record_type:'organization',region:'hampton-roads'});
-  const organizations=await optionsAfter(page,()=>region(page).selectOption('new-river-valley'),{
-    q:'Kollmorgen',record_type:'organization',region:'new-river-valley',page:1,
+  await optionsAfter(page,()=>assetType(page).selectOption('company'),{q:'Kollmorgen',record_type:'company',region:'hampton-roads'});
+  const companies=await optionsAfter(page,()=>region(page).selectOption('new-river-valley'),{
+    q:'Kollmorgen',record_type:'company',region:'new-river-valley',page:1,
   });
-  const added=organizations.assets.find(asset=>asset.name===KOLLMORGEN);
+  const added=companies.assets.find(asset=>asset.name===KOLLMORGEN);
   expect(added).toBeTruthy();
   await option(page,KOLLMORGEN).check();
   await expectDraft(page,[FULCRUM,KOLLMORGEN]);
