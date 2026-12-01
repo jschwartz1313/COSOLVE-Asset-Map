@@ -1,4 +1,5 @@
-import { fetchAssets } from "./api.js?v=20261117-1";
+import { bindMapPrint } from "./map-print.js?v=20261201-1";
+import { fetchAssets } from "./api.js?v=20261201-1";
 import { sitePath } from "./geography.js?v=20261117-1";
 import {
   bindFilterDrawer,
@@ -12,7 +13,7 @@ import {
   featuresWithinRadius,
   summarizeRegion,
 } from "./map-analysis.js?v=20261124-4";
-import { createMap } from "./map.js?v=20261130-7";
+import { createMap } from "./map.js?v=20261201-1";
 import {
   analysisStateFromParams,
   filterParamsFromMapUrl,
@@ -162,9 +163,9 @@ function setAssetDataReady(ready) {
 }
 
 function setAssetsLoading(active) {
-  countSummary.hidden = active;
-  assetsLoadingLabel.textContent = active ? "Loading assets..." : "";
-  assetsLoadingLabel.hidden = !active;
+  countSummary.hidden = active || !assetDataReady;
+  assetsLoadingLabel.textContent = active ? "Loading assets..." : assetDataReady ? "" : "Assets unavailable";
+  assetsLoadingLabel.hidden = !countSummary.hidden;
 }
 
 function showStatus(message) {
@@ -683,22 +684,14 @@ function setPresentationMode(enabled) {
 }
 
 copyViewButton.addEventListener("click", copyCurrentView);
-printViewButton.addEventListener("click", () => {
-  populatePrintReport();
-  window.print();
+bindMapPrint({
+  root, map: mapController.map, button: printViewButton, legend: mapLegendDetails, populatePrintReport,
+  layerState: () => !assetDataReady || root.querySelector(".map-layer-options input:checked:disabled")
+    ? "pending" : mapController.printLayerState(),
+  selection: () => [selectedBasemap(), ...currentLayers()].join(","),
 });
 presentationButton.addEventListener("click", () => setPresentationMode(true));
 exitPresentationButton.addEventListener("click", () => setPresentationMode(false));
-window.addEventListener("beforeprint", () => {
-  populatePrintReport();
-  mapLegendDetails.open = true;
-  mapController.refresh();
-});
-window.addEventListener("afterprint", () => {
-  if (!document.body.classList.contains("presentation-mode")) {
-    closeMapTools({ restoreResults: true });
-  }
-});
 mapController.onViewChange(updateViewActions);
 
 nearbySearchButton.addEventListener("click", () => {
@@ -812,7 +805,8 @@ async function load(
 ) {
   const requestId = ++loadRequestId;
   assetRequestController?.abort();
-  assetRequestController = new AbortController();
+  const controller = new AbortController();
+  assetRequestController = controller;
   const requestedFilterParams = filterParamsFromMapUrl(params);
   activeFilterParams = requestedFilterParams;
   explorer?.syncFilters(activeFilterParams);
@@ -825,8 +819,9 @@ async function load(
   clearAnalysis({ render: false });
   showAssetResults();
   showStatus("Loading public asset listings...");
+  const timeout = window.setTimeout(() => controller.abort(), 60000);
   try {
-    const data = await fetchAssets(requestedFilterParams, { signal: assetRequestController.signal });
+    const data = await fetchAssets(requestedFilterParams, { signal: controller.signal });
     if (requestId !== loadRequestId) return;
     allFeatures = data.features;
     fullResultCount = data.result_count;
@@ -853,11 +848,35 @@ async function load(
     allFeatures = [];
     fullResultCount = 0;
     renderFeatureCollection([], { revealResults: false });
-    list.querySelector(".empty-state").textContent = "Asset results are temporarily unavailable.";
+    const maintenance = error.code === "maintenance";
+    const signIn = error.code === "login";
+    const empty = list.querySelector(".empty-state");
+    empty.textContent = maintenance
+      ? "The asset map is down for maintenance. Please try again in a few minutes."
+      : signIn ? "Your session has ended. Sign in to continue." : "Asset results are temporarily unavailable.";
+    const action = document.createElement(signIn ? "a" : "button");
+    action.className = "button secondary";
+    if (signIn) {
+      const next = new URL(window.location.href);
+      if (changeUrl) next.search = currentMapParams().toString();
+      action.href = `/login/?${new URLSearchParams({ next: next.pathname + next.search })}`;
+      action.textContent = "Sign in";
+    } else {
+      action.type = "button";
+      action.textContent = "Try again";
+      action.addEventListener("click", () => {
+        action.disabled = true;
+        assetResultsTitle.focus({ preventScroll: true });
+        load(params, { changeUrl, viewState, analysisState });
+      }, { once: true });
+    }
+    empty.append(document.createElement("br"), action);
     root.setAttribute("aria-busy", "false");
-    showStatus("The map data could not be loaded. The directory remains available.");
+    showStatus(maintenance ? "Down for maintenance. Please try again shortly."
+      : signIn ? "Sign in again to load the map." : "The map data could not be loaded. Please try again.");
     console.error(error);
   } finally {
+    window.clearTimeout(timeout);
     // A canceled older search must not clear the current request's indicator.
     if (requestId === loadRequestId) setAssetsLoading(false);
   }

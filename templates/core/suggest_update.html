@@ -21,16 +21,16 @@
         {{ form.kind.as_hidden }}
         {{ form.subject.as_hidden }}
       {% else %}
-        <label for="{{ form.kind.id_for_label }}"><span>{{ form.kind.label }}</span>{{ form.kind }}{% for error in form.kind.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</label>
-        <label for="{{ form.subject.id_for_label }}"><span>{{ form.subject.label }}</span>{{ form.subject }}{% for error in form.subject.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</label>
+        {% include "core/includes/update_field.html" with field=form.kind only %}
+        {% include "core/includes/update_field.html" with field=form.subject only %}
       {% endif %}
-      <label for="{{ form.details.id_for_label }}"><span>{{ form.details.label }}</span>{{ form.details }}{% for error in form.details.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</label>
-      <label for="{{ form.source_url.id_for_label }}"><span>{{ form.source_url.label }}</span>{{ form.source_url }}<small class="field-help">{{ form.source_url.help_text }}</small>{% for error in form.source_url.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</label>
+      {% include "core/includes/update_field.html" with field=form.details only %}
+      {% include "core/includes/update_field.html" with field=form.source_url only %}
       <div class="form-pair">
-        <label for="{{ form.submitter_name.id_for_label }}"><span>{{ form.submitter_name.label }}</span>{{ form.submitter_name }}{% for error in form.submitter_name.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</label>
-        <label for="{{ form.submitter_organization.id_for_label }}"><span>{{ form.submitter_organization.label }}</span>{{ form.submitter_organization }}{% for error in form.submitter_organization.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</label>
+        {% include "core/includes/update_field.html" with field=form.submitter_name only %}
+        {% include "core/includes/update_field.html" with field=form.submitter_organization only %}
       </div>
-      <label for="{{ form.submitter_email.id_for_label }}"><span>{{ form.submitter_email.label }}</span>{{ form.submitter_email }}<small class="field-help">{{ form.submitter_email.help_text }}</small>{% for error in form.submitter_email.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</label>
+      {% include "core/includes/update_field.html" with field=form.submitter_email only %}
       <div class="form-trap" aria-hidden="true">{{ form.confirmation.label_tag }}{{ form.confirmation }}</div>
       <div class="update-actions">
         <button class="button primary" type="submit">Submit for review</button>

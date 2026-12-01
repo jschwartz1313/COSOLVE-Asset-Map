@@ -37,6 +37,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "apps.core.middleware.PlannedMaintenanceMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -150,6 +151,7 @@ MULTISTATE_PREVIEW_USERS = tuple(
 PUBLIC_SITE_URL = os.getenv("PUBLIC_SITE_URL", "http://127.0.0.1:8000")
 STALE_VERIFICATION_DAYS = int(os.getenv("STALE_VERIFICATION_DAYS", "180"))
 REQUIRE_SITE_LOGIN = os.getenv("REQUIRE_SITE_LOGIN", "false").lower() == "true"
+PLANNED_MAINTENANCE = os.getenv("PLANNED_MAINTENANCE", "").strip().lower() == "true"
 PUBLIC_REGION_SLUG = os.getenv("PUBLIC_REGION_SLUG", "").strip()
 PUBLIC_SCOPE_NAME = os.getenv("PUBLIC_SCOPE_NAME", "").strip() or (
     PUBLIC_REGION_SLUG.replace("-", " ").title() if PUBLIC_REGION_SLUG else "Virginia"

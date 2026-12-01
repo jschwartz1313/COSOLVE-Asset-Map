@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { publicAssetCount } from "./helpers.mjs";
+import { printMapFixture } from "./helpers/print-map.mjs";
 
 const heliportCount = JSON.parse(
   readFileSync(new URL("../../static/data/virginia-heliports.geojson", import.meta.url), "utf8"),
@@ -336,6 +337,7 @@ test("copy view link preserves the map position, filters, and layers", async ({
 });
 
 test("print view opens the browser print or PDF workflow", async ({ page }) => {
+  await printMapFixture(page);
   await page.addInitScript(() => {
     window.print = () => {
       document.documentElement.dataset.printRequested = "true";

@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% load static %}
 {% block title %}Compare assets | COSOLVE{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/decision-tools.css' %}?v=20261111-3"><link rel="stylesheet" href="{% static 'css/asset-picker.css' %}?v=20261112-1">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/decision-tools.css' %}?v=20261201-1"><link rel="stylesheet" href="{% static 'css/asset-picker.css' %}?v=20261112-1">{% endblock %}
 {% block content %}
 <main id="main-content" class="content-page decision-page">
   <header class="decision-heading"><div><a href="{% url 'core:directory' %}">Asset directory</a><h1>Compare assets</h1></div>{% if assets %}<a href="?{{ download_query }}">Export comparison CSV</a>{% endif %}</header>
-  <div class="compare-selection" aria-label="Selected assets">{% for asset, remove_query in selection %}<a href="?{{ remove_query }}" aria-label="Remove {{ asset.public_name }} from comparison">{{ asset.public_name }} <span aria-hidden="true">&times;</span></a>{% endfor %}</div>
+  <div class="compare-selection" role="group" aria-label="Selected assets">{% for asset, remove_query in selection %}<a href="?{{ remove_query }}" aria-label="Remove {{ asset.public_name }} from comparison">{{ asset.public_name }} <span aria-hidden="true">&times;</span></a>{% endfor %}</div>
   <div class="asset-picker-launch"><button class="button primary" type="button" data-open-asset-picker disabled hidden>Add assets</button></div>
   {% if assets|length < 5 %}<form method="get" class="compare-search" data-picker-fallback>{% for asset in assets %}<input type="hidden" name="asset" value="{{ asset.slug }}">{% endfor %}<label for="compare-query">Find an asset to compare</label><div><input id="compare-query" name="q" value="{{ query }}" maxlength="200" type="search"><button class="button primary" type="submit">Search</button></div></form>{% endif %}
   {% if query and assets|length < 5 %}<ul class="comparison-candidates" data-picker-fallback>{% for result in candidates %}<li><a href="?{{ result.query }}">Add {{ result.asset.public_name }}</a><span>{{ result.asset.city }}</span></li>{% empty %}<li>No additional matching assets.</li>{% endfor %}</ul>{% endif %}
@@ -27,9 +27,9 @@
   </form>
   <div class="asset-picker-body">
     <div class="asset-picker-draft" data-picker-draft hidden><h3>Selected to add</h3><ul></ul></div>
-    <p class="asset-picker-status" data-picker-status role="status" aria-live="polite"></p>
+    <p class="asset-picker-status" data-picker-status role="status" aria-live="polite" tabindex="-1"></p>
     <div class="asset-picker-error" data-picker-error hidden><p>The asset list could not be loaded.</p><button class="button secondary" type="button" data-picker-retry>Retry</button></div>
-    <div class="asset-picker-options" data-picker-options aria-label="Available assets"></div>
+    <div class="asset-picker-options" role="group" data-picker-options aria-label="Available assets"></div>
     <nav class="asset-picker-pagination" aria-label="Asset picker pages"><button type="button" data-picker-previous disabled>Previous page</button><span data-picker-page></span><button type="button" data-picker-next disabled>Next page</button></nav>
   </div>
   </div>
@@ -37,5 +37,5 @@
 </dialog>
 {{ browser_selection|json_script:"comparison-selection" }}
 <script type="module" src="{% static 'js/asset-shortlist.js' %}?v=20261117-1"></script>
-<script type="module" src="{% static 'js/asset-picker.js' %}?v=20261117-1"></script>
+<script type="module" src="{% static 'js/asset-picker.js' %}?v=20261201-1"></script>
 {% endblock %}

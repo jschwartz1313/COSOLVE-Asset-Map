@@ -120,8 +120,11 @@ function initializePicker() {
     requestedPage = number;
     const query = new URLSearchParams(new FormData(form));
     query.set("page", number);
-    error.hidden = true;
     status.textContent = "Loading assets\u2026";
+    // Paging and retry temporarily disable or hide their own focused button.
+    if (document.activeElement === previous || document.activeElement === next
+      || error.contains(document.activeElement)) status.focus();
+    error.hidden = true;
     options.replaceChildren();
     options.setAttribute("aria-busy", "true");
     previous.disabled = next.disabled = true;

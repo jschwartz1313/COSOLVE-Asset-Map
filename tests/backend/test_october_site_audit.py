@@ -67,7 +67,13 @@ class MappedCoverageTests(TestCase):
                 status="source-backed", visibility="public", location_precision="site",
                 latitude=latitude, longitude=longitude,
             )
-        quality = region_metrics(region)["quality_metrics"][-1]
+        with self.assertNumQueries(1):
+            metrics = region_metrics(region)
+        type_counts = {item["name"]: item["count"] for item in metrics["record_types"]}
+        self.assertEqual(metrics["total"], 2)
+        self.assertEqual(type_counts["Facility"], 2)
+        self.assertEqual(type_counts["Company"], 0)
+        quality = metrics["quality_metrics"][-1]
         self.assertEqual(quality["count"], 1)
         self.assertEqual(quality["rate"], 50)
         user = get_user_model().objects.create_superuser("coverage-review", password="test")

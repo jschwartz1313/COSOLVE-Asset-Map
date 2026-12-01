@@ -41,6 +41,10 @@ test('criteria and long labels fit narrow and wide screens', async ({page}, test
 });
 
 test('map access filter survives URL reload and clearing', async ({page}) => {
+  const inventory = await page.request.get('/api/assets.geojson?limit=1');
+  expect(inventory.ok()).toBeTruthy();
+  const { result_count: unfilteredCount } = await inventory.json();
+  expect(unfilteredCount).toBeGreaterThan(4);
   await page.goto('/map/?access=partnership');
   await expect(page.locator('#asset-results-title')).toContainText('4 assets');
   for (const name of ['MITRE National Range','Kentland Experimental Aerial Systems Laboratory','Virginia Tech Counter UAS Research and Testing Center','NASA Langley CERTAIN']) {
@@ -49,7 +53,8 @@ test('map access filter survives URL reload and clearing', async ({page}) => {
   await page.reload();
   await expect(page.locator('#asset-results-title')).toContainText('4 assets');
   await page.locator('[data-clear-active-filters]').click();
-  await expect(page.locator('#asset-results-title')).toContainText('574 assets');
+  await expect(page.locator('#asset-results-title')).toHaveText(`${unfilteredCount} assets`);
+  await expect(page.locator('[data-active-filter-bar]')).toBeHidden();
 });
 
 test('access filter is also a directory control and new links do not replace the site', async ({page}) => {

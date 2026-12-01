@@ -65,6 +65,8 @@ For Render, `build.sh` installs dependencies and collects static files without c
 
 Both Render Blueprints are statewide Virginia releases and require sign-in by default, including the viewer and data APIs. A public launch requires explicitly setting `REQUIRE_SITE_LOGIN=false`; `/admin/` remains protected.
 
+For a scheduled outage, follow the [maintenance and recovery checklist](docs/planned_maintenance.md). Leave `PLANNED_MAINTENANCE` off for normal editing and releases; do not interrupt a working site.
+
 The default `render.yaml` matches the current free web service and already-paid PostgreSQL database with automatic recovery. Its `start.sh` runs the release only after a successful build. The separate `render.production.yaml` creates paid web/database services and a daily source-monitoring job, with a dedicated pre-deploy release step. New resources incur charges; do not apply the separate template just to upgrade the existing service. See the deployment guide for backup retention, restore drills, and current hosting limitations.
 
 The statewide deployment leaves `PUBLIC_REGION_SLUG` empty and sets `PUBLIC_SCOPE_NAME=Virginia`. Setting `PUBLIC_REGION_SLUG=hampton-roads` creates a regional release boundary while retaining the complete statewide catalog for staff administration.

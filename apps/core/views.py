@@ -7,7 +7,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db import connection
-from django.db.models import Count
+from django.db.models import Count, Q
 from django.http import Http404, HttpResponse, HttpResponseBadRequest, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -336,15 +336,20 @@ def delete_saved_view(request, pk):
 
 def region_metrics(region):
     queryset = Asset.public.filter(region=region)
-    total = queryset.count()
-    site_level = queryset.filter(
+    site_level_location = Q(
         latitude__isnull=False,
         longitude__isnull=False,
         location_precision__in=[
             Asset.LocationPrecision.EXACT,
             Asset.LocationPrecision.SITE,
         ],
-    ).count()
+    )
+    groups = list(queryset.order_by().values("record_type").annotate(
+        listed=Count("pk"), located=Count("pk", filter=site_level_location),
+    ))
+    counts = {group["record_type"]: group["listed"] for group in groups}
+    total = sum(counts.values())
+    site_level = sum(group["located"] for group in groups)
 
     def rate(value):
         return round(value * 100 / total) if total else 0
@@ -358,7 +363,7 @@ def region_metrics(region):
         "record_types": [
             {
                 "name": label,
-                "count": queryset.filter(record_type=value).count(),
+                "count": counts.get(value, 0),
             }
             for value, label in Asset.RecordType.choices
         ],

@@ -1,10 +1,7 @@
 from django.conf import settings
-from django.db.models import Max
-from django.db.utils import OperationalError, ProgrammingError
 
 from apps.assets.access import can_browse_peer_states, can_preview_peer_states
 from apps.assets.geography import BY_CODE, STATES, scoped_regions
-from apps.assets.models import Asset
 from apps.assets.scoping import public_region_slug
 
 
@@ -69,10 +66,6 @@ def map_settings(request):
             else "Commonwealth of Virginia" if virginia else state.name
         ),
     }
-    try:
-        context["catalog_last_updated"] = Asset.public.aggregate(latest=Max("updated_at"))["latest"]
-    except (OperationalError, ProgrammingError):
-        context["catalog_last_updated"] = None
     return context
 
 

@@ -220,6 +220,12 @@ body.is-resizing-map-panels, body.is-resizing-map-panels * { cursor: col-resize 
 .map-popup .popup-location { margin: 0 0 3px; color: var(--ink); font-size: 11px; }
 .map-popup .popup-precision { display: block; color: var(--ink-muted); font-size: 10px; }
 .map-popup a { color: var(--brand-dark); font-size: 12px; font-weight: 750; }
+
+@media (max-width: 650px) {
+  .map-popup { width: min(280px, var(--asset-popup-room, 280px)); max-width: 100%; overflow-wrap: anywhere; }
+  .map-popup :is(.type-pill, .activity-label) { vertical-align: middle; }
+  .map-popup h3 { margin-top: 5px; line-height: 1.25; }
+}
 .asset-marker-shell { background: transparent; border: 0; }
 .asset-marker { position: relative; width: 24px; height: 24px; border: 3px solid white; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 1px 4px rgb(25 33 38 / 42%); transition: transform 120ms ease, box-shadow 120ms ease; }
 .asset-marker::before { content: ""; position: absolute; inset: -11px; border: 2px solid var(--brand); border-radius: 50%; box-shadow: 0 0 0 3px rgb(255 255 255 / 85%); opacity: 0; transform: scale(.9); transition: opacity var(--motion-fast) ease, transform var(--motion-fast) ease; pointer-events: none; }
@@ -338,8 +344,19 @@ body.presentation-mode .map-legend[open] { position: static; width: 172px; max-h
 body.presentation-mode .map-legend[open] > summary { min-height: 34px; padding: 9px 10px; display: block; border-bottom: 0; font-size: 12px; }
 body.presentation-mode .map-legend[open] > summary::after { display: none; }
 
+/* Use the same map content box while fetching tiles and while paginating. */
+.map-print-sizing #map {
+  box-sizing: border-box; width: 10.3in !important; height: 7in !important; border: 1px solid var(--line-strong);
+}
+.map-print-progress { max-width: min(32em, 90vw); }
 @media print {
-  @page { size: landscape; margin: .35in; }
+  @page { size: letter landscape; margin: .35in; }
+  .map-print-progress { display: none !important; }
+  #map .leaflet-tile-loaded { opacity: 1 !important; }
+  #map[data-print-warning]::after {
+    content: attr(data-print-warning); position: absolute; inset: 0; z-index: 1000;
+    display: grid; place-content: center; padding: 1in; color: #222; background: white;
+  }
   #map, #map *, .map-legend, .map-legend *, .print-map-heading {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;

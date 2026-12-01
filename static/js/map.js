@@ -143,6 +143,18 @@ export function createMap(root) {
     const topPadding = Math.max(110, legendBottom + 12);
     popup.options.autoPanPaddingTopLeft = [12, topPadding];
     popup.options.autoPanPaddingBottomRight = [12, 12];
+    const content = popup.getContent();
+    if (window.matchMedia("(max-width: 650px)").matches && content?.classList?.contains("map-popup")) {
+      const zoom = map.getContainer().querySelector(".leaflet-control-zoom");
+      // Marker focus can briefly scroll the map container; the right-anchored control's footprint stays fixed.
+      const rightPadding = zoom.offsetWidth
+        ? Math.max(12, zoom.offsetWidth + parseFloat(getComputedStyle(zoom).marginRight) + 4)
+        : 12;
+      // Leaflet adds one pixel to its measured content width before laying out the frame.
+      const frameWidth = popup.getElement().offsetWidth - content.parentElement.offsetWidth + 1;
+      content.style.setProperty("--asset-popup-room", `${mapBounds.width - rightPadding - 12 - frameWidth}px`);
+      popup.options.autoPanPaddingBottomRight = [rightPadding, 12];
+    }
     popup.options.maxHeight = Math.max(80, Math.min(420, map.getSize().y - topPadding - 64));
     popup.update();
   });
@@ -351,6 +363,7 @@ export function createMap(root) {
     interactive: false,
     style: { color: "#5c686f", fill: false, opacity: 0.95, weight: 2 },
   }).addTo(map);
+  let printBoundaryState = "pending";
   fetch(root.dataset.stateBoundaryUrl, {
     headers: { Accept: "application/geo+json, application/json" },
   })
@@ -361,8 +374,9 @@ export function createMap(root) {
     .then((data) => {
       stateBoundaryCasing.addData(data);
       stateBoundaryLayer.addData(data);
+      printBoundaryState = "ready";
     })
-    .catch((error) => console.error(error));
+    .catch((error) => { printBoundaryState = "failed"; console.error(error); });
 
   map.createPane("county-boundaries");
   map.getPane("county-boundaries").style.zIndex = 350;
@@ -1316,6 +1330,33 @@ export function createMap(root) {
     draw,
     finishPolygonSelection,
     getViewState,
+    printLayerState() {
+      if (map.hasLayer(stateBoundaryLayer) && printBoundaryState !== "ready") return printBoundaryState;
+      // Match Leaflet 1.9 GridLayer._update: the active tile zoom can differ
+      // from the map zoom, and out-of-world rows never enter the tile registry.
+      const zoom = basemapLayer._tileZoom;
+      if (zoom === undefined) return "failed";
+      const range = basemapLayer._pxBoundsToTileRange(basemapLayer._getTiledPixelBounds(map.getCenter()));
+      let hasCoverage = false;
+      for (let y = range.min.y; y <= range.max.y; y++) {
+        for (let x = range.min.x; x <= range.max.x; x++) {
+          const coords = window.L.point(x, y);
+          coords.z = zoom;
+          if (!basemapLayer._isValidTile(coords)) continue;
+          hasCoverage = true;
+          const tile = basemapLayer._tiles[basemapLayer._tileCoordsToKey(coords)]?.el;
+          if (!tile?.complete) return "pending";
+          if (!tile.naturalWidth) return "failed";
+          if (!tile.classList.contains("leaflet-tile-loaded")) return "pending";
+        }
+      }
+      if (!hasCoverage) return "failed";
+      for (const icon of map.getContainer().querySelectorAll(".leaflet-marker-icon img, img.leaflet-marker-icon")) {
+        if (!icon.complete) return "pending";
+        if (!icon.naturalWidth) return "failed";
+      }
+      return "ready";
+    },
     onRegionSelect(callback) {
       regionSelectCallback = callback;
     },

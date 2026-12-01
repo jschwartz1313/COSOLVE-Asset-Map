@@ -1,0 +1,31 @@
+{
+  "reviewed_at": "2026-12-01",
+  "scope": "Update the public identity of one institution, preserving its original database name, profile URL, and review status.",
+  "corrections": [
+    {
+      "name": "Virginia Wesleyan University",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "display_name": "",
+        "website_url": "https://www.vwu.edu/",
+        "contact_url": "https://www.vwu.edu/enrollment-aid/",
+        "overview": "Virginia Wesleyan University is included at the institution level as part of Virginia's education and workforce infrastructure. The listing does not claim a dedicated unmanned-systems program unless a separate source-backed program is documented.",
+        "unmanned_systems_relevance": "Virginia Wesleyan University is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program."
+      },
+      "after": {
+        "display_name": "Batten University",
+        "website_url": "https://www.batten.edu/",
+        "contact_url": "https://www.batten.edu/enrollment-aid/",
+        "overview": "Batten University, formerly Virginia Wesleyan University, is a private nonprofit university in Virginia Beach.",
+        "unmanned_systems_relevance": "Listed as part of Virginia's higher-education and workforce infrastructure. This institution-level record does not establish a dedicated unmanned-systems program."
+      },
+      "add_sources": [
+        {
+          "title": "Batten University: official announcement of the university name change",
+          "url": "https://www.batten.edu/about/news-and-events/features/story/tradition-transformed-welcoming-batten-university"
+        }
+      ],
+      "reason": "Use the university's current public name and official website, retaining its historical name for search and its existing catalog URL."
+    }
+  ]
+}

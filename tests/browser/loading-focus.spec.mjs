@@ -62,8 +62,8 @@ for(const version of ['2.0','Beta']) {
     await expect(page.locator('[data-assets-loading]')).toBeVisible();
     release();
     await expect(page.locator('#map-status')).toContainText('could not be loaded');
-    await expect(page.locator('[data-assets-loading]')).toBeHidden();
-    await expect(page.locator('#asset-results-title')).toHaveText('0 assets');
+    await expect(page.locator('[data-result-count-summary]')).toBeHidden();
+    await expect(page.getByRole('heading', {name:'Assets unavailable',exact:true})).toBeVisible();
     await expect(page.locator('#result-list .empty-state')).toContainText('temporarily unavailable');
     await page.unroute('**/api/assets.geojson?*');
     await page.goto('/map/?q=Adaptive%20Aerospace%20Group');

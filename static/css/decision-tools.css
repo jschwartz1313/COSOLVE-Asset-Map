@@ -30,6 +30,7 @@
 .inquiry-draft { margin-top: 32px; border-top: 1px solid var(--line); padding-top: 20px; }
 .profile-actions { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
 .shortlist-toggle { font: inherit; font-size: 13px; border: 0; padding: 0; color: var(--brand-dark, #9c3023); background: none; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.profile-actions > :is(button, a) { display: inline-flex; align-items: center; min-height: 24px; font-size: 14px; line-height: 1.35; }
 .comparison-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 0; margin: 0 0 14px; border-bottom: 1px solid var(--line); font-size: 13px; }
 .comparison-controls strong { font-size: 13px; }
 .comparison-controls [data-comparison-count] { min-width: 65px; color: var(--ink-muted); }
@@ -47,7 +48,7 @@
 .comparison-name-error { flex-basis: 100%; color: var(--brand-dark); font-size: 12px; }
 .comparison-name-error button { color: inherit; padding: 0 4px; }
 .directory-asset-heading { display: grid; grid-template-columns: 18px minmax(0, 1fr); align-items: start; gap: 10px; }
-.directory-compare-control { display: flex; align-items: center; justify-content: center; width: 18px; min-height: 20px; cursor: pointer; }
+.directory-compare-control { display: flex; align-items: center; justify-content: center; justify-self: center; min-width: 24px; min-height: 24px; cursor: pointer; }
 .directory-compare-control input { width: 16px; height: 16px; margin: 1px 0 0; accent-color: var(--brand-dark, #9c3023); cursor: pointer; }
 .directory-compare-control input:disabled { cursor: default; }
 .directory-row-main p { margin-left: 28px; }

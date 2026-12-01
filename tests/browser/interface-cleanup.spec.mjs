@@ -133,7 +133,7 @@ test("a recovered layer preserves an asset loading failure", async ({ page }) =>
   await page.route("**/api/assets.geojson*", (route) => route.fulfill({ status: 503, body: "Unavailable" }));
   await page.route("**/virginia-counties.geojson*", (route) => route.fulfill({ status: 503, body: "Unavailable" }));
   await page.goto("/map/");
-  const assetFailure = "The map data could not be loaded. The directory remains available.";
+  const assetFailure = "The map data could not be loaded. Please try again.";
   await expect(page.locator("#map-status")).toHaveText(assetFailure);
   await page.locator(".map-layers summary").click();
   await page.locator("#county-layer-toggle").click();
