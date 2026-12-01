@@ -42,6 +42,9 @@ test("short and detailed profiles wrap cleanly at desktop, tablet and phone size
         const available = await page.evaluate(() => document.documentElement.clientWidth);
         expect(Math.abs(pageBox.x - (available - pageBox.x - pageBox.width))).toBeLessThanOrEqual(1);
       }
+      if (width <= 390 && slug.startsWith("blue-ridge")) {
+        expect((await page.locator(".detail-header").boundingBox()).height).toBeLessThan(300);
+      }
       await page.locator(".supporting-disclosure summary").click();
       const overflow = await page.locator(".detail-page h1, .detail-page h2, .detail-page p, .detail-page li, .detail-page dd, .detail-page summary")
         .evaluateAll(elements => elements.filter(el => el.getClientRects().length > 0

@@ -238,7 +238,8 @@ body.is-v2 {
   .is-v2 .v2-record-focus { margin-top: 8px; }
   .is-v2 .directory-columns { padding-inline: 12px; }
   .is-v2 .detail-page { margin: 8px; padding: 22px 18px; }
-  .is-v2 .detail-header h1 { font-size: 27px; overflow-wrap: anywhere; }
+  .is-v2 .detail-header { padding-bottom: 16px; }
+  .is-v2 .detail-header h1 { margin-block: 10px; font-size: 27px; overflow-wrap: anywhere; }
   .is-v2 .detail-header .lead { font-size: 16px; }
   .is-v2 .detail-main .focus-row { grid-template-columns: 1fr; gap: 10px; }
   .is-v2 .detail-page > .detail-sidebar { grid-template-columns: minmax(0, 1fr); padding: 22px 0; gap: 20px; }
