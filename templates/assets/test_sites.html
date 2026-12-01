@@ -14,7 +14,7 @@
       <h2>Requirements</h2>
       {% if form.errors %}<div role="alert" tabindex="-1" class="test-search-errors">Check the highlighted requirements. No comparison has been made.</div>{% endif %}
       {% for field in form %}<div class="test-site-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{% if field.field.widget.input_type == 'select' %}<span class="filter-select">{{ field }}</span>{% else %}{{ field }}{% endif %}{{ field.errors }}</div>{% endfor %}
-      <div class="test-site-actions"><button class="button primary" type="submit">Compare sites</button><a class="button" href="{% url 'core:test-sites' %}">Clear</a></div>
+      <div class="test-site-actions"><button class="button primary" type="submit">Compare sites</button><a class="button secondary" href="{% url 'core:test-sites' %}">Clear</a></div>
     </form>
     <section aria-labelledby="test-results-heading" class="test-site-results">
       <header class="test-results-heading"><h2 id="test-results-heading">{{ result_count }} site{{ result_count|pluralize }}</h2><div class="test-results-links"><a class="test-edit" href="#test-requirements">Edit requirements</a>{% if result_count %}<a href="?{{ download_query }}">Export comparison CSV</a>{% endif %}</div></header>

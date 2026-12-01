@@ -16,7 +16,7 @@
       {% for field in form %}
       <div class="test-site-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label><span class="filter-select">{{ field }}</span>{{ field.errors }}</div>
       {% endfor %}
-      <div class="test-site-actions"><button class="button primary" type="submit">Compare capabilities</button><a class="button" href="{{ request.path }}">Clear</a></div>
+      <div class="test-site-actions"><button class="button primary" type="submit">Compare capabilities</button><a class="button secondary" href="{{ request.path }}">Clear</a></div>
     </form>
     <section aria-labelledby="manufacturing-results-heading" class="test-site-results">
       <header class="test-results-heading"><h2 id="manufacturing-results-heading">{{ result_count }} asset{{ result_count|pluralize }}</h2><div class="test-results-links">{% if result_count %}<a href="?{{ download_query }}">Export comparison CSV</a>{% endif %}</div></header>

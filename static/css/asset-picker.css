@@ -17,7 +17,7 @@ body.has-asset-picker { overflow: hidden; }
 .asset-picker-search > label { margin-bottom: 6px; }
 .asset-picker-filters input, .asset-picker-filters select { height: 40px; }
 .asset-picker .button { min-height: 40px; padding: 8px 14px; font-size: 13px; white-space: normal; }
-.asset-picker-clear { min-height: 40px; padding: 6px 0; border: 0; background: none; color: var(--ink-muted); font-size: 12px; text-decoration: underline; cursor: pointer; }
+button.asset-picker-clear { min-height: 40px; padding: 6px 0; }
 .asset-picker-body { overflow: auto; overscroll-behavior: contain; min-height: 110px; padding: 16px 22px; }
 .asset-picker-status { margin: 0 0 12px; min-height: 18px; color: var(--ink-muted); font-size: 12px; }
 .asset-picker-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; }
@@ -29,7 +29,7 @@ body.has-asset-picker { overflow: hidden; }
 .asset-picker-option small { display: block; overflow-wrap: anywhere; margin-top: 3px; color: var(--ink-muted); font-size: 11px; line-height: 1.4; }
 .asset-picker-option.is-existing { opacity: .65; cursor: default; }
 .asset-picker-pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; }
-.asset-picker-pagination button { border: 0; padding: 6px 0; background: none; color: var(--ink); font: inherit; text-decoration: underline; cursor: pointer; }
+.asset-picker-pagination button.text-link { padding: 6px 0; }
 .asset-picker button:disabled { opacity: .5; cursor: default; }
 .asset-picker-error p { font-size: 13px; }
 .asset-picker-draft { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
@@ -37,7 +37,7 @@ body.has-asset-picker { overflow: hidden; }
 .asset-picker-draft ul { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
 .asset-picker-draft li { display: flex; align-items: start; min-width: 0; max-width: 100%; gap: 8px; padding: 4px 6px 4px 8px; border: 1px solid var(--line); border-radius: 4px; }
 .asset-picker-draft li span { min-width: 0; padding: 3px 0; overflow-wrap: anywhere; font-size: 12px; line-height: 18px; }
-.asset-picker-draft li button { flex: 0 0 24px; width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--ink-muted); font-size: 20px; cursor: pointer; }
+.asset-picker-draft li button { flex: 0 0 24px; width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--ink); font-size: 20px; cursor: pointer; }
 .asset-picker-footer { padding: 14px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); background: var(--surface); }
 .asset-picker-footer > span { font-size: 12px; color: var(--ink-muted); }
 .asset-picker-footer > div { display: flex; gap: 8px; }

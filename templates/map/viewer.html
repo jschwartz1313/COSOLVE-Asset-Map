@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">
   <link rel="stylesheet" href="{% static 'vendor/leaflet-markercluster/MarkerCluster.css' %}">
   <link rel="stylesheet" href="{% static 'vendor/leaflet-markercluster/MarkerCluster.Default.css' %}">
-  <link rel="stylesheet" href="{% static 'css/map.css' %}?v=20261201-1">
+  <link rel="stylesheet" href="{% static 'css/map.css' %}?v=20261201-2">
 {% endblock %}
 {% block content %}
 <main id="main-content" class="map-workspace" data-map-app
@@ -115,10 +115,10 @@
         <details class="map-actions map-tool-details" data-map-tool-label="Save and export">
           <summary>Save / export</summary>
           <div class="map-action-options">
-            {% if user.is_authenticated %}<a id="save-view-link" href="{% url 'core:saved-views' %}?view_type=map">Save to my views</a>{% endif %}
-            <button id="copy-view-link" type="button">Copy view link</button>
-            <button id="print-view" type="button">Print / save PDF</button>
-            <button id="presentation-view" type="button">Presentation mode</button>
+            {% if user.is_authenticated %}<a class="text-link" id="save-view-link" href="{% url 'core:saved-views' %}?view_type=map">Save to my views</a>{% endif %}
+            <button class="text-link" id="copy-view-link" type="button">Copy view link</button>
+            <button class="text-link" id="print-view" type="button">Print / save PDF</button>
+            <button class="text-link" id="presentation-view" type="button">Presentation mode</button>
             <span class="visually-hidden" id="view-action-status" role="status" aria-live="polite"></span>
           </div>
         </details>
@@ -128,14 +128,14 @@
             <fieldset>
               <legend>Nearby assets</legend>
               <label><span>Radius</span><select id="nearby-radius"><option value="10">10 miles</option><option value="25" selected>25 miles</option><option value="50">50 miles</option><option value="100">100 miles</option></select></label>
-              <button id="nearby-search" type="button">Near map center</button>
+              <button class="button secondary" id="nearby-search" type="button">Near map center</button>
             </fieldset>
             <fieldset class="area-selection-fieldset">
               <legend>Area selection</legend>
-              <button id="select-area" type="button">Draw rectangle</button>
-              <button id="select-polygon" type="button" title="Add points on the map, then finish the polygon">Draw polygon</button>
-              <button id="select-extent" type="button">Use visible extent</button>
-              <button id="export-area" type="button" disabled>Export selected CSV</button>
+              <button class="button secondary" id="select-area" type="button">Draw rectangle</button>
+              <button class="button secondary" id="select-polygon" type="button" title="Add points on the map, then finish the polygon">Draw polygon</button>
+              <button class="button secondary" id="select-extent" type="button">Use visible extent</button>
+              <button class="button secondary" id="export-area" type="button" disabled>Export selected CSV</button>
               <div class="polygon-drawing-actions" data-polygon-drawing-actions hidden>
                 <button class="button primary" id="finish-polygon" type="button">Finish polygon</button>
                 <button class="button secondary" id="cancel-polygon" type="button">Cancel</button>
@@ -144,9 +144,9 @@
             <fieldset{% if not regions %} hidden{% endif %}>
               <legend>Regional summary</legend>
               <label><span>Region</span><select id="summary-region">{% for region in regions %}<option value="{{ region.slug }}">{{ region.name }}</option>{% endfor %}</select></label>
-              <button id="show-region-summary" type="button">Open summary</button>
+              <button class="button secondary" id="show-region-summary" type="button">Open summary</button>
             </fieldset>
-            <button id="clear-analysis" class="analysis-clear" type="button" hidden>Clear analysis</button>
+            <button id="clear-analysis" class="button secondary analysis-clear" type="button" hidden>Clear analysis</button>
             <small id="analysis-status" aria-live="polite"></small>
           </div>
         </details>
@@ -239,12 +239,12 @@
       <div class="results-heading">
         {% if design_v2 %}<span class="v2-results-kicker">Inventory results</span>{% elif design_v3 %}<span class="v3-results-kicker">Catalog results</span>{% endif %}
         <h2 id="asset-results-title" tabindex="-1" aria-live="polite" aria-atomic="true"><span data-result-count-summary><strong id="result-count">{{ total_assets }}</strong> <span data-result-count-label>asset{{ total_assets|pluralize }}</span></span><span class="assets-loading-label" data-assets-loading hidden></span></h2>
-        {% if user.is_staff %}<div class="results-actions"><a class="text-link" id="export-link" href="{% url 'imports:export' %}">Export CSV</a></div>{% endif %}
+        {% if user.is_staff %}<div class="results-actions"><a class="text-link compact-link" id="export-link" href="{% url 'imports:export' %}">Export CSV</a></div>{% endif %}
       </div>
       <section class="active-filter-bar" data-active-filter-bar aria-label="Active filters" hidden>
         <span class="active-filter-summary"><strong data-applied-filter-count>0</strong> <span data-applied-filter-label>active filters</span></span>
         <div class="active-filter-chips" data-active-filter-chips></div>
-        <button class="active-filter-clear" type="button" data-clear-active-filters>Clear all</button>
+        <button class="text-link compact-link active-filter-clear" type="button" data-clear-active-filters>Clear all</button>
       </section>
       {% if design_v3 %}<div class="v3-results-scroll">{% include 'map/includes/mix_v3.html' %}{% endif %}
         <div id="result-list" class="result-list"></div>

@@ -55,6 +55,78 @@ test("form values and labels follow the same typography across site tools", asyn
   await compareFont('.account-panel input:is([name="login"], [name="password"])', field);
 });
 
+test("navigation, disclosures and quiet actions stay distinct from supporting text", async ({ page }) => {
+  const readStyle = (locator) => locator.evaluate(element => {
+    const { color, fontFamily, fontSize, fontWeight, lineHeight, textDecorationLine } =
+      getComputedStyle(element);
+    return { color, fontFamily, fontSize, fontWeight, lineHeight, textDecorationLine };
+  });
+  const tokens = (locator) => locator.evaluate(element => {
+    const computed = getComputedStyle(element);
+    const color = (name) => {
+      const value = computed.getPropertyValue(name).trim();
+      const hex = value.slice(1);
+      return `rgb(${[0, 2, 4].map(index => parseInt(hex.slice(index, index + 2), 16)).join(", ")})`;
+    };
+    return { ink: color("--ink"), muted: color("--ink-muted"), accent: color("--brand-dark") };
+  });
+
+  await page.goto("/map/?q=Adaptive%20Aerospace%20Group");
+  const { ink, muted, accent } = await tokens(page.locator("body"));
+  const result = page.locator(".result-row").first();
+  await expect(result.locator("h3")).toHaveCSS("color", ink);
+  await expect(result.locator("p")).toHaveCSS("color", muted);
+  await expect(result.locator(".row-footer")).toHaveCSS("color", muted);
+  await expect(page.locator(".primary-nav a[aria-current=page]")).toHaveCSS("color", accent);
+  const compactAction = await readStyle(page.locator("[data-clear-active-filters]"));
+  expect(compactAction).toMatchObject({ color: ink, textDecorationLine: "underline" });
+  const exportAction = page.locator("#export-link");
+  if (await exportAction.count()) expect(await readStyle(exportAction)).toEqual(compactAction);
+
+  const drawer = page.getByRole("button", { name: "Open filters", exact: true });
+  if (await drawer.isVisible()) await drawer.click();
+  const mapFilters = page.locator("#asset-filters");
+  const filterToggle = mapFilters.locator("summary").filter({ hasText: "Strategic category" });
+  await expect(filterToggle).toHaveCSS("color", ink);
+  await expect(mapFilters.locator(".search-field > span")).toHaveCSS("color", muted);
+  const filterStyle = await readStyle(filterToggle);
+  await filterToggle.press("Enter");
+  await expect(filterToggle.locator("..")).toHaveAttribute("open", "");
+  await expect(filterToggle).toHaveCSS("outline-style", "solid");
+  if (await drawer.isVisible() && await drawer.getAttribute("aria-expanded") === "true") {
+    await page.keyboard.press("Escape");
+  }
+
+  const mapActions = page.locator(".map-actions");
+  await mapActions.locator("summary").click();
+  const actionStyle = await readStyle(page.locator("#copy-view-link"));
+  expect(actionStyle).toMatchObject({ color: ink, textDecorationLine: "underline" });
+
+  await page.goto("/directory/?q=Adaptive%20Aerospace%20Group");
+  expect(await readStyle(
+    page.locator("#directory-filters summary").filter({ hasText: "Strategic category" }),
+  )).toEqual(filterStyle);
+  await expect(page.locator(".v2-record-purpose > p").first()).toHaveCSS("color", muted);
+  await page.locator(".directory-asset-heading h3 a").first().click();
+  await expect(page.locator(".detail-header .lead")).toHaveCSS("color", muted);
+  for (const action of await page.locator(".profile-actions .text-link").all()) {
+    await expect(action).toBeEnabled();
+    expect(await readStyle(action)).toEqual(actionStyle);
+  }
+
+  await page.goto("/directory/");
+  expect(await readStyle(page.getByRole("link", { name: "Next", exact: true }))).toEqual(compactAction);
+
+  await page.goto("/compare/?asset=adaptive-aerospace-group");
+  expect(await readStyle(page.getByRole("link", { name: "Export comparison CSV" }))).toEqual(compactAction);
+  await page.getByRole("button", { name: "Add assets", exact: true }).click();
+  for (const selector of [".asset-picker-clear", "[data-picker-next]"]) {
+    expect(await readStyle(page.locator(selector))).toEqual(compactAction);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth))
+    .toBeLessThanOrEqual(page.viewportSize().width);
+});
+
 test("map and list share one clear selection, including keyboard selection", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/map/?q=Hampton");

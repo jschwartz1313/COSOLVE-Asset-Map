@@ -27,7 +27,7 @@ body.is-v2 {
 .is-v2 .v2-workspace-heading span { color: var(--ink-muted); font-size: 12px; }
 .is-v2 .v2-workspace-heading strong { font-size: 16px; font-weight: 600; }
 .is-v2 .primary-nav { position: fixed; z-index: 1200; inset: var(--header-height) auto 0 0; width: 80px; height: auto; padding: var(--workspace-inset) 8px; display: flex; flex-direction: column; gap: 8px; background: #fff; border-right: 1px solid var(--line); }
-.is-v2 .primary-nav > a, .is-v2 .navigation-menu > summary { width: 64px; min-height: 66px; height: auto; padding: 9px 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; border: 0; border-radius: 6px; font-size: 14px; line-height: 1.3; font-weight: 500; color: var(--ink-muted); text-decoration: none; }
+.is-v2 .primary-nav > a, .is-v2 .navigation-menu > summary { width: 64px; min-height: 66px; height: auto; padding: 9px 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; border: 0; border-radius: 6px; font-size: 14px; line-height: 1.3; font-weight: 500; color: var(--ink); text-decoration: none; }
 .is-v2 .primary-nav > a:hover, .is-v2 .navigation-menu > summary:hover { background: var(--surface); color: var(--ink); }
 .is-v2 .primary-nav > a[aria-current="page"] { background: #fbeeea; color: var(--brand-dark); }
 .is-v2 .primary-nav > a[aria-current="page"]::after { display: none; }
@@ -36,14 +36,11 @@ body.is-v2 {
 .is-v2 .navigation-menu > summary::after { display: none; }
 .is-v2 .navigation-menu .header-menu-panel { position: absolute; inset: auto auto 0 76px; width: 240px; max-height: calc(100dvh - 32px); overflow-y: auto; border-radius: 6px; box-shadow: 0 12px 38px rgb(23 36 45 / 14%); }
 .is-v2 .header-menu-panel a { display: block; min-height: 38px; padding: 9px 12px; }
-.is-v2 .button { border-radius: 5px; box-shadow: none; font-weight: 600; }
-.is-v2 .button.primary { background: var(--brand); border-color: var(--brand); }
-.is-v2 .button.secondary { background: #fff; border-color: var(--line-strong); }
+.is-v2 .button { border-radius: 5px; box-shadow: none; }
 .is-v2 .filter-select, .is-v2 input, .is-v2 select, .is-v2 textarea { border-radius: 5px; }
 .is-v2 .filter-select { background-color: #f9fafb; }
 .is-v2 .filter-select select { background-color: transparent; }
 .is-v2 .state-switcher { margin-bottom: 22px; }
-.is-v2 .state-switcher label { color: var(--ink); font-size: 14px; }
 .is-v2 .state-switcher label small { color: var(--ink-muted); font-size: 11px; }
 .is-v2 .state-switcher select { height: 40px; }
 .is-v2 .map-workspace { margin: var(--workspace-inset); height: calc(100dvh - var(--header-height) - 2 * var(--workspace-inset)); border: 1px solid var(--line-strong); border-radius: 8px; --filter-panel-width: 276px; --results-panel-width: 324px; }
@@ -52,7 +49,6 @@ body.is-v2 {
 .is-v2 .panel-heading h1 { font-size: 21px; font-weight: 650; }
 .is-v2 .filter-fields-scroll > label { gap: 7px; }
 .is-v2 .filter-fields-scroll > details { border-top-color: var(--line); }
-.is-v2 :is(.filter-fields-scroll, .directory-filters) summary { font-weight: 550; }
 .is-v2 .filter-fields-scroll summary { padding-block: 3px; }
 .is-v2 #map { top: 57px; height: calc(100% - 57px); }
 .is-v2 .map-toolbar { --map-tool-label-size: 13px; top: 0; left: 0; right: 0; height: 57px; padding: 8px 12px; align-items: center; background: #fff; border-bottom: 1px solid var(--line); }
@@ -110,7 +106,7 @@ body.is-v2 {
 .is-v2 .v2-record-labels .activity-label { margin: 0; }
 .is-v2 .v2-record-identity .affiliation-tag { max-width: 100%; width: fit-content; margin: 0; font-size: 11px; white-space: normal; }
 .is-v2 .v2-record-purpose { min-width: 0; padding-top: 1px; }
-.is-v2 .v2-record-purpose > p { margin: 0; color: var(--ink); font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+.is-v2 .v2-record-purpose > p { margin: 0; color: var(--ink-muted); font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
 .is-v2 .v2-record-focus { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 12px; font-size: 12px; line-height: 1.5; color: var(--ink-muted); }
 .is-v2 .v2-record-focus > span { font-weight: 600; }
 .is-v2 .v2-profile-link { display: grid; place-items: center; width: 34px; height: 34px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 5px; }

@@ -85,7 +85,6 @@ body.is-v3 {
 .is-v3 .asset-results-view .results-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 10px; }
 .is-v3 .asset-results-view .v3-results-kicker { grid-column: 1 / -1; }
 .is-v3 #result-count { font-size: 27px; font-variant-numeric: tabular-nums; }
-.is-v3 .results-actions .text-link { color: var(--brand-dark); }
 .is-v3 .active-filter-bar { max-height: min(180px, 26dvh); overflow-y: auto; }
 .is-v3 .active-filter-chip { overflow-wrap: anywhere; }
 .is-v3 .v3-results-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
