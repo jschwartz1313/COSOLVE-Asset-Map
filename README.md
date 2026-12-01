@@ -83,8 +83,11 @@ For education, catalog the institution and separately documented programs such a
 degrees, certificates, and substantial workforce initiatives. Describe individual
 classes on the relevant program or institution profile rather than adding a map
 record for each class. A catalog listing alone does not establish current
-enrollment. The release command `consolidate_college_courses` preserves archived
-course history and redirects old profile links to the public institution.
+enrollment. Likewise, use a lab or institution's profile for individual research
+projects and the airport's profile for a demonstration without a distinct,
+continuing facility. The release command `consolidate_catalog_profiles` preserves
+archived listing history and redirects old profile links to the retained public
+profile.
 
 **Company** identifies private-sector businesses, including publicly traded
 companies. The guarded release step uses

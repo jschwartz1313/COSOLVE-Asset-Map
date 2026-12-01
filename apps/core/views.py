@@ -17,8 +17,8 @@ from django.views.decorators.http import require_POST
 from apps.api.query import filter_public_assets
 from apps.api.search import PUBLIC_NAME_ORDER
 from apps.assets.access import can_browse_peer_states, can_preview_peer_states
+from apps.assets.consolidations import catalog_consolidations, consolidation_marker
 from apps.assets.discovery import RESOURCE_CHOICES
-from apps.assets.education import consolidation_marker, course_consolidations
 from apps.assets.geography import BY_CODE, BY_SLUG, current_state, scoped_regions
 from apps.assets.manufacturing import compare_manufacturing
 from apps.assets.models import Asset, SavedView
@@ -206,7 +206,7 @@ def asset_detail(request, slug):
         "strategic_categories", "platform_domains", "capabilities", "missions", "sources"
     ).filter(slug=slug).first()
     if asset is None:
-        return redirect_consolidated_course(public_assets, slug)
+        return redirect_consolidated_profile(public_assets, slug)
     relationships = asset.outgoing_relationships.filter(
         is_public=True,
         to_asset__status__in=Asset.public_status_values(),
@@ -273,14 +273,14 @@ def asset_detail(request, slug):
     )
 
 
-def redirect_consolidated_course(public_assets, slug):
-    item = course_consolidations().get(slug)
+def redirect_consolidated_profile(public_assets, slug):
+    item = catalog_consolidations().get(slug)
     if item and Asset.objects.filter(
         slug=slug,
         state="VA",
         status=Asset.Status.ARCHIVED,
         visibility=Asset.Visibility.PUBLIC,
-        review_comments__body=consolidation_marker(item["parent"]),
+        review_comments__body=consolidation_marker(item),
     ).exists():
         parent = get_object_or_404(public_assets, slug=item["parent"])
         return redirect(parent)

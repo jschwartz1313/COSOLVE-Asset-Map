@@ -9,11 +9,11 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
-from apps.assets.education import course_consolidations
+from apps.assets.consolidations import catalog_consolidations
 from apps.assets.models import Asset
 
 COURSE = "emory-henry-drone-pilot-test-preparation"
-ENTRY = course_consolidations()[COURSE]
+ENTRY = catalog_consolidations()[COURSE]
 
 
 @override_settings(REQUIRE_SITE_LOGIN=False, PUBLIC_REGION_SLUG="")
@@ -31,7 +31,7 @@ class CollegeCourseConsolidationTests(TestCase):
             unmanned_systems_relevance="Existing education entry.",
         )
         cls.course = Asset.objects.create(
-            name=ENTRY["course_name"],
+            name=ENTRY["name"],
             slug=COURSE,
             record_type=Asset.RecordType.PROGRAM,
             status=Asset.Status.SOURCE_BACKED,
@@ -42,7 +42,7 @@ class CollegeCourseConsolidationTests(TestCase):
         )
 
     def apply(self):
-        call_command("consolidate_college_courses", stdout=StringIO(), stderr=StringIO())
+        call_command("consolidate_catalog_profiles", stdout=StringIO(), stderr=StringIO())
 
     def test_archives_the_course_and_keeps_it_searchable_on_the_parent(self):
         self.apply()
@@ -57,7 +57,7 @@ class CollegeCourseConsolidationTests(TestCase):
         self.assertRedirects(
             self.client.get(self.course.get_absolute_url()), self.parent.get_absolute_url()
         )
-        directory = self.client.get(reverse("core:directory"), {"q": ENTRY["course_name"]})
+        directory = self.client.get(reverse("core:directory"), {"q": ENTRY["name"]})
         self.assertContains(directory, self.parent.get_absolute_url())
         self.assertNotContains(directory, self.course.get_absolute_url())
         results = self.client.get(reverse("api:asset-geojson"), {"q": "ENVS 330"}).json()
