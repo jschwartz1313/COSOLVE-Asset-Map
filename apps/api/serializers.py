@@ -66,6 +66,7 @@ def public_asset_dict(asset, include_detail=True):
         "record_type_label": asset.get_record_type_display(),
         "vipc_portfolio_sector": asset.vipc_portfolio_sector,
         "vipc_portfolio_sector_label": asset.get_vipc_portfolio_sector_display(),
+        "vipc_portfolio_label": asset.vipc_portfolio_label,
         "short_description": asset.short_description,
         "overview": asset.overview,
         "unmanned_systems_relevance": asset.unmanned_systems_relevance,
@@ -152,6 +153,7 @@ def asset_feature(asset):
         "record_type_label": asset.get_record_type_display(),
         "vipc_portfolio_sector": asset.vipc_portfolio_sector,
         "vipc_portfolio_sector_label": asset.get_vipc_portfolio_sector_display(),
+        "vipc_portfolio_label": asset.vipc_portfolio_label,
         "short_description": asset.short_description,
         "location": {
             **location_context(asset),

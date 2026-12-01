@@ -11,7 +11,7 @@
     <div>
       <div class="card-meta"><span class="type-pill type-{{ asset.record_type }}">{{ asset.get_record_type_display }}</span>{% if asset.city %}<span>{{ asset.city }}{% if asset.state %}, {{ asset.state }}{% endif %}</span>{% elif asset.region %}<span>{{ asset.region.name }}</span>{% endif %}</div>
       <h1>{{ asset.public_name }}</h1>
-      {% if asset.is_vipc_portfolio %}<p class="affiliation-tag" title="VIPC portfolio: {{ asset.get_vipc_portfolio_sector_display }}">VIPC portfolio organization</p>{% endif %}
+      {% if asset.vipc_portfolio_label %}<p class="affiliation-tag" title="{% if asset.vipc_portfolio_representative %}VIPC lists {{ asset.vipc_portfolio_representative }} on behalf of Jefferson Lab.{% else %}VIPC portfolio: {{ asset.get_vipc_portfolio_sector_display }}{% endif %}">{{ asset.vipc_portfolio_label }}</p>{% endif %}
       <p class="lead">{{ asset.short_description }}</p>
       {% if design_v3 %}
       <nav class="v3-profile-links" aria-label="Profile sections">

@@ -452,6 +452,23 @@ class Asset(models.Model):
         return self.vipc_portfolio_sector in self.VipcPortfolioSector.values
 
     @property
+    def vipc_portfolio_representative(self):
+        # VIPC lists SURA on behalf of the lab, not the lab independently.
+        if (
+            self.vipc_portfolio_sector == self.VipcPortfolioSector.AUTONOMOUS_SYSTEMS
+            and self.state == "VA"
+            and self.slug == "thomas-jefferson-national-accelerator-facility-jefferson-lab"
+        ):
+            return "Southeastern Universities Research Association (SURA)"
+        return ""
+
+    @property
+    def vipc_portfolio_label(self):
+        if self.vipc_portfolio_representative:
+            return "VIPC portfolio via SURA"
+        return "VIPC portfolio organization" if self.is_vipc_portfolio else ""
+
+    @property
     def has_test_details(self):
         return any(value not in (None, "") for value in (
             self.test_aircraft, self.test_dimensions, self.test_runway_length_ft, self.test_access,

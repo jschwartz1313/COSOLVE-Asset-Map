@@ -10,7 +10,7 @@ export function buildPopup(feature) {
   const root = element("article", "map-popup");
   root.append(element("span", `type-pill type-${props.record_type}`, props.record_type_label));
   if (props.activity_status_label) root.append(element("span", "activity-label", props.activity_status_label));
-  if (props.vipc_portfolio_sector) root.append(element("span", "affiliation-tag", "VIPC portfolio organization"));
+  if (props.vipc_portfolio_label) root.append(element("span", "affiliation-tag", props.vipc_portfolio_label));
   root.append(element("h3", "", props.name));
   const location = [
     props.location.address_line,

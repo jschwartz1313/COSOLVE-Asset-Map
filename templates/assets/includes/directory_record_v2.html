@@ -8,7 +8,7 @@
     <div class="v2-record-identity">
       <div class="v2-record-place"><strong>{{ asset.city|default:inventory_state.name }}{% if asset.city and asset.state %}, {{ asset.state }}{% endif %}</strong>{% if asset.location_role %}<span>{{ asset.get_location_role_display }}</span>{% endif %}</div>
       <div class="v2-record-labels"><span class="type-pill type-{{ asset.record_type }}">{{ asset.get_record_type_display }}</span>{% if asset.activity_status %}<span class="activity-label">{{ asset.get_activity_status_display }}</span>{% endif %}</div>
-      {% if asset.is_vipc_portfolio %}<span class="affiliation-tag" title="VIPC portfolio: {{ asset.get_vipc_portfolio_sector_display }}">VIPC portfolio organization</span>{% endif %}
+      {% if asset.vipc_portfolio_label %}<span class="affiliation-tag" title="VIPC portfolio: {{ asset.get_vipc_portfolio_sector_display }}">{{ asset.vipc_portfolio_label }}</span>{% endif %}
     </div>
   </div>
   <div class="v2-record-purpose">

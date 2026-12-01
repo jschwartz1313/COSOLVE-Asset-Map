@@ -16,6 +16,7 @@ from apps.sources.models import Source
 from scripts.build_real_asset_catalog import apply_vipc_portfolio
 
 MANIFEST = settings.BASE_DIR / "data/vipc_portfolio_2026_10_28.json"
+JEFFERSON_LAB = "Thomas Jefferson National Accelerator Facility (Jefferson Lab)"
 
 
 @override_settings(REQUIRE_SITE_LOGIN=False, PUBLIC_REGION_SLUG="")
@@ -170,6 +171,9 @@ class VipcPortfolioTests(TestCase):
             data["features"][0]["properties"]["vipc_portfolio_sector"], "autonomous-systems"
         )
         self.assertEqual(
+            data["features"][0]["properties"]["vipc_portfolio_label"], "VIPC portfolio organization"
+        )
+        self.assertEqual(
             self.client.get(
                 reverse("api:asset-geojson"),
                 {
@@ -213,3 +217,28 @@ class VipcPortfolioTests(TestCase):
                 call_command("apply_vipc_portfolio", manifest=path, stdout=StringIO())
         self.assertEqual(Asset.objects.get().vipc_portfolio_sector, "")
         self.assertFalse(Source.objects.exists())
+
+    def test_jefferson_lab_is_listed_through_sura(self):
+        lab = self.fixture(name=JEFFERSON_LAB)
+        self.apply()
+        lab.refresh_from_db()
+        label = "VIPC portfolio via SURA"
+
+        profile = self.client.get(lab.get_absolute_url())
+        self.assertContains(profile, label)
+        self.assertContains(profile, "Southeastern Universities Research Association (SURA)")
+        self.assertContains(profile, "on behalf of Jefferson Lab")
+        self.assertNotContains(profile, "VIPC portfolio organization")
+        directory = self.client.get(reverse("core:directory"), {"portfolio": "vipc"})
+        self.assertContains(directory, label)
+
+        geojson = self.client.get(reverse("api:asset-geojson"), {"portfolio": "vipc"}).json()
+        self.assertEqual(geojson["result_count"], 1)
+        self.assertEqual(geojson["features"][0]["properties"]["vipc_portfolio_label"], label)
+        detail = self.client.get(reverse("api:asset-detail", kwargs={"slug": lab.slug})).json()
+        self.assertEqual(detail["vipc_portfolio_label"], label)
+
+        lab.vipc_portfolio_sector = ""
+        lab.save()
+        self.apply()
+        self.assertNotContains(self.client.get(lab.get_absolute_url()), label)

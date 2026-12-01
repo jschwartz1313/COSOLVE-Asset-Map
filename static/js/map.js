@@ -1,4 +1,4 @@
-import { buildPopup } from "./popups.js?v=20261028-1";
+import { buildPopup } from "./popups.js?v=20261201-1";
 
 const ICON_FILES = {
   university: "university.svg",

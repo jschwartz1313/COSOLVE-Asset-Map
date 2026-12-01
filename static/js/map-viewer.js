@@ -13,7 +13,7 @@ import {
   featuresWithinRadius,
   summarizeRegion,
 } from "./map-analysis.js?v=20261124-4";
-import { createMap } from "./map.js?v=20261201-1";
+import { createMap } from "./map.js?v=20261201-2";
 import {
   analysisStateFromParams,
   filterParamsFromMapUrl,
@@ -24,7 +24,7 @@ import {
   serializeRectangleAnalysis,
 } from "./map-state.js?v=20261124-4";
 import { bindPanelResizers } from "./panel-resize.js?v=20260821-1";
-import { renderResults, selectResult } from "./results.js?v=20261119-1";
+import { renderResults, selectResult } from "./results.js?v=20261201-1";
 import { hydrateForm, paramsFromForm, updateUrl } from "./state.js?v=20261103-1";
 
 const root = document.querySelector("[data-map-app]");
@@ -424,7 +424,7 @@ function applyNearbySelection(center, radius, { revealResults = true } = {}) {
 }
 
 function filterDescription(key, value) {
-  if (key === "portfolio" && value === "vipc") return "VIPC portfolio organizations";
+  if (key === "portfolio" && value === "vipc") return "VIPC portfolio listings";
   const fields = [...form.querySelectorAll(`[name="${CSS.escape(key)}"]`)];
   const field = fields.find((candidate) => candidate.value === value) || fields[0];
   const fallbackLabel = key.replaceAll("_", " ");

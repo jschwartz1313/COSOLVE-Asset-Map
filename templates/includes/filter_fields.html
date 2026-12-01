@@ -40,7 +40,7 @@
   </select></span>
 </label>
 
-{% if inventory_is_virginia %}<label class="check-row portfolio-filter"><input type="checkbox" name="portfolio" value="vipc" {% if request.GET.portfolio == "vipc" %}checked{% endif %}><span>VIPC portfolio organizations only</span></label>{% endif %}
+{% if inventory_is_virginia %}<label class="check-row portfolio-filter"><input type="checkbox" name="portfolio" value="vipc" {% if request.GET.portfolio == "vipc" %}checked{% endif %}><span>VIPC portfolio listings only</span></label>{% endif %}
 
 {% if not public_scope_is_regional and regions %}
   <label>
