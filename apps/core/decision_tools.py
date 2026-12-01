@@ -18,7 +18,7 @@ from apps.assets.public_details import public_contact_details
 from apps.assets.testing import evidence_usable
 
 
-def comparison_rows(assets):
+def comparison_rows(assets, *, for_csv=False):
     manufacturing = {a.pk: compare_manufacturing(a, {}) for a in assets}
     operators = {a.pk: get_public_operator_details(a) for a in assets}
     contacts = {a.pk: public_contact_details(a, operators[a.pk]) for a in assets}
@@ -35,12 +35,12 @@ def comparison_rows(assets):
                                            asset.test_access])) or "Not documented"
         return "Not documented; confirm with operator"
 
+    def row(label, getter):
+        return {"label": label, "values": [str(getter(a) or "Not documented") for a in assets]}
+
+    offer = row("What it offers", lambda a: a.short_description)
+    location = row("Location", lambda a: ", ".join(filter(None, (a.address_line, a.city, a.state))))
     fields = (
-        ("Location", lambda a: ", ".join(filter(None, [a.address_line, a.city, a.state]))
-         or "Not documented"),
-        ("Location represents", lambda a: a.get_location_role_display()
-         or a.public_location_label),
-        ("What it offers", lambda a: a.short_description),
         ("Uses and relevance", lambda a: a.unmanned_systems_relevance),
         ("Capabilities", lambda a: "; ".join(c.name for c in a.capabilities.all())),
         ("Manufacturing", manufacturing_summary),
@@ -53,11 +53,22 @@ def comparison_rows(assets):
             contacts[a.pk][key] for key in ("text", "email", "phone", "url")]))),
         ("Website", lambda a: a.website_url),
     )
-    rows = [{"label": label, "values": [str(getter(a) or "Not documented") for a in assets]}
-            for label, getter in fields]
+    rows = [row(label, getter) for label, getter in fields]
     optional = {"Manufacturing", "Operator-provided uses", "Operator-provided access"}
-    return [row for row in rows if row["label"] not in optional
-            or any(value != "Not documented" for value in row["values"])]
+    rows = [item for item in rows if item["label"] not in optional
+            or any(value != "Not documented" for value in item["values"])]
+    if for_csv:
+        role = row("Location represents", lambda a: a.get_location_role_display()
+                   or a.public_location_label)
+        return [location, role, offer, *rows]
+
+    location["with_notes"] = [
+        (address, "; ".join(dict.fromkeys(filter(None, (
+            asset.get_location_role_display(), asset.public_location_label,
+        )))))
+        for asset, address in zip(assets, location["values"])
+    ]
+    return [offer, location, *rows]
 
 
 def _comparison_slugs(request):
@@ -119,12 +130,13 @@ def comparison_options(request):
 @require_http_methods(["GET"])
 def compare_assets(request):
     selected = _comparison_slugs(request)
-    found = {a.slug: a for a in Asset.public.filter(slug__in=selected).prefetch_related(
-        "sources", "capabilities")}
+    found = {a.slug: a for a in Asset.public.filter(slug__in=selected).select_related(
+        "manufacturing_profile").prefetch_related("sources", "capabilities")}
     assets = [found[slug] for slug in selected if slug in found]
     selected = [asset.slug for asset in assets]
-    rows = comparison_rows(assets)
-    if request.GET.get("download") == "csv":
+    for_csv = request.GET.get("download") == "csv"
+    rows = comparison_rows(assets, for_csv=for_csv)
+    if for_csv:
         response = HttpResponse(content_type="text/csv; charset=utf-8")
         response["Content-Disposition"] = 'attachment; filename="cosolve-asset-comparison.csv"'
         writer = csv.writer(response)

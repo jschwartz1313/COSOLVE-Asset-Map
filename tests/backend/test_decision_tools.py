@@ -1,9 +1,13 @@
+import csv
+from io import StringIO
+
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.test import RequestFactory, TestCase, override_settings
 from django.utils import timezone
 
 from apps.assets.diagrams import SiteDiagram
+from apps.assets.manufacturing import ManufacturingProfile
 from apps.assets.models import Asset
 from apps.sources.models import Source
 
@@ -35,6 +39,63 @@ class DecisionToolTests(TestCase):
         self.assertEqual([a.pk for a in response.context["assets"]],
                          [self.other.pk, self.asset.pk])
         self.assertContains(response, "Not documented")
+
+    def test_comparison_combines_location_on_screen_but_preserves_csv_fields(self):
+        self.asset.address_line = "100 Example Drive"
+        self.asset.city = "Danville"
+        self.asset.location_role = "manufacturing"
+        self.asset.location_precision = "locality"
+        self.asset.location_source_url = "https://example.com/danville-facility"
+        self.asset.location_last_verified_at = timezone.localdate()
+        self.asset.latitude, self.asset.longitude = 36.59, -79.39
+        self.asset.save()
+        params = {"asset": [self.asset.slug, self.other.slug]}
+        response = self.client.get("/compare/", params)
+        rows = response.context["rows"]
+        self.assertEqual([r["label"] for r in rows[:2]], ["What it offers", "Location"])
+        self.assertNotContains(response, 'scope="row">Location represents')
+        self.assertEqual(rows[1]["with_notes"][0], (
+            "100 Example Drive, Danville, VA", "Manufacturing site; Locality only",
+        ))
+        download = self.client.get("/compare/", {**params, "download": "csv"})
+        exported = list(csv.reader(StringIO(download.content.decode())))
+        self.assertEqual([r[0] for r in exported[:4]], [
+            "Field", "Location", "Location represents", "What it offers",
+        ])
+        self.assertEqual(exported[2][1], "Manufacturing site")
+
+    @override_settings(USE_LEGACY_SITE_LAYOUT=False)
+    def test_directory_facts_require_public_evidence_and_do_not_repeat_the_summary(self):
+        self.asset.short_description = "A Virginia CNC machining facility."
+        self.asset.save()
+        source = Source.objects.create(asset=self.asset, title="Production capabilities",
+                                       url="https://example.com/manufacturing", is_public=True)
+        ManufacturingProfile.objects.create(
+            asset=self.asset, processes=["cnc-machining", "actuator-manufacturing"],
+            source_url=source.url, reviewed_at=timezone.localdate(),
+        )
+        self.other.test_access_types = ["partnership"]
+        self.other.test_suitability_source_url = "https://example.com/test-access"
+        self.other.test_suitability_reviewed_at = timezone.localdate()
+        self.other.save()
+        test_source = Source.objects.create(asset=self.other, title="Test access policy",
+                                            url=self.other.test_suitability_source_url,
+                                            is_public=False)
+
+        response = self.client.get("/directory/")
+        self.assertContains(response, "v2-record-fact", count=1)
+        self.assertContains(response, "<strong>Manufacturing:</strong> Actuator manufacturing")
+        self.assertNotContains(response, 'class="v2-record-focus"')
+        self.assertNotContains(response, "<strong>Test access:</strong>")
+
+        test_source.is_public = True
+        test_source.save()
+        source.is_public = False
+        source.save()
+        response = self.client.get("/directory/")
+        self.assertContains(response, "v2-record-fact", count=1)
+        self.assertContains(response, "<strong>Test access:</strong> Partner approval required")
+        self.assertNotContains(response, "<strong>Manufacturing:</strong>")
 
     def test_private_missing_and_region_scoped_records_do_not_leak(self):
         response = self.client.get("/compare/", {"asset": [self.private.slug, "missing"]})

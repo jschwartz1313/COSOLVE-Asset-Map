@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 {% block title %}Compare assets | COSOLVE{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/decision-tools.css' %}?v=20261201-2"><link rel="stylesheet" href="{% static 'css/asset-picker.css' %}?v=20261201-1">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/decision-tools.css' %}?v=20261201-3"><link rel="stylesheet" href="{% static 'css/asset-picker.css' %}?v=20261201-1">{% endblock %}
 {% block content %}
 <main id="main-content" class="content-page decision-page">
   <header class="decision-heading"><div><a href="{% url 'core:directory' %}">Asset directory</a><h1>Compare assets</h1></div>{% if assets %}<a class="text-link compact-link" href="?{{ download_query }}">Export comparison CSV</a>{% endif %}</header>
@@ -11,7 +11,23 @@
   {% if query and assets|length < 5 %}<ul class="comparison-candidates" data-picker-fallback>{% for result in candidates %}<li><a href="?{{ result.query }}">Add {{ result.asset.public_name }}</a><span>{{ result.asset.city }}</span></li>{% empty %}<li>No additional matching assets.</li>{% endfor %}</ul>{% endif %}
   {% if assets %}
   <div class="comparison-scroll" role="region" aria-label="Asset comparison table" tabindex="0">
-    <table class="asset-comparison"><caption>{{ assets|length }} selected asset{{ assets|length|pluralize }}</caption><thead><tr><th scope="col">Field</th>{% for asset in assets %}<th scope="col"><a href="{{ asset.get_absolute_url }}">{{ asset.public_name }}</a></th>{% endfor %}</tr></thead><tbody>{% for row in rows %}<tr><th scope="row">{{ row.label }}</th>{% for value in row.values %}<td>{% if row.label == "Website" and value != "Not documented" %}<a href="{{ value }}" target="_blank" rel="noopener noreferrer">Visit website</a>{% else %}{{ value|linebreaksbr }}{% endif %}</td>{% endfor %}</tr>{% endfor %}<tr><th scope="row">Next step</th>{% for asset in assets %}<td><a href="{% url 'core:asset-inquiry' asset.slug %}">Prepare an inquiry</a></td>{% endfor %}</tr></tbody></table>
+    <table class="asset-comparison">
+      <caption>{{ assets|length }} selected asset{{ assets|length|pluralize }}</caption>
+      <thead><tr><th scope="col">Field</th>{% for asset in assets %}<th scope="col"><a href="{{ asset.get_absolute_url }}">{{ asset.public_name }}</a></th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for row in rows %}
+          <tr>
+            <th scope="row">{{ row.label }}</th>
+            {% if row.with_notes %}
+              {% for value, note in row.with_notes %}<td>{{ value }}{% if note %}<span class="comparison-location-note">{{ note }}</span>{% endif %}</td>{% endfor %}
+            {% else %}
+              {% for value in row.values %}<td>{% if row.label == "Website" and value != "Not documented" %}<a href="{{ value }}" target="_blank" rel="noopener noreferrer">Visit website</a>{% else %}{{ value|linebreaksbr }}{% endif %}</td>{% endfor %}
+            {% endif %}
+          </tr>
+        {% endfor %}
+        <tr><th scope="row">Next step</th>{% for asset in assets %}<td><a href="{% url 'core:asset-inquiry' asset.slug %}">Prepare an inquiry</a></td>{% endfor %}</tr>
+      </tbody>
+    </table>
   </div>
   {% else %}<p class="empty-state">No assets selected.</p>{% endif %}
   <p class="field-note">Unknown specifications are not confirmed capabilities. Contact the operator to establish project fit, access and availability.</p>

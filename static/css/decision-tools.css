@@ -19,6 +19,7 @@
 .asset-comparison th { background: var(--surface-muted, #f1f4f3); }
 .asset-comparison th:first-child { width: 150px; }
 .asset-comparison:has(thead th:nth-child(5)) { min-width: 1150px; }
+.comparison-location-note { display: block; margin-top: 4px; color: var(--ink-muted); font-size: .875em; }
 .inquiry-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 40px; }
 .decision-form { display: grid; gap: 20px; }
 .decision-form input, .decision-form textarea, .inquiry-draft textarea { width: 100%; max-width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px; box-sizing: border-box; }

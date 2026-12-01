@@ -1,4 +1,4 @@
-{% load static %}
+{% load static asset_display %}
 <article class="directory-row v2-directory-record">
   <div class="directory-row-main">
     <div class="directory-asset-heading">
@@ -13,7 +13,8 @@
   </div>
   <div class="v2-record-purpose">
     <p>{{ asset.short_description }}</p>
-    {% with category=asset.strategic_categories.all|first %}{% if category %}<div class="v2-record-focus"><span>Focus</span>{{ category.name }}</div>{% endif %}{% endwith %}
+    {% directory_fact asset as fact %}
+    {% if fact %}<p class="v2-record-fact"><strong>{{ fact.label }}:</strong> {{ fact.value }}</p>{% endif %}
   </div>
   <a class="v2-profile-link" href="{{ asset.get_absolute_url }}" aria-label="Open profile for {{ asset.public_name }}" title="View asset profile"><img src="{% static 'img/icons/legend/clipboard-list.svg' %}" alt="" width="18" height="18"></a>
 </article>

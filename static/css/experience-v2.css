@@ -107,8 +107,8 @@ body.is-v2 {
 .is-v2 .v2-record-identity .affiliation-tag { max-width: 100%; width: fit-content; margin: 0; font-size: 11px; white-space: normal; }
 .is-v2 .v2-record-purpose { min-width: 0; padding-top: 1px; }
 .is-v2 .v2-record-purpose > p { margin: 0; color: var(--ink-muted); font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
-.is-v2 .v2-record-focus { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 12px; font-size: 12px; line-height: 1.5; color: var(--ink-muted); }
-.is-v2 .v2-record-focus > span { font-weight: 600; }
+.is-v2 .v2-record-purpose > .v2-record-fact { margin-top: 8px; font-size: 12px; line-height: 1.5; }
+.is-v2 .v2-record-fact > strong { font-weight: 600; }
 .is-v2 .v2-profile-link { display: grid; place-items: center; width: 34px; height: 34px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 5px; }
 .is-v2 .v2-profile-link:hover { border-color: var(--brand); background: var(--surface-selected); }
 .is-v2 .v2-profile-link img { width: 17px; height: 17px; opacity: .75; }
@@ -231,7 +231,6 @@ body.is-v2 {
   .is-v2 .v2-directory-record > .directory-row-main { grid-column: 1; grid-row: 1; }
   .is-v2 .v2-record-purpose { grid-column: 1 / -1; margin-left: 28px; }
   .is-v2 .v2-profile-link { grid-column: 2; grid-row: 1; }
-  .is-v2 .v2-record-focus { margin-top: 8px; }
   .is-v2 .directory-columns { padding-inline: 12px; }
   .is-v2 .detail-page { margin: 8px; padding: 22px 18px; }
   .is-v2 .detail-header { padding-bottom: 16px; }

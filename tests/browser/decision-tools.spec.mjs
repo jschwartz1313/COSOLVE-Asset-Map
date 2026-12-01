@@ -18,6 +18,14 @@ test('select assets from directory and compare without leaving the inventory',as
   await page.getByRole('link',{name:'Compare selected assets'}).click();
   await expect(page.locator('.asset-comparison')).toContainText('Allocortech');
   await expect(page.locator('.asset-comparison')).toContainText('Kollmorgen');
+  const fields=page.locator('.asset-comparison tbody th');
+  await expect(fields.nth(0)).toHaveText('What it offers');
+  await expect(fields.nth(1)).toHaveText('Location');
+  await expect(fields.filter({hasText:'Location represents'})).toHaveCount(0);
+  const location=page.locator('.asset-comparison tbody tr').nth(1);
+  await expect(location.locator('td .comparison-location-note')).toHaveCount(2);
+  const hasRoom=await location.locator('td').evaluateAll(cells=>cells.every(cell=>cell.scrollWidth<=cell.clientWidth+1));
+  expect(hasRoom).toBe(true);
   await expect(page.getByRole('link',{name:'Export comparison CSV'})).toBeVisible();
   await assertPageFits(page);
   await page.screenshot({path:testInfo.outputPath('asset-comparison.png'),fullPage:true});
@@ -25,6 +33,23 @@ test('select assets from directory and compare without leaving the inventory',as
   await page.goto('/directory/?q=Allocortech');
   await expect(page.locator('[data-comparison-tray]')).toContainText('1 selected');
   await expect(page.locator('[data-compare-asset="allocortech"]')).not.toBeChecked();
+});
+
+test('directory uses a single quiet fact only on records where it adds useful information',async({page},testInfo)=>{
+  await page.goto('/directory/?q=Kollmorgen');
+  const factory=page.locator('.directory-row').filter({hasText:'Kollmorgen Radford Motion Systems'});
+  await expect(factory.locator('.v2-record-fact')).toHaveText('Manufacturing: Motor manufacturing');
+  await assertPageFits(page);
+  await page.goto('/directory/?q=xelevate');
+  const testSite=page.locator('.directory-row').filter({hasText:'Xelevate Leesburg Unmanned Systems Facility'});
+  await expect(testSite.locator('.v2-record-fact')).toHaveText('Test access: Commercial inquiries');
+  await assertPageFits(page);
+  await testSite.screenshot({path:testInfo.outputPath('directory-test-access.png')});
+  await page.goto('/directory/?q=Accomack%20County%20Airport');
+  const airport=page.locator('.directory-row').filter({has:page.getByRole('link',{name:'Accomack County Airport',exact:true})});
+  await expect(airport).toHaveCount(1);
+  await expect(airport.locator('.v2-record-fact')).toHaveCount(0);
+  await expect(page.locator('.v2-record-focus')).toHaveCount(0);
 });
 
 test('directory comparison stays above records and selection uses compact checkboxes',async({page},testInfo)=>{

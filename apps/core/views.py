@@ -180,7 +180,7 @@ def map_view(request):
 
 
 def directory_view(request):
-    queryset = filter_public_assets(request.GET)
+    queryset = filter_public_assets(request.GET).select_related("manufacturing_profile")
     default_sort = "relevance" if request.GET.get("q", "").strip() else "name"
     sort_key = request.GET.get("sort", default_sort)
     if sort_key not in {*DIRECTORY_ORDERING, "relevance"}:

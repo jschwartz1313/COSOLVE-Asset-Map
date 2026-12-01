@@ -29,7 +29,7 @@
       </div>
     </div>
     {% include "includes/comparison_tray.html" %}
-    {% if not design_v3 %}<div class="directory-columns" aria-hidden="true">{% if design_v2 %}<span>Asset and location</span><span>Purpose and focus</span><span></span>{% else %}<span>Asset</span><span>Classification</span><span>Location</span>{% endif %}</div>{% endif %}
+    {% if not design_v3 %}<div class="directory-columns" aria-hidden="true">{% if design_v2 %}<span>Asset and location</span><span>What it offers</span><span></span>{% else %}<span>Asset</span><span>Classification</span><span>Location</span>{% endif %}</div>{% endif %}
     <div class="directory-list">
       {% for asset in page_obj %}
         {% if design_v2 %}
