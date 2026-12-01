@@ -1,16 +1,16 @@
 import { expect, test } from "@playwright/test";
 
-const course = "/assets/blue-ridge-community-college-unmanned-systems-courses/";
+const certificate = "/assets/new-river-community-college-suas-remote-pilot-ground-school/";
 
 test("profiles group descriptions and focus without oversized headings or boxed tags", async ({ page }) => {
-  await page.goto(course);
+  await page.goto(certificate);
   await expect(page.locator(".detail-header h1")).toHaveCSS(
     "font-size", page.viewportSize().width <= 650 ? "27px" : "34px",
   );
   expect((await page.locator(".detail-header").boundingBox()).height).toBeLessThan(300);
   await expect(page.locator(".overview-section h2")).toHaveText("About this asset");
   await expect(page.locator(".overview-section"))
-    .toContainText("education or credential pathway");
+    .toContainText("formal college training pathway");
   await expect(page.locator(".focus-section"))
     .toContainText("Operations, maintenance, and sustainment");
   await expect(page.locator(".focus-section"))
@@ -32,7 +32,7 @@ test("short and detailed profiles wrap cleanly at desktop, tablet and phone size
   for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     for (const slug of [
-      "blue-ridge-community-college-unmanned-systems-courses",
+      "new-river-community-college-suas-remote-pilot-ground-school",
       "xelevate-leesburg-unmanned-systems-facility",
       "norfolk-intl",
     ]) {
@@ -42,7 +42,7 @@ test("short and detailed profiles wrap cleanly at desktop, tablet and phone size
         const available = await page.evaluate(() => document.documentElement.clientWidth);
         expect(Math.abs(pageBox.x - (available - pageBox.x - pageBox.width))).toBeLessThanOrEqual(1);
       }
-      if (width <= 390 && slug.startsWith("blue-ridge")) {
+      if (width <= 390 && slug.startsWith("new-river")) {
         expect((await page.locator(".detail-header").boundingBox()).height).toBeLessThan(300);
       }
       await page.locator(".supporting-disclosure summary").click();
@@ -51,7 +51,7 @@ test("short and detailed profiles wrap cleanly at desktop, tablet and phone size
           && el.scrollWidth > el.clientWidth + 1).map(el => el.textContent));
       expect(overflow, `${slug} at ${width}px`).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-      if (slug.startsWith("blue-ridge") && [390, 1280].includes(width)) {
+      if (slug.startsWith("new-river") && [390, 1280].includes(width)) {
         await page.screenshot({ path: testInfo.outputPath(`profile-${width}.png`), fullPage: true });
       }
     }
@@ -62,7 +62,7 @@ test("contact and location appear before the overview without a long sidebar", a
   for (const width of [390, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     for (const slug of [
-      "blue-ridge-community-college-unmanned-systems-courses",
+      "new-river-community-college-suas-remote-pilot-ground-school",
       "xelevate-leesburg-unmanned-systems-facility",
     ]) {
       await page.goto(`/assets/${slug}/`);
@@ -99,17 +99,17 @@ test("testing and site-readiness information remain visible inside capabilities"
 });
 
 test("asset corrections have a separate bottom action outside classifications", async ({ page }) => {
-  await page.goto(course);
+  await page.goto(certificate);
   await expect(page.locator(".detail-sidebar .profile-update-link")).toHaveCount(0);
   await expect(page.locator(".classification-section a")).toHaveCount(0);
   const update = page.locator(".profile-actions .profile-update-link");
   await expect(update).toHaveText("Suggest an update");
-  await expect(update).toHaveAttribute("href", `${course}suggest-update/`);
+  await expect(update).toHaveAttribute("href", `${certificate}suggest-update/`);
   const supporting = await page.locator(".detail-supporting").boundingBox();
   const action = await update.boundingBox();
   expect(action.y).toBeGreaterThanOrEqual(supporting.y + supporting.height);
   await update.click();
-  await expect(page).toHaveURL(`${course}suggest-update/`);
+  await expect(page).toHaveURL(`${certificate}suggest-update/`);
   await expect(page.getByRole("heading", { name: "Suggest an update", exact: true })).toBeVisible();
 });
 
@@ -145,7 +145,7 @@ test("directory entries have a continuous outline and single row dividers", asyn
 });
 
 test("printing includes supporting details and restores the reader's open sections", async ({ page }) => {
-  await page.goto(course);
+  await page.goto(certificate);
   const supporting = page.locator(".supporting-disclosure");
   const sources = page.locator(".sources-section");
   await expect(supporting).not.toHaveAttribute("open");
@@ -165,11 +165,20 @@ test("supporting profile details remain accessible without JavaScript", async ({
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const page = await context.newPage();
   try {
-    await page.goto(course);
+    await page.goto(certificate);
     await page.locator(".supporting-disclosure summary").click();
     await expect(page.locator(".classification-section dl")).toBeVisible();
     await expect(page.locator(".source-list")).toBeVisible();
   } finally {
     await context.close();
   }
+});
+
+test("college course bookmarks open the institution and search shows the parent only", async ({ page }) => {
+  await page.goto("/assets/blue-ridge-community-college-unmanned-systems-courses/");
+  await expect(page).toHaveURL("/assets/blue-ridge-community-college/");
+  await expect(page.getByRole("heading", { name: "Blue Ridge Community College", exact: true })).toBeVisible();
+  await expect(page.locator(".overview-section")).toContainText("UMS 107 Remote Pilot Ground School");
+  await page.goto("/map/?q=Blue%20Ridge%20Community%20College%20Unmanned%20Systems%20Courses");
+  await expect(page.locator(".result-row h3")).toHaveText(["Blue Ridge Community College"]);
 });

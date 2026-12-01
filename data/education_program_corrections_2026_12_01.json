@@ -1,0 +1,60 @@
+{
+  "reviewed_at": "2026-12-01",
+  "scope": "Describe the documented college program rather than treating an individual class as a standalone asset.",
+  "corrections": [
+    {
+      "name": "New River Community College sUAS Remote Pilot Ground School",
+      "provenance": "curated-public-source",
+      "before": {
+        "display_name": "",
+        "short_description": "Ground-school course supporting small-UAS remote-pilot knowledge and certification preparation.",
+        "overview": "Ground-school course supporting small-UAS remote-pilot knowledge and certification preparation. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Systems engineering and integration. Relevant mission areas include Training and experimentation.",
+        "unmanned_systems_relevance": "Builds a documented education or credential pathway for unmanned-systems operators, maintainers, engineers, or technicians.",
+        "website_url": "https://courses.vccs.edu/colleges/nrcc/courses/UMS-UnmannedSystems",
+        "contact_url": "https://www.vedp.org/industry/unmanned-systems"
+      },
+      "after": {
+        "display_name": "New River Community College Unmanned Systems Certificate",
+        "short_description": "Career Studies Certificate covering drone operations and remote-pilot exam preparation.",
+        "overview": "The Unmanned Systems Career Studies Certificate includes UMS 107, Small Unmanned Aircraft Systems Remote Pilot Ground School, as part of a broader program. Consult the college's certificate page and class schedule for requirements, enrollment and where each section meets.",
+        "unmanned_systems_relevance": "Provides a formal college training pathway. The ground-school course prepares students for the FAA Part 107 knowledge exam; the college certificate is separate from an FAA Remote Pilot Certificate.",
+        "website_url": "https://www.nr.edu/edt/us-csc.php",
+        "contact_url": "https://www.nr.edu/edt/us-csc.php"
+      },
+      "add_sources": [
+        {"title": "New River Community College: Unmanned Systems Career Studies Certificate", "url": "https://www.nr.edu/edt/us-csc.php"},
+        {"title": "Virginia Community College System: UMS 107 at New River", "url": "https://courses.vccs.edu/colleges/nrcc/courses/UMS107-SmallUnmannedAircraftSystemssUASRemotePilotGroundSchool"},
+        {"title": "Virginia Community College System: Unmanned Systems certificate map", "url": "https://online.vccs.edu/degrees/A652F2866E7511F18C570242AC15010A"}
+      ],
+      "review_required": true,
+      "reason": "Use the published Unmanned Systems Career Studies Certificate as the asset; UMS 107 is listed within the certificate. Do not carry a review of the old scope forward as a program-level review."
+    },
+    {
+      "name": "Piedmont Virginia Community College sUAS Public Safety Courses",
+      "provenance": "curated-public-source",
+      "before": {
+        "display_name": "",
+        "short_description": "Small-UAS coursework designed for emergency-services and public-safety applications.",
+        "overview": "Small-UAS coursework designed for emergency-services and public-safety applications. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Systems engineering and integration. Relevant mission areas include Training and experimentation.",
+        "unmanned_systems_relevance": "Builds a documented education or credential pathway for unmanned-systems operators, maintainers, engineers, or technicians.",
+        "website_url": "https://www.pvcc.edu/programs/remote-pilot-airman",
+        "contact_url": "https://www.vedp.org/industry/unmanned-systems"
+      },
+      "after": {
+        "display_name": "Piedmont Virginia Community College UAS Workforce Training",
+        "short_description": "College workforce program covering commercial drone operations, flight training and remote-pilot exam preparation.",
+        "overview": "Piedmont Virginia Community College groups Remote Pilot Airman, Drone Flight Training and AI Drone Flight Training under its workforce UAS offerings. Remote Pilot Airman is an entry-level commercial course preparing learners for the Part 107 exam. Consult the college's schedule for current dates and eligibility.",
+        "unmanned_systems_relevance": "Supports both entry-level and follow-on training. Earlier college reports document separate first-responder coursework; that history does not establish that a dedicated public-safety course is currently offered.",
+        "website_url": "https://www.pvcc.edu/workforce/programs-courses",
+        "contact_url": "https://www.pvcc.edu/workforce"
+      },
+      "add_sources": [
+        {"title": "Piedmont Virginia Community College: Workforce programs and courses", "url": "https://www.pvcc.edu/workforce/programs-courses"},
+        {"title": "Piedmont Virginia Community College: Workforce class schedule", "url": "https://www.pvcc.edu/workforce/WFD-schedule"},
+        {"title": "Piedmont Virginia Community College 2019 annual report: historical public-safety UAS training", "url": "https://www.pvcc.edu/sites/default/files/2019-annual-report-web_0.pdf"}
+      ],
+      "review_required": true,
+      "reason": "Describe the current published UAS workforce offerings as one program, without conflating them with previously documented public-safety courses or inheriting the old review."
+    }
+  ]
+}

@@ -80,6 +80,8 @@ jobs:
           python manage.py seed_real_data --replace-demo --prune
           python manage.py seed_manufacturing_fit --apply --add-missing-sources
           python manage.py classify_companies --apply
+          python manage.py apply_catalog_corrections --corrections data/education_program_corrections_2026_12_01.json
+          python manage.py consolidate_college_courses
           python manage.py seed_profile_photos --apply
 
       - name: Run browser tests

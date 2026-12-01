@@ -18,6 +18,7 @@ from apps.api.query import filter_public_assets
 from apps.api.search import PUBLIC_NAME_ORDER
 from apps.assets.access import can_browse_peer_states, can_preview_peer_states
 from apps.assets.discovery import RESOURCE_CHOICES
+from apps.assets.education import consolidation_marker, course_consolidations
 from apps.assets.geography import BY_CODE, BY_SLUG, current_state, scoped_regions
 from apps.assets.manufacturing import compare_manufacturing
 from apps.assets.models import Asset, SavedView
@@ -201,12 +202,11 @@ def directory_view(request):
 
 def asset_detail(request, slug):
     public_assets = Asset.public.all()
-    asset = get_object_or_404(
-        public_assets.select_related("region").prefetch_related(
-            "strategic_categories", "platform_domains", "capabilities", "missions", "sources"
-        ),
-        slug=slug,
-    )
+    asset = public_assets.select_related("region").prefetch_related(
+        "strategic_categories", "platform_domains", "capabilities", "missions", "sources"
+    ).filter(slug=slug).first()
+    if asset is None:
+        return redirect_consolidated_course(public_assets, slug)
     relationships = asset.outgoing_relationships.filter(
         is_public=True,
         to_asset__status__in=Asset.public_status_values(),
@@ -271,6 +271,20 @@ def asset_detail(request, slug):
                                      if code in asset.test_activities],
         },
     )
+
+
+def redirect_consolidated_course(public_assets, slug):
+    item = course_consolidations().get(slug)
+    if item and Asset.objects.filter(
+        slug=slug,
+        state="VA",
+        status=Asset.Status.ARCHIVED,
+        visibility=Asset.Visibility.PUBLIC,
+        review_comments__body=consolidation_marker(item["parent"]),
+    ).exists():
+        parent = get_object_or_404(public_assets, slug=item["parent"])
+        return redirect(parent)
+    raise Http404
 
 
 def _browsable_saved_views(queryset, user):
