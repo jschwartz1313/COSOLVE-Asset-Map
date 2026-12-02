@@ -418,12 +418,13 @@ test("empty filters preserve the complete map result set", async ({ page }) => {
     await page.locator(".filter-open").click();
   }
   await page.locator("#asset-filters button[type=submit]").click();
+  await expect(page.locator("[data-map-app]")).toHaveAttribute("aria-busy", "false");
   await expect(count).toHaveText(initialCount);
   if (page.viewportSize().width <= 650) {
     expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThan(1800);
-    expect(
-      await page.locator("#result-list").evaluate((element) => getComputedStyle(element).overflowY),
-    ).toBe("auto");
+    const scrollArea = page.locator(".results-scroll, #result-list").first();
+    await expect(scrollArea).toHaveCSS("overflow-y", "auto");
+    expect(await scrollArea.evaluate(element => element.scrollHeight > element.clientHeight)).toBe(true);
   }
 });
 
