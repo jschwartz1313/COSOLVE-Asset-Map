@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="{% static 'css/tokens.css' %}?v=20261201-1">
   <link rel="stylesheet" href="{% static 'css/base.css' %}?v=20261202-3">
   {% block extra_css %}{% endblock %}
-  {% if design_v2 %}<link rel="stylesheet" href="{% static 'css/experience-v2.css' %}?v=20261202-5">{% endif %}
+  {% if design_v2 %}<link rel="stylesheet" href="{% static 'css/experience-v2.css' %}?v=20261202-6">{% endif %}
   {% if design_v3 %}<link rel="stylesheet" href="{% static 'css/experience-v3.css' %}?v=20261202-2">{% endif %}
   <script type="module" src="{% static 'js/site-header.js' %}?v=20261130-6"></script>
 </head>
@@ -32,7 +32,7 @@
       {% if not public_scope_is_regional and inventory_has_regions %}<a href="{% url 'core:region-compare' %}" title="Regional comparison" {% if request.resolver_match.url_name == 'region-compare' %}aria-current="page"{% endif %}>{% if design_v2 %}<img class="v2-icon" src="{% static 'img/icons/interface/layers.svg' %}" alt="">{% endif %}Regions</a>{% endif %}
       {% if design_v2 %}
       <a href="{% url 'core:test-sites' %}" title="Test-site search" {% if request.resolver_match.url_name == 'test-sites' %}aria-current="page"{% endif %}><img class="v2-icon" src="{% static 'img/icons/legend/radar.svg' %}" alt="">Test sites</a>
-      <a class="v2-nav-extra" href="{% url 'core:manufacturing-search' %}" title="Manufacturing search" {% if request.resolver_match.url_name == 'manufacturing-search' %}aria-current="page"{% endif %}><img class="v2-icon" src="{% static 'img/icons/legend/factory.svg' %}" alt="">Industry</a>
+      <a href="{% url 'core:manufacturing-search' %}" title="Manufacturing search" {% if request.resolver_match.url_name == 'manufacturing-search' %}aria-current="page"{% endif %}><img class="v2-icon" src="{% static 'img/icons/legend/factory.svg' %}" alt="">Industry</a>
       <a href="{% url 'core:asset-compare' %}" title="Compare assets" {% if request.resolver_match.url_name == 'asset-compare' %}aria-current="page"{% endif %}><img class="v2-icon" src="{% static 'img/icons/interface/columns-3.svg' %}" alt="">Compare</a>
       {% endif %}
       <details class="navigation-menu header-menu" data-header-menu>
@@ -42,8 +42,8 @@
       {% if not design_v2 %}
       <a href="{% url 'core:test-sites' %}" {% if request.resolver_match.url_name == 'test-sites' %}aria-current="page"{% endif %}>Test-site search</a>
       <a href="{% url 'core:asset-compare' %}" {% if request.resolver_match.url_name == 'asset-compare' %}aria-current="page"{% endif %}>Compare assets</a>
-      {% endif %}
       <a href="{% url 'core:manufacturing-search' %}" {% if request.resolver_match.url_name == 'manufacturing-search' %}aria-current="page"{% endif %}>Manufacturing search</a>
+      {% endif %}
       <a href="{% url 'core:about-data' %}" {% if request.resolver_match.url_name == 'about-data' %}aria-current="page"{% endif %}>About data</a>
       <a href="{% url 'core:connect' %}" {% if request.resolver_match.url_name == 'connect' %}aria-current="page"{% endif %}>Get connected</a>
       {% if design_v2 or design_v3 %}<a href="{% url 'core:saved-views' %}">Saved views</a>{% endif %}
