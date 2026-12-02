@@ -31,6 +31,11 @@ test('2.0 is the default, preserves data and loads its navigation assets', async
   await ready(page);
   const original = await (await page.request.get('/api/assets.geojson')).json();
   await expect(page.locator('body')).toHaveClass(/is-v2/);
+  await expect(page.locator('.site-header')).toHaveCSS('background-color', 'rgb(24, 42, 39)');
+  const activeNav = page.locator('.primary-nav > a[aria-current="page"]');
+  await expect(activeNav).toHaveCSS('background-color', page.viewportSize().width > 1100
+    ? 'rgb(220, 240, 233)' : 'rgb(156, 231, 206)');
+  await expect(page.locator('.filters-panel .button.primary')).toHaveCSS('background-color', 'rgb(0, 105, 92)');
   await expect(page.getByRole('button',{name:'Beta version',exact:true})).toBeHidden();
   await expect(page.getByRole('button',{name:'Current',exact:true})).toHaveCount(0);
   const more = page.locator('.navigation-menu > summary');
@@ -90,6 +95,8 @@ test('2.0 keeps filters, right-side tools, peer states, directory and comparison
   await page.locator('[data-compare-asset]').nth(0).check();
   await page.locator('[data-compare-asset]').nth(1).check();
   await expect(page.locator('[data-comparison-assets] li')).toHaveCount(2);
+  await expect(page.locator('.directory-row.is-comparison-selected').first())
+    .toHaveCSS('background-color', 'rgb(220, 240, 233)');
   await fits(page);
   await page.screenshot({path:info.outputPath('v2-directory.png'),animations:'disabled'});
   await page.getByRole('link',{name:'Compare selected assets',exact:true}).click();
