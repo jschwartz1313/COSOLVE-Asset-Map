@@ -184,7 +184,7 @@ body.is-v3 {
   .is-v3 .v3-presets button { padding-inline: 3px; font-size: 11px; }
   .is-v3 .v3-presets img { display: none; }
   .is-v3 .map-toolbar { padding: 0 8px; }
-  .is-v3 .basemap-tiles { grid-template-columns: repeat(4, 34px); }
+  .is-v3 .basemap-tiles { grid-template-columns: repeat(4, var(--map-button-size)); }
   .is-v3 .map-legend { right: 8px; }
   .is-v3 .map-legend[open] { max-height: 156px; }
   .is-v3 .results-panel { grid-area: 4 / 1; border-left: 0; }
@@ -198,8 +198,7 @@ body.is-v3 {
 }
 @media (max-height: 720px) and (min-width: 651px) {
   .is-v3 .map-workspace { --v3-basemap-space: 153px; }
-  .is-v3 .basemap-tiles { grid-template-columns: repeat(4, 34px); gap: 5px; }
-  .is-v3 .basemap-picker label { width: 34px; height: 34px; }
+  .is-v3 .basemap-tiles { grid-template-columns: repeat(4, var(--map-button-size)); gap: 5px; }
 }
 .is-v3.presentation-mode .v3-explorer { display: none; }
 .is-v3.presentation-mode #map { top: 0; }

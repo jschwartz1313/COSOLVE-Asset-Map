@@ -104,7 +104,7 @@ test("the picker yields to asset popups and returns when they close", async ({ p
   await expectDefault(page);
 });
 
-test("thumbnail controls fit without covering zoom or source controls", async ({ page }, testInfo) => {
+test("thumbnail controls match the zoom buttons and leave other controls clear", async ({ page }, testInfo) => {
   await page.goto("/map/");
   await radio(page, "topo").check();
   await expect(page.locator("#map .leaflet-tile-pane")).toHaveCSS("filter", "none");
@@ -113,21 +113,21 @@ test("thumbnail controls fit without covering zoom or source controls", async ({
     const stage = box(".map-stage");
     const picker = box(".basemap-picker");
     const zoom = box(".leaflet-control-zoom");
+    const zoomButtons = [box(".leaflet-control-zoom-in"), box(".leaflet-control-zoom-out")];
     const sources = box(".map-source-disclosure");
+    const tiles = [...document.querySelectorAll(".basemap-picker label")]
+      .map(el => el.getBoundingClientRect());
     const overlaps = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
     return {
       inside: picker.left >= stage.left && picker.right <= stage.right && picker.top >= stage.top && picker.bottom <= stage.bottom,
       zoomOverlap: overlaps(picker, zoom), sourcesOverlap: overlaps(picker, sources),
-      labelsFit: [...document.querySelectorAll(".basemap-picker span")].every(el => el.scrollWidth <= el.clientWidth),
+      sizeMatches: tiles.every(tile => zoomButtons.every(button => tile.width === button.width && tile.height === button.height)),
+      aligned: picker.right === zoomButtons[0].right,
+      labelsFit: [...document.querySelectorAll(".basemap-picker span")]
+        .every(el => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight),
     };
   });
-  expect(layout).toEqual({inside:true, zoomOverlap:false, sourcesOverlap:false, labelsFit:true});
-  const { width, height } = page.viewportSize();
-  const size = width <= 650 || height <= 540 ? 34 : 38;
-  for (const tile of await page.locator(".basemap-picker label").all()) {
-    await expect(tile).toHaveCSS("width", `${size}px`);
-    await expect(tile).toHaveCSS("height", `${size}px`);
-  }
+  expect(layout).toEqual({inside:true, zoomOverlap:false, sourcesOverlap:false, sizeMatches:true, aligned:true, labelsFit:true});
   await page.screenshot({path:testInfo.outputPath("basemaps-light.png"), animations:"disabled"});
 });
 
@@ -135,7 +135,8 @@ test("short landscape maps use a compact two-by-two picker", async ({ page }, te
   await page.setViewportSize({width:844, height:390});
   await page.goto("/map/");
   const picker = page.locator(".basemap-picker");
-  await expect(page.locator(".basemap-tiles")).toHaveCSS("grid-template-columns", "34px 34px");
+  await expect(page.locator(".leaflet-control-zoom-in")).toBeVisible();
+  const zoom = await page.locator(".leaflet-control-zoom-in").boundingBox();
   const tiles = await picker.locator("label").evaluateAll(labels => labels.map(el => {
     const { x, y, width, height } = el.getBoundingClientRect();
     return { x, y, width, height };
@@ -145,6 +146,7 @@ test("short landscape maps use a compact two-by-two picker", async ({ page }, te
   expect(tiles[0].x).toBe(tiles[2].x);
   expect(tiles[1].x).toBeGreaterThan(tiles[0].x);
   expect(tiles[2].y).toBeGreaterThan(tiles[0].y);
+  expect(tiles.every(tile => tile.width === zoom.width && tile.height === zoom.height)).toBe(true);
   const withinMap = await picker.evaluate(el => {
     const picker = el.getBoundingClientRect();
     const map = document.querySelector(".map-stage").getBoundingClientRect();
