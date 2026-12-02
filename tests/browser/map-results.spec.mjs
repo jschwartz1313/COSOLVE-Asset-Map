@@ -37,7 +37,11 @@ test("result links open profiles for mapped and regional assets", async ({ page 
     const link = entry.getByRole("link", { name: `View asset: ${name}` });
     await expect(link).toHaveAttribute("href", `/assets/${slug}/`);
     if (slug === "757-collab") await expect(entry).toContainText("Regional; no single site");
-    expect((await link.boundingBox()).x).toBeGreaterThan((await entry.boundingBox()).x);
+    const badge = await entry.locator(".type-pill").boundingBox();
+    const action = await link.boundingBox();
+    expect(action.x).toBeGreaterThanOrEqual(badge.x + badge.width);
+    expect(action.y).toBeCloseTo(badge.y, 0);
+    expect(action.height).toBeCloseTo(badge.height, 0);
     await link.focus();
     await link.press("Enter");
     await expect(page).toHaveURL(new RegExp(`/assets/${slug}/$`));
@@ -56,11 +60,14 @@ test("map and directory filters put search first and advanced fields below Regio
     const firstFields = await page.locator(".search-field, label:has(> span > select[name=purpose]), label:has(> span > select[name=record_type]), label:has(> span > select[name=region]), .project-site-filters, .portfolio-filter")
       .evaluateAll(fields => fields.map(field => field.firstElementChild.nodeName === "INPUT"
         ? field.querySelector("span").textContent.trim() : field.firstElementChild.textContent.trim()));
-    expect(firstFields).toEqual(["Search", "Resource Type", "Asset type", "Region", "Project and site details", "VIPC portfolio listings"]);
+    expect(firstFields).toEqual(["Search", "Resource Type", "Asset type", "Region", "VIPC portfolio listings", "Project and site details"]);
     const color = await page.locator("label:has(select[name=purpose]) > .filter-select")
       .evaluate(field => getComputedStyle(field).backgroundColor);
     await expect(page.getByRole("searchbox", { name: "Search", exact: true })).toHaveCSS("background-color", color);
     const portfolioText = page.locator(".portfolio-filter > span");
+    const divider = await page.locator(".project-site-filters").evaluate(field => getComputedStyle(field).borderTop);
+    expect(divider).toMatch(/^1px solid /);
+    await expect(page.locator(".portfolio-filter")).toHaveCSS("border-top", divider);
     expect(await portfolioText.evaluate(label => label.offsetHeight <= parseFloat(getComputedStyle(label).lineHeight) + 1)).toBe(true);
   }
 });

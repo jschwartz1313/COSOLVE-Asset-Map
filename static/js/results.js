@@ -12,23 +12,27 @@ function resultRow(feature, container, onSelect) {
   const props = feature.properties;
   const entry = document.createElement("article");
   entry.className = "result-entry";
-  const button = document.createElement("button");
+  const row = document.createElement("div");
+  row.className = "result-row";
+  row.dataset.assetId = feature.id;
+  const heading = document.createElement("h3");
+  const button = textElement("button", "result-map-select", props.name);
   button.type = "button";
-  button.className = "result-row";
-  button.dataset.assetId = feature.id;
   button.setAttribute("aria-pressed", "false");
-  button.append(textElement("span", `type-pill type-${props.record_type}`, props.record_type_label));
-  if (props.activity_status_label) button.append(textElement("span", "activity-label", props.activity_status_label));
-  if (props.vipc_portfolio_label) button.append(textElement("span", "affiliation-tag", props.vipc_portfolio_label));
-  button.append(textElement("h3", "", props.name));
-  button.append(textElement("p", "", props.short_description));
+  heading.append(button);
+  const meta = document.createElement("div");
+  meta.className = "result-meta";
+  const labels = document.createElement("div");
+  labels.className = "result-labels";
+  labels.append(textElement("span", `type-pill type-${props.record_type}`, props.record_type_label));
+  if (props.activity_status_label) labels.append(textElement("span", "activity-label", props.activity_status_label));
+  if (props.vipc_portfolio_label) labels.append(textElement("span", "affiliation-tag", props.vipc_portfolio_label));
   const footer = textElement("div", "row-footer", "");
   const locality = props.location.city
     ? [props.location.city, props.location.state].filter(Boolean).join(", ")
     : props.location.region || props.location.state;
   footer.append(textElement("span", "", locality));
   footer.append(textElement("span", "", props.location.precision_label || ""));
-  button.append(footer);
   button.addEventListener("click", () => {
     selectResult(container, feature.id, { scroll: false });
     onSelect(feature.id);
@@ -36,7 +40,9 @@ function resultRow(feature, container, onSelect) {
   const profile = textElement("a", "result-profile-link", "View asset");
   profile.href = props.detail_url;
   profile.setAttribute("aria-label", `View asset: ${props.name}`);
-  entry.append(button, profile);
+  meta.append(labels, profile);
+  row.append(heading, meta, textElement("p", "", props.short_description), footer);
+  entry.append(row);
   return entry;
 }
 
@@ -133,11 +139,9 @@ export function selectResult(container, id, { scroll = true } = {}) {
   }
   if (!row) return;
   for (const item of container.querySelectorAll(".result-row")) {
-    item.classList.remove("is-selected");
-    item.setAttribute("aria-pressed", "false");
+    item.classList.toggle("is-selected", item === row);
+    item.querySelector(".result-map-select").setAttribute("aria-pressed", String(item === row));
   }
-  row.classList.add("is-selected");
-  row.setAttribute("aria-pressed", "true");
   if (scroll) {
     const reducedMotion = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     row.scrollIntoView({ block: "nearest", behavior: reducedMotion ? "auto" : "smooth" });

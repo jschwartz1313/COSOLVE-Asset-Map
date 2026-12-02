@@ -137,7 +137,7 @@ test("map and list share one clear selection, including keyboard selection", asy
   const marker = page.locator(`.asset-marker-shell[data-asset-id="${id}"]`);
   await expect(marker).toHaveClass(/is-selected/);
   await expect(marker).toHaveAttribute("aria-pressed", "true");
-  await expect(row).toHaveAttribute("aria-pressed", "true");
+  await expect(row.getByRole("button")).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".result-row.is-selected")).toHaveCount(1);
   await expect(page.locator(".asset-marker-shell.is-selected")).toHaveCount(1);
   await page.locator(".leaflet-popup-close-button").click();
@@ -151,12 +151,12 @@ test("map and list share one clear selection, including keyboard selection", asy
   await page.locator(".map-layers summary").click();
   const next = page.locator(".result-row").filter({ hasText: "Advanced Aircraft Company" });
   await next.click();
-  await expect(row).toHaveAttribute("aria-pressed", "false");
-  await expect(next).toHaveAttribute("aria-pressed", "true");
+  await expect(row.getByRole("button")).toHaveAttribute("aria-pressed", "false");
+  await expect(next.getByRole("button")).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".asset-marker-shell.is-selected")).toHaveCount(1);
   const regional = page.locator(".result-row").filter({ hasText: "AUVSI Hampton Roads Chapter" });
-  await regional.click();
-  await expect(regional).toHaveAttribute("aria-pressed", "true");
+  await regional.getByRole("button").press("Enter");
+  await expect(regional.getByRole("button")).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".asset-marker-shell.is-selected")).toHaveCount(0);
   await expect(page.locator(".leaflet-popup")).toHaveCount(0);
 });

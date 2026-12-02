@@ -216,13 +216,19 @@ button.active-filter-clear { min-height: 26px; padding: 4px 2px; grid-column: 2;
 .breakdown-option:is(:hover, [aria-pressed="true"]) { border-color: currentColor; }
 .result-breakdown :is(summary, button):focus-visible { outline-offset: -2px; }
 .result-list { min-height: 0; overflow-y: auto; }
-.result-entry { min-width: 0; display: grid; gap: 6px; padding: 14px 18px 10px; background: var(--paper); border-bottom: 1px solid var(--line); transition: background-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease; }
+.result-entry { position: relative; min-width: 0; padding: 14px 18px 10px; background: var(--paper); border-bottom: 1px solid var(--line); transition: background-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease; }
 .result-entry:nth-of-type(even) { background: var(--surface-alt); }
 .result-entry:is(:hover, :focus-within) { background: var(--surface-hover); }
 .result-entry:has(> .result-row.is-selected) { background: var(--surface-selected); box-shadow: inset 3px 0 var(--brand); }
-.result-row { display: block; width: 100%; min-width: 0; padding: 0; text-align: left; color: var(--ink); background: transparent; border: 0; cursor: pointer; }
-.result-profile-link { justify-self: end; display: inline-flex; align-items: center; min-height: 32px; padding: 4px 9px; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--paper); color: var(--brand-dark); font: var(--font-command); font-size: 12px; text-decoration: none; }
-.result-profile-link:hover { border-color: var(--brand); background: var(--surface-selected); }
+.result-row { display: grid; min-width: 0; text-align: left; color: var(--ink); }
+.result-map-select { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.result-map-select::after { content: ""; position: absolute; inset: 0; }
+.result-meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 6px; }
+.result-labels { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; }
+.result-labels :is(.activity-label, .affiliation-tag) { margin: 0; }
+.result-row .result-meta :is(.type-pill, .result-profile-link) { padding: 3px 6px; border: 1px solid transparent; border-radius: 3px; font-size: 10px; line-height: 13px; }
+.result-row .result-meta .result-profile-link { position: relative; z-index: 1; border-color: var(--line-strong); background: var(--paper); color: var(--brand-dark); font-weight: 650; text-decoration: none; white-space: nowrap; }
+.result-row .result-meta .result-profile-link:hover { border-color: var(--brand); background: var(--surface-selected); }
 .result-row h3 { margin: 9px 0 7px; font-size: 16px; line-height: 1.4; font-weight: 700; overflow-wrap: anywhere; }
 .result-row p { margin-bottom: 10px; color: var(--ink-muted); font-size: 14px; line-height: 1.55; }
 .result-row .row-footer { display: flex; justify-content: space-between; gap: 10px; color: var(--ink-muted); font-size: 12px; line-height: 1.4; }
