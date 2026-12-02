@@ -13,6 +13,25 @@ test("VIPC portfolio filter identifies 39 records without changing ordinary cate
   await expect(page.locator(".directory-heading h2")).toHaveText("39 matching assets");
 });
 
+test("VIPC badges stay on one line in narrow map results", async ({ page }, info) => {
+  await page.setViewportSize({ width: info.project.name.startsWith("mobile") ? 320 : 1280, height: 900 });
+  await page.goto("/map/?portfolio=vipc");
+  const workspace = page.locator("[data-map-app]");
+  await expect(workspace).toHaveAttribute("aria-busy", "false");
+  await workspace.evaluate(el => el.style.setProperty("--results-panel-width", "260px"));
+  const badges = page.locator(".result-row .affiliation-tag");
+  await expect(badges).toHaveCount(39);
+  const wrappedOrClipped = await badges.evaluateAll(elements => elements.filter(badge => {
+    const range = document.createRange();
+    range.selectNodeContents(badge);
+    const bounds = badge.getBoundingClientRect();
+    const row = badge.closest(".result-meta").getBoundingClientRect();
+    return range.getClientRects().length !== 1 || badge.scrollWidth > badge.clientWidth + 1
+      || bounds.right > row.right + 1;
+  }).map(badge => badge.textContent));
+  expect(wrappedOrClipped).toEqual([]);
+});
+
 test("Jefferson Lab is attributed to SURA on the map, in the directory and on its profile", async ({ page }) => {
   const label = "VIPC portfolio via SURA";
   await page.goto("/map/?q=Jefferson%20Lab&portfolio=vipc");

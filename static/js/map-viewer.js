@@ -24,7 +24,7 @@ import {
   serializeRectangleAnalysis,
 } from "./map-state.js?v=20261124-4";
 import { bindPanelResizers } from "./panel-resize.js?v=20260821-1";
-import { bindResultBreakdown, renderResults, selectResult } from "./results.js?v=20261202-2";
+import { bindResultBreakdown, renderResults, selectResult } from "./results.js?v=20261202-3";
 import { hydrateForm, paramsFromForm, updateUrl } from "./state.js?v=20261103-1";
 
 const root = document.querySelector("[data-map-app]");

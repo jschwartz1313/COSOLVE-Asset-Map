@@ -26,7 +26,6 @@ function resultRow(feature, container, onSelect) {
   labels.className = "result-labels";
   labels.append(textElement("span", `type-pill type-${props.record_type}`, props.record_type_label));
   if (props.activity_status_label) labels.append(textElement("span", "activity-label", props.activity_status_label));
-  if (props.vipc_portfolio_label) labels.append(textElement("span", "affiliation-tag", props.vipc_portfolio_label));
   const footer = textElement("div", "row-footer", "");
   const locality = props.location.city
     ? [props.location.city, props.location.state].filter(Boolean).join(", ")
@@ -41,6 +40,7 @@ function resultRow(feature, container, onSelect) {
   profile.href = props.detail_url;
   profile.setAttribute("aria-label", `View asset: ${props.name}`);
   meta.append(labels, profile);
+  if (props.vipc_portfolio_label) meta.append(textElement("span", "affiliation-tag", props.vipc_portfolio_label));
   row.append(heading, meta, textElement("p", "", props.short_description), footer);
   entry.append(row);
   return entry;

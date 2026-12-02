@@ -223,9 +223,10 @@ button.active-filter-clear { min-height: 26px; padding: 4px 2px; grid-column: 2;
 .result-row { display: grid; min-width: 0; text-align: left; color: var(--ink); }
 .result-map-select { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
 .result-map-select::after { content: ""; position: absolute; inset: 0; }
-.result-meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 6px; }
+.result-meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 4px 6px; }
 .result-labels { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; }
-.result-labels :is(.activity-label, .affiliation-tag) { margin: 0; }
+.result-labels .activity-label { margin: 0; }
+.result-meta > .affiliation-tag { grid-column: 1 / -1; justify-self: start; margin: 0; padding: 2px 6px; white-space: nowrap; }
 .result-row .result-meta :is(.type-pill, .result-profile-link) { padding: 3px 6px; border: 1px solid transparent; border-radius: 3px; font-size: 10px; line-height: 13px; }
 .result-row .result-meta .result-profile-link { position: relative; z-index: 1; border-color: var(--line-strong); background: var(--paper); color: var(--brand-dark); font-weight: 650; text-decoration: none; white-space: nowrap; }
 .result-row .result-meta .result-profile-link:hover { border-color: var(--brand); background: var(--surface-selected); }
