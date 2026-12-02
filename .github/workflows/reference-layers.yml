@@ -30,7 +30,7 @@ jobs:
       - name: Check completeness and geometry
         run: python scripts/review_reference_refresh.py tmp/reference-refresh
       - name: Save snapshots for maintainer review
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: reference-layer-review
           path: tmp/reference-refresh/*.geojson
