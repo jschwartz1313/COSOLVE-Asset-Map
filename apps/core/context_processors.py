@@ -19,7 +19,7 @@ def map_settings(request):
             request.resolver_match.url_name
             if request.resolver_match and request.resolver_match.url_name in {
                 "map", "directory", "test-sites", "manufacturing-search",
-                "asset-compare", "about-data", "region-compare",
+                "asset-compare", "about", "about-data", "region-compare",
             } else "map"
         ),
         "basemap_tile_url": settings.BASEMAP_TILE_URL,

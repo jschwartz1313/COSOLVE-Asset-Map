@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}About the Asset Map | COSOLVE{% endblock %}
+{% block meta_description %}Learn how to find, inspect, compare, and share assets in the COSOLVE {{ public_scope_name }} Asset Map.{% endblock %}
+{% block content %}
+<main id="main-content" class="about-page user-guide">
+  <header class="page-heading">
+    <h1>About the Asset Map</h1>
+    <p>The COSOLVE {{ public_scope_name }} Asset Map brings together public information on uncrewed and autonomous systems companies, facilities, programs, and other resources.</p>
+  </header>
+
+  <div class="guide-layout">
+    <nav class="guide-nav" aria-labelledby="guide-nav-title">
+      <p id="guide-nav-title">On this page</p>
+      <ul>
+        <li><a href="#find-assets">Find assets</a></li>
+        <li><a href="#read-the-map">Read the map</a></li>
+        <li><a href="#analyze-an-area">Analyze an area</a></li>
+        <li><a href="#compare-assets">Compare assets</a></li>
+        <li><a href="#save-and-share">Save and share</a></li>
+        <li><a href="#sources-and-corrections">Sources and corrections</a></li>
+      </ul>
+    </nav>
+
+    <div class="guide-sections">
+      <section aria-labelledby="find-assets">
+        <h2 id="find-assets">Find assets</h2>
+        <p>Start on the <a href="{% url 'core:map' %}">Map</a> or in the <a href="{% url 'core:directory' %}">Directory</a>. Search by name, capability, or city. Use filters such as <strong>Resource Type</strong> and <strong>Asset type</strong> to narrow the list, then select <strong>Apply filters</strong>. On the mobile map, open <strong>Filters</strong> first. If you get no results, remove a filter or select <strong>Clear all</strong> and try a broader search.</p>
+        <p>Select <strong>View asset</strong> beside a map result or select a name in the Directory. The profile shows what the asset does, where it is based, and any published contact or website details.</p>
+      </section>
+
+      <section aria-labelledby="read-the-map">
+        <h2 id="read-the-map">Read the map</h2>
+        <p>Use the <strong>Legend</strong> to identify marker types. Select a numbered cluster or zoom in to see individual locations. Use <strong>Layers</strong> to show or hide overlays, or use the previews at the lower right to change the background map. <strong>Reset</strong> restores the map view without clearing your filters.</p>
+        <p><strong>Result breakdown</strong> shows the types of assets in your current results. Select a type to filter the list, or select it again to remove that type filter. Some assets serve a region and have no single point on the map; you can still open them from the results or Directory.</p>
+      </section>
+
+      <section aria-labelledby="analyze-an-area">
+        <h2 id="analyze-an-area">Analyze an area</h2>
+        <p>Open <strong>Analyze</strong> to use the visible map extent, search near the map center, or draw a rectangle or polygon. For a polygon, mark the corners and choose <strong>Finish polygon</strong>. The results show assets within the selected area that also match your filters. Reopen <strong>Analyze</strong> to export the selected rows as CSV or clear the selection.</p>
+        {% if not public_scope_is_regional and inventory_has_regions %}<p>Open <a href="{% url 'core:region-compare' %}">Regions</a> to compare the documented mix of assets across regions.</p>{% endif %}
+      </section>
+
+      <section aria-labelledby="compare-assets">
+        <h2 id="compare-assets">Compare assets</h2>
+        <p>Open <a href="{% url 'core:asset-compare' %}">Compare assets</a> and choose <strong>Add assets</strong> to search for up to five listings. You can also select assets from the Directory. Review their capabilities, locations, and published details side by side, or download the comparison as CSV.</p>
+        <p>Use <a href="{% url 'core:test-sites' %}">Test-site search</a> or <a href="{% url 'core:manufacturing-search' %}">Manufacturing search</a> when you have specific requirements. A missing specification means it isn't documented here. Confirm fit, access, and availability with the operator.</p>
+      </section>
+
+      <section aria-labelledby="save-and-share">
+        <h2 id="save-and-share">Save and share</h2>
+        <p>On the Map, open <strong>Save / export</strong>. <strong>Copy view link</strong> captures your filters and map view. <strong>Print / save PDF</strong> opens your browser's print dialog, where you can choose Save as PDF. If sign-in is required, a shared link does not grant access.</p>
+        {% if user.is_authenticated %}<p>Choose <strong>Save to my views</strong> to reopen the view later from <a href="{% url 'core:saved-views' %}">Saved views</a>.</p>{% endif %}
+      </section>
+
+      <section aria-labelledby="sources-and-corrections">
+        <h2 id="sources-and-corrections">Sources and corrections</h2>
+        <p>Open <strong>Supporting details</strong> on an asset profile for its sources, or read <a href="{% url 'core:about-data' %}">About the data</a> for the coverage and location standards. To flag outdated information or suggest a missing asset, use <a href="{% url 'core:suggest-update' %}">Suggest an update</a>.</p>
+        <p>The map is a planning resource, not an exhaustive inventory or a source of navigation, flight approval, or facility access. Confirm current conditions and permissions with official sources and the site operator.</p>
+      </section>
+    </div>
+  </div>
+</main>
+{% endblock %}

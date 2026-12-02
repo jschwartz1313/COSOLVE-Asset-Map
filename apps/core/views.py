@@ -86,7 +86,7 @@ def select_state(request):
     view = request.GET.get("view", "map")
     if view not in {
         "map", "directory", "test-sites", "manufacturing-search",
-        "asset-compare", "about-data", "region-compare",
+        "asset-compare", "about", "about-data", "region-compare",
     }:
         view = "map"
     if (view == "region-compare" and state.code != "VA"
@@ -419,6 +419,10 @@ def region_compare(request):
             "comparisons": [first_metrics, second_metrics],
         },
     )
+
+
+def about(request):
+    return render(request, "core/about.html")
 
 
 def about_data(request):

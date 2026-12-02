@@ -52,7 +52,7 @@ def write_budget(path):
 def read_budget(path):
     if path.startswith(("/api/", "/compare/", "/assets/")) or path in {
         "/", "/map/", "/directory/", "/test-sites/", "/manufacturing/",
-        "/about-data/", "/regions/compare/", "/references/maap/", "/connect/",
+        "/about/", "/about-data/", "/regions/compare/", "/references/maap/", "/connect/",
     }:
         return "browse"
     return None

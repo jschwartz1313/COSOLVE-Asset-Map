@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="{% static 'img/cosolve-logo-black.png' %}">
   <link rel="apple-touch-icon" href="{% static 'img/cosolve-logo-black.png' %}">
   <link rel="stylesheet" href="{% static 'css/tokens.css' %}?v=20261201-1">
-  <link rel="stylesheet" href="{% static 'css/base.css' %}?v=20261202-1">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}?v=20261202-2">
   {% block extra_css %}{% endblock %}
   {% if design_v2 %}<link rel="stylesheet" href="{% static 'css/experience-v2.css' %}?v=20261202-4">{% endif %}
   {% if design_v3 %}<link rel="stylesheet" href="{% static 'css/experience-v3.css' %}?v=20261202-2">{% endif %}
@@ -62,6 +62,7 @@
         </div>
       </details>
     </nav>
+    <a class="site-about-link" href="{% url 'core:about' %}"{% if request.resolver_match.url_name == 'about' %} aria-current="page"{% endif %}>About</a>
   </header>
   {% if messages %}
     <div class="messages" aria-live="polite">
@@ -77,6 +78,7 @@
         <span>Public-source ecosystem intelligence for {{ public_scope_name }}.</span>
       </div>
       <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="{% url 'core:about' %}">User guide</a>
         <a href="{% url 'core:about-data' %}">Data methodology</a>
         <a href="{% url 'core:suggest-update' %}">Suggest an update</a>
         <a href="{% url 'core:directory' %}">Asset directory</a>
