@@ -173,7 +173,7 @@ body.is-v2 {
   body.is-v2 { padding-left: 0; }
   .is-v2 .v2-workspace-heading { display: none; }
   .is-v2 .site-header { margin-left: 0; padding-inline: 16px; gap: 12px; }
-  .is-v2 .primary-nav { position: static; width: auto; height: 100%; padding: 0; flex-direction: row; align-items: center; gap: 18px; border: 0; background: transparent; margin-left: auto; }
+  .is-v2 .primary-nav { position: static; width: auto; height: 100%; padding: 0; flex-direction: row; align-items: center; gap: 12px; border: 0; background: transparent; margin-left: auto; }
   .is-v2 .primary-nav .v2-icon, .is-v2 .primary-nav .v2-nav-extra { display: none; }
   .is-v2 .primary-nav > a, .is-v2 .navigation-menu > summary { --focus: var(--v2-mint); width: auto; min-height: 36px; padding: 5px; font-size: 13px; color: var(--v2-header-muted); }
   .is-v2 .primary-nav > a:not([aria-current="page"]):hover,
@@ -209,8 +209,8 @@ body.is-v2 {
   .is-v2 .brand-logo img { width: 166px; }
   .is-v2 .brand small { max-width: 90px; font-size: 12px; }
   .is-v2 .brand small span { font-size: 10px; line-height: 1.35; }
-  .is-v2 .primary-nav { height: 48px; width: 100%; justify-content: space-between; gap: 8px; border-top: 1px solid var(--v2-header-line); }
-  .is-v2 .primary-nav > a, .is-v2 .navigation-menu > summary { padding-inline: 10px; }
+  .is-v2 .primary-nav { height: 48px; width: 100%; justify-content: space-between; gap: 2px; border-top: 1px solid var(--v2-header-line); }
+  .is-v2 .primary-nav > a, .is-v2 .navigation-menu > summary { min-width: 0; padding-inline: 4px; text-align: center; font-size: 12px; }
   .is-v2 .map-workspace {
     --v2-map-stage-height: max(52vh, 472px);
     margin: 8px;

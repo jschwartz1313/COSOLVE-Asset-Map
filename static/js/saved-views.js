@@ -1,6 +1,6 @@
 for (const button of document.querySelectorAll("[data-copy-link]")) {
   button.addEventListener("click", async () => {
-    const input = button.previousElementSibling;
+    const input = button.closest(".saved-view-controls").querySelector("input[readonly]");
     try {
       await navigator.clipboard.writeText(input.value);
       button.textContent = "Copied";

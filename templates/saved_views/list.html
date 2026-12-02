@@ -33,16 +33,16 @@
                 {% if item.view_type == "map" %}Map position, zoom, filters, and layers saved. {% endif %}
                 {% if item.is_shared %}Sharing enabled.{% else %}Private to your account.{% endif %}
               </p>
-              <div class="share-link">
-                <input type="text" readonly value="{{ request.scheme }}://{{ request.get_host }}{{ item.get_absolute_url }}" aria-label="Link for {{ item.name }}">
-                <button class="button secondary" type="button" data-copy-link>Copy link</button>
-              </div>
             </div>
-            <div class="row-actions">
-              <a class="button secondary" href="{{ item.get_absolute_url }}">Open {{ item.view_type }}</a>
-              <form method="post" action="{% url 'core:delete-saved-view' item.pk %}">
-                {% csrf_token %}<button class="button text-danger" type="submit">Delete</button>
-              </form>
+            <div class="saved-view-controls">
+              <input type="text" readonly value="{{ request.scheme }}://{{ request.get_host }}{{ item.get_absolute_url }}" aria-label="Link for {{ item.name }}">
+              <div class="saved-view-actions">
+                <a class="button secondary" href="{{ item.get_absolute_url }}">Open {{ item.view_type }}</a>
+                <button class="button secondary" type="button" data-copy-link>Copy link</button>
+                <form method="post" action="{% url 'core:delete-saved-view' item.pk %}">
+                  {% csrf_token %}<button class="button text-danger" type="submit">Delete</button>
+                </form>
+              </div>
             </div>
           </article>
         {% empty %}
@@ -52,5 +52,5 @@
     </section>
   </div>
 </main>
-{% load static %}<script type="module" src="{% static 'js/saved-views.js' %}?v=20260724"></script>
+{% load static %}<script type="module" src="{% static 'js/saved-views.js' %}?v=20261202-1"></script>
 {% endblock %}
