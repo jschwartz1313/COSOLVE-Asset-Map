@@ -74,6 +74,9 @@ test('2.0 keeps filters, right-side tools, peer states, directory and comparison
   if(await page.locator('.filter-open').isVisible()) await page.locator('.filter-open').click();
   await page.getByLabel('State inventory',{exact:true}).selectOption('ohio');
   await ready(page);
+  const profileLink = page.locator('.result-profile-link').first();
+  await expect(profileLink).toHaveAttribute('href', /^\/states\/ohio\/assets\//);
+  expect((await page.request.get(await profileLink.getAttribute('href'))).status()).toBe(200);
   await expect(page.locator('[data-map-app]')).toHaveAttribute('data-basemap','street');
   await page.locator('.map-analysis > summary').click();
   await expect(page.locator('.map-analysis-options')).toBeVisible();

@@ -3,13 +3,13 @@ import { expect, test } from "@playwright/test";
 test("VIPC portfolio filter identifies 39 records without changing ordinary categories", async ({ page }) => {
   await page.goto("/map/?portfolio=vipc");
   await expect(page.locator("#result-count")).toHaveText("39");
-  await expect(page.getByLabel("VIPC portfolio listings only")).toBeChecked();
+  await expect(page.getByLabel("VIPC portfolio listings", { exact: true })).toBeChecked();
   await expect(page.locator(".active-filter-chip")).toContainText("VIPC portfolio listings");
   await expect(page.locator(".result-row .affiliation-tag")).toHaveCount(39);
   const href = await page.locator("#directory-link").getAttribute("href");
   expect(href).toContain("portfolio=vipc");
   await page.locator("#directory-link").click();
-  await expect(page.getByLabel("VIPC portfolio listings only")).toBeChecked();
+  await expect(page.getByLabel("VIPC portfolio listings", { exact: true })).toBeChecked();
   await expect(page.locator(".directory-heading h2")).toHaveText("39 matching assets");
 });
 

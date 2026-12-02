@@ -24,7 +24,7 @@ import {
   serializeRectangleAnalysis,
 } from "./map-state.js?v=20261124-4";
 import { bindPanelResizers } from "./panel-resize.js?v=20260821-1";
-import { renderResults, selectResult } from "./results.js?v=20261201-1";
+import { bindResultBreakdown, renderResults, selectResult } from "./results.js?v=20261202-1";
 import { hydrateForm, paramsFromForm, updateUrl } from "./state.js?v=20261103-1";
 
 const root = document.querySelector("[data-map-app]");
@@ -95,15 +95,22 @@ const initialMapState = mapStateFromParams(initialPageParams, defaultBasemap);
 const initialAnalysisState = analysisStateFromParams(initialPageParams);
 const initialFilterParams = filterParamsFromMapUrl(initialPageParams);
 const defaultVisibleLayers = ["assets", "state"];
+const breakdown = bindResultBreakdown(root, (type) => applyQuickFilter("record_type", type));
 const explorer = root.querySelector("[data-explorer-v3]")
-  ? (await import("./experience-v3.js?v=20261130-1")).bindExplorer(root, (key, value) => {
-    const next = new URLSearchParams(activeFilterParams);
-    if (value) next.set(key, value);
-    else next.delete(key);
-    hydrateForm(form, next);
-    updateFilterIndicators();
-    load(next);
-  }) : null;
+  ? (await import("./experience-v3.js?v=20261202-1")).bindExplorer(root, applyQuickFilter) : null;
+
+function applyQuickFilter(key, value) {
+  const next = new URLSearchParams(activeFilterParams);
+  if (value) next.set(key, value);
+  else next.delete(key);
+  hydrateForm(form, next);
+  updateFilterIndicators();
+  const mapParams = key === "record_type" && analysisActive ? currentMapParams() : null;
+  load(next, mapParams ? {
+    analysisState: analysisStateFromParams(mapParams),
+    viewState: mapStateFromParams(mapParams, defaultBasemap),
+  } : undefined);
+}
 
 function selectedBasemap() {
   return basemapInputs.find((input) => input.checked)?.value || defaultBasemap;
@@ -163,6 +170,7 @@ function setAssetDataReady(ready) {
 }
 
 function setAssetsLoading(active) {
+  breakdown?.setLoading(active);
   countSummary.hidden = active || !assetDataReady;
   assetsLoadingLabel.textContent = active ? "Loading assets..." : assetDataReady ? "" : "Assets unavailable";
   assetsLoadingLabel.hidden = !countSummary.hidden;
@@ -339,7 +347,7 @@ function renderFeatureCollection(
     showLabels: showSearchLabels,
   });
   renderResults(list, features, selectOnMap);
-  explorer?.renderMix(features, activeFilterParams.get("record_type"));
+  breakdown?.render(features, activeFilterParams.get("record_type"));
   count.textContent = String(resultCount);
   document.querySelector("[data-result-count-label]").textContent = resultCount === 1 ? "asset" : "assets";
   updateViewActions();
@@ -840,7 +848,7 @@ async function load(
         : "",
     );
     if (changeUrl) {
-      updateUrl(requestedFilterParams);
+      updateUrl(analysisState ? currentMapParams() : requestedFilterParams);
       closeDrawer({ restoreFocus: Boolean(explorer) && form.contains(document.activeElement) });
     }
   } catch (error) {

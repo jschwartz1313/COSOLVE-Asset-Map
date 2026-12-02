@@ -1,0 +1,66 @@
+import { expect, test } from "@playwright/test";
+
+test("the result breakdown counts and filters only the selected area", async ({ page }, info) => {
+  const params = new URLSearchParams({ map_analysis: "rectangle|36.6,-77.1,37.3,-75.8" });
+  await page.goto(`/map/?${params}`);
+  await expect(page.locator("[data-map-app]")).toHaveAttribute("aria-busy", "false");
+  const breakdown = page.locator("[data-result-breakdown]");
+  const summary = breakdown.getByText("Result breakdown", { exact: true });
+  await expect(breakdown).not.toHaveAttribute("open");
+  await summary.click();
+  const count = page.locator("#result-count");
+  const areaTotal = Number(await count.innerText());
+  const counts = await breakdown.locator("button strong").allTextContents();
+  expect(counts.reduce((total, n) => total + Number(n.replaceAll(",", "")), 0)).toBe(areaTotal);
+  const infrastructure = breakdown.getByRole("button", { name: /^Infrastructure / });
+  const infrastructureCount = Number((await infrastructure.locator("strong").innerText()).replaceAll(",", ""));
+  expect(infrastructureCount).toBeLessThan(areaTotal);
+  await infrastructure.click();
+  await expect(page).toHaveURL(/record_type=infrastructure.*map_analysis=/);
+  await expect(count).toHaveText(String(infrastructureCount));
+  await expect(infrastructure).toHaveAttribute("aria-pressed", "true");
+  await expect(breakdown.locator("summary")).toBeFocused();
+  await infrastructure.click();
+  await expect(page).not.toHaveURL(/record_type=/);
+  await expect(page).toHaveURL(/map_analysis=/);
+  await expect(count).toHaveText(String(areaTotal));
+  await page.locator(".results-panel").screenshot({ path: info.outputPath("result-breakdown.png") });
+});
+
+test("result links open profiles for mapped and regional assets", async ({ page }) => {
+  for (const [name, slug] of [
+    ["Accomack County Airport", "accomack-county"],
+    ["757 Collab", "757-collab"],
+  ]) {
+    await page.goto(`/map/?${new URLSearchParams({ q: name })}`);
+    const entry = page.locator(".result-entry").filter({ has: page.getByRole("heading", { name, exact: true }) });
+    const link = entry.getByRole("link", { name: `View asset: ${name}` });
+    await expect(link).toHaveAttribute("href", `/assets/${slug}/`);
+    if (slug === "757-collab") await expect(entry).toContainText("Regional; no single site");
+    expect((await link.boundingBox()).x).toBeGreaterThan((await entry.boundingBox()).x);
+    await link.focus();
+    await link.press("Enter");
+    await expect(page).toHaveURL(new RegExp(`/assets/${slug}/$`));
+    await expect(page.getByRole("heading", { name, exact: true, level: 1 })).toBeVisible();
+    await page.goBack();
+    await expect(page).toHaveURL(/\/map\/\?q=/);
+    await expect(link).toBeVisible();
+  }
+});
+
+test("map and directory filters put search first and advanced fields below Region", async ({ page }) => {
+  for (const path of ["/map/", "/directory/"]) {
+    await page.goto(path);
+    const open = page.getByRole("button", { name: "Open filters", exact: true });
+    if (await open.isVisible()) await open.click();
+    const firstFields = await page.locator(".search-field, label:has(> span > select[name=purpose]), label:has(> span > select[name=record_type]), label:has(> span > select[name=region]), .project-site-filters, .portfolio-filter")
+      .evaluateAll(fields => fields.map(field => field.firstElementChild.nodeName === "INPUT"
+        ? field.querySelector("span").textContent.trim() : field.firstElementChild.textContent.trim()));
+    expect(firstFields).toEqual(["Search", "Resource Type", "Asset type", "Region", "Project and site details", "VIPC portfolio listings"]);
+    const color = await page.locator("label:has(select[name=purpose]) > .filter-select")
+      .evaluate(field => getComputedStyle(field).backgroundColor);
+    await expect(page.getByRole("searchbox", { name: "Search", exact: true })).toHaveCSS("background-color", color);
+    const portfolioText = page.locator(".portfolio-filter > span");
+    expect(await portfolioText.evaluate(label => label.offsetHeight <= parseFloat(getComputedStyle(label).lineHeight) + 1)).toBe(true);
+  }
+});

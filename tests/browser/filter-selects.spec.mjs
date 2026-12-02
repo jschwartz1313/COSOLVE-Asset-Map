@@ -7,7 +7,7 @@ test("long filter selections fit a narrow panel", async ({ page }, testInfo) => 
   await page.goto("/map/?purpose=business&record_type=operating-environment&activity=undocumented");
   await page.locator(".panel-resizer-left").press("Home");
   await expect(page.locator(".filters-panel")).toHaveCSS("width", "220px");
-  const resource = page.getByRole("combobox", { name: "Find resources", exact: true });
+  const resource = page.getByRole("combobox", { name: "Resource Type", exact: true });
   await expect(face(resource)).toHaveText("Business support and partnerships");
   await expect(face(resource)).toHaveCSS("font-size", "14px");
   await expect(face(resource)).toHaveAttribute("aria-hidden", "true");
@@ -29,7 +29,7 @@ test("long filter selections fit a narrow panel", async ({ page }, testInfo) => 
 test("native keyboard selection and filter resets keep the displayed value synchronized", async ({ page }) => {
   await page.goto("/map/?purpose=business");
   if (await page.locator(".filter-open").isVisible()) await page.locator(".filter-open").click();
-  const resource = page.getByRole("combobox", { name: "Find resources", exact: true });
+  const resource = page.getByRole("combobox", { name: "Resource Type", exact: true });
   await expect(face(resource)).toHaveText("Business support and partnerships");
   await resource.press("Home");
   await resource.press("ArrowDown");
@@ -55,7 +55,7 @@ test("native keyboard selection and filter resets keep the displayed value synch
 test("directory filters and sorting preserve native form submissions", async ({ page }, testInfo) => {
   await page.goto("/directory/?purpose=business&sort=type");
   const form = page.locator("#directory-filters");
-  const resource = form.getByRole("combobox", { name: "Find resources", exact: true });
+  const resource = form.getByRole("combobox", { name: "Resource Type", exact: true });
   await expect(face(resource)).toHaveText("Business support and partnerships");
   await expect(form.locator(".filter-select.is-enhanced")).toHaveCount(6);
   await expect(form.locator('select[name="access"]')).toHaveValue("");
@@ -76,7 +76,7 @@ test("native dropdowns remain usable without JavaScript", async ({ browser, base
   try {
     for (const path of ["/map/", "/directory/"]) {
       await page.goto(path);
-      const resource = page.getByRole("combobox", { name: "Find resources", exact: true });
+      const resource = page.getByRole("combobox", { name: "Resource Type", exact: true });
       await expect(resource).toBeVisible();
       await expect(resource).toHaveCSS("opacity", "1");
       await expect(page.locator(".filter-select.is-enhanced")).toHaveCount(0);

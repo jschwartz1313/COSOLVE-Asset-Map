@@ -10,6 +10,8 @@ function textElement(tag, className, text) {
 
 function resultRow(feature, container, onSelect) {
   const props = feature.properties;
+  const entry = document.createElement("article");
+  entry.className = "result-entry";
   const button = document.createElement("button");
   button.type = "button";
   button.className = "result-row";
@@ -31,7 +33,54 @@ function resultRow(feature, container, onSelect) {
     selectResult(container, feature.id, { scroll: false });
     onSelect(feature.id);
   });
-  return button;
+  const profile = textElement("a", "result-profile-link", "View asset");
+  profile.href = props.detail_url;
+  profile.setAttribute("aria-label", `View asset: ${props.name}`);
+  entry.append(button, profile);
+  return entry;
+}
+
+export function bindResultBreakdown(root, applyType) {
+  const breakdown = root.querySelector("[data-result-breakdown]");
+  if (!breakdown) return null;
+  const summary = breakdown.querySelector("summary");
+  const bar = breakdown.querySelector("[data-breakdown-bar]");
+  const options = breakdown.querySelector("[data-breakdown-options]");
+
+  return {
+    setLoading(active) {
+      options.inert = active;
+    },
+    render(features, activeType) {
+      const groups = new Map();
+      for (const { properties } of features) {
+        const { record_type: type, record_type_label: label } = properties;
+        if (!groups.has(type)) groups.set(type, { type, label, count: 0 });
+        groups.get(type).count += 1;
+      }
+      if (!groups.size && breakdown.contains(document.activeElement)) {
+        root.querySelector("#asset-results-title").focus({ preventScroll: true });
+      }
+      breakdown.hidden = !groups.size;
+      bar.replaceChildren();
+      options.replaceChildren();
+      for (const { type, label, count } of [...groups.values()].sort((a, b) => b.count - a.count)) {
+        const segment = document.createElement("span");
+        segment.className = `breakdown-segment type-${type}`;
+        segment.style.flexGrow = count;
+        bar.append(segment);
+        const button = textElement("button", `breakdown-option type-${type}`, "");
+        button.type = "button";
+        button.setAttribute("aria-pressed", String(activeType === type));
+        button.append(textElement("span", "", label), textElement("strong", "", count.toLocaleString()));
+        button.addEventListener("click", () => {
+          summary.focus({ preventScroll: true });
+          applyType(activeType === type ? "" : type);
+        });
+        options.append(button);
+      }
+    },
+  };
 }
 
 function appendPage(container) {

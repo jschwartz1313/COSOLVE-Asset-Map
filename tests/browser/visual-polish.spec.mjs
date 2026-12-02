@@ -77,7 +77,8 @@ test("navigation, disclosures and quiet actions stay distinct from supporting te
   await expect(result.locator("h3")).toHaveCSS("color", ink);
   await expect(result.locator("p")).toHaveCSS("color", muted);
   await expect(result.locator(".row-footer")).toHaveCSS("color", muted);
-  await expect(page.locator(".primary-nav a[aria-current=page]")).toHaveCSS("color", accent);
+  await expect(page.locator(".primary-nav a[aria-current=page]"))
+    .toHaveCSS("color", page.viewportSize().width > 1100 ? accent : ink);
   const compactAction = await readStyle(page.locator("[data-clear-active-filters]"));
   expect(compactAction).toMatchObject({ color: ink, textDecorationLine: "underline" });
   const exportAction = page.locator("#export-link");

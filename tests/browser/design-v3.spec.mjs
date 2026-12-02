@@ -57,7 +57,7 @@ test('explorer layout is separate and preserves state, query and selected basema
 
 test('search, quick lenses, breakdown and filters use the same applied inventory', async ({page}) => {
   await enterExplorer(page);
-  const mix = page.locator('[data-v3-mix]');
+  const mix = page.locator('[data-result-breakdown]');
   await mix.locator('summary').click();
   const counts = await mix.locator('button strong').allTextContents();
   const resultCount = Number(await page.locator('#result-count').innerText());
