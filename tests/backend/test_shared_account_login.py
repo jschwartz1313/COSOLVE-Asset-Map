@@ -34,11 +34,10 @@ class SharedAccountLoginTests(TestCase):
             reverse("login"), {"login": self.viewer.username, "password": password}
         )
 
-    def test_only_general_login_limit_increases(self):
+    def test_login_and_recovery_budgets(self):
         self.assertEqual(settings.ACCOUNT_RATE_LIMITS["login"], "40/5m")
-        self.assertEqual(settings.ACCOUNT_RATE_LIMITS["login_failed"], "5/5m")
-        self.assertEqual(settings.ACCOUNT_RATE_LIMITS["reset_password"], "5/h")
-        self.assertEqual(settings.ACCOUNT_RATE_LIMITS["reset_password_email"], "5/h")
+        self.assertEqual(settings.ACCOUNT_RATE_LIMITS["login_failed"], "5/5m/ip,5/5m/key")
+        self.assertEqual(settings.ACCOUNT_RATE_LIMITS["reset_password"], "5/h/ip,5/h/key")
 
     def test_forty_independent_sessions_then_rate_limit_without_disconnecting_viewers(self):
         clients = [Client() for _ in range(40)]

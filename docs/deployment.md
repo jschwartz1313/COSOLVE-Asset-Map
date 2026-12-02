@@ -10,6 +10,8 @@ The free web service can sleep when idle and does not support dedicated pre-depl
 
 The separate `render.production.yaml` is a template for a paid web service and database, with a daily source-monitor cron job and a dedicated pre-deploy step. It creates separate resources; do not apply it to upgrade the current service unless a separate environment is intended. Cron jobs are billed separately. To upgrade the existing service, approve its costs, change its plan, set the pre-deploy command to `python manage.py release_database`, and use the Gunicorn start command shown below. Both templates and production settings default to private access. Set `REQUIRE_SITE_LOGIN=false` only for an explicitly approved public launch.
 
+Before publishing, follow the go/no-go checklist in [Security and publication](security_and_publication.md). The production launch gate also requires `PUBLIC_LAUNCH_APPROVED=true`, a private Redis-compatible `CACHE_URL`, and a verified proxy count. The current private preview does not require new paid resources.
+
 ## Build and release safety
 
 `build.sh` only installs dependencies and collects static files. It does not migrate, seed, change accounts, or write to the database. A failed build therefore leaves the live database untouched.

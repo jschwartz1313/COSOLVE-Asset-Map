@@ -4,6 +4,8 @@ from django.core.exceptions import ImproperlyConfigured
 
 from .base import *  # noqa: F403
 
+# Discard wildcard values from older hosting configurations before adding exact platform hosts.
+ALLOWED_HOSTS = [host for host in ALLOWED_HOSTS if host and not host.startswith(("*", "."))]  # noqa: F405
 for platform_host_variable in ("RENDER_EXTERNAL_HOSTNAME", "RAILWAY_PUBLIC_DOMAIN"):
     platform_host = os.getenv(platform_host_variable, "").strip()
     if platform_host and platform_host not in ALLOWED_HOSTS:  # noqa: F405
@@ -19,6 +21,21 @@ if not ALLOWED_HOSTS or set(ALLOWED_HOSTS) <= {"localhost", "127.0.0.1"}:  # noq
 DEBUG = False
 # Missing configuration must not silently publish a private working inventory.
 REQUIRE_SITE_LOGIN = os.getenv("REQUIRE_SITE_LOGIN", "true").lower() != "false"
+ENABLE_REQUEST_BUDGETS = True
+PROTECT_BROWSER_RESPONSES = True
+REQUIRE_STAFF_MFA = not REQUIRE_SITE_LOGIN or REQUIRE_STAFF_MFA  # noqa: F405
+if not REQUIRE_SITE_LOGIN:
+    if (
+        os.getenv("PUBLIC_LAUNCH_APPROVED", "").lower() != "true"
+        or not CACHE_URL  # noqa: F405
+        or not ALLAUTH_TRUSTED_PROXY_COUNT  # noqa: F405
+        or DATABASES["default"]["ENGINE"] != "django.db.backends.postgresql"  # noqa: F405
+        or len(SECRET_KEY) < 50  # noqa: F405
+    ):
+        raise ImproperlyConfigured(
+            "Public launch requires explicit approval, PostgreSQL, shared CACHE_URL, "
+            "a confirmed proxy count, and a strong secret key."
+        )
 STORAGES["staticfiles"] = {  # noqa: F405
     "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"
 }
@@ -42,4 +59,4 @@ LOGGING = {
 if os.getenv("SENTRY_DSN"):
     import sentry_sdk
 
-    sentry_sdk.init(dsn=os.environ["SENTRY_DSN"], traces_sample_rate=0.1)
+    sentry_sdk.init(dsn=os.environ["SENTRY_DSN"], traces_sample_rate=0.05, send_default_pii=False)

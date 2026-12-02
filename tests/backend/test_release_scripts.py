@@ -9,26 +9,42 @@ from django.test import SimpleTestCase
 
 
 class ReleaseScriptTests(SimpleTestCase):
-    def test_production_requires_explicit_false_to_publish(self):
-        for value, expected in [(None, "True"), ("", "True"), ("false", "False")]:
-            with self.subTest(value=value):
+    def test_production_requires_approval_and_shared_protections_to_publish(self):
+        for value, configured, expected in [
+            (None, False, "True"), ("", False, "True"), ("false", False, None),
+            ("false", True, "False"),
+        ]:
+            with self.subTest(value=value, configured=configured):
                 environment = {
-                    "DJANGO_SECRET_KEY": "test-production-secret-not-used-by-a-server",
-                    "DJANGO_ALLOWED_HOSTS": "example.com",
+                    "DJANGO_SECRET_KEY": "test-production-secret-not-used-on-any-real-server!123",
+                    "DJANGO_ALLOWED_HOSTS": ".onrender.com,example.com",
                     "DATABASE_URL": "sqlite:///:memory:",
                 }
                 if value is not None:
                     environment["REQUIRE_SITE_LOGIN"] = value
+                if configured:
+                    environment.update(
+                        PUBLIC_LAUNCH_APPROVED="true",
+                        CACHE_URL="redis://cache.example.com:6379",
+                        DJANGO_TRUSTED_PROXY_COUNT="1",
+                        DATABASE_URL="postgresql://db.example.com/cosolve",
+                    )
                 result = subprocess.run(
                     [sys.executable, "-c",
                      "from unittest.mock import patch\n"
                      "with patch('dotenv.load_dotenv'):\n"
-                     " from config.settings.production import REQUIRE_SITE_LOGIN\n"
-                     " print(REQUIRE_SITE_LOGIN)"],
+                     " from config.settings import production\n"
+                     " assert production.ALLOWED_HOSTS == ['example.com']\n"
+                     " print(production.REQUIRE_SITE_LOGIN)"],
                     cwd=settings.BASE_DIR, env=environment, capture_output=True,
-                    text=True, check=True,
+                    text=True, check=False,
                 )
-                self.assertEqual(result.stdout.strip(), expected)
+                if expected is None:
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("Public launch requires explicit approval", result.stderr)
+                else:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(result.stdout.strip(), expected)
 
     def run_script(self, name, *, failure=""):
         with tempfile.TemporaryDirectory() as directory:
@@ -55,7 +71,9 @@ class ReleaseScriptTests(SimpleTestCase):
         code, commands = self.run_script("build.sh")
         self.assertEqual(code, 0)
         self.assertEqual(commands, [
-            "python -m pip install -e .", "python manage.py collectstatic --noinput",
+            "python -m pip install --upgrade pip>=26.2,<27",
+            "python -m pip install -e .",
+            "python manage.py collectstatic --noinput",
         ])
 
     def test_failed_build_stops_without_database_changes(self):

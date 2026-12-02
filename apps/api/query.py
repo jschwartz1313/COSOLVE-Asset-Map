@@ -35,6 +35,8 @@ def filter_public_assets(params, include_related=True):
         if parameter == "region" and public_region_slug():
             continue
         values = requested_values(params, parameter)
+        if len(values) > 50 or any(len(value) > 120 for value in values):
+            return queryset.none()
         if parameter == "activity":
             values = ["" if value == "undocumented" else value for value in values]
         if values:

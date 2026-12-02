@@ -1,5 +1,5 @@
 import { bindMapPrint } from "./map-print.js?v=20261201-1";
-import { fetchAssets } from "./api.js?v=20261201-1";
+import { fetchAssets } from "./api.js?v=20261202-1";
 import { sitePath } from "./geography.js?v=20261117-1";
 import {
   bindFilterDrawer,
@@ -850,10 +850,13 @@ async function load(
     renderFeatureCollection([], { revealResults: false });
     const maintenance = error.code === "maintenance";
     const signIn = error.code === "login";
+    const limited = error.code === "rate_limited";
     const empty = list.querySelector(".empty-state");
     empty.textContent = maintenance
       ? "The asset map is down for maintenance. Please try again in a few minutes."
-      : signIn ? "Your session has ended. Sign in to continue." : "Asset results are temporarily unavailable.";
+      : signIn ? "Your session has ended. Sign in to continue."
+        : limited ? "Too many requests. Wait a moment before trying again."
+          : "Asset results are temporarily unavailable.";
     const action = document.createElement(signIn ? "a" : "button");
     action.className = "button secondary";
     if (signIn) {
@@ -873,7 +876,8 @@ async function load(
     empty.append(document.createElement("br"), action);
     root.setAttribute("aria-busy", "false");
     showStatus(maintenance ? "Down for maintenance. Please try again shortly."
-      : signIn ? "Sign in again to load the map." : "The map data could not be loaded. Please try again.");
+      : signIn ? "Sign in again to load the map."
+        : limited ? "Wait a moment before trying again." : "The map data could not be loaded. Please try again.");
     console.error(error);
   } finally {
     window.clearTimeout(timeout);

@@ -1,8 +1,9 @@
 import os
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 
 import dj_database_url
+from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parents[2]
@@ -37,8 +38,10 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "apps.core.request_security.ResponseProtectionMiddleware",
     "apps.core.middleware.PlannedMaintenanceMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
+    "apps.core.request_security.RequestSizeMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -47,6 +50,8 @@ MIDDLEWARE = [
     "allauth.account.middleware.AccountMiddleware",
     "simple_history.middleware.HistoryRequestMiddleware",
     "apps.core.middleware.OptionalSiteLoginMiddleware",
+    "apps.core.request_security.RequestBudgetMiddleware",
+    "apps.core.request_security.StaffMFAMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -78,6 +83,31 @@ DATABASES = {
         conn_health_checks=True,
     )
 }
+
+CACHE_URL = os.getenv("CACHE_URL", "").strip()
+if CACHE_URL and urlsplit(CACHE_URL).scheme not in {"redis", "rediss"}:
+    raise ImproperlyConfigured("CACHE_URL must use redis:// or rediss://.")
+CACHES = {
+    "default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"},
+    "request_budget_fallback": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "LOCATION": "request-budget-fallback",
+    },
+}
+if CACHE_URL:
+    from redis.backoff import NoBackoff
+    from redis.retry import Retry
+
+    CACHES["default"] = {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": CACHE_URL,
+        "KEY_PREFIX": os.getenv("CACHE_KEY_PREFIX", "cosolve-asset-map"),
+        "OPTIONS": {
+            "socket_connect_timeout": 0.5,
+            "socket_timeout": 0.5,
+            "retry": Retry(NoBackoff(), 0),
+        },
+    }
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
@@ -151,6 +181,17 @@ MULTISTATE_PREVIEW_USERS = tuple(
 PUBLIC_SITE_URL = os.getenv("PUBLIC_SITE_URL", "http://127.0.0.1:8000")
 STALE_VERIFICATION_DAYS = int(os.getenv("STALE_VERIFICATION_DAYS", "180"))
 REQUIRE_SITE_LOGIN = os.getenv("REQUIRE_SITE_LOGIN", "false").lower() == "true"
+REQUIRE_STAFF_MFA = os.getenv("REQUIRE_STAFF_MFA", "false").lower() == "true"
+ENABLE_REQUEST_BUDGETS = os.getenv("ENABLE_REQUEST_BUDGETS", "false").lower() == "true"
+PROTECT_BROWSER_RESPONSES = os.getenv("PROTECT_BROWSER_RESPONSES", "false").lower() == "true"
+MAX_REQUEST_PATH_LENGTH = 2048
+MAX_QUERY_STRING_LENGTH = 8192
+MAX_PUBLIC_FORM_BYTES = 64 * 1024
+REQUEST_BUDGETS = {
+    "browse": (120, 60),
+    "submission": (12, 600),
+    "account": (60, 300),
+}
 PLANNED_MAINTENANCE = os.getenv("PLANNED_MAINTENANCE", "").strip().lower() == "true"
 PUBLIC_REGION_SLUG = os.getenv("PUBLIC_REGION_SLUG", "").strip()
 PUBLIC_SCOPE_NAME = os.getenv("PUBLIC_SCOPE_NAME", "").strip() or (
@@ -172,11 +213,13 @@ ACCOUNT_SIGNUP_FIELDS = ["username*", "email*", "password1*", "password2*"]
 ACCOUNT_EMAIL_VERIFICATION = "optional"
 ACCOUNT_LOGIN_ON_PASSWORD_RESET = True
 ACCOUNT_SESSION_REMEMBER = True
+ALLAUTH_TRUSTED_PROXY_COUNT = int(os.getenv("DJANGO_TRUSTED_PROXY_COUNT", "0"))
+if not 0 <= ALLAUTH_TRUSTED_PROXY_COUNT <= 8:
+    raise ImproperlyConfigured("DJANGO_TRUSTED_PROXY_COUNT must be between 0 and 8.")
 ACCOUNT_RATE_LIMITS = {
-    "login_failed": "5/5m",
+    "login_failed": "5/5m/ip,5/5m/key",
     "login": "40/5m",
-    "reset_password": "5/h",
-    "reset_password_email": "5/h",
+    "reset_password": "5/h/ip,5/h/key",
 }
 MFA_SUPPORTED_TYPES = ["totp", "recovery_codes"]
 MFA_ALLOW_UNVERIFIED_EMAIL = True

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Two-factor sign-in required | COSOLVE{% endblock %}
+{% block content %}
+<main id="main-content" class="error-page">
+  <h1>Two-factor sign-in required</h1>
+  <p>Set up an authenticator in Account security, then sign out and sign back in to open admin tools.</p>
+  <p><a class="text-link" href="{% url 'mfa_index' %}">Account security</a> &middot;
+    <a class="text-link" href="{% url 'account_logout' %}">Sign out</a></p>
+</main>
+{% endblock %}

@@ -11,6 +11,7 @@ export async function fetchAssets(searchParams, { signal } = {}) {
   }
   if (!response.ok) {
     const error = new Error(`Asset request failed (${response.status})`);
+    if (response.status === 429) error.code = "rate_limited";
     if (response.status === 503 && response.headers.get("content-type")?.includes("application/json")) {
       const body = await response.json().catch(() => null);
       if (body?.code === "maintenance") error.code = "maintenance";

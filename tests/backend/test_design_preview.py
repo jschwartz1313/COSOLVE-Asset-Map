@@ -4,8 +4,10 @@ from django.test import TestCase, override_settings
 from apps.assets.models import Asset
 
 
-@override_settings(REQUIRE_SITE_LOGIN=False, MULTISTATE_PUBLIC=False, VIRGINIA_PRESENTATION_MODE=False,
-                   MULTISTATE_PREVIEW_USERS=("jschwartz",), USE_LEGACY_SITE_LAYOUT=False)
+@override_settings(
+    REQUIRE_SITE_LOGIN=False, MULTISTATE_PUBLIC=False, VIRGINIA_PRESENTATION_MODE=False,
+    MULTISTATE_PREVIEW_USERS=("jschwartz",), USE_LEGACY_SITE_LAYOUT=False,
+)
 class DesignPreviewTests(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -88,7 +90,8 @@ class DesignPreviewTests(TestCase):
         self.assertNotContains(page, "experience-v2.css")
         self.assertNotContains(page, "experience-v3.css")
         self.assertNotContains(page, "data-beta-switch")
-        self.assertEqual(self.client.post("/design-preview/", {"experience": "beta"}).status_code, 404)
+        response = self.client.post("/design-preview/", {"experience": "beta"})
+        self.assertEqual(response.status_code, 404)
 
     def test_preview_requires_post_and_does_not_redirect_to_another_site(self):
         self.client.force_login(self.owner)

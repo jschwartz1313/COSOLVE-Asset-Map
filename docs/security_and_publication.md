@@ -16,13 +16,26 @@ Assets, sources, relationships, saved views, and update submissions retain field
 
 Source monitoring rejects local, private, reserved, credential-bearing, non-HTTP, and nonstandard-port URLs before making a request. Redirect destinations are validated again. Automated failures can be marked accepted only with a staff explanation, or marked as requiring a replacement.
 
-Direct login is rate-limited. Password recovery uses email, optional TOTP supplies a second factor and recovery codes, and optional OpenID Connect can connect an organization identity only to an active account that an administrator created in advance. Public account signup remains closed.
+Direct login is rate-limited. Password recovery uses email, TOTP supplies a second factor and recovery codes, and optional OpenID Connect can connect an organization identity only to an active account that an administrator created in advance. Public account signup remains closed. Staff admin access requires an enrolled authenticator and a sign-in that completed MFA in public launch mode, or when `REQUIRE_STAFF_MFA=true` on a private deployment.
 
 The configured sign-in allowance is 40 attempts per five minutes per detected client IP.
-Failed-password protection remains five failed attempts per five minutes. Multiple people
+Failed-password protection is five failed attempts per five minutes per IP and account key. Password reset is limited by IP and destination. Multiple people
 can keep independent sessions on the same account; signing out closes only that browser's
 session. These are sign-in rate limits, not a limit on concurrent authenticated viewers.
 
 Never store or publish classified information, CUI, export-controlled technical data, live operational data, vulnerabilities, security procedures, or precise details that increase physical-security risk. The public viewer is an ecosystem-navigation product, not an operational map.
 
-Before production, configure HTTPS, secure cookies, SMTP, restricted admin access, centralized logging, automated backups, and a tested restore process. Define role permissions and location-generalization rules with COSOLVE before adding partner-only data.
+## Public launch controls
+
+- Production enables browser security headers and no-store responses on private routes. Public images and map tiles may come from HTTPS providers, but scripts must come from the app. Preserve the separation between public and staff-only data when configuring any CDN.
+- The app caps URL and public form size, bounds advanced-filter inputs, and budgets repeated requests to database-heavy pages, APIs, and forms. Limits are shared with allauth across workers when `CACHE_URL` points to a private Redis-compatible store. An unavailable shared store pauses guarded writes and uses a smaller per-worker read budget; do not use this fallback as the public launch configuration. The health check is not throttled.
+- Trust no forwarded client address by default. On a managed reverse proxy, verify the real client address and proxy hop count using ordinary requests from two independent networks, then set `DJANGO_TRUSTED_PROXY_COUNT`. Use only the hosting provider's documented, controlled proxy chain. Never trust an arbitrary client-provided forwarding header.
+- No hosting or billing change is required to test the current private preview. For public traffic, use a sized, always-on instance, a private shared cache, and provider-side abuse limits. A Django limit is not a substitute for a WAF or load testing.
+
+### Go or no-go
+
+1. Keep `REQUIRE_SITE_LOGIN=true` on staging. Configure the final domain, private cache, exact allowed hosts, and trusted proxy chain there. Run `python manage.py check --deploy` and `python manage.py check_public_launch`.
+2. Require staff MFA on staging, rotate any passwords or secrets previously shared in messages or screenshots, retire the shared guest credential, and test sign-in and recovery with at least two named administrators. Review the repository separately: a website login does not hide files already in a public repository.
+3. Configure edge safeguards with the hosting owner. Render provides [baseline DDoS protection](https://render.com/docs/ddos-protection); apply stricter provider-side controls to auth, submissions and expensive API reads. Restrict admin access to approved staff networks or identity access where feasible. If using a custom edge proxy, prevent direct requests from bypassing it; on Render [disable the default subdomain](https://render.com/docs/custom-domains#disabling-your-onrendercom-subdomain) after validating the custom domain and origin configuration.
+4. Enable alerts for 429s, 5xx errors, slow requests and exhausted resources. Test a recent production backup restore into a separate database. Confirm the approved map-tile provider can serve the launch traffic and run a controlled capacity exercise against staging, including cold and warm search, map loading, and admin sign-in.
+5. Confirm publication approval for the selected inventory. Only after the readiness checks are signed off should the hosting owner set `PUBLIC_LAUNCH_APPROVED=true` and `REQUIRE_SITE_LOGIN=false`. Repeat anonymous, viewer and staff smoke checks and verify the health endpoint. Keep the previous release and database backup available, and use the planned maintenance page if traffic must be paused. Restore `REQUIRE_SITE_LOGIN=true` to return to a private preview.

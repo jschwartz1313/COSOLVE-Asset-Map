@@ -1,0 +1,158 @@
+import os
+from concurrent.futures import ThreadPoolExecutor
+from unittest import skipUnless
+from unittest.mock import patch
+from uuid import uuid4
+
+from allauth.account.signals import authentication_step_completed
+from allauth.mfa.models import Authenticator
+from allauth.mfa.totp.internal.auth import (
+    TOTP,
+    format_hotp_value,
+    generate_totp_secret,
+    hotp_value,
+    yield_hotp_counters_from_time,
+)
+from django.contrib.auth import get_user_model
+from django.core.cache import cache, caches
+from django.core.cache.backends.redis import RedisCache
+from django.test import Client, RequestFactory, SimpleTestCase, TestCase, override_settings
+from django.urls import reverse
+from redis.exceptions import ConnectionError as RedisConnectionError
+
+from apps.core.request_security import STAFF_MFA_SESSION_KEY, rate_identity, take_request_budget
+
+
+@override_settings(
+    REQUIRE_SITE_LOGIN=False,
+    PROTECT_BROWSER_RESPONSES=True,
+    ENABLE_REQUEST_BUDGETS=True,
+    ALLAUTH_TRUSTED_PROXY_COUNT=0,
+    REQUEST_BUDGETS={"browse": (2, 60), "submission": (1, 60), "account": (2, 300)},
+)
+class RequestSecurityTests(TestCase):
+    def setUp(self):
+        for backend in (cache, caches["request_budget_fallback"]):
+            backend.clear()
+            self.addCleanup(backend.clear)
+        self.clock = patch("apps.core.request_security.time.time", return_value=6007)
+        self.now = self.clock.start()
+        self.addCleanup(self.clock.stop)
+
+    def test_api_budget_is_shared_across_endpoints_and_reopens_at_boundary(self):
+        for path in ("/api/filters/", "/directory/"):
+            self.assertEqual(self.client.get(path).status_code, 200)
+        response = self.client.get("/api/assets.geojson")
+        self.assertEqual(response.status_code, 429)
+        self.assertEqual(response.json(), {"code": "rate_limited", "retry_after_seconds": 53})
+        self.assertEqual(response["Retry-After"], "53")
+        self.assertEqual(response["Cache-Control"], "private, no-store")
+        self.assertEqual(self.client.get("/health/").status_code, 200)
+        self.assertEqual(self.client.get(
+            "/api/assets.geojson", REMOTE_ADDR="192.0.2.10",
+        ).status_code, 200)
+        self.now.return_value = 6060
+        self.assertEqual(self.client.get("/api/assets.geojson").status_code, 200)
+
+    def test_paths_form_sizes_and_filter_complexity_are_bounded(self):
+        self.assertEqual(self.client.get("/directory/?q=" + "x" * 8192).status_code, 414)
+        self.assertEqual(self.client.get("/" + "x" * 2048).status_code, 414)
+        response = self.client.post(
+            "/suggest-update/", b"x" * (64 * 1024 + 1),
+            content_type="application/x-www-form-urlencoded",
+        )
+        self.assertEqual(response.status_code, 413)
+        response = self.client.get("/api/assets/", {"capability": ["value"] * 51})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["result_count"], 0)
+
+    def test_forms_keep_csrf_protection_and_have_a_submission_budget(self):
+        secure_client = Client(enforce_csrf_checks=True)
+        self.assertEqual(secure_client.post(
+            "/suggest-update/", REMOTE_ADDR="192.0.2.3",
+        ).status_code, 403)
+        self.assertEqual(self.client.post("/suggest-update/").status_code, 200)
+        self.assertEqual(self.client.post("/suggest-update/").status_code, 429)
+
+    def test_protection_headers_block_inline_scripts_and_private_caching(self):
+        response = self.client.get("/login/")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("script-src 'self';", response["Content-Security-Policy"])
+        self.assertIn("frame-ancestors 'none'", response["Content-Security-Policy"])
+        self.assertIn("geolocation=()", response["Permissions-Policy"])
+        self.assertIn("no-store", response["Cache-Control"])
+        self.assertEqual(response["X-Robots-Tag"], "noindex, nofollow")
+        with override_settings(REQUIRE_SITE_LOGIN=True):
+            response = self.client.get("/api/assets.geojson")
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response["Cache-Control"], "private, no-store")
+
+    def test_cache_outage_keeps_reads_available_but_pauses_writes(self):
+        with patch("apps.core.request_security.cache.add", side_effect=RedisConnectionError):
+            with self.assertLogs("apps.core.request_security", "ERROR") as logs:
+                self.assertEqual(self.client.get("/api/assets.geojson").status_code, 200)
+                self.assertEqual(self.client.get("/api/assets.geojson").status_code, 429)
+                self.assertEqual(self.client.post("/suggest-update/").status_code, 503)
+                self.assertEqual(self.client.post("/login/").status_code, 503)
+            self.assertEqual(len(logs.output), 1)
+
+    def test_identity_uses_only_the_configured_proxy_and_groups_ipv6(self):
+        request = RequestFactory().get("/", REMOTE_ADDR="192.0.2.4", HTTP_X_FORWARDED_FOR=(
+            "192.0.2.10, 2001:db8:2:1::51, 192.0.2.3"
+        ))
+        request.user = self.client.get("/").wsgi_request.user
+        self.assertEqual(rate_identity(request, "browse"), "192.0.2.4")
+        with override_settings(ALLAUTH_TRUSTED_PROXY_COUNT=2):
+            self.assertEqual(rate_identity(request, "browse"), "2001:db8:2:1::")
+
+    @override_settings(REQUIRE_STAFF_MFA=True)
+    def test_admin_requires_an_enrolled_factor_and_a_verified_session(self):
+        user = get_user_model().objects.create_superuser("security-owner", password=None)
+        self.client.force_login(user)
+        self.assertContains(self.client.get("/admin/"), "Two-factor sign-in", status_code=403)
+        factor = Authenticator.objects.create(user=user, type=Authenticator.Type.TOTP, data={})
+        self.assertEqual(self.client.get("/admin/").status_code, 403)
+
+        request = self.client.get("/login/").wsgi_request
+        authentication_step_completed.send(
+            sender=type(user), request=request, method="mfa", user=user,
+        )
+        self.assertEqual(request.session[STAFF_MFA_SESSION_KEY], str(user.pk))
+        request.session.save()
+        self.assertEqual(self.client.get("/admin/").status_code, 200)
+        factor.delete()
+        self.assertEqual(self.client.get("/admin/").status_code, 403)
+
+    @override_settings(REQUIRE_STAFF_MFA=True)
+    def test_real_mfa_sign_in_unlocks_admin(self):
+        password = "test-only-MFA-password"
+        user = get_user_model().objects.create_superuser("mfa-owner", password=password)
+        secret = generate_totp_secret()
+        TOTP.activate(user, secret)
+
+        response = self.client.post("/login/", {"login": user.username, "password": password})
+        challenge = reverse("mfa_authenticate")
+        self.assertEqual(response.url, challenge)
+        self.assertNotIn("_auth_user_id", self.client.session)
+        counter = next(yield_hotp_counters_from_time())
+        code = format_hotp_value(hotp_value(secret, counter))
+        response = self.client.post(challenge, {"code": code})
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(self.client.session[STAFF_MFA_SESSION_KEY], str(user.pk))
+        self.assertEqual(self.client.get("/admin/").status_code, 200)
+
+
+@skipUnless(os.getenv("TEST_SHARED_CACHE_URL"), "Requires an isolated Redis-compatible cache")
+class SharedBudgetTests(SimpleTestCase):
+    def test_independent_cache_connections_share_atomic_counts(self):
+        prefix = "cosolve-test-" + uuid4().hex
+        url = os.environ["TEST_SHARED_CACHE_URL"]
+        stores = [RedisCache(url, {"KEY_PREFIX": prefix}) for _ in range(2)]
+        self.addCleanup(stores[0].delete, "read-window")
+
+        def read(index):
+            return take_request_budget(stores[index % 2], "read-window", 60)
+
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            counts = list(pool.map(read, range(16)))
+        self.assertEqual(sorted(counts), list(range(1, 17)))

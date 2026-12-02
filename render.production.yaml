@@ -19,13 +19,17 @@ services:
       - key: DJANGO_SECRET_KEY
         generateValue: true
       - key: DJANGO_ALLOWED_HOSTS
-        value: .onrender.com
+        value: cosolve-asset-map-production.onrender.com
       - key: DATABASE_URL
         fromDatabase:
           name: cosolve-asset-map-production-db
           property: connectionString
       - key: REQUIRE_SITE_LOGIN
         value: "true"
+      - key: REQUIRE_STAFF_MFA
+        value: "true"
+      - key: CACHE_URL
+        sync: false
       - key: PUBLIC_REGION_SLUG
         value: ""
       - key: PUBLIC_SCOPE_NAME
@@ -67,7 +71,7 @@ services:
       - key: DJANGO_SUPERUSER_PASSWORD
         sync: false
       - key: PYTHON_VERSION
-        value: 3.12.7
+        value: 3.12.16
 
   - type: cron
     name: cosolve-source-monitor
@@ -82,7 +86,7 @@ services:
       - key: DJANGO_SECRET_KEY
         generateValue: true
       - key: DJANGO_ALLOWED_HOSTS
-        value: .onrender.com
+        value: cosolve-asset-map-production.onrender.com
       - key: DATABASE_URL
         fromDatabase:
           name: cosolve-asset-map-production-db
