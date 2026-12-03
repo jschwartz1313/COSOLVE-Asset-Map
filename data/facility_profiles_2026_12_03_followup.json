@@ -35,19 +35,40 @@
         "test_access": "Use NASA Langley Front Door to scope an experiment and the necessary agreement. Confirm test-article mass/geometry, target conditions, instrumentation, safety and scheduling directly."
       },
       "after": {
-        "overview": "LandIR is a structural-test facility for aircraft landing and impact research, not a flight range. NASA offers full-scale land and water impact testing, indoor and outdoor drop towers, and instrumentation such as high-speed cameras and crash-test dummies. NASA's Lift+Cruise eVTOL research tested a cabin structure with seats and an energy-absorbing floor to evaluate structural and occupant response. That example does not establish that another aircraft or test plan will be accepted.\n\nUse the LandIR request to discuss a specific safety or design question. Identify the test article, target conditions, required measurements, and whether you need model correlation as well as a physical test. The team can discuss instrumentation and test planning. Confirm acceptance, agreement terms, scheduling, and costs before including LandIR in a development plan.",
-        "website_url": "https://researchdirectorate.larc.nasa.gov/landing-and-impact-research-facility-landir/",
-        "contact_url": "https://researchdirectorate.larc.nasa.gov/wind-tunnel-request/",
-        "contact_text": "Choose Landing and Impact Research Facility (LandIR) on the test request form, or contact Matt Chamberlain, the testing-services contact on the facility page.",
-        "contact_email": "matthew.k.chamberlain@nasa.gov",
-        "test_access": "Submit a NASA Langley facility request and select LandIR. NASA routes the request to its facility managers; confirm article acceptance, safety review and any project agreement before scheduling."
+        "overview": "LandIR is a structural-test facility for aircraft landing and impact research, not a flight range. NASA documents full-scale land and water impact testing, instrumentation, and crash-test dummies. NASA's Lift+Cruise eVTOL research tested a cabin structure with seats and an energy-absorbing floor to evaluate structural and occupant response. That example does not establish that another aircraft or test plan will be accepted.\n\nUse NASA Langley's partnership form to discuss a specific safety or design question and name LandIR in the request. Identify the test article, target conditions, required measurements, and whether you need model correlation as well as a physical test. Confirm acceptance, agreement terms, scheduling, and costs before including LandIR in a development plan.",
+        "website_url": "https://www.nasa.gov/langley/virtual-tour/gantry/",
+        "contact_url": "https://www.nasa.gov/langley/frontdoor/partnership-interest-form/",
+        "contact_text": "NASA Langley Partnerships. Identify LandIR, the proposed crashworthiness or landing experiment, and the support required.",
+        "contact_email": "larc-partnerships@mail.nasa.gov",
+        "test_access": "Submit a Langley partnership inquiry and specify LandIR. NASA assesses mission fit and resource availability. Confirm test-article acceptance, safety review and any project agreement before scheduling."
       },
+      "accepted_baselines": [
+        {
+          "overview": "LandIR is a structural-test facility for aircraft landing and impact research, not a flight range. NASA offers full-scale land and water impact testing, indoor and outdoor drop towers, and instrumentation such as high-speed cameras and crash-test dummies. NASA's Lift+Cruise eVTOL research tested a cabin structure with seats and an energy-absorbing floor to evaluate structural and occupant response. That example does not establish that another aircraft or test plan will be accepted.\n\nUse the LandIR request to discuss a specific safety or design question. Identify the test article, target conditions, required measurements, and whether you need model correlation as well as a physical test. The team can discuss instrumentation and test planning. Confirm acceptance, agreement terms, scheduling, and costs before including LandIR in a development plan.",
+          "website_url": "https://researchdirectorate.larc.nasa.gov/landing-and-impact-research-facility-landir/",
+          "contact_url": "https://researchdirectorate.larc.nasa.gov/wind-tunnel-request/",
+          "contact_text": "Choose Landing and Impact Research Facility (LandIR) on the test request form, or contact Matt Chamberlain, the testing-services contact on the facility page.",
+          "contact_email": "matthew.k.chamberlain@nasa.gov",
+          "test_access": "Submit a NASA Langley facility request and select LandIR. NASA routes the request to its facility managers; confirm article acceptance, safety review and any project agreement before scheduling."
+        }
+      ],
       "add_sources": [
-        {"title": "NASA LandIR capabilities and published testing-services contact", "url": "https://researchdirectorate.larc.nasa.gov/landing-and-impact-research-facility-landir/"},
-        {"title": "NASA Langley facilities test request form", "url": "https://researchdirectorate.larc.nasa.gov/wind-tunnel-request/"},
+        {"title": "NASA Landing and Impact Dynamics Research Facility", "url": "https://www.nasa.gov/langley/virtual-tour/gantry/"},
+        {"title": "NASA Langley partnership interest form", "url": "https://www.nasa.gov/langley/frontdoor/partnership-interest-form/"},
+        {"title": "NASA Langley partnership process, contact and review requirements", "url": "https://www.nasa.gov/langley/frontdoor/partnership-faqs/"},
         {"title": "NASA Lift+Cruise eVTOL cabin impact study", "url": "https://ntrs.nasa.gov/citations/20230002572"}
       ],
-      "reason": "Add a concrete civil crashworthiness example, the facility-specific test request and the published testing-services contact."
+      "replace_sources": [
+        {
+          "old_url": "https://researchdirectorate.larc.nasa.gov/landing-and-impact-research-facility-landir/",
+          "source": {"title": "NASA Langley facility listings including LandIR", "url": "https://www.nasa.gov/langley/facilities/"}
+        },
+        {
+          "old_url": "https://researchdirectorate.larc.nasa.gov/wind-tunnel-request/",
+          "source": {"title": "NASA Langley Front Door partnership intake", "url": "https://www.nasa.gov/langley/frontdoor/"}
+        }
+      ],
+      "reason": "Add a concrete civil crashworthiness example and route users through NASA's current public partnership intake."
     },
     {
       "name": "Virginia Smart Road",

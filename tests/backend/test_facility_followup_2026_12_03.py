@@ -28,7 +28,7 @@ class FacilityFollowupTests(TestCase):
                     "test_source_url": item["add_sources"][0]["url"],
                     "test_last_verified_at": date(2026, 11, 5),
                 }
-            Asset.objects.create(
+            asset = Asset.objects.create(
                 name=item["name"], record_type=Asset.RecordType.FACILITY,
                 state="VA", status=Asset.Status.SOURCE_BACKED, visibility=Asset.Visibility.PUBLIC,
                 internal_notes=f"Catalog provenance: {item['provenance']}.",
@@ -37,6 +37,8 @@ class FacilityFollowupTests(TestCase):
                 **item["before"],
                 **evidence,
             )
+            for replacement in item.get("replace_sources", []):
+                asset.sources.create(**replacement["source"], is_public=True)
 
     def apply(self):
         output = StringIO()
@@ -61,9 +63,27 @@ class FacilityFollowupTests(TestCase):
         asset = Asset.objects.get(name="NASA Langley Landing and Impact Research Facility")
         response = self.client.get(asset.get_absolute_url())
         self.assertContains(response, "Lift+Cruise eVTOL research")
-        self.assertContains(response, "https://researchdirectorate.larc.nasa.gov/wind-tunnel-request/")
-        self.assertContains(response, "matthew.k.chamberlain@nasa.gov")
+        self.assertContains(response, "https://www.nasa.gov/langley/frontdoor/partnership-interest-form/")
+        self.assertContains(response, "larc-partnerships@mail.nasa.gov")
         self.assertNotContains(response, "Editorially reviewed")
+
+    def test_previous_landing_facility_update_can_retire_unreachable_links(self):
+        item = next(correction for correction in self.corrections if correction.get("replace_sources"))
+        asset = Asset.objects.get(name=item["name"])
+        for field, value in item["accepted_baselines"][0].items():
+            setattr(asset, field, value)
+        asset.save()
+        for replacement in item["replace_sources"]:
+            asset.sources.create(
+                title="Previous NASA publication", url=replacement["old_url"], is_public=True,
+                notes=f"Catalog provenance: {item['provenance']}",
+            )
+        self.assertIn("Applied 10 catalog corrections; preserved 0 conflicts", self.apply())
+        asset.refresh_from_db()
+        self.assertEqual(asset.contact_url, item["after"]["contact_url"])
+        self.assertFalse(asset.sources.filter(
+            url__startswith="https://researchdirectorate.larc.nasa.gov/", is_public=True,
+        ).exists())
 
     def test_staff_contact_and_hidden_source_decisions_are_preserved(self):
         wallops = Asset.objects.get(name="NASA Wallops Flight Facility")
