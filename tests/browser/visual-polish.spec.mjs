@@ -182,7 +182,12 @@ test("restrained directory styles retain borders, readable text and responsive c
     await page.goto("/directory/");
     const rows = page.locator(".directory-row");
     await expect(rows.first().locator("h3")).toHaveCSS("font-size", width <= 650 ? "15px" : "16px");
-    await expect(page.locator(".directory-list")).toHaveCSS("border-left-width", "1px");
+    await expect(page.locator(".directory-list")).toHaveCSS("border-left-width", "2px");
+    await expect(rows.first()).toHaveCSS("border-bottom-width", "2px");
+    await expect(rows.last()).toHaveCSS("border-bottom-width", "0px");
+    const filters = page.locator(".directory-filters");
+    await expect(filters).toHaveCSS(width <= 880 ? "border-bottom-width" : "border-right-width", "2px");
+    await expect(filters.locator(".project-site-filters")).toHaveCSS("border-top-width", "2px");
     const backgrounds = await rows.evaluateAll(elements => elements.slice(0, 2).map(el => getComputedStyle(el).backgroundColor));
     expect(backgrounds[0]).not.toBe(backgrounds[1]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

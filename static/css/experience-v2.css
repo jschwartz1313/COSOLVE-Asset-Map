@@ -87,7 +87,8 @@ body.is-v2 {
 .is-v2 .map-source-disclosure { left: 12px; bottom: 10px; border-radius: 4px; box-shadow: none; }
 .is-v2 .active-filter-bar { background: var(--surface-alt); padding: 12px 18px; }
 .is-v2 .directory-layout { max-width: none; margin: 16px; width: auto; border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; background: #fff; grid-template-columns: 276px minmax(0, 1fr); }
-.is-v2 .directory-filters { padding: 22px 18px; }
+.is-v2 .directory-filters { padding: 22px 18px; border-right-width: 2px; }
+.is-v2 #directory-filters > :is(details, .portfolio-filter) { border-top-width: 2px; }
 .is-v2 .directory-filters h1 { margin-bottom: 24px; font-size: 21px; font-weight: 650; }
 .is-v2 .directory-results { min-width: 0; padding: 28px; background: #fff; }
 .is-v2 .directory-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px 18px; margin-bottom: 24px; }
@@ -98,8 +99,9 @@ body.is-v2 {
 .is-v2 .comparison-tray { border-radius: 5px; background: var(--surface-alt); }
 .is-v2 .directory-columns { padding: 11px 20px; background: var(--surface-alt); font-size: 11px; }
 .is-v2 .directory-columns, .is-v2 .v2-directory-record { grid-template-columns: minmax(0, .95fr) minmax(0, 1.25fr) 34px; gap: 24px; }
-.is-v2 .directory-list { border: 1px solid var(--line); border-radius: 0 0 5px 5px; overflow: hidden; }
+.is-v2 .directory-list { border: 2px solid var(--line); border-radius: 0 0 5px 5px; overflow: hidden; }
 .is-v2 .directory-row { padding: 22px 20px; border-color: var(--line); align-items: start; }
+.is-v2 .directory-row:not(:last-child) { border-bottom-width: 2px; }
 .is-v2 .directory-row.is-comparison-selected { background: var(--surface-selected); }
 .is-v2 .directory-row h3 { font-size: 16px; font-weight: 600; }
 .is-v2 .v2-directory-record > .directory-row-main { grid-column: auto; }
@@ -192,7 +194,7 @@ body.is-v2 {
 @media (max-width: 880px) {
   .is-v2 .filters-panel { padding: 20px 18px 14px; }
   .is-v2 .directory-layout { display: block; }
-  .is-v2 .directory-filters { min-height: 0; }
+  .is-v2 .directory-filters { min-height: 0; border-right: 0; border-bottom: 2px solid var(--line); }
   .is-v2 .detail-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .is-v2 .detail-page > .detail-sidebar { gap: 18px 28px; }
   .is-v2 .detail-page > .detail-sidebar dl { grid-template-columns: minmax(0, 1fr); gap: 3px; }

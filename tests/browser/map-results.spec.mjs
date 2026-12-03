@@ -66,7 +66,7 @@ test("map and directory filters put search first and advanced fields below Regio
     await expect(page.getByRole("searchbox", { name: "Search", exact: true })).toHaveCSS("background-color", color);
     const portfolioText = page.locator(".portfolio-filter > span");
     const divider = await page.locator(".project-site-filters").evaluate(field => getComputedStyle(field).borderTop);
-    expect(divider).toMatch(/^1px solid /);
+    expect(divider).toMatch(path === "/directory/" ? /^2px solid / : /^1px solid /);
     await expect(page.locator(".portfolio-filter")).toHaveCSS("border-top", divider);
     expect(await portfolioText.evaluate(label => label.offsetHeight <= parseFloat(getComputedStyle(label).lineHeight) + 1)).toBe(true);
   }
