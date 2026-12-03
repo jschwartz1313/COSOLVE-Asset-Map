@@ -198,7 +198,7 @@ test("restrained directory styles retain borders, readable text and responsive c
   }
 });
 
-test("asset profiles use thicker dividers between major sections", async ({ page }, info) => {
+test("asset profiles use consistent dividers in sections, detail rows, and the footer", async ({ page }, info) => {
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/assets/757-collab/");
@@ -207,8 +207,16 @@ test("asset profiles use thicker dividers between major sections", async ({ page
     }
     await expect(page.locator(".detail-supporting")).toHaveCSS("border-top-width", "2px");
     await expect(page.locator(".contact-section")).toHaveCSS("border-bottom-width", width <= 650 ? "2px" : "0px");
+    const readiness = page.locator(".site-readiness-section");
+    await expect(readiness.locator(".test-spec-list > div").first()).toHaveCSS("border-bottom-width", "2px");
+    await expect(readiness.locator(".test-spec-list > div").last()).toHaveCSS("border-bottom-width", "2px");
+    await expect(page.locator(".site-footer-inner")).toHaveCSS("border-top-width", "2px");
+    await expect(page.locator(".footer-meta")).toHaveCSS("border-top-width", "2px");
+    await page.locator(".supporting-disclosure summary").click();
+    await expect(page.locator(".source-list > div").first()).toHaveCSS("border-bottom-width", "2px");
+    await expect(page.locator(".relationship-list > a").first()).toHaveCSS("border-bottom-width", "2px");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await page.screenshot({ path: info.outputPath(`profile-dividers-${width}.png`), scale: "css" });
+    await readiness.screenshot({ path: info.outputPath(`readiness-dividers-${width}.png`), scale: "css" });
   }
   await page.goto("/assets/nasa-langley-roam-uas-operations-center/");
   await expect(page.locator(".overview-section + .focus-section")).toHaveCSS("border-top-width", "2px");
