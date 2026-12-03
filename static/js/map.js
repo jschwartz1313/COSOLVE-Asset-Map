@@ -155,7 +155,7 @@ export function createMap(root) {
       content.style.setProperty("--asset-popup-room", `${mapBounds.width - rightPadding - 12 - frameWidth}px`);
       popup.options.autoPanPaddingBottomRight = [rightPadding, 12];
     }
-    popup.options.maxHeight = Math.max(80, Math.min(420, map.getSize().y - topPadding - 64));
+    popup.options.maxHeight = Math.max(80, Math.min(420, map.getSize().y - topPadding - 60));
     popup.update();
   });
 

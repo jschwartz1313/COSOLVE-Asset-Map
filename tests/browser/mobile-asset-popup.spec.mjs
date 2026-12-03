@@ -5,7 +5,7 @@ const profilePath = "/assets/qa-education-center/";
 const feature = {
   type: "Feature", id: 1, geometry: { type: "Point", coordinates: [0, 0] },
   properties: {
-    name: title, record_type: "university", record_type_label: "University",
+    name: title, slug: "qa-education-center", record_type: "university", record_type_label: "University",
     activity_status_label: "Active", detail_url: profilePath,
     location: { city: "Example City", role_label: "Main campus", precision_label: "Site or campus" },
     short_description: "Community college students and teachers study local water quality, design classroom experiments, and share their findings at public workshops.",
@@ -40,8 +40,11 @@ async function checkAssetPopup(page) {
   const zoom = await page.locator(".leaflet-control-zoom").boundingBox();
   await expect.poll(() => popup.evaluate((e) => e.getBoundingClientRect().right)).toBeLessThanOrEqual(zoom.x);
   await popup.locator(".leaflet-popup-close-button").click({ trial: true });
+  await expect(page.locator(".result-entry").getByRole("button", { name: "Add to comparison" })).toHaveCount(1);
   await popup.getByRole("link", { name: "View asset" }).click();
   await expect(page).toHaveURL((url) => url.pathname === profilePath);
+  await page.goBack();
+  await expect(page.getByRole("link", { name: `View asset: ${title}` })).toBeFocused();
 }
 
 for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 568 }]) {

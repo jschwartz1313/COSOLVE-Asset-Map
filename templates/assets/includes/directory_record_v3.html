@@ -13,12 +13,12 @@
     <span>{{ asset.get_record_type_display }}</span>
     <label class="directory-compare-control"><input type="checkbox" data-compare-asset="{{ asset.slug }}" data-compare-name="{{ asset.public_name }}" aria-label="Compare {{ asset.public_name }}" title="Select for comparison" disabled></label>
   </div>
-  <h3 id="v3-title-{{ asset.slug }}"><a href="{{ asset.get_absolute_url }}">{{ asset.public_name }}</a></h3>
+  <h3 id="v3-title-{{ asset.slug }}"><a href="{{ asset.get_absolute_url }}" data-results-profile>{{ asset.public_name }}</a></h3>
   <p>{{ asset.short_description }}</p>
   <div class="v3-card-tags">
     {% if asset.activity_status %}<span class="activity-label">{{ asset.get_activity_status_display }}</span>{% endif %}
     {% with category=asset.strategic_categories.all|first %}{% if category %}<span>{{ category.name }}</span>{% endif %}{% endwith %}
     {% if asset.vipc_portfolio_label %}<span class="affiliation-tag" title="VIPC portfolio: {{ asset.get_vipc_portfolio_sector_display }}">{{ asset.vipc_portfolio_label }}</span>{% endif %}
   </div>
-  <footer><span><strong>{{ asset.city|default:inventory_state.name }}{% if asset.city and asset.state %}, {{ asset.state }}{% endif %}</strong>{% if asset.location_role %}<small>{{ asset.get_location_role_display }}</small>{% endif %}</span><a href="{{ asset.get_absolute_url }}" aria-label="Open profile for {{ asset.public_name }}" title="Open profile">&#8599;</a></footer>
+  <footer><span><strong>{{ asset.city|default:inventory_state.name }}{% if asset.city and asset.state %}, {{ asset.state }}{% endif %}</strong>{% if asset.location_role %}<small>{{ asset.get_location_role_display }}</small>{% endif %}</span><a href="{{ asset.get_absolute_url }}" data-results-profile aria-label="Open profile for {{ asset.public_name }}" title="Open profile">&#8599;</a></footer>
 </article>

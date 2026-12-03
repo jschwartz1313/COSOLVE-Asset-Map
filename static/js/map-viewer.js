@@ -1,5 +1,6 @@
 import { bindMapPrint } from "./map-print.js?v=20261201-1";
 import { fetchAssets } from "./api.js?v=20261202-1";
+import { refreshComparisonControls } from "./asset-shortlist.js?v=20261203-1";
 import { sitePath } from "./geography.js?v=20261117-1";
 import {
   bindFilterDrawer,
@@ -13,7 +14,7 @@ import {
   featuresWithinRadius,
   summarizeRegion,
 } from "./map-analysis.js?v=20261124-4";
-import { createMap } from "./map.js?v=20261201-2";
+import { createMap } from "./map.js?v=20261203-1";
 import {
   analysisStateFromParams,
   filterParamsFromMapUrl,
@@ -24,12 +25,16 @@ import {
   serializeRectangleAnalysis,
 } from "./map-state.js?v=20261124-4";
 import { bindPanelResizers } from "./panel-resize.js?v=20260821-1";
-import { bindResultBreakdown, renderResults, selectResult } from "./results.js?v=20261202-3";
+import { captureResultOrigin, restoreResultOrigin } from "./result-navigation.js?v=20261203-1";
+import { bindResultBreakdown, renderResults, selectResult } from "./results.js?v=20261203-1";
 import { hydrateForm, paramsFromForm, updateUrl } from "./state.js?v=20261103-1";
 
 const root = document.querySelector("[data-map-app]");
 const form = document.querySelector("#asset-filters");
 const list = document.querySelector("#result-list");
+const resultsScroller = list.closest(".results-scroll") || list;
+const compareButton = document.querySelector("#map-result-compare").content.firstElementChild;
+const resultBreakdown = document.querySelector("[data-result-breakdown]");
 const count = document.querySelector("#result-count");
 const countSummary = document.querySelector("[data-result-count-summary]");
 const assetsLoadingLabel = document.querySelector("[data-assets-loading]");
@@ -89,7 +94,8 @@ const insightPanel = document.querySelector("#map-insight-panel");
 const insightTitle = document.querySelector("#map-insight-title");
 const insightContent = document.querySelector("#map-insight-content");
 const closeInsightButton = document.querySelector("#close-map-insight");
-const initialPageParams = new URLSearchParams(window.location.search);
+const initialResultOrigin = restoreResultOrigin();
+const initialPageParams = pageMapParams(initialResultOrigin);
 const defaultBasemap = root.dataset.basemapDefault || "street";
 const initialMapState = mapStateFromParams(initialPageParams, defaultBasemap);
 const initialAnalysisState = analysisStateFromParams(initialPageParams);
@@ -157,7 +163,55 @@ let activeMapTool = null;
 let assetDataReady = false;
 let assetRequestController;
 let assetStatus = "";
+let currentResults = new Map();
 const layerErrors = new Map();
+
+function pageMapParams(origin) {
+  return new URLSearchParams(origin?.mapQuery ?? window.location.search);
+}
+
+function highlightResult(id, { scroll = true } = {}) {
+  const row = selectResult(list, id);
+  const asset = currentResults.get(id)?.properties;
+  if (!row) return;
+  if (asset?.slug) {
+    compareButton.dataset.compareAsset = asset.slug;
+    compareButton.dataset.compareName = asset.name;
+    row.append(compareButton);
+    refreshComparisonControls();
+  }
+  if (scroll) {
+    // Scroll only the list; on phones the map and list are stacked.
+    const viewport = resultsScroller.getBoundingClientRect();
+    const entry = row.parentElement.getBoundingClientRect();
+    if (entry.top < viewport.top || entry.bottom > viewport.bottom) {
+      resultsScroller.scrollTop += entry.top < viewport.top || entry.height > viewport.height
+        ? entry.top - viewport.top : entry.bottom - viewport.bottom;
+    }
+  }
+  return row;
+}
+
+root.addEventListener("click", event => {
+  const link = event.target.closest(".result-profile-link, .map-popup a");
+  if (!link || !assetDataReady) return;
+  const row = link.closest(".result-row") || list.querySelector(".result-row.is-selected");
+  captureResultOrigin(event, link, {
+    mapQuery: currentMapParams().toString(),
+    rowId: row?.dataset.assetId,
+    scrollTop: resultsScroller.scrollTop,
+    openBreakdown: Boolean(resultBreakdown?.open),
+  });
+}, { capture: true });
+
+function restoreResultPosition(origin) {
+  if (!origin) return;
+  if (resultBreakdown) resultBreakdown.open = origin.openBreakdown;
+  const row = origin.rowId ? highlightResult(origin.rowId, { scroll: false }) : null;
+  resultsScroller.scrollTop = origin.scrollTop;
+  if (row) row.querySelector(".result-profile-link").focus({ preventScroll: true });
+  window.scrollTo(0, origin.windowY);
+}
 
 function setAssetDataReady(ready) {
   assetDataReady = ready;
@@ -338,11 +392,13 @@ function renderFeatureCollection(
   { fit = false, resultCount = features.length, showSearchLabels = false, revealResults = true } = {},
 ) {
   if (revealResults) showAssetResults();
+  currentResults = new Map(features.map(feature => [feature.id, feature]));
+  compareButton.remove();
   const selectOnMap = (id) => {
     mapController.select(id);
-    selectResult(list, id);
+    highlightResult(id, { scroll: false });
   };
-  mapController.draw(features, (id) => selectResult(list, id), {
+  mapController.draw(features, highlightResult, {
     fit,
     showLabels: showSearchLabels,
   });
@@ -809,7 +865,7 @@ async function syncLayerVisibility() {
 
 async function load(
   params,
-  { changeUrl = true, viewState = null, analysisState = null } = {},
+  { changeUrl = true, viewState = null, analysisState = null, resultOrigin = null } = {},
 ) {
   const requestId = ++loadRequestId;
   assetRequestController?.abort();
@@ -842,6 +898,7 @@ async function load(
     mapController.setViewState(viewState);
     restoreAnalysis(analysisState);
     setAssetDataReady(true);
+    restoreResultPosition(resultOrigin);
     showStatus(
       data.truncated
         ? `Showing ${data.returned_count} of ${data.result_count} matching assets. Narrow the filters to see every result.`
@@ -878,7 +935,7 @@ async function load(
       action.addEventListener("click", () => {
         action.disabled = true;
         assetResultsTitle.focus({ preventScroll: true });
-        load(params, { changeUrl, viewState, analysisState });
+        load(params, { changeUrl, viewState, analysisState, resultOrigin });
       }, { once: true });
     }
     empty.append(document.createElement("br"), action);
@@ -901,6 +958,7 @@ load(initialFilterParams, {
   changeUrl: false,
   viewState: initialMapState,
   analysisState: initialAnalysisState,
+  resultOrigin: initialResultOrigin,
 });
 
 form.addEventListener("submit", (event) => {
@@ -923,7 +981,8 @@ clearActiveFiltersButton.addEventListener("click", () => {
   load(emptyFilters);
 });
 window.addEventListener("popstate", () => {
-  const pageParams = new URLSearchParams(window.location.search);
+  const resultOrigin = restoreResultOrigin();
+  const pageParams = pageMapParams(resultOrigin);
   const filters = filterParamsFromMapUrl(pageParams);
   const viewState = mapStateFromParams(pageParams, defaultBasemap);
   const analysisState = analysisStateFromParams(pageParams);
@@ -931,5 +990,5 @@ window.addEventListener("popstate", () => {
   syncLayerVisibility();
   hydrateForm(form, filters);
   updateFilterIndicators();
-  load(filters, { changeUrl: false, viewState, analysisState });
+  load(filters, { changeUrl: false, viewState, analysisState, resultOrigin });
 });

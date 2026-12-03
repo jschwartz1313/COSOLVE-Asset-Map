@@ -41,7 +41,7 @@
           <div class="directory-row-main">
             <div class="directory-asset-heading">
               <label class="directory-compare-control"><input type="checkbox" data-compare-asset="{{ asset.slug }}" data-compare-name="{{ asset.public_name }}" aria-label="Compare {{ asset.public_name }}" title="Select for comparison" disabled></label>
-              <h3><a href="{{ asset.get_absolute_url }}">{{ asset.public_name }}</a></h3>
+              <h3><a href="{{ asset.get_absolute_url }}" data-results-profile>{{ asset.public_name }}</a></h3>
             </div>
             <p>{{ asset.short_description }}</p>
           </div>
@@ -67,6 +67,6 @@
     {% endif %}
   </section>
 </main>
-<script type="module" src="{% static 'js/directory-filters.js' %}?v=20261119-3"></script>
-<script type="module" src="{% static 'js/asset-shortlist.js' %}?v=20261117-1"></script>
+<script type="module" src="{% static 'js/directory-filters.js' %}?v=20261203-1"></script>
+<script type="module" src="{% static 'js/asset-shortlist.js' %}?v=20261203-1"></script>
 {% endblock %}

@@ -8,7 +8,7 @@ function textElement(tag, className, text) {
   return node;
 }
 
-function resultRow(feature, container, onSelect) {
+function resultRow(feature, onSelect) {
   const props = feature.properties;
   const entry = document.createElement("article");
   entry.className = "result-entry";
@@ -33,7 +33,6 @@ function resultRow(feature, container, onSelect) {
   footer.append(textElement("span", "", locality));
   footer.append(textElement("span", "", props.location.precision_label || ""));
   button.addEventListener("click", () => {
-    selectResult(container, feature.id, { scroll: false });
     onSelect(feature.id);
   });
   const profile = textElement("a", "result-profile-link", "View asset");
@@ -95,7 +94,7 @@ function appendPage(container) {
   state.moreButton?.remove();
   const end = Math.min(state.rendered + PAGE_SIZE, state.features.length);
   for (const feature of state.features.slice(state.rendered, end)) {
-    container.append(resultRow(feature, container, state.onSelect));
+    container.append(resultRow(feature, state.onSelect));
   }
   state.rendered = end;
   if (state.rendered < state.features.length) {
@@ -127,7 +126,7 @@ export function renderResults(container, features, onSelect) {
   appendPage(container);
 }
 
-export function selectResult(container, id, { scroll = true } = {}) {
+export function selectResult(container, id) {
   let row = container.querySelector(`[data-asset-id="${CSS.escape(id)}"]`);
   const state = states.get(container);
   if (!row && state) {
@@ -142,8 +141,5 @@ export function selectResult(container, id, { scroll = true } = {}) {
     item.classList.toggle("is-selected", item === row);
     item.querySelector(".result-map-select").setAttribute("aria-pressed", String(item === row));
   }
-  if (scroll) {
-    const reducedMotion = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    row.scrollIntoView({ block: "nearest", behavior: reducedMotion ? "auto" : "smooth" });
-  }
+  return row;
 }

@@ -202,6 +202,8 @@ button.active-filter-clear { min-height: 26px; padding: 4px 2px; grid-column: 2;
 .results-heading #asset-results-title { min-height: 32px; }
 .assets-loading-label { font-size: 17px; line-height: 1.5; font-weight: 600; }
 .results-actions { display: grid; gap: 5px; text-align: right; }
+.results-actions:not(:has(a:not([hidden]))) { display: none; }
+.map-result-compare { position: relative; z-index: 1; justify-self: start; min-height: 28px; }
 .results-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .results-scroll .result-list { overflow: visible; }
 .result-breakdown { margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: var(--paper); }

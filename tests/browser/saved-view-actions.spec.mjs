@@ -9,8 +9,12 @@ test("saved view controls align and can copy, open, and delete the view", async 
   await page.locator('input[name="password"]').fill(process.env.COSOLVE_MULTISTATE_QA_PASSWORD);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await page.waitForURL(/\/map\/$/);
-  await page.goto("/saved-views/?view_type=map&query=q%3Dairport");
-  const name = `Airport map ${info.project.name}`;
+  await page.goto("/about/");
+  await page.getByRole("link", { name: "Screen manufacturing facilities" }).click();
+  await expect(page.locator("[data-map-app]")).toHaveAttribute("aria-busy", "false");
+  await page.getByText("Save / export", { exact: true }).click();
+  await page.getByRole("link", { name: "Save to my views" }).click();
+  const name = `Manufacturing map ${info.project.name}`;
   await page.getByRole("textbox", { name: "Name", exact: true }).fill(name);
   await page.getByRole("button", { name: "Save view", exact: true }).click();
   const row = page.locator(".saved-view-row").filter({ has: page.getByRole("heading", { name, exact: true }) });
@@ -35,7 +39,7 @@ test("saved view controls align and can copy, open, and delete the view", async 
   await expect(row.getByRole("button", { name: "Copied", exact: true })).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(shareUrl);
   await row.getByRole("link", { name: "Open map", exact: true }).click();
-  await expect(page).toHaveURL(/\/map\/\?q=airport$/);
+  await expect(page).toHaveURL(/\/map\/\?purpose=manufacturing(?:&|$)/);
   await page.goto("/saved-views/");
   await row.getByRole("button", { name: "Delete", exact: true }).click();
   await expect(row).toHaveCount(0);

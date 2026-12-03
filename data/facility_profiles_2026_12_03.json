@@ -1,0 +1,92 @@
+{
+  "reviewed_at": "2026-12-03",
+  "scope": "Published access and project contacts for Virginia test sites and manufacturing resources. No location, availability, flight permission or public review-status changes.",
+  "corrections": [
+    {
+      "name": "Virginia Tech Drone Park",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "Virginia Tech's netted flight facility provides a contained environment for prototype-aircraft trials, pilot practice, instruction, and research that does not require an open-air corridor. MAAP publishes enclosure dimensions of 300 by 120 by 85 ft and an adjacent WeatherSTEM station. These are enclosure dimensions, not an allowable aircraft span or weight.\n\nTo arrange a session, check the Drone Park calendar and email the requested time, organization, and participant count to the park team. A one-time orientation is required. Commercial and third-party projects have additional requirements; agree on aircraft suitability and the proposed experiment before visiting."
+      },
+      "after": {
+        "overview": "The netted Drone Park supports contained prototype trials, pilot practice, instruction, and research that does not require an open-air flight area. MAAP publishes an enclosure measuring 300 by 120 by 85 ft. Those dimensions describe the enclosure, not an aircraft eligibility limit.\n\nCheck the calendar and email the park team with the proposed session, organization, and participant count. Complete the one-time orientation and ask staff whether your aircraft and experiment fit the park. Eligible Virginia Tech students, faculty, and staff can also request loan aircraft through University Libraries. Lending has separate training, proficiency-flight, and certification requirements. Commercial and other third-party operators should confirm the applicable university approval and insurance requirements with the UAS Safety Office."
+      },
+      "add_sources": [
+        {"title": "Virginia Tech Drone Park reservations and orientation", "url": "https://drones.ictas.vt.edu/dronepark.html"},
+        {"title": "University Libraries drone lending and eligibility", "url": "https://drones.ictas.vt.edu/dronelibrary.html"},
+        {"title": "University Libraries equipment catalog and checkout requirements", "url": "https://calendar.lib.vt.edu/reserve/dronepark"},
+        {"title": "Virginia Tech third-party commercial operations protocol", "url": "https://drones.ictas.vt.edu/commercialops.html"}
+      ],
+      "reason": "Separate park reservations, equipment lending and commercial approval so users can contact the right office."
+    },
+    {
+      "name": "Kentland Experimental Aerial Systems Laboratory",
+      "provenance": "curated-public-source",
+      "before": {
+        "test_access": "Arrange a university or partner research project and coordinate flight time, site permission, aircraft acceptance, and current approvals with the laboratory/MAAP. Published farm acreage and historical COA summaries are not flight permission.",
+        "contact_text": "MAAP project enquiries for Kentland site selection and flight-test coordination; not a public walk-in reservation."
+      },
+      "after": {
+        "test_access": "Virginia Tech's student-group rules require a responsible faculty member for each activity and prior farm-management approval. The laboratory publishes cwoolsey@vt.edu for student-group access requests. External organizations should start with MAAP and confirm the university partnership and approvals needed for their project. The farm acreage and historical flight-area descriptions do not grant flight permission.",
+        "contact_text": "Contact MAAP for external research and test projects. Virginia Tech student groups should use the lab contact listed in the access rules."
+      },
+      "add_sources": [
+        {"title": "Virginia Tech Kentland facility and student-group rules of use", "url": "https://www.aoe.vt.edu/content/dam/aoe_vt_edu/research/facilities/keas/KEASLabRules.pdf"}
+      ],
+      "reason": "Document the separate student-group and external collaboration routes without inferring public or commercial access."
+    },
+    {
+      "name": "Harrowgate Drone Park",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "Chesterfield County dedicated this recreational drone-flying area behind the Chester Early Childhood Learning Academy at 15501 Harrowgate Road in 2022. The county's later description identifies a shared field for drones and model aircraft outside school hours. It is relevant for basic flying skills, recreational practice, and community education, rather than advanced commercial aircraft testing. Published historical rules and the shared-school setting make it important to confirm today's operating hours and county requirements before using the site.",
+        "contact_email": "",
+        "contact_text": "County Parks and Recreation; contact published with the drone park dedication. Confirm current rules before visiting."
+      },
+      "after": {
+        "overview": "Chesterfield County dedicated a roughly three-acre shared field for recreational drones and model aircraft at the Chester Early Childhood Learning Academy in 2022. It was intended for recreational practice and model aviation, not as a commercial test range. The county describes outside-school-hours use in an archived article. Check with Parks and Recreation before visiting: current hours, closures and site rules are not confirmed by that article.",
+        "contact_email": "parksrec@chesterfield.gov",
+        "contact_text": "Chesterfield County Parks and Recreation general inquiries. Ask whether the Harrowgate field is open and which rules currently apply."
+      },
+      "add_sources": [
+        {"title": "Chesterfield County archived description of the Harrowgate drone field", "url": "https://www.chesterfield.gov/CivicAlerts.aspx?AID=3280&ARC=6700"}
+      ],
+      "reason": "Give a contact for checking access and distinguish the historical county announcement from current availability."
+    },
+    {
+      "name": "Eagle Aviation Technologies",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "Eagle combines aerospace design, CNC machining, composites, rotor/propeller development, wind-tunnel models, and prototype airframe components at its Newport News facility. The company describes composite clean rooms, assembly space, ground and whirl testing, and AS9100 Rev D certification. Published examples include rotor and propeller work for crewed, eVTOL, and uncrewed aircraft.\n\nAn aircraft developer can discuss a one-off test article, prototype component, or larger assembly with design-to-test support. Bring drawings, material and tolerance requirements, intended loads, inspection/traceability needs, and the proposed test scope to the enquiry. Confirm certification scope, equipment availability and lead times directly; this manufacturing and ground-test site is not a public flight range."
+      },
+      "after": {
+        "overview": "Eagle's Newport News operation combines aerospace engineering, CNC machining, composite fabrication, assembly and ground testing. Published examples include rotor and propeller work for crewed, eVTOL and uncrewed aircraft. The operator lists composite tooling, layup and bonding for parts such as ducts, panels and fairings. It also lists first-article inspection, coordinate measurement and nondestructive inspection.\n\nA developer can ask Eagle to quote a one-off wind-tunnel model, a prototype airframe part or a larger assembly. Send drawings, material and tolerance requirements, expected quantity, inspection and traceability needs, and any ground-test requirements. Confirm material, part-envelope and certification scope, availability and lead times directly. This is a manufacturing and ground-test provider, not a public flight range."
+      },
+      "add_sources": [
+        {"title": "Eagle Aviation Technologies fabrication and inspection capabilities", "url": "https://eagleaviationtech.com/"},
+        {"title": "Eagle Aviation Technologies composite parts and processes", "url": "https://eagleaviationtech.com/composites"}
+      ],
+      "reason": "Make the profile useful for screening fabrication suppliers and requesting a quote without claiming equipment or certification applies to every job."
+    },
+    {
+      "name": "Zenith Aerotech",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "Zenith Aerotech supplies tethered aircraft and ground-power systems for persistent surveillance, elevated radio relays, and aerial lighting. The tether supplies power and carries data, while payload configurations can combine cameras, communications equipment, and other sensors. This is useful where a team needs an elevated sensor or antenna to remain near one location, rather than travel a long route. Product altitude, endurance, and payload claims are configuration-specific manufacturer information; confirm system suitability and flight approvals for the intended mission.",
+        "contact_url": "https://zenithaerotech.com/",
+        "contact_text": "Organization public information and inquiries"
+      },
+      "after": {
+        "overview": "Zenith designs and builds tethered uncrewed aircraft and ground-power systems in Virginia. Its published manufacturing scope covers airframe and electronics design, payload integration, and final system assembly. For civil users, its stationary airborne platforms can support uses such as temporary communications coverage and event lighting. This is a system supplier, not a publicly bookable test facility.\n\nThe sales and mission-engineering form accepts configuration requests. Ask for current product information, compatible payload and ground equipment options, training and support terms, lead time, and what a demonstration would require. Confirm availability and operating approvals separately; a published configuration does not authorize a particular use.",
+        "contact_url": "https://zenithaerotech.com/contact/",
+        "contact_text": "Zenith sales and mission engineering: configuration requests, current specifications and product support inquiries."
+      },
+      "add_sources": [
+        {"title": "Zenith engineering, manufacturing and assembly scope", "url": "https://zenithaerotech.com/about/"},
+        {"title": "Zenith civil applications and custom integration", "url": "https://zenithaerotech.com/tethered-drone-custom-solutions/"},
+        {"title": "Zenith sales and mission-engineering inquiry form", "url": "https://zenithaerotech.com/contact/"}
+      ],
+      "reason": "Distinguish manufacturing and integration from facility access and direct users to the operator's current configuration request route."
+    }
+  ]
+}

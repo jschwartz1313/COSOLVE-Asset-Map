@@ -25,7 +25,15 @@
       <section aria-labelledby="find-assets">
         <h2 id="find-assets">Find assets</h2>
         <p>Start on the <a href="{% url 'core:map' %}">Map</a> or in the <a href="{% url 'core:directory' %}">Directory</a>. Search by name, capability, or city. Use filters such as <strong>Resource Type</strong> and <strong>Asset type</strong> to narrow the list, then select <strong>Apply filters</strong>. On the mobile map, open <strong>Filters</strong> first. If you get no results, remove a filter or select <strong>Clear all</strong> and try a broader search.</p>
-        <p>Select <strong>View asset</strong> beside a map result or select a name in the Directory. The profile shows what the asset does, where it is based, and any published contact or website details.</p>
+        <p>Select <strong>View asset</strong> beside a map result or select a name in the Directory. The profile shows what the asset does, where it is based, and any published contact or website details. Select <strong>Back to results</strong> to pick up where you left off.</p>
+        {% if inventory_is_virginia %}<h3>Starting views</h3>
+        <ul>
+          <li><a href="{% url 'core:map' %}?purpose=testing">Find test sites and operating environments</a></li>
+          <li><a href="{% url 'core:map' %}?purpose=manufacturing">Screen manufacturing facilities</a></li>
+          <li><a href="{% url 'core:map' %}?purpose=workforce">Find workforce and training resources</a></li>
+        </ul>
+        {% if user.is_authenticated %}<p>Adjust any starting view, then select <strong>Save to my views</strong> to keep it.</p>{% endif %}
+        {% endif %}
       </section>
 
       <section aria-labelledby="read-the-map">
@@ -42,7 +50,7 @@
 
       <section aria-labelledby="compare-assets">
         <h2 id="compare-assets">Compare assets</h2>
-        <p>Open <a href="{% url 'core:asset-compare' %}">Compare assets</a> and choose <strong>Add assets</strong> to search for up to five listings. You can also select assets from the Directory. Review their capabilities, locations, and published details side by side, or download the comparison as CSV.</p>
+        <p>Open <a href="{% url 'core:asset-compare' %}">Compare assets</a> and choose <strong>Add assets</strong> to search for up to five listings. On the map, select a marker or a result, then choose <strong>Add to comparison</strong> on the highlighted result. You can also select assets from the Directory. Review the listings side by side or download the comparison as CSV.</p>
         <p>Use <a href="{% url 'core:test-sites' %}">Test-site search</a> or <a href="{% url 'core:manufacturing-search' %}">Manufacturing search</a> when you have specific requirements. A missing specification means it isn't documented here. Confirm fit, access, and availability with the operator.</p>
       </section>
 

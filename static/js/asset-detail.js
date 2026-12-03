@@ -1,3 +1,12 @@
+import { resultReturnLink } from "./result-navigation.js?v=20261203-1";
+
+const breadcrumb = document.querySelector("[data-results-return]");
+const returnLink = resultReturnLink();
+if (breadcrumb && returnLink) {
+  breadcrumb.href = returnLink;
+  breadcrumb.textContent = "Back to results";
+}
+
 const disclosures = [...document.querySelectorAll(".detail-page details")];
 let printState;
 
