@@ -119,10 +119,10 @@ test("directory entries have a continuous outline and single row dividers", asyn
     await page.goto("/directory/?portfolio=vipc");
     const list = page.locator(".directory-list");
     for (const side of ["top", "right", "bottom", "left"]) {
-      await expect(list).toHaveCSS(`border-${side}-width`, "1px");
+      await expect(list).toHaveCSS(`border-${side}-width`, "2px");
       await expect(list).toHaveCSS(`border-${side}-style`, "solid");
     }
-    await expect(page.locator(".directory-row").first()).toHaveCSS("border-bottom-width", "1px");
+    await expect(page.locator(".directory-row").first()).toHaveCSS("border-bottom-width", "2px");
     await expect(page.locator(".directory-row").last()).toHaveCSS("border-bottom-width", "0px");
     const row = await page.locator(".directory-row").first().boundingBox();
     const content = await page.locator(".directory-row-main").first().boundingBox();

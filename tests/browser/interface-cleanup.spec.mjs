@@ -181,10 +181,10 @@ test("simplified headings and unboxed profile sections fit the standard design",
   }
   await expect(sections.first()).toHaveCSS("border-top-width", "0px");
   await expect(page.locator(".detail-sidebar .contact-section")).toHaveCSS(
-    "border-bottom-width", page.viewportSize().width <= 650 ? "1px" : "0px",
+    "border-bottom-width", page.viewportSize().width <= 650 ? "2px" : "0px",
   );
   await expect(page.locator(".detail-sidebar .location-section")).toHaveCSS("border-bottom-width", "0px");
-  await expect(page.locator(".detail-sidebar")).toHaveCSS("border-bottom-width", "1px");
+  await expect(page.locator(".detail-sidebar")).toHaveCSS("border-bottom-width", "2px");
   await expect(page.locator(".detail-sidebar")).toHaveCSS("border-left-width", "0px");
   await expect(page.locator(".detail-sidebar")).toContainText("Contact and location");
   await expect(page.locator(".detail-sidebar")).toContainText("Location");
