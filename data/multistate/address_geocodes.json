@@ -1,12 +1,89 @@
 {
   "retrieved": "2026-11-18",
-  "last_incremental_update": "2026-11-24",
-  "incremental_update_note": "Ten new exact address matches appended on 2026-11-24; existing cached matches were retained, not rechecked. Exact describes the address match, not surveyed positional accuracy.",
+  "last_incremental_update": "2026-12-03",
+  "incremental_update_note": "Seven new matches from Census single-address lookups on 2026-12-03; earlier cached matches were retained. Exact describes the address match, not surveyed positional accuracy.",
   "source": "https://geocoding.geo.census.gov/geocoder/Geocoding_Services_API.html",
   "endpoint": "https://geocoding.geo.census.gov/geocoder/locations/addressbatch",
   "benchmark": "Public_AR_Current",
   "note": "Address-range interpolation, not surveyed facility coordinates. Exact denotes the address match, not positional accuracy.",
   "matches": [
+    {
+      "state": "CO",
+      "name": "MSU Denver Advanced Manufacturing Sciences Institute Labs",
+      "address_line": "1449 7th Street",
+      "city": "Denver",
+      "postal_code": "80204",
+      "latitude": 39.744658,
+      "longitude": -105.009119,
+      "matched_address": "1449 7TH ST, DENVER, CO, 80204",
+      "match_type": "Exact"
+    },
+    {
+      "state": "FL",
+      "name": "FSU High-Performance Materials Institute",
+      "address_line": "2005 Levy Ave",
+      "city": "Tallahassee",
+      "postal_code": "32310",
+      "latitude": 30.423359,
+      "longitude": -84.317581,
+      "matched_address": "2005 LEVY AVE, TALLAHASSEE, FL, 32310",
+      "match_type": "Exact"
+    },
+    {
+      "state": "FL",
+      "name": "Sensenich Plant City Propeller Manufacturing Facility",
+      "address_line": "2008 Wood Court",
+      "city": "Plant City",
+      "postal_code": "33563",
+      "latitude": 28.00636,
+      "longitude": -82.144204,
+      "matched_address": "2008 WOOD CT, PLANT CITY, FL, 33563",
+      "match_type": "Exact"
+    },
+    {
+      "state": "NY",
+      "name": "Cornell NanoScale Science and Technology Facility",
+      "address_line": "343 Campus Road",
+      "city": "Ithaca",
+      "postal_code": "14853",
+      "latitude": 42.445218,
+      "longitude": -76.488464,
+      "matched_address": "343 CAMPUS RD, ITHACA, NY, 14853",
+      "match_type": "Exact"
+    },
+    {
+      "state": "NY",
+      "name": "RIT AMPrint Center",
+      "address_line": "73 Lomb Memorial Drive",
+      "city": "Rochester",
+      "postal_code": "14623",
+      "latitude": 43.086607,
+      "longitude": -77.674396,
+      "matched_address": "73 LOMB MEMORIAL DR, ROCHESTER, NY, 14623",
+      "match_type": "Exact"
+    },
+    {
+      "state": "OH",
+      "name": "EWI Columbus Manufacturing Research and Testing Laboratories",
+      "address_line": "1250 Arthur E. Adams Drive",
+      "city": "Columbus",
+      "postal_code": "43221",
+      "latitude": 40.006377,
+      "longitude": -83.044031,
+      "matched_address": "1250 ARTHUR E ADAMS DR, COLUMBUS, OH, 43221",
+      "match_type": "Exact"
+    },
+    {
+      "state": "OK",
+      "name": "OSU-Tulsa Helmerich Research Center",
+      "address_line": "526 North Elgin Avenue",
+      "city": "Tulsa",
+      "postal_code": "74106",
+      "latitude": 36.162975,
+      "longitude": -95.990659,
+      "matched_address": "526 N ELGIN AVE, TULSA, OK, 74106",
+      "match_type": "Exact"
+    },
     {
       "state": "ND",
       "name": "The HIVE - Grand Forks UAS technology accelerator",

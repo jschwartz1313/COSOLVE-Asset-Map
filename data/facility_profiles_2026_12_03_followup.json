@@ -1,0 +1,211 @@
+{
+  "reviewed_at": "2026-12-03",
+  "scope": "Virginia facilities and suppliers. Clarify published uses, access, and project contacts; do not infer availability or revise coordinates, classifications, or editorial verification.",
+  "corrections": [
+    {
+      "name": "NASA Wallops Flight Facility",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "NASA Wallops combines a research airport, launch range, aircraft operations, and technical support for science, defense, and commercial projects. Its range handbook describes UAS control centers and hangar-based test and integration laboratories, helping teams prepare aircraft and payloads before an approved flight campaign. Practical uses include instrument checkout, aircraft integration, data collection, and coordinated research flights. NASA flight clearance, airworthiness review, range scheduling, and applicable FAA approvals are project requirements, not permissions granted by this listing.",
+        "contact_url": "https://www.vedp.org/industry/unmanned-systems",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog"
+      },
+      "after": {
+        "overview": "NASA Wallops can support instrument checkout, aircraft and payload integration, coordinated research flights, and data collection. Its published services include aircraft hangars and technical support for airborne and coastal science. A written NASA agreement for a small-drone Remote ID research project provides an example of an external collaboration; it does not make the range available for walk-in testing.\n\nStart with the Spaceport Development Office and describe the research objective, aircraft or payload, support needed, and proposed dates. NASA reviews technical fit and schedule before agreeing on terms. Its published process describes Space Act agreements for commercial and academic projects and interagency agreements for other government agencies. Confirm applicable funding, site access, and approvals with NASA. For the state-operated UAS airfield, contact Virginia Spaceport Authority instead.",
+        "contact_url": "https://www.nasa.gov/wallops/doing-business/",
+        "contact_text": "NASA Wallops Spaceport Development Office, via the partnership intake linked on Doing Business with Wallops. Ask for a project feasibility review."
+      },
+      "add_sources": [
+        {"title": "NASA Wallops project and partnership entry point", "url": "https://www.nasa.gov/wallops/doing-business/"},
+        {"title": "NASA Wallops external project approval and agreement process", "url": "https://www.nasa.gov/wallops/doing-business/process/"},
+        {"title": "NASA Wallops technical services for integration, testing and coastal research", "url": "https://www.nasa.gov/goddard/frontdoor/wallops/"},
+        {"title": "NASA Wallops example agreement for small UAS Remote ID research", "url": "https://www.nasa.gov/wp-content/uploads/static/saa/domestic/41245_GSFC-24-41245_Complete.pdf"}
+      ],
+      "reason": "Replace a statewide industry page with NASA's partner entry point and distinguish NASA project agreements from the adjacent state airfield."
+    },
+    {
+      "name": "NASA Langley Landing and Impact Research Facility",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "LandIR supports landing and crash-test experiments for structural-impact and crashworthiness research rather than routine aircraft flight training. NASA's Orion documentation describes a gantry approximately 240 ft high, 400 ft long and 265 ft wide, plus a 115-by-90-ft, 20-ft-deep Hydro Impact Basin. Test articles can be oriented for controlled water-impact experiments; historical spacecraft tests illustrate a method, not a universal acceptance limit.\n\nAn air-vehicle developer can explore whether an agreed drop, impact, or structural experiment would answer a design/safety question. Define the test article, loads, instrumentation, target conditions, data products, and model correlation needed. Start through NASA Langley's Front Door and confirm experiment feasibility, safety review, article acceptance, availability, and costs before relying on the facility in a development schedule.",
+        "website_url": "https://www.nasa.gov/langley/facilities/",
+        "contact_url": "https://www.nasa.gov/langley/frontdoor/",
+        "contact_text": "NASA Langley research/facility intake. Request the LandIR team for a defined structural-impact or landing experiment.",
+        "contact_email": "",
+        "test_access": "Use NASA Langley Front Door to scope an experiment and the necessary agreement. Confirm test-article mass/geometry, target conditions, instrumentation, safety and scheduling directly."
+      },
+      "after": {
+        "overview": "LandIR is a structural-test facility for aircraft landing and impact research, not a flight range. NASA offers full-scale land and water impact testing, indoor and outdoor drop towers, and instrumentation such as high-speed cameras and crash-test dummies. NASA's Lift+Cruise eVTOL research tested a cabin structure with seats and an energy-absorbing floor to evaluate structural and occupant response. That example does not establish that another aircraft or test plan will be accepted.\n\nUse the LandIR request to discuss a specific safety or design question. Identify the test article, target conditions, required measurements, and whether you need model correlation as well as a physical test. The team can discuss instrumentation and test planning. Confirm acceptance, agreement terms, scheduling, and costs before including LandIR in a development plan.",
+        "website_url": "https://researchdirectorate.larc.nasa.gov/landing-and-impact-research-facility-landir/",
+        "contact_url": "https://researchdirectorate.larc.nasa.gov/wind-tunnel-request/",
+        "contact_text": "Choose Landing and Impact Research Facility (LandIR) on the test request form, or contact Matt Chamberlain, the testing-services contact on the facility page.",
+        "contact_email": "matthew.k.chamberlain@nasa.gov",
+        "test_access": "Submit a NASA Langley facility request and select LandIR. NASA routes the request to its facility managers; confirm article acceptance, safety review and any project agreement before scheduling."
+      },
+      "add_sources": [
+        {"title": "NASA LandIR capabilities and published testing-services contact", "url": "https://researchdirectorate.larc.nasa.gov/landing-and-impact-research-facility-landir/"},
+        {"title": "NASA Langley facilities test request form", "url": "https://researchdirectorate.larc.nasa.gov/wind-tunnel-request/"},
+        {"title": "NASA Lift+Cruise eVTOL cabin impact study", "url": "https://ntrs.nasa.gov/citations/20230002572"}
+      ],
+      "reason": "Add a concrete civil crashworthiness example, the facility-specific test request and the published testing-services contact."
+    },
+    {
+      "name": "Virginia Smart Road",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "VTTI's Smart Roads combine controlled highway, surface-street, rural, and unimproved-road environments for automated and connected vehicle research. The operator publishes more than seven miles of roadbed, reconfigurable intersections, different pavement types, weather-making equipment, lighting controls, and monitoring infrastructure. Teams can compare vehicle and sensing behavior under repeatable road conditions before moving to live traffic. VTTI also lists UAS testing capability, but the road mileage is not a runway length and drone operations require project-specific coordination.",
+        "contact_text": "VTTI research inquiries; operator coordination required for facility or corridor use",
+        "test_access": "Testing is scheduled and monitored through VTTI. Confirm the specific road environment, aircraft eligibility if applicable, and all access and operating approvals."
+      },
+      "after": {
+        "overview": "VTTI's controlled Smart Roads include highway, configurable surface-street, rural, and unimproved-road sections. A vehicle or sensor team can use them to compare repeat runs, such as pedestrian detection in different lighting or vehicle response under changing visibility. VTTI publishes rain, snow, fog, and lighting capabilities, but they are not available on every section or in every season. A transit-bus collision-avoidance study is a documented example of the facility's safety testing.\n\nAsk VTTI which section can reproduce your scenario. Describe the vehicle, road layout, environmental conditions, instrumentation and data you need. The operator coordinates and monitors scheduled tests. The track is closed to public traffic and is distinct from VTTI's public-road research corridors. Ask separately about any drone component.",
+        "contact_text": "VTTI facilities inquiries. Specify the Smart Roads section or scenario, vehicle, and desired weather, lighting or instrumentation.",
+        "test_access": "Arrange a research project through VTTI; this is a controlled-access track, not public road access. Confirm section availability, weather and lighting capabilities, support personnel, safety review and terms."
+      },
+      "add_sources": [
+        {"title": "VTTI Smart Roads test environments and partner inquiries", "url": "https://www.vtti.vt.edu/facilities/virginia-smart-roads.html"},
+        {"title": "VTTI Smart Roads weather and lighting capability sheet", "url": "https://www.vtti.vt.edu/PDFs/one-pagers/Weather.pdf"},
+        {"title": "VTTI controlled-track study of transit collision-avoidance technology", "url": "https://featured.vtti.vt.edu/2019/07/national-study-evaluates-collision-avoidance-technology-for-transit-buses-seeks-to-improve-pedestrian-rider-bus-operator-safety/"}
+      ],
+      "reason": "Tie the track features to repeatable ground-vehicle tests and explain how to scope the conditions with VTTI."
+    },
+    {
+      "name": "Global Center for Automotive Performance Simulation",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "GCAPS provides vehicle/tire modeling, scenario development, sensor characterization, sensor fusion and simulation support for automated-driving development. VTTI describes converting real events into parameterized simulation inputs and combining physical measurements with virtual performance assessments. A completed 2021-22 sensor-degradation project provides a documented example of LiDAR/radar modeling and algorithm evaluation; it is not proof of an ongoing project or a production-ready safety system.\n\nAn ADS developer can discuss reproducing difficult scenarios, varying sensor conditions, validating a model, or connecting physical tire data to simulation. Define the simulation tools, data rights, operating conditions, comparison metrics and required deliverables. GCAPS' modeling and indoor tire-testing resources are distinct from independently reserving the adjacent raceway or VTTI's Blacksburg Smart Roads; coordinate any physical testing separately.",
+        "website_url": "https://www.gcaps.net/",
+        "contact_url": "https://www.vtti.vt.edu/projects/sensor-degradation.html",
+        "contact_text": "Jonathan Darab, GCAPS contact published by VTTI for sensor-degradation research. Request current project routing; this does not establish the contact's present role or a track reservation.",
+        "contact_email": "jdarab@gcaps.net"
+      },
+      "after": {
+        "overview": "GCAPS provides tire characterization, vehicle modeling, sensor testing, and simulation services in Alton. A vehicle developer can commission indoor tire measurements, compare dry and wet behavior in repeatable conditions, or use measured data to build a tire model for its simulator. A completed VTTI sensor-degradation project illustrates a different service: assessing how changes in lidar and radar inputs affect simulated driving behavior.\n\nContact GCAPS with the tire or vehicle, conditions to reproduce, simulation software, and whether you need raw test data, a fitted model, or a comparative analysis. Confirm model compatibility, data rights, deliverables and pricing in the project scope. Indoor characterization and simulation do not include a reservation at the adjacent raceway or VTTI's Smart Roads.",
+        "website_url": "https://www.vtti.vt.edu/research/gcaps/index.html",
+        "contact_url": "https://www.vtti.vt.edu/contact/index.html",
+        "contact_text": "GCAPS technical-services intake for tire testing, vehicle models and sensor simulation. Ask which deliverables match your tools and test objectives.",
+        "contact_email": "info@gcaps.net"
+      },
+      "add_sources": [
+        {"title": "VTTI's current GCAPS tire testing and modeling pages", "url": "https://www.vtti.vt.edu/research/gcaps/index.html"},
+        {"title": "VTTI GCAPS indoor wet tire testing use case", "url": "https://featured.vtti.vt.edu/2021/02/wet-testing/"},
+        {"title": "VTTI's published GCAPS inquiry email", "url": "https://www.vtti.vt.edu/contact/index.html"}
+      ],
+      "reason": "Replace an old project contact with the operator's inquiry route and show which testing and modeling outputs partners can request."
+    },
+    {
+      "name": "MARS Unmanned Aircraft Systems Airfield",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "Virginia Spaceport Authority's UAS airfield at Wallops combines a 3,000-by-75-ft runway, VTOL pad, hangar, and staff-supported access to a secure federal testing environment. The operator describes government and commercial training, testing, demonstrations, exercises, UAS integration, and airfield management.\n\nThis is an option for teams needing dedicated unmanned-aircraft infrastructure and coordinated range support. Discuss aircraft geometry and weight, launch/recovery needs, hangar clearance, ground support, scheduling, and mission approvals with the operator. The operator's 90-by-50-ft hangar figure differs from another published listing; confirm usable dimensions. Restricted-airspace acreage is not a standing permission for outside operators.",
+        "contact_url": "https://www.vaspace.org/our-facilities",
+        "contact_text": "Virginia Spaceport Authority external relations: request UAS-airfield integration, facilities and scheduling coordination, rather than using the Norfolk office as the airfield address."
+      },
+      "after": {
+        "overview": "Virginia Spaceport Authority operates this dedicated UAS airfield at Wallops for government and commercial testing, training, and demonstrations. The runway supports runway-based projects and a separate pad supports vertical takeoff and landing projects. The operator offers hangar space, aircraft integration support, and airfield coordination. For example, a company can ask about pairing ground checkout with a customer demonstration or evaluating different aircraft configurations under one managed project.\n\nUse the authority's facilities inquiry form and specify the UAS Airfield, not the launch pads or the Norfolk office. Include your test objective, aircraft and ground-support needs, launch/recovery type, and proposed dates. Confirm usable hangar clearance and coordination with NASA and applicable authorities. The dedicated airfield is not public-use access or standing permission to fly.",
+        "contact_url": "https://www.vaspace.org/contact-us",
+        "contact_text": "Virginia Spaceport Authority External Relations. Use the facilities form and identify the MARS UAS Airfield and the proposed commercial or government project."
+      },
+      "add_sources": [
+        {"title": "Virginia Spaceport Authority UAS Airfield services and support", "url": "https://www.vaspace.org/our-facilities"},
+        {"title": "Virginia Spaceport Authority facility inquiry form, email and phone", "url": "https://www.vaspace.org/contact-us"}
+      ],
+      "reason": "Route potential customers to the airfield operator and distinguish staff-supported testing from open use of the federal range."
+    },
+    {
+      "name": "ODU Maritime Autonomous Systems Test Site",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "ODU's Maritime Autonomous Systems Test Site at Willoughby in Norfolk supports research with unmanned surface and underwater vehicles and maritime sensing. Published infrastructure includes a covered work area, electricity/water service, a floating dock and a 1,000-lb jib crane. ODU's 2026 presentation also identifies a chase boat. These are useful launch/recovery and fieldwork resources, not a guarantee that every vehicle or operating area is approved.\n\nA research partner can discuss sensor trials, vehicle integration, autonomous navigation or repeatable on-water data collection. Establish vehicle dimensions/mass, lifting and launch arrangements, communications, safety/support-boat needs, instrumentation and data deliverables with ODU. Confirm site access, waterway permissions, weather limits, available staff and scheduling before choosing a campaign; crane rating is not a published maximum vehicle weight.",
+        "contact_text": "ODU National Security Institute facility/research entry; ask for the MASTS operating team and project access arrangements.",
+        "contact_phone": ""
+      },
+      "after": {
+        "overview": "The Willoughby waterfront test site supports ODU research with uncrewed surface and underwater vehicles. A research team can ask about dockside integration, on-water sensor evaluation, or collecting repeat runs for navigation research. ODU lists docks, lifting equipment, research vessels, and data-collection environments. Its presentation also identifies a support boat. Dock and crane capabilities are handling resources, not limits on the vehicles ODU will accept.\n\nContact ODU's research intake or the listed university research contact and ask for the MASTS operating team. Explain the vehicle, launch and recovery needs, instrumentation, staffing, and what data you need to collect. Confirm project access, support-vessel availability, waterway permissions, and any weather limits directly. The adjacent boat ramp is not a reservation for ODU equipment or staff.",
+        "contact_text": "For MASTS research coordination, contact Yiannis Papelis at ODU, or start with the ODU research inbox (research@odu.edu) listed on the facility page.",
+        "contact_phone": "757-638-6560"
+      },
+      "add_sources": [
+        {"title": "ODU maritime test environments and university research intake", "url": "https://www.odu.edu/national-security/facilities-test-environments"},
+        {"title": "ODU Willoughby test site opening and research partnership", "url": "https://www.odu.edu/article/beyond-boats-and-submarines-odu-city-of-norfolk-celebrate-the-opening-of-the-maritime"},
+        {"title": "ODU directory for Yiannis Papelis", "url": "https://www.odu.edu/directory/yiannis-papelis"}
+      ],
+      "reason": "Give partners a published ODU research route and distinguish the waterfront test resources from use of the nearby boat ramp."
+    },
+    {
+      "name": "Virginia Tech Autonomous Systems and Control Laboratory",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "Research laboratory for control, estimation, and autonomous-system design. Public sources support its classification as a Virginia facility. Documented capabilities include Autonomy and artificial intelligence and Testing, evaluation, verification, and validation. Relevant mission areas include Training and experimentation.",
+        "contact_url": "https://www.vedp.org/industry/unmanned-systems",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "contact_email": ""
+      },
+      "after": {
+        "overview": "Virginia Tech's archived coverage identifies this as Daniel Stilwell's research group and describes work with small autonomous underwater vehicles. It provides historical evidence of university research on marine robotics and coordinated vehicle control. The available sources do not confirm a separately bookable test facility under this lab name.\n\nFor a current project on underwater robotics or field sensing, start with Stilwell's Virginia Tech faculty contact and ask which research group is appropriate. Confirm the current team, project fit and any access to equipment or field sites. Do not plan a test around the older lab listing alone.",
+        "contact_url": "https://ece.vt.edu/people/profile/stilwell.html",
+        "contact_text": "Daniel Stilwell's Virginia Tech faculty contact for research routing. Not a contact for reserving a standalone test site.",
+        "contact_email": "stilwell@vt.edu"
+      },
+      "add_sources": [
+        {"title": "Virginia Tech archive identifying the Autonomous Systems and Control Laboratory", "url": "https://archive.vtmag.vt.edu/winter10/feature1.html"},
+        {"title": "Virginia Tech ECE faculty contact and current research areas for Daniel Stilwell", "url": "https://ece.vt.edu/people/profile/stilwell.html"}
+      ],
+      "reason": "Replace placeholder prose with documented historical use and a current academic inquiry route, without claiming the historical lab remains a standalone facility."
+    },
+    {
+      "name": "Radian Forge Portsmouth Manufacturing Facility",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "Radian Forge uses wire-arc additive manufacturing and industrial robotics for metal components serving maritime, defense, and industrial customers. Published material examples include copper-nickel, nickel-aluminum bronze, steels, and selected nickel alloys; titanium is excluded from the stated capability. Potential applications include replacement fittings, brackets, fixtures, and other parts affected by obsolete supply chains.\n\nBegin with a drawing, model, scan, or existing component and the required material, quantity, service conditions, and delivery date. The company evaluates geometry, manufacturing approach, finishing, inspection, and customer acceptance; printing a part is not itself qualification for service. Its public intake says not to upload controlled data and instead to request a secure submission route.",
+        "contact_text": "Component-manufacturing intake. Describe the part and acceptance requirements; request the operator's secure route for controlled drawings."
+      },
+      "after": {
+        "overview": "Radian Forge's Portsmouth shop uses wire-arc additive manufacturing for metal components. It can evaluate a replacement marine fitting, fixture, or bracket that is difficult to source. When drawings are unavailable, the company can assess whether an existing part is suitable for scanning and reverse engineering. Published material examples include copper-nickel and nickel-aluminum bronze for suitable marine parts, plus steels and selected nickel alloys. The operator excludes titanium.\n\nRequest a manufacturability review through sales. Provide the part's use, material, quantity, tolerances and acceptance criteria. Ask which finishing, machining, material tests, and inspection records are included in the quote. The operator documents build histories and can brief customers on its traceability records. Part acceptance and qualification remain project-specific. Use the operator's secure route rather than uploading controlled files to the public form.",
+        "contact_text": "Radian Forge sales and drawing intake. Request a manufacturability review, inspection scope, or a technical briefing on build records."
+      },
+      "add_sources": [
+        {"title": "Radian Forge fabrication materials, finishing and reverse-engineering evaluation", "url": "https://radianforge.com/capabilities/"},
+        {"title": "Radian Forge build records and materials testing", "url": "https://radianforge.com/quality/"},
+        {"title": "Radian Forge drawing intake and secure submission instructions", "url": "https://radianforge.com/contact/"}
+      ],
+      "reason": "Explain which hard-to-source parts to ask about, what inspection deliverables to request and how to approach the shop."
+    },
+    {
+      "name": "P1 Technologies Keltech Division",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "P1's electronics services cover surface-mount and through-hole PCB assembly, box builds, integration, inspection, rework, and customer-defined functional testing. Its published equipment includes two SMT lines, 3D automated optical inspection, BGA rework, conformal coating, in-circuit testing, and JTAG boundary scan. These are company-described resources; confirm which are assigned to the proposed Roanoke project.\n\nA UxS hardware team can discuss prototype-to-production electronics, harness or enclosure integration, and assembly test requirements. Provide the bill of materials, drawings, quantities, acceptance tests, traceability needs and schedule. Request a capability review and quote rather than assuming capacity, minimum order quantity, or a continuing historical drone-customer contract.",
+        "contact_text": "P1 technical/project intake for former Keltech programmes, electronics assembly and manufacturing quotations."
+      },
+      "after": {
+        "overview": "P1's Roanoke operations combine the former Keltech electronics assembly capabilities with P1's contract manufacturing. A robotics or aerospace supplier can ask for a circuit-board assembly alone or a box build that also integrates cables and an enclosure. P1 lists surface-mount and through-hole assembly, conformal coating, inspection, rework and functional testing. It also offers pilot and low-volume assembly through its prototyping group; ask which services are appropriate for your product and which work is done at the proposed site.\n\nStart with P1's quote form. Specify board files, bill of materials, whether you need component sourcing, first-build and recurring quantities, required acceptance tests, and traceability. The operator publishes an option to arrange facility tours or virtual walkthroughs for qualified partners, subject to project fit. Confirm production capacity, lead time, and the test coverage included in the quote.",
+        "contact_text": "P1 Technologies quote and technical intake for electronics assembly, box builds, pilot production, and former Keltech programs."
+      },
+      "add_sources": [
+        {"title": "P1 Technologies PCB assembly, integration and testing capabilities", "url": "https://www.p1tec.com/capabilities/pcba-box-builds-electronics-integration"},
+        {"title": "P1 Technologies prototyping and low-volume assembly services", "url": "https://www.p1tec.com/capabilities/rapid-prototyping"},
+        {"title": "P1 Technologies quote form, company contacts and qualified partner tours", "url": "https://www.p1tec.com/contact-us"}
+      ],
+      "reason": "Show what to quote separately and what a combined build can include; document the published route for a facility visit."
+    },
+    {
+      "name": "HUSH Aerospace",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "HUSH describes a Virginia Beach UAV design and manufacturing operation combining product design, analysis, prototyping, manufacturing, and an indoor flight-test area. Its operator page identifies an 88,000-square-foot overall facility and a focus on air/water mission concepts, payload flexibility, endurance, and reduced acoustic signature. Total building area is not the size of the indoor flight envelope.\n\nA developer can discuss a custom platform, payload integration, prototype build, or indoor evaluation as part of a supplier project. Bring mission, payload, acoustic, and production requirements to the company. Confirm the test area's usable dimensions, aircraft acceptance, instrumentation, third-party access, safety arrangements, and commercial terms; the published indoor capability does not establish an independently bookable public range.",
+        "contact_text": "HUSH general project enquiries. The operator separately publishes a partnerships contact on its contact page."
+      },
+      "after": {
+        "overview": "HUSH's Virginia Beach operation combines uncrewed-aircraft design, analysis, prototype development, and manufacturing with an indoor flight-test area. The company describes civil uses such as surveying and infrastructure inspection. An inspection team can ask about integrating its imaging payload into a platform, or an aircraft developer can discuss a prototype build and indoor evaluation as part of the same supplier project.\n\nTell HUSH whether you need product selection, a prototype, production units, or evaluation support. Include the survey or inspection objective, payload and interface needs, and acceptance criteria. Confirm who owns the design and test data and whether the company will accept a third-party aircraft. The operator publishes the overall building size, not the usable indoor flight envelope or a public rental offering.",
+        "contact_text": "HUSH general inquiries for product questions; for integration or co-development, the operator lists zachary.johns@hush.aero for partnerships."
+      },
+      "add_sources": [
+        {"title": "HUSH Aerospace Virginia Beach design, production and indoor test capabilities", "url": "https://www.hush.aero/what-we-do"},
+        {"title": "HUSH Aerospace civil surveying and infrastructure monitoring applications", "url": "https://www.hush.aero/surveyingmonitoring"},
+        {"title": "HUSH Aerospace general and partnership contacts", "url": "https://www.hush.aero/contact-hush"}
+      ],
+      "reason": "Give users civil project examples and distinguish supplier-led development and testing from independently reservable indoor space."
+    }
+  ]
+}
