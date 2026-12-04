@@ -71,10 +71,11 @@ body.is-resizing-map-panels, body.is-resizing-map-panels * { cursor: col-resize 
 .map-action-options > :first-child { border-top: 0; }
 .map-analysis-options { display: grid; padding: 10px 18px 18px; }
 .map-analysis-options fieldset { margin: 0; padding: 12px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border: 0; border-top: 1px solid var(--line); }
+.map-analysis-options fieldset[hidden] { display: none; }
 .map-analysis-options fieldset:first-child { border-top: 0; }
-.map-analysis-options legend { padding: 0; color: var(--ink-muted); font-size: 12px; font-weight: 650; text-transform: uppercase; }
+.map-analysis-options legend { padding: 0; padding-inline-end: 8px; color: var(--ink-muted); font-size: 12px; font-weight: 650; text-transform: uppercase; }
 .map-analysis-options label { grid-column: 1 / -1; display: grid; grid-template-columns: 60px minmax(0, 1fr); align-items: center; gap: 8px; color: var(--ink); font-size: 14px; font-weight: 550; }
-.map-analysis-options select { min-width: 0; height: var(--control-height); padding: 6px 9px; }
+.map-analysis-options label > span:first-child { margin-bottom: 0; }
 .map-analysis-options .button { padding: 8px 9px; text-align: center; }
 .map-analysis-options button:disabled { cursor: not-allowed; opacity: .5; }
 .map-analysis-options fieldset button:only-of-type, .map-analysis-options #nearby-search,

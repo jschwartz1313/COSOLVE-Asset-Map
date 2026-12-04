@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">
   <link rel="stylesheet" href="{% static 'vendor/leaflet-markercluster/MarkerCluster.css' %}">
   <link rel="stylesheet" href="{% static 'vendor/leaflet-markercluster/MarkerCluster.Default.css' %}">
-  <link rel="stylesheet" href="{% static 'css/map.css' %}?v=20261203-1">
+  <link rel="stylesheet" href="{% static 'css/map.css' %}?v=20261204-1">
 {% endblock %}
 {% block content %}
 <main id="main-content" class="map-workspace" data-map-app
@@ -127,7 +127,7 @@
           <div class="map-analysis-options">
             <fieldset>
               <legend>Nearby assets</legend>
-              <label><span>Radius</span><select id="nearby-radius"><option value="10">10 miles</option><option value="25" selected>25 miles</option><option value="50">50 miles</option><option value="100">100 miles</option></select></label>
+              <label><span>Radius</span><span class="filter-select"><select id="nearby-radius"><option value="10">10 miles</option><option value="25" selected>25 miles</option><option value="50">50 miles</option><option value="100">100 miles</option></select></span></label>
               <button class="button secondary" id="nearby-search" type="button">Near map center</button>
             </fieldset>
             <fieldset class="area-selection-fieldset">
@@ -143,7 +143,7 @@
             </fieldset>
             <fieldset{% if not regions %} hidden{% endif %}>
               <legend>Regional summary</legend>
-              <label><span>Region</span><select id="summary-region">{% for region in regions %}<option value="{{ region.slug }}">{{ region.name }}</option>{% endfor %}</select></label>
+              <label><span>Region</span><span class="filter-select"><select id="summary-region">{% for region in regions %}<option value="{{ region.slug }}">{{ region.name }}</option>{% endfor %}</select></span></label>
               <button class="button secondary" id="show-region-summary" type="button">Open summary</button>
             </fieldset>
             <button id="clear-analysis" class="button secondary analysis-clear" type="button" hidden>Clear analysis</button>

@@ -83,16 +83,16 @@ summary { margin-bottom: 8px; cursor: pointer; font: var(--font-text-action); co
 .summary-count { margin-left: 5px; }
 .summary-count[hidden], .filter-count[hidden] { display: none; }
 .filter-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.filter-select { position: relative; display: block; width: 100%; min-width: 0; color: var(--ink); }
-.filter-select::after { content: ""; position: absolute; right: 12px; top: 50%; width: 6px; height: 6px; margin-top: -5px; border-right: 1px solid var(--ink-muted); border-bottom: 1px solid var(--ink-muted); transform: rotate(45deg); pointer-events: none; }
-.filter-select select { min-width: 0; height: var(--control-height); padding: 0 30px 0 10px; appearance: none; cursor: pointer; }
+.filter-select { --select-arrow-space: 34px; position: relative; display: block; width: 100%; min-width: 0; color: var(--ink); }
+.filter-select::after { content: ""; position: absolute; inset-inline-end: 14px; top: 50%; width: 6px; height: 6px; margin-top: -5px; border-right: 1px solid var(--ink-muted); border-bottom: 1px solid var(--ink-muted); transform: rotate(45deg); pointer-events: none; }
+.filter-select select { display: block; min-width: 0; height: var(--control-height); padding-block: 0; padding-inline: 10px var(--select-arrow-space); appearance: none; cursor: pointer; }
 .state-switcher .filter-select select { height: 36px; }
 .filter-select option { font: inherit; color: var(--ink); background: var(--paper); }
 .filter-select.is-enhanced { min-height: var(--control-height); border: 1px solid var(--line-strong); border-radius: 4px; background: var(--paper); }
 .filter-select.is-enhanced:hover { border-color: var(--ink-muted); }
 .filter-select select:focus-visible, .filter-select.is-enhanced:has(select:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; }
 .filter-select.is-enhanced select { position: absolute; z-index: 1; inset: 0; height: 100%; opacity: 0; }
-.filter-select-value { display: flex; align-items: center; min-height: calc(var(--control-height) - 2px); padding: 4px 30px 4px 10px; color: var(--ink); white-space: normal; overflow-wrap: anywhere; pointer-events: none; }
+.filter-select-value { display: flex; align-items: center; min-height: calc(var(--control-height) - 2px); padding-block: 4px; padding-inline: 10px var(--select-arrow-space); color: var(--ink); white-space: normal; overflow-wrap: anywhere; pointer-events: none; }
 .filter-select:has(select:disabled) { opacity: .6; }
 .filter-select select:disabled { cursor: not-allowed; }
 
@@ -265,7 +265,7 @@ summary { margin-bottom: 8px; cursor: pointer; font: var(--font-text-action); co
 .guide-sections p:last-child { margin-bottom: 0; }
 .guide-sections :is(a, strong) { color: var(--ink); }
 .guide-sections a { text-underline-offset: 3px; }
-.compare-controls { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; padding: 20px 0 28px; border-top: 1px solid var(--line); }
+.compare-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto; gap: 12px; align-items: end; padding: 20px 0 28px; border-top: 1px solid var(--line); }
 .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
 .region-column { min-width: 0; padding-top: 24px; border-top: 4px solid var(--brand); }
 .region-total { display: grid; grid-template-columns: 1fr auto; align-items: end; padding-bottom: 22px; border-bottom: 1px solid var(--line); }

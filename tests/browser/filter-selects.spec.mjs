@@ -2,6 +2,71 @@ import { expect, test } from "@playwright/test";
 
 const face = (select) => select.locator("..").locator(".filter-select-value");
 
+async function expectInsetArrow(select) {
+  const wrapper = select.locator("..");
+  await expect(select).toHaveCSS("appearance", "none");
+  const geometry = await wrapper.evaluate((el) => {
+    const arrow = getComputedStyle(el, "::after");
+    const select = el.querySelector("select");
+    return {
+      inset: parseFloat(arrow.insetInlineEnd),
+      reserved: parseFloat(getComputedStyle(select).paddingInlineEnd),
+      pointerEvents: arrow.pointerEvents,
+      heightDifference: el.clientHeight - select.offsetHeight,
+    };
+  });
+  expect(geometry.inset).toBeGreaterThanOrEqual(12);
+  expect(geometry.reserved - geometry.inset).toBeGreaterThanOrEqual(16);
+  expect(geometry.pointerEvents).toBe("none");
+  expect(geometry.heightDifference).toBe(0);
+}
+
+test("region dropdowns have inset arrows and align with the comparison button", async ({ page }, testInfo) => {
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/regions/compare/?region_a=hampton-roads&region_b=northern-virginia");
+    const form = page.locator(".compare-controls");
+    const first = form.getByRole("combobox", { name: "First region" });
+    const second = form.getByRole("combobox", { name: "Second region" });
+    const compare = form.getByRole("button", { name: "Compare regions" });
+    await expectInsetArrow(first);
+    await expectInsetArrow(second);
+    const [a, b, button] = await Promise.all([
+      first.boundingBox(), second.boundingBox(), compare.boundingBox(),
+    ]);
+    if (width > 760) {
+      expect(Math.abs(a.y - b.y)).toBeLessThanOrEqual(1);
+      expect(Math.abs(b.y + b.height - button.y - button.height)).toBeLessThanOrEqual(1);
+    } else {
+      expect(b.y).toBeGreaterThan(a.y + a.height);
+      expect(button.y).toBeGreaterThan(b.y + b.height);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await form.screenshot({ path: testInfo.outputPath(`regions-${width}.png`) });
+  }
+  await page.getByRole("combobox", { name: "First region" }).selectOption("northern-virginia");
+  await page.getByRole("combobox", { name: "Second region" }).selectOption("hampton-roads");
+  await page.getByRole("button", { name: "Compare regions" }).click();
+  await expect(page.locator(".region-total span").first()).toHaveText("Northern Virginia");
+  await expect(page.locator(".region-total span").last()).toHaveText("Hampton Roads");
+});
+
+test("Analyze dropdowns match the region filters and still open the selected summary", async ({ page }, testInfo) => {
+  await page.goto("/map/");
+  const drawer = page.locator(".map-analysis");
+  await drawer.locator("summary").click();
+  const radius = drawer.getByRole("combobox", { name: "Radius" });
+  const region = drawer.getByRole("combobox", { name: "Region" });
+  await expectInsetArrow(radius);
+  await expectInsetArrow(region);
+  await radius.selectOption("50");
+  await expect(radius).toHaveValue("50");
+  await region.selectOption("hampton-roads");
+  await drawer.screenshot({ path: testInfo.outputPath("analyze-dropdowns.png") });
+  await drawer.getByRole("button", { name: "Open summary" }).click();
+  await expect(page.locator("#map-insight-title")).toHaveText("Hampton Roads");
+});
+
 test("long filter selections fit a narrow panel", async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/map/?purpose=business&record_type=operating-environment&activity=undocumented");

@@ -10,8 +10,8 @@
     <p>Compare documented inventory coverage, asset mix, technical domains, and data confidence for two {{ public_scope_name }} regions.</p>
   </header>
   {% if regions %}<form class="compare-controls" method="get">
-    <label><span>First region</span><select name="region_a">{% for region in regions %}<option value="{{ region.slug }}" {% if region == first.region %}selected{% endif %}>{{ region.name }}</option>{% endfor %}</select></label>
-    <label><span>Second region</span><select name="region_b">{% for region in regions %}<option value="{{ region.slug }}" {% if region == second.region %}selected{% endif %}>{{ region.name }}</option>{% endfor %}</select></label>
+    <label><span>First region</span><span class="filter-select"><select name="region_a">{% for region in regions %}<option value="{{ region.slug }}" {% if region == first.region %}selected{% endif %}>{{ region.name }}</option>{% endfor %}</select></span></label>
+    <label><span>Second region</span><span class="filter-select"><select name="region_b">{% for region in regions %}<option value="{{ region.slug }}" {% if region == second.region %}selected{% endif %}>{{ region.name }}</option>{% endfor %}</select></span></label>
     <button class="button primary" type="submit">Compare regions</button>
   </form>
   <div class="comparison-grid">
