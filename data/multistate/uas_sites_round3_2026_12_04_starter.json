@@ -1,0 +1,240 @@
+{
+  "research_date": "2026-12-04",
+  "states": [
+    "CA",
+    "FL",
+    "OH",
+    "UT"
+  ],
+  "scope": "Distinct civil UAS manufacturing and flight-test facilities. No standalone courses, proposed facilities, or general aviation listings without documented drone testing. Access claims limited to operator-published information.",
+  "records": [
+    {
+      "state": "CA",
+      "name": "Caltech CAST Aerodrome",
+      "record_type": "facility",
+      "city": "Pasadena",
+      "location_role": "test-site",
+      "address_line": "1200 East California Boulevard",
+      "postal_code": "91125",
+      "location_source_url": "https://cast.caltech.edu/contact-us",
+      "location_notes": "Caltech publishes a campus address for CAST; confirm the Aerodrome access point with its staff.",
+      "website_url": "https://cast.caltech.edu/facilities",
+      "short_description": "Caltech indoor drone test arena with controllable wind and camera-based motion tracking.",
+      "overview": "The Aerodrome is a dedicated facility at Caltech's Center for Autonomous Systems and Technologies. Its fan walls can vary the wind around an aircraft while cameras measure how it moves. A research team can use that combination to test how well a civil drone handles gusts and crosswinds or compare flight measurements against a simulation. This indoor arena is separate from the outdoor FAA-recognized flying area at Caltech Field.\n\nContact the CAST corporate partnerships office about a defined research project. Confirm facility availability, aircraft fit, measurement support and supervision. Caltech publishes a collaboration route, not a public booking service.",
+      "unmanned_systems_relevance": "Contained experiments on drone flight behavior in repeatable wind conditions, with optical tracking.",
+      "contact_url": "https://cast.caltech.edu/get-involved",
+      "contact_phone": "626-395-3286",
+      "test_access": "Start with CAST corporate partnerships. Lab use and scheduling depend on the proposed Caltech collaboration.",
+      "sources": [
+        {
+          "title": "Caltech CAST Aerodrome facilities",
+          "url": "https://cast.caltech.edu/facilities",
+          "supports": "Indoor arena, variable wind and motion tracking."
+        },
+        {
+          "title": "Caltech CAST industry partnerships",
+          "url": "https://cast.caltech.edu/get-involved",
+          "supports": "Published collaboration route and phone."
+        },
+        {
+          "title": "Caltech CAST location",
+          "url": "https://cast.caltech.edu/contact-us",
+          "supports": "Campus address, not a test-area boundary."
+        }
+      ],
+      "strategic_categories": [
+        "Test and operational environments",
+        "Core unmanned-systems asset"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "capabilities": [
+        "Testing, evaluation, verification, and validation"
+      ]
+    },
+    {
+      "state": "CA",
+      "name": "UC San Diego High Bay Physics Aerodrome",
+      "record_type": "facility",
+      "city": "La Jolla",
+      "location_role": "test-site",
+      "location_source_url": "https://jacobsschool.ucsd.edu/sites/default/files/groups/jsoe/docs/publications/201910-CRI-insert-a.pdf#page=2",
+      "location_notes": "Located at the High Bay Physics Laboratory on UC San Diego's La Jolla campus. Ask the facility contact for arrival directions.",
+      "website_url": "https://jacobsschool.ucsd.edu/sites/default/files/groups/jsoe/docs/publications/201910-CRI-insert-a.pdf#page=2",
+      "short_description": "UC San Diego outdoor netted flight enclosure for research on autonomous aircraft and aerial imaging.",
+      "overview": "UC San Diego's Contextual Robotics Institute documents a netted outdoor flight area associated with High Bay Physics. The engineering school describes using the enclosure to test an airborne sampling system for environmental monitoring. It is a physical research facility rather than another name for the institute or a public flying field.\n\nContact the institute to discuss a potential research partnership and verify current operating arrangements. UC San Diego publishes a review process for campus drone activity; ask which project review, orientation and scheduling steps apply to your team.",
+      "unmanned_systems_relevance": "Contained outdoor experiments and validation of civil research aircraft and airborne imaging.",
+      "contact_url": "https://contextualrobotics.ucsd.edu/index.php/faculty",
+      "contact_email": "cri-info@ucsd.edu",
+      "test_access": "Contact the institute before scheduling. Consult UC San Diego's drone safety office about any visitor and project-specific review.",
+      "sources": [
+        {
+          "title": "UC San Diego engineering facilities: the Aerodrome",
+          "url": "https://jacobsschool.ucsd.edu/sites/default/files/groups/jsoe/docs/publications/201910-CRI-insert-a.pdf#page=2",
+          "supports": "Dedicated netted outdoor facility and institute contact for university or industry collaborators."
+        },
+        {
+          "title": "UC San Diego institute research and facilities",
+          "url": "https://contextualrobotics.ucsd.edu/index.php/faculty",
+          "supports": "Institute identifies this facility as an outdoor netted UAV lab."
+        },
+        {
+          "title": "UC San Diego drone safety",
+          "url": "https://blink.ucsd.edu/safety/risk/uas-drones.html",
+          "supports": "University drone review and safety contact."
+        },
+        {
+          "title": "UC San Diego environmental monitoring flight tests",
+          "url": "https://jacobsschool.ucsd.edu/news/release/3480?id=3480",
+          "supports": "Documented environmental sampling aircraft testing in the Aerodrome."
+        }
+      ],
+      "strategic_categories": [
+        "Test and operational environments",
+        "Core unmanned-systems asset"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "capabilities": [
+        "Testing, evaluation, verification, and validation"
+      ]
+    },
+    {
+      "state": "UT",
+      "name": "Utah Valley University Electrical and Computer Engineering Drone Lab",
+      "record_type": "facility",
+      "city": "Orem",
+      "location_role": "test-site",
+      "address_line": "800 W University Parkway",
+      "postal_code": "84058",
+      "location_source_url": "https://www.uvu.edu/cet/engineeringbuilding/index.html",
+      "location_notes": "The lab is in the Scott M. Smith Engineering Building on the Orem campus. The street address is for the main campus.",
+      "website_url": "https://www.uvu.edu/cet/engineeringbuilding/index.html",
+      "short_description": "Dedicated netted drone laboratory inside UVU's Scott M. Smith Engineering Building in Orem.",
+      "overview": "Utah Valley University identifies this electrical and computer engineering lab as a dedicated component of its engineering building, which opened in January 2026. The facility is designed for experiments with autonomous systems, embedded electronics and machine learning, with a netted area, cameras and workstations. It serves applied engineering research and student capstone projects rather than one standalone class.\n\nAsk the Smith College of Engineering and Technology to connect you with the lab's faculty for a research or capstone partnership. Confirm equipment and project availability. The university does not publish a public flight reservation service for the lab.",
+      "unmanned_systems_relevance": "Contained environment for applied drone and embedded-systems engineering projects.",
+      "contact_url": "https://www.uvu.edu/directory/department/?id=26000",
+      "contact_phone": "801-863-8995",
+      "test_access": "Contact the college for a faculty-led project. Confirm scheduling and aircraft or equipment eligibility; no public booking is documented.",
+      "sources": [
+        {
+          "title": "UVU engineering building opening and drone lab",
+          "url": "https://www.uvu.edu/news/2025/smith-engineering-building-ribbon-cutting-2026.html",
+          "supports": "Dedicated lab, research purposes and equipment."
+        },
+        {
+          "title": "UVU Scott M. Smith Engineering Building",
+          "url": "https://www.uvu.edu/cet/engineeringbuilding/index.html",
+          "supports": "Named operating university facility and intended collaboration with industry."
+        },
+        {
+          "title": "UVU Smith College directory",
+          "url": "https://www.uvu.edu/directory/department/?id=26000",
+          "supports": "Published college office contact."
+        }
+      ],
+      "strategic_categories": [
+        "Test and operational environments",
+        "Core unmanned-systems asset"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "capabilities": [
+        "Testing, evaluation, verification, and validation"
+      ]
+    },
+    {
+      "state": "OH",
+      "name": "University of Cincinnati Wilmington Air Park UAS Flight Test Site",
+      "record_type": "facility",
+      "city": "Wilmington",
+      "location_role": "test-site",
+      "address_line": "1113 Airport Road",
+      "postal_code": "45177",
+      "location_source_url": "https://wilmingtonairpark.com/contact-us/",
+      "location_notes": "The street address is the airport's public contact point, not a meeting point or launch site.",
+      "website_url": "https://www.ceas.uc.edu/research/centers-labs/uav-master-lab/facilities---capabilities.html",
+      "short_description": "Outdoor drone flight-research location documented by the University of Cincinnati at Wilmington Air Park.",
+      "overview": "The University of Cincinnati's UAV MASTER Lab lists Wilmington Air Park as an outdoor flight-test location. Its program studies aircraft control and flight performance using unmanned aircraft, and the air park is distinct from the lab's indoor motion-tracking space. A civilian research collaborator can ask the university whether the site fits an outdoor validation project after laboratory testing.\n\nContact the university lab first for project inquiries. The host airport provides a separate operations contact. The lab's listing documents use but does not establish that historic approvals are current, that commercial bookings are available or that a visiting operator may fly there.",
+      "unmanned_systems_relevance": "Documented outdoor environment for university drone flight research and evaluation.",
+      "contact_url": "https://www.ceas.uc.edu/research/centers-labs/uav-master-lab.html",
+      "contact_email": "cohenky@ucmail.uc.edu",
+      "contact_phone": "513-566-3523",
+      "test_access": "Coordinate with the University of Cincinnati lab and airport operator. Verify current project, site and flight approvals; availability is not guaranteed.",
+      "sources": [
+        {
+          "title": "UC UAV MASTER Lab facilities and outdoor flight testing",
+          "url": "https://www.ceas.uc.edu/research/centers-labs/uav-master-lab/facilities---capabilities.html",
+          "supports": "Documents physical Wilmington Air Park UAS flight testing separate from the indoor facility."
+        },
+        {
+          "title": "UC UAV MASTER Lab and faculty contacts",
+          "url": "https://www.ceas.uc.edu/research/centers-labs/uav-master-lab.html",
+          "supports": "Lab research scope and faculty inquiry route."
+        },
+        {
+          "title": "Wilmington Air Park operator contact",
+          "url": "https://wilmingtonairpark.com/contact-us/",
+          "supports": "Airport address and operations point of contact, not the authorized test boundary."
+        }
+      ],
+      "strategic_categories": [
+        "Test and operational environments",
+        "Core unmanned-systems asset"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "capabilities": [
+        "Testing, evaluation, verification, and validation"
+      ]
+    },
+    {
+      "state": "FL",
+      "name": "Lumenier Palmetto Drone Manufacturing Facility",
+      "record_type": "facility",
+      "city": "Palmetto",
+      "location_role": "manufacturing",
+      "address_line": "1813 48th Avenue East, Unit 101",
+      "postal_code": "34221",
+      "location_source_url": "https://www.lumenier.com/built-for-whats-next",
+      "location_notes": "Operator publishes the Palmetto facility address, distinct from the former Sarasota location.",
+      "website_url": "https://www.lumenier.com/news/lumenier-opens-new-31-000-square-foot-manufacturing-facility-in-palmetto-florida",
+      "short_description": "Palmetto facility with operating drone assembly lines and engineering for recreational and commercial aircraft.",
+      "overview": "Lumenier opened its Palmetto facility in November 2026, relocating its aircraft assembly, engineering and distribution operations from Sarasota. The company reports active assembly of complete aircraft and supplies projects such as aerial cinematography, live entertainment and recreational FPV. Its plans for expanding the facility and manufacturing more components do not establish current output.\n\nUse Lumenier's quote form for commercial product or custom cinema inquiries. Confirm project fit, available products, lead times and any on-site visit directly. The facility is not an advertised public test range.",
+      "unmanned_systems_relevance": "Operating assembly of complete civilian drones plus engineering and customer support in one physical facility.",
+      "contact_url": "https://www.lumenier.com/request-a-quote",
+      "sources": [
+        {
+          "title": "Lumenier Palmetto facility opening and current aircraft assembly",
+          "url": "https://www.lumenier.com/news/lumenier-opens-new-31-000-square-foot-manufacturing-facility-in-palmetto-florida",
+          "supports": "Operator confirms November 2026 opening, active aircraft assembly and relocation from Sarasota."
+        },
+        {
+          "title": "Lumenier Palmetto facility relocation and address",
+          "url": "https://www.lumenier.com/built-for-whats-next",
+          "supports": "Operator publishes the new business address and suite."
+        },
+        {
+          "title": "Lumenier commercial product inquiry",
+          "url": "https://www.lumenier.com/request-a-quote",
+          "supports": "Published sales intake for commercial, cinema and entertainment projects."
+        }
+      ],
+      "strategic_categories": [
+        "Manufacturing facilities",
+        "Manufacturing and supply chain",
+        "Core unmanned-systems asset"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "capabilities": [
+        "Manufacturing, materials, and prototyping"
+      ]
+    }
+  ]
+}
