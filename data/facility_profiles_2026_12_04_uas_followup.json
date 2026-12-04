@@ -1,0 +1,182 @@
+{
+  "reviewed_at": "2026-12-04",
+  "scope": "Six Virginia profiles. Official-source information on civil drone testing, farm research, commercialization, and standing training programs. No new standalone courses, operational permissions, or editorial status changes.",
+  "corrections": [
+    {
+      "name": "CNU Autonomous Systems and Drone Lab",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Christopher Newport University lab researching safe control and planning for aerial and ground vehicles.",
+        "overview": "Christopher Newport's Science and Engineering Research Center houses a two-story drone laboratory with high-bay space and motion-capture/tracking equipment. The university's February 2026 account describes hands-on UAV programming, simulation, indoor flying and instruction related to the FAA Part 107 exam, with intended industry-partner involvement. The combination is useful for early control/programming experiments and student projects needing measured indoor motion.\n\nA potential collaborator can approach Abhishek Phadke with the aircraft, software, sensing, trajectory or teaching objective and the measurements required. Confirm usable flight dimensions, aircraft acceptance, supervision, safety and scheduling before planning work. The description of high ceilings and larger drones is not a published weight/span limit or a public booking policy. Classroom exam preparation also does not itself confer a pilot certificate or outdoor flight authorization.",
+        "website_url": "",
+        "contact_url": "https://cnu.edu/academics/departments/sec/people/",
+        "contact_text": "Published School of Engineering and Computing contact for Abhishek Phadke, the faculty lead named in CNU's drone-lab account; discuss research, teaching or partner access."
+      },
+      "after": {
+        "short_description": "Christopher Newport University indoor drone laboratory with motion tracking for engineering instruction and research.",
+        "overview": "Christopher Newport's Science and Engineering Research Center houses a two-story indoor drone lab with motion tracking. University examples include developing and testing flight programming in a contained space and comparing simulated behavior with measured indoor flight. This is the dedicated research and teaching facility, not a listing for a single class.\n\nContact faculty lead Abhishek Phadke about a student project or external research collaboration. Ask whether the planned aircraft and measurements can be accommodated and what supervision, safety review and scheduling apply. The university has not published a commercial booking policy or blanket aircraft size limit.",
+        "website_url": "https://cnu.edu/news/2026/02/19-cnu-serc-drone-lab/",
+        "contact_url": "https://cnu.edu/faculty/abhishekphadke.html",
+        "contact_text": "Faculty lead Abhishek Phadke is the contact for an indoor research or teaching project. Confirm participation and lab access before planning a visit."
+      },
+      "add_sources": [
+        {
+          "title": "CNU operating drone lab in its Science and Engineering Research Center",
+          "url": "https://cnu.edu/news/2026/02/19-cnu-serc-drone-lab/"
+        },
+        {
+          "title": "CNU drone lab faculty lead and published contact",
+          "url": "https://cnu.edu/faculty/abhishekphadke.html"
+        }
+      ],
+      "reason": "Link directly to the operating university flight laboratory and named project contact."
+    },
+    {
+      "name": "NASA Autonomy Lab for Intelligent Flight Systems",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "NASA Langley autonomy lab researching data-degraded aerial navigation, machine learning, multimodal navigation, payload delivery, robotics, and UAS integration.",
+        "overview": "NASA's 2024 ISAM State of Play describes A-LIFT as a Langley autonomy/robotics laboratory with a 1,680-square-foot indoor flight space and an outdoor area measuring 60 by 60 ft and 50 ft tall. Its published research focus includes navigation, sensing, autonomous operations, and preparation for aeronautics and space-robotics problems. These dated facility dimensions are not a current aircraft-acceptance specification.\n\nA research team can discuss a contained autonomy, navigation, or sensing experiment before progressing to a larger outdoor campaign. Start through NASA Langley's partnership intake and ask which A-LIFT resources remain available, what data/instrumentation can be supplied, and which agreements and safety reviews apply. Current booking availability, permitted aircraft, and operational approvals have not been established by the historical facility description.",
+        "website_url": "https://researchdirectorate.larc.nasa.gov/a-lift/",
+        "contact_url": "https://www.nasa.gov/langley/frontdoor/",
+        "contact_text": "NASA Langley partnership/facility intake. Ask for the A-LIFT research team and confirmation of the currently available experimental environment."
+      },
+      "after": {
+        "short_description": "NASA Langley experimental facility for civil aeronautics and space-robotics research using contained flight environments.",
+        "overview": "NASA's facilities inventory describes A-LIFT as a Langley laboratory with both indoor and outdoor experimental flight spaces. Its scope includes robotics and autonomy research for aeronautics and space applications, with environmental measurement and uncrewed aircraft integration among NASA's examples. A civil research partner can ask about evaluating a sensing or measurement concept in a contained setting.\n\nUse the NASA Langley partnership interest form and identify A-LIFT in the project description. NASA will need to confirm the appropriate lab, what is currently available, project terms and safety approvals. A published facility listing does not imply public booking or aircraft acceptance.",
+        "website_url": "https://assets.science.nasa.gov/content/dam/science/missions/isam/ISAM_State_of_Play_2026.pdf#page=398",
+        "contact_url": "https://www.nasa.gov/langley/frontdoor/partnership-interest-form/",
+        "contact_text": "Use the NASA Langley partnership interest form and name A-LIFT; the center's main number is not a booking line."
+      },
+      "add_sources": [
+        {
+          "title": "NASA Langley external project intake",
+          "url": "https://www.nasa.gov/langley/frontdoor/partnership-interest-form/"
+        }
+      ],
+      "replace_sources": [
+        {
+          "old_url": "https://researchdirectorate.larc.nasa.gov/a-lift/",
+          "source": {
+            "title": "NASA 2026 facilities inventory, A-LIFT entry",
+            "url": "https://assets.science.nasa.gov/content/dam/science/missions/isam/ISAM_State_of_Play_2026.pdf#page=398"
+          }
+        },
+        {
+          "old_url": "https://researchdirectorate.larc.nasa.gov/facilities-capabilities/",
+          "source": {
+            "title": "NASA 2026 facilities inventory, A-LIFT entry",
+            "url": "https://assets.science.nasa.gov/content/dam/science/missions/isam/ISAM_State_of_Play_2026.pdf#page=398"
+          }
+        }
+      ],
+      "reason": "Replace the retired NASA branch URL with the current inventory entry and use the project interest form."
+    },
+    {
+      "name": "REaKTOR Technology Innovation Center",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Hampton technology incubator supporting autonomous-systems commercialization, dual-use startups, customer discovery, prototyping, and business growth.",
+        "overview": "REaKTOR is a Hampton technology innovation center focused on accelerating early-stage and dual-use technology companies. It provides incubation, mentoring, commercialization support, technical programming, and connections to the region's aerospace, defense, and autonomy ecosystem.",
+        "contact_url": "https://reaktor757.org/contact/",
+        "contact_email": "",
+        "contact_text": "REaKTOR membership and partnership inquiries"
+      },
+      "after": {
+        "short_description": "Hampton startup incubator helping technology teams assess customers, commercialize research and prepare funding applications.",
+        "overview": "REaKTOR works with early-stage technology teams in fields that include autonomous systems, robotics, aerospace and advanced manufacturing. Its published services include mentors for checking market demand, identifying potential customers or partners, and preparing grant or private-funding applications. A Virginia drone or robotics startup can use it to work out who would buy a prototype and what evidence a customer would need.\n\nUse the incubator's application or request an introductory call through its website. Its published fit criteria ask applicants to be willing to register the business in Hampton. Confirm membership requirements and what support is included. This is commercialization support, not guaranteed investment, factory space or test-range access.",
+        "contact_url": "https://reaktor757.org/",
+        "contact_email": "accounts@reaktor757.org",
+        "contact_text": "REaKTOR publishes this inbox for introductory calls. Its home page also links to the membership application."
+      },
+      "add_sources": [
+        {
+          "title": "REaKTOR membership application, services and fit criteria",
+          "url": "https://reaktor757.org/"
+        }
+      ],
+      "reason": "Replace the generic incubator description with documented uses and application criteria."
+    },
+    {
+      "name": "Virginia Peninsula Community College Drone Flight Technician Certificate",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "Career Studies Certificate covering drone operation, autonomous flight, construction, maintenance, and Part 107 preparation. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Systems engineering and integration. Relevant mission areas include Training and experimentation.",
+        "contact_url": "https://www.vpcc.edu/contact-us",
+        "contact_text": "Program or parent-organization inquiries"
+      },
+      "after": {
+        "overview": "This 18-credit Career Studies Certificate covers manual and autonomous drone flight, drone construction and maintenance, and preparation for the FAA Part 107 knowledge exam. Virginia Peninsula Community College says the program can be completed in two semesters and that it supplies the drones and required course equipment. It is a multi-course credential, not a single class or a commercial test facility.\n\nProspective students can use the program page and information-request form to confirm the next cohort, campus, schedule and total costs. Employers can request a program contact to discuss technician skills or recruiting. Completing the certificate does not by itself confer an FAA Remote Pilot Certificate.",
+        "contact_url": "https://www.vpcc.edu/admissions/rfi/",
+        "contact_text": "Use the college's program inquiry form for admissions, scheduling, or referral to the Drone Flight Technician program."
+      },
+      "add_sources": [
+        {
+          "title": "VPCC certificate curriculum, equipment and prerequisites",
+          "url": "https://www.vpcc.edu/program/small-unmanned-aircraft-systems-drone-flight-technician/"
+        },
+        {
+          "title": "VPCC program information request",
+          "url": "https://www.vpcc.edu/admissions/rfi/"
+        }
+      ],
+      "reason": "Document the multi-course credential, what equipment is provided, and the correct inquiry channel."
+    },
+    {
+      "name": "GO TEC Automation and Robotics Talent Pathway",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Statewide middle-school talent pathway providing hands-on automation, robotics, manufacturing, and precision-agriculture modules.",
+        "overview": "Statewide middle-school talent pathway providing hands-on automation, robotics, manufacturing, and precision-agriculture modules. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Systems engineering and integration. Relevant mission areas include Training and experimentation.",
+        "contact_url": "https://www.ialr.org/contact/",
+        "contact_text": "Program or parent-organization inquiries"
+      },
+      "after": {
+        "short_description": "IALR-led middle-school career exploration program with hands-on robotics, automation, machining and precision agriculture modules.",
+        "overview": "Great Opportunities in Technology and Engineering Careers is a multi-school program administered by IALR. Students explore automation, robotics, precision machining, metrology and other technical careers using standardized equipment and curriculum. The program provides teacher training and implementation support. It is an early workforce pipeline, not a drone pilot credential or a manufacturer's technical service.\n\nThe GO TEC partnership page provides distinct routes for school divisions, employers and workforce organizations. Schools can discuss bringing the program into their division. Employers can ask about career-connected activities and sponsorship. Confirm scope and participation directly with the program.",
+        "contact_url": "https://www.ialr.org/go-tec/ways-to-partner/",
+        "contact_text": "Use the GO TEC partnership page to choose the school implementation, employer sponsorship, or workforce partnership route."
+      },
+      "add_sources": [
+        {
+          "title": "IALR GO TEC curriculum, teacher training and implementation",
+          "url": "https://www.ialr.org/go-tec/"
+        },
+        {
+          "title": "IALR GO TEC participation and employer pathways",
+          "url": "https://www.ialr.org/go-tec/ways-to-partner/"
+        }
+      ],
+      "reason": "Explain what school divisions and employers can actually do with the standing workforce program."
+    },
+    {
+      "name": "Virginia Tech Grain Crop Drone Research Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "Research program applying UAV imagery and analytics to crop health, nutrient response, biomass, and yield estimation. Public sources support its classification as a Virginia program. Documented capabilities include Perception, sensing, and sensor fusion and Data engineering, analytics, and edge computing. Relevant mission areas include Agriculture and natural resources and Environmental monitoring.",
+        "contact_url": "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/SPES/spes-747.html",
+        "contact_email": "",
+        "contact_phone": "",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog"
+      },
+      "after": {
+        "overview": "Virginia Tech's grain crop research and Extension program uses drone imagery to study nutrient response, crop growth and yield in crops such as wheat and corn. Its published Virginia examples compare aerial vegetation measures with ground measurements and use imagery to estimate wheat biomass. These studies can help growers assess whether aerial data could support a decision, but they do not guarantee the same accuracy for a different farm, crop or season.\n\nContact Virginia Tech grain crops Extension specialist Olga Walsh about a research partnership or a question about applying the published findings. Describe the crop, management question and any existing field measurements. This is a research and Extension resource, not an on-demand commercial drone service.",
+        "contact_url": "https://spes.vt.edu/faculty-staff/faculty/walsh_olga.html",
+        "contact_email": "oswalsh@vt.edu",
+        "contact_phone": "540-629-4459",
+        "contact_text": "Virginia Tech's published grain crops research and Extension contact for Olga Walsh."
+      },
+      "add_sources": [
+        {
+          "title": "Virginia Cooperative Extension drone research examples in Virginia grain crops",
+          "url": "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/SPES/spes-747.html"
+        },
+        {
+          "title": "Virginia Tech grain crops Extension specialist and contact",
+          "url": "https://spes.vt.edu/faculty-staff/faculty/walsh_olga.html"
+        }
+      ],
+      "reason": "Show what grower decisions UAV data can inform and give a current university contact without promising a service."
+    }
+  ]
+}

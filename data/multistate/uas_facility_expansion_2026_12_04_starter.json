@@ -1,0 +1,587 @@
+{
+  "research_date": "2026-12-04",
+  "states": [
+    "CA",
+    "FL",
+    "PA",
+    "TX",
+    "UT"
+  ],
+  "scope": "Twelve distinct civilian drone-related sites: seven physical flight-test or evaluation environments and five production sites, including complete aircraft, propellers, motors, and battery cells. No automotive tracks, proposed factories, standalone courses or one-off events.",
+  "records": [
+    {
+      "state": "TX",
+      "name": "UNT Advanced Air Mobility Test Facility",
+      "record_type": "facility",
+      "city": "Denton",
+      "address_line": "3940 N Elm Street",
+      "postal_code": "76207",
+      "location_role": "test-site",
+      "location_source_url": "https://engineering.unt.edu/about/discovery-park.html",
+      "location_precision": "site",
+      "latitude": 33.252425,
+      "longitude": -97.149690,
+      "location_notes": "Discovery Park address is a campus reference, not a marked gate or the edge of the enclosure.",
+      "website_url": "https://uaam.unt.edu/",
+      "short_description": "Dedicated netted outdoor drone flight-test facility at the University of North Texas Discovery Park.",
+      "overview": "UNT operates a permanent outdoor netted enclosure at Discovery Park for experiments with uncrewed aircraft. The university lists flight behavior, collision-avoidance research and communication with equipment on the ground as example uses. A civil project team can ask about a controlled flight comparison or evaluation of an aircraft and ground sensor together. This facility is distinct from UNT's Autonomous Systems Laboratory.\n\nEmail the test facility to discuss a proposed project, measurement needs and dates. Ask whether the aircraft and setup can be accepted and obtain the required safety reviews and paperwork. The university publishes a participant waiver; that is not a reservation or a flight approval.",
+      "unmanned_systems_relevance": "Dedicated contained flight testing for civil UAS research and advanced air mobility.",
+      "contact_url": "https://uaam.unt.edu/",
+      "contact_email": "uaam@unt.edu",
+      "test_access": "Arrange use through the UNT facility team and confirm project fit, safety requirements and participant paperwork.",
+      "strategic_categories": [
+        "Test and operational environments",
+        "Core unmanned-systems asset"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "capabilities": [
+        "Testing, evaluation, verification, and validation"
+      ],
+      "sources": [
+        {
+          "title": "UNT test facility, location, contacts and waiver",
+          "url": "https://uaam.unt.edu/",
+          "supports": "Operating enclosure, documented UAS testing uses and facility inquiry inbox."
+        },
+        {
+          "title": "UNT Center for Integrated Intelligent Mobility Systems facilities",
+          "url": "https://research.unt.edu/ciims/facilities.html",
+          "supports": "Dedicated test facility is a named physical resource distinct from research groups."
+        },
+        {
+          "title": "UNT Discovery Park campus map",
+          "url": "https://engineering.unt.edu/about/discovery-park.html",
+          "supports": "Published campus reference position and street address, not the enclosure entrance."
+        }
+      ]
+    },
+    {
+      "state": "TX",
+      "name": "AllianceTexas Flight Test Center",
+      "record_type": "facility",
+      "city": "North Fort Worth",
+      "location_role": "test-site",
+      "location_source_url": "https://www.alliancetexasmiz.com/capabilities/",
+      "location_notes": "Operator identifies the facility in North Fort Worth. Contact Hillwood for the site location rather than navigating to its office.",
+      "website_url": "https://www.alliancetexasmiz.com/capabilities/",
+      "short_description": "North Fort Worth commercial drone flight-test site used for development of civil delivery aircraft and air mobility.",
+      "overview": "Hillwood's AllianceTexas Flight Test Center is a dedicated site in the Mobility Innovation Zone, separate from the industrial airport and the broader mobility district. The operator says it accepts reservations. Wing documents that it conducted test flights there before launching a commercial delivery service. Civil developers can enquire about evaluating a prototype or demonstrating a delivery workflow at an established site.\n\nChoose Aerial Use Case in Hillwood's contact form and ask for the Flight Test Center team. Confirm the test scope, staff support, location to meet and any permissions needed for the project. Hillwood's office address is not the flight site.",
+      "unmanned_systems_relevance": "An operating commercial venue for civil drone flight development and demonstrations.",
+      "contact_url": "https://www.alliancetexasmiz.com/contact/",
+      "contact_phone": "817-224-6000",
+      "test_access": "Reserve through Hillwood's aerial project intake. The facility team must confirm site access, project scope and applicable flight approvals.",
+      "strategic_categories": [
+        "Test and operational environments",
+        "Core unmanned-systems asset"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "capabilities": [
+        "Testing, evaluation, verification, and validation"
+      ],
+      "sources": [
+        {
+          "title": "Hillwood Flight Test Center capabilities and reservations",
+          "url": "https://www.alliancetexasmiz.com/capabilities/",
+          "supports": "Current operating status, reservations and civil customer example."
+        },
+        {
+          "title": "Wing announcement filed with the City of Frisco",
+          "url": "https://www.friscotexas.gov/DocumentCenter/View/26117/Wing-Announcement-Blog-2021-10-20",
+          "supports": "A test participant confirms delivery aircraft trials took place at this facility."
+        },
+        {
+          "title": "Hillwood form for aerial projects",
+          "url": "https://www.alliancetexasmiz.com/contact/",
+          "supports": "Commercial intake and general business phone, not the test center's physical address."
+        },
+        {
+          "title": "Hillwood flight test facility fact sheet",
+          "url": "https://www.alliancetexasmiz.com/wp-content/uploads/2024/04/flight-test-center-one-page-2.pdf",
+          "supports": "Facility location in North Fort Worth and operator support."
+        }
+      ]
+    },
+    {
+      "state": "TX",
+      "name": "TEEX Disaster City Drone Evaluation Environment",
+      "record_type": "facility",
+      "city": "College Station",
+      "address_line": "11065 Stillwater Road",
+      "postal_code": "77845",
+      "location_role": "test-site",
+      "location_source_url": "https://teex.org/about-us/disaster-city/",
+      "location_precision": "site",
+      "latitude": 30.574361,
+      "longitude": -96.349972,
+      "location_notes": "Site reference published by TEEX, not a particular flight location or entrance.",
+      "website_url": "https://teex.org/about-us/disaster-city/",
+      "short_description": "Texas A&M Engineering Extension Service disaster-response campus used for coordinated UAS exercises and equipment evaluations.",
+      "overview": "Disaster City is a permanent response-training site in College Station, not a particular class or exercise. TEEX identifies it as a venue for small-drone operations and documents a product evaluation there involving remotely deployed sensors. Its simulated disaster settings are relevant to civil emergency teams evaluating how an aerial or remotely deployed tool supports a realistic response task.\n\nContact the TEEX Testing and Innovation Center about an arranged assessment and ask whether Disaster City and drone operations fit the project. Equipment testing is scoped by TEEX. Do not assume that training registration, a campus visit, or a past evaluation authorizes a new flight.",
+      "unmanned_systems_relevance": "Scenario-based evaluation with civil response agencies and technology suppliers, including drone-supported exercises.",
+      "contact_url": "https://teex.org/teex-tested/",
+      "contact_phone": "979-500-6946",
+      "test_access": "Projects are coordinated through TEEX. Confirm whether the proposed drone evaluation is accepted, where it will take place and what approvals it requires.",
+      "strategic_categories": [
+        "Test and operational environments",
+        "Core unmanned-systems asset"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "capabilities": [
+        "Testing, evaluation, verification, and validation"
+      ],
+      "sources": [
+        {
+          "title": "TEEX small UAS program facilities brochure",
+          "url": "https://teex.org/wp-content/uploads/I20.2170.07-BRO-Drone-Flyer_071420F-508-WEB.pdf#page=2",
+          "supports": "Specifically identifies Disaster City as a site used for coordinated small UAS activity."
+        },
+        {
+          "title": "TEEX assessment project at Disaster City",
+          "url": "https://teex.org/news/texas-am-engineering-extension-service-publishes-teex-tested-assessment-report-about-squishy-robotics-system/",
+          "supports": "Documents a product assessment at the site and publishes the assessment team's phone."
+        },
+        {
+          "title": "TEEX customized testing intake",
+          "url": "https://teex.org/teex-tested/",
+          "supports": "Operator's evaluation service for external projects."
+        },
+        {
+          "title": "TEEX Disaster City address and facility map",
+          "url": "https://teex.org/about-us/disaster-city/",
+          "supports": "Current operator description, site-specific address and published site reference point."
+        }
+      ]
+    },
+    {
+      "state": "PA",
+      "name": "Penn State UAS Research Laboratory at State College Regional Airport",
+      "record_type": "facility",
+      "city": "State College",
+      "address_line": "2535 Fox Hill Road",
+      "postal_code": "16803",
+      "location_role": "test-site",
+      "location_source_url": "https://www.swift.psu.edu/information/images/SCEtoSwift.pdf#page=1",
+      "location_notes": "Address identifies the airport's general aviation facility. Request the actual meeting location from Penn State.",
+      "website_url": "https://purl.psu.edu/",
+      "short_description": "Penn State airport-based uncrewed aircraft flight research facility with dedicated aircraft, workshop and indoor tracking space.",
+      "overview": "Penn State Aerospace Engineering maintains the UAS Research Laboratory in hangars at the State College Regional Airport, also known as University Park Airport. The lab describes aircraft research, simulation and flight validation, including indoor flight tracking. An academic or industry collaborator can discuss a civil study that combines simulation, measured flight and aircraft preparation. Outdoor projects may use other sites coordinated by the lab.\n\nContact lab director Eric Johnson with the proposed research objective and measurement needs. Confirm site, access, collaboration terms and applicable approvals. The address is the airport's published general aviation reference, not a hangar entrance or permission to fly.",
+      "unmanned_systems_relevance": "Dedicated university infrastructure for civil uncrewed aircraft research and flight validation.",
+      "contact_url": "https://www.aero.psu.edu/department/directory-detail-g.aspx?q=enj4",
+      "contact_email": "eric.johnson@psu.edu",
+      "contact_phone": "814-865-3813",
+      "test_access": "Discuss an arranged research collaboration with the lab director. Confirm the applicable site, project acceptance and any required permissions.",
+      "strategic_categories": [
+        "Test and operational environments",
+        "Core unmanned-systems asset"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "capabilities": [
+        "Testing, evaluation, verification, and validation"
+      ],
+      "sources": [
+        {
+          "title": "Penn State UAS Research Laboratory aircraft, lab and project scope",
+          "url": "https://purl.psu.edu/",
+          "supports": "Dedicated UAS flight testing, tracking space, and research partnerships."
+        },
+        {
+          "title": "Penn State aerospace engineering announcement distinguishing airport lab and campus flight facility",
+          "url": "https://www.engr.psu.edu/academic-positions/details.aspx?Job_Req=REQ_0000079195",
+          "supports": "Confirms separate airport hangar-based research facility."
+        },
+        {
+          "title": "Penn State directions from the airport (general aviation address)",
+          "url": "https://www.swift.psu.edu/information/images/SCEtoSwift.pdf#page=1",
+          "supports": "Public airport general aviation address, not precise lab coordinates."
+        },
+        {
+          "title": "Penn State lab director and public contact",
+          "url": "https://www.aero.psu.edu/department/directory-detail-g.aspx?q=enj4",
+          "supports": "Contact for research collaboration."
+        }
+      ]
+    },
+    {
+      "state": "PA",
+      "name": "Penn State ECoRE Indoor Drone Flight Facility",
+      "record_type": "facility",
+      "city": "State College",
+      "address_line": "556 White Course Drive",
+      "postal_code": "16802",
+      "location_role": "test-site",
+      "location_source_url": "https://www.aero.psu.edu/department/contact-us.aspx",
+      "location_notes": "University Park campus building address, not a flight room or visitor entrance.",
+      "website_url": "https://www.engr.psu.edu/assets/docs/communications/undergraduate-majors/UG-Major-AERO.pdf#page=1",
+      "short_description": "Dedicated indoor drone flight-testing space within Penn State's aerospace engineering building at University Park.",
+      "overview": "Penn State identifies an indoor drone flight-testing facility in its Engineering Collaborative Research and Education building on the main campus. The facility supports engineering research and education; a student or faculty team can explore contained prototype flight work. Penn State identifies it separately from its UAS Research Laboratory in airport hangars.\n\nAsk the Aerospace Engineering department about the appropriate faculty sponsor, project eligibility, equipment and supervised access. The university describes use by its students and researchers, not a public rental offering. Use the campus address as a building reference, not a room location.",
+      "unmanned_systems_relevance": "Dedicated campus civil aircraft testing environment for supervised indoor research and engineering education.",
+      "contact_url": "https://www.aero.psu.edu/department/contact-us.aspx",
+      "contact_phone": "814-865-2569",
+      "test_access": "Start with Penn State Aerospace Engineering. Confirm project sponsorship, supervision and lab availability before visiting.",
+      "strategic_categories": [
+        "Test and operational environments",
+        "Core unmanned-systems asset"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "capabilities": [
+        "Testing, evaluation, verification, and validation"
+      ],
+      "sources": [
+        {
+          "title": "Penn State aerospace engineering program brochure identifying indoor drone flight testing",
+          "url": "https://www.engr.psu.edu/assets/docs/communications/undergraduate-majors/UG-Major-AERO.pdf#page=1",
+          "supports": "Confirms the operational indoor physical facility and education use."
+        },
+        {
+          "title": "Penn State aerospace engineering facilities description",
+          "url": "https://www.engr.psu.edu/academic-positions/details.aspx?Job_Req=REQ_0000079195",
+          "supports": "Distinguishes ECoRE's indoor research space from the separately located airport UAS laboratory."
+        },
+        {
+          "title": "Penn State Aerospace Engineering department contact and ECoRE address",
+          "url": "https://www.aero.psu.edu/department/contact-us.aspx",
+          "supports": "Campus building street address and departmental inquiry phone."
+        }
+      ]
+    },
+    {
+      "state": "FL",
+      "name": "Full Sail University Drone Innovation Center",
+      "record_type": "facility",
+      "city": "Winter Park",
+      "address_line": "3300 University Boulevard",
+      "postal_code": "32792",
+      "location_role": "test-site",
+      "location_source_url": "https://catalog.fullsail.edu/name-address-and-telephone-number",
+      "location_notes": "Main university campus address; consult Full Sail for the specific campus meeting location.",
+      "website_url": "https://catalog.fullsail.edu/drone-innovation-center",
+      "short_description": "Operating Winter Park campus facility with a netted indoor flight zone and drone simulation and programming workspaces.",
+      "overview": "Full Sail University opened the Drone Innovation Center as a permanent campus facility. It includes a netted indoor flying zone and space for simulation and programming. The university describes actual flight and programming activities across multiple technical and media programs. This record represents the facility, not an individual class or a racing event.\n\nUse Full Sail's contact page to ask about facility use through a relevant academic program or a potential hosted collaboration. The university does not advertise general outside test-track rental. Confirm the campus meeting location, permission, supervision and suitable aircraft before planning work.",
+      "unmanned_systems_relevance": "Contained physical flight and simulation environment for civil drone engineering and education.",
+      "contact_url": "https://catalog.fullsail.edu/name-address-and-telephone-number",
+      "contact_phone": "800-226-7625",
+      "test_access": "University-coordinated access. Confirm eligibility, faculty or staff supervision, and available equipment.",
+      "strategic_categories": [
+        "Test and operational environments",
+        "Core unmanned-systems asset"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "capabilities": [
+        "Testing, evaluation, verification, and validation"
+      ],
+      "sources": [
+        {
+          "title": "Full Sail release confirming permanent center and indoor netted flight zone",
+          "url": "https://www.prnewswire.com/news-releases/full-sail-university-drone-innovation-center-officially-opens-on-campus-302630886.html",
+          "supports": "Confirms opening and installed flight and simulation resources."
+        },
+        {
+          "title": "Full Sail current facility catalog",
+          "url": "https://catalog.fullsail.edu/drone-innovation-center",
+          "supports": "Identifies the dedicated indoor flight zone and student access for testing."
+        },
+        {
+          "title": "Full Sail general campus inquiry",
+          "url": "https://catalog.fullsail.edu/name-address-and-telephone-number",
+          "supports": "Official campus address and phone, not an independent flight booking process."
+        }
+      ]
+    },
+    {
+      "state": "UT",
+      "name": "Utah State AggieAir Cache Junction Flight Test Site",
+      "record_type": "facility",
+      "city": "Cache Junction",
+      "location_role": "test-site",
+      "location_source_url": "https://uwrl.usu.edu/files/pdf/mlf/mlf2025.pdf#page=41",
+      "location_notes": "Utah State describes the site near Cache Junction but does not give a public street address for the facility; use the operator's instructions.",
+      "website_url": "https://uwrl.usu.edu/aggieair/engineering-testing",
+      "short_description": "Utah State University field test location used for drone remote-sensing research near Cache Junction.",
+      "overview": "The Utah Water Research Laboratory reports that AggieAir conducts test flights near Cache Junction. The university uses flight testing to develop unmanned aircraft and evaluate the quality of data collected for agriculture, irrigation and ecological research. The Cache Junction field environment is distinct from the AggieAir Service Center office in Logan.\n\nContact AggieAir's program lead about an arranged research project. Ask whether Cache Junction or a different site is appropriate and what project, access and safety arrangements are needed. A project supported by AggieAir is not permission for a visitor to operate a drone in the area.",
+      "unmanned_systems_relevance": "Field validation of civil drone remote sensing for agriculture, water and land management.",
+      "contact_url": "https://uwrl.usu.edu/people/faculty/torres-alfonso",
+      "test_access": "Coordinate with AggieAir. The operator must confirm the site, project acceptance, field access and any required operating permissions.",
+      "strategic_categories": [
+        "Test and operational environments",
+        "Core unmanned-systems asset"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "capabilities": [
+        "Testing, evaluation, verification, and validation"
+      ],
+      "sources": [
+        {
+          "title": "Utah State Water Research Laboratory report on Cache Junction test flights",
+          "url": "https://uwrl.usu.edu/files/pdf/mlf/mlf2025.pdf#page=41",
+          "supports": "Locates ongoing flight research near Cache Junction and identifies civil agricultural and water uses."
+        },
+        {
+          "title": "Utah State AggieAir engineering and test services",
+          "url": "https://uwrl.usu.edu/aggieair/engineering-testing",
+          "supports": "Documents research and equipment validation services, rather than public flight access."
+        },
+        {
+          "title": "Utah State AggieAir program lead",
+          "url": "https://uwrl.usu.edu/people/faculty/torres-alfonso",
+          "supports": "Published program lead and contact for research inquiries."
+        }
+      ]
+    },
+    {
+      "state": "CA",
+      "name": "Zipline South San Francisco Delivery Drone Manufacturing Facility",
+      "record_type": "facility",
+      "city": "South San Francisco",
+      "address_line": "582 Eccles Avenue",
+      "postal_code": "94080",
+      "location_role": "manufacturing",
+      "location_source_url": "https://disclosures-clerk.house.gov/gtimages/ST/2025/500031323.pdf#page=24",
+      "website_url": "https://www.zipline.com/about/zipline-fact-sheet",
+      "short_description": "Zipline's South San Francisco assembly and test facility for complete civil delivery aircraft.",
+      "overview": "Zipline reports that it designs, tests and assembles its drones at its U.S. manufacturing facility and identifies the production site in South San Francisco. A public U.S. House disclosure distinguishes the Eccles Avenue factory from the separate engineering headquarters. These aircraft support Zipline's delivery network for healthcare, food and retail. This is an operating factory, not a retail pickup site, public flight range or contract assembly shop.\n\nUse Zipline's business partnership page for a delivery or integration inquiry. No factory walk-in access, general third-party aircraft sales, or contract manufacturing offering was established by the sources.",
+      "unmanned_systems_relevance": "Documented complete civil drone assembly supporting an established commercial logistics service.",
+      "contact_url": "https://www.zipline.com/partner",
+      "strategic_categories": [
+        "Manufacturing facilities",
+        "Manufacturing and supply chain",
+        "Core unmanned-systems asset"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "capabilities": [
+        "Manufacturing, materials, and prototyping"
+      ],
+      "sources": [
+        {
+          "title": "Zipline fact sheet on assembly and use of its civil delivery aircraft",
+          "url": "https://www.zipline.com/about/zipline-fact-sheet",
+          "supports": "Confirms design, testing and assembly at the U.S. factory."
+        },
+        {
+          "title": "Zipline confirmation of its existing South San Francisco manufacturing operation",
+          "url": "https://go.zipline.com/newsroom/zipline-to-triple-u-s-manufacturing-facility-creating-more-jobs-in-ai-and-robotics",
+          "supports": "Identifies the operating city facility, distinct from projected additional capacity."
+        },
+        {
+          "title": "U.S. House disclosure distinguishing factory and engineering headquarters",
+          "url": "https://disclosures-clerk.house.gov/gtimages/ST/2025/500031323.pdf#page=24",
+          "supports": "Public record documents the Eccles Avenue manufacturing address separately from the headquarters."
+        },
+        {
+          "title": "Zipline delivery partnership intake",
+          "url": "https://www.zipline.com/partner",
+          "supports": "Official commercial inquiry channel, not factory visitor access."
+        }
+      ]
+    },
+    {
+      "state": "CA",
+      "name": "APC Propellers Woodland Manufacturing Plant",
+      "record_type": "facility",
+      "city": "Woodland",
+      "address_line": "1222 Harter Avenue",
+      "postal_code": "95776",
+      "location_role": "manufacturing",
+      "location_source_url": "https://www.apcprop.com/contact/",
+      "website_url": "https://www.apcprop.com/about/",
+      "short_description": "Woodland production site making model-aircraft and civilian drone propellers with in-house tooling.",
+      "overview": "APC Propellers makes propellers in California at the same facility as its distribution operation. It lists designs for model aircraft and uncrewed aircraft and describes in-house tooling and manufacture. Civil aircraft developers can enquire about catalog propellers or discuss a custom requirement with the manufacturer. This is component production, not complete aircraft manufacture.\n\nUse APC's customer service form or published business email. Confirm model compatibility, available parts, custom work and delivery before making a procurement decision. APC says orders for pickup must be arranged beforehand and that customers are not admitted to the production area.",
+      "unmanned_systems_relevance": "Physical manufacture of propellers for civilian drones and other small aircraft.",
+      "contact_url": "https://www.apcprop.com/contact/",
+      "contact_email": "customer-service@apcprop.com",
+      "contact_phone": "530-661-0399",
+      "strategic_categories": [
+        "Manufacturing facilities",
+        "Manufacturing and supply chain",
+        "Core unmanned-systems asset"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "capabilities": [
+        "Manufacturing, materials, and prototyping",
+        "Propulsion, batteries, fuels, and energy systems"
+      ],
+      "sources": [
+        {
+          "title": "APC production and custom tooling capabilities",
+          "url": "https://www.apcprop.com/about/",
+          "supports": "Confirms in-house propeller production and custom design capability."
+        },
+        {
+          "title": "APC manufacturing FAQ",
+          "url": "https://www.apcprop.com/faq/",
+          "supports": "Confirms manufacturing and distribution at the same California facility."
+        },
+        {
+          "title": "APC Woodland contact and production pickup rules",
+          "url": "https://www.apcprop.com/general-faq/",
+          "supports": "Woodland facility, prearranged pickup and no customer access to production."
+        },
+        {
+          "title": "APC contact form and street address",
+          "url": "https://www.apcprop.com/contact/",
+          "supports": "Factory-area postal address, sales phone, and customer service inbox."
+        }
+      ]
+    },
+    {
+      "state": "CA",
+      "name": "Master Airscrew Rancho Cordova Drone Propeller Manufacturing",
+      "record_type": "facility",
+      "city": "Rancho Cordova",
+      "address_line": "3219 Monier Circle",
+      "postal_code": "95742",
+      "location_role": "manufacturing",
+      "location_source_url": "https://www.masterairscrew.com/pages/contact-us",
+      "website_url": "https://www.masterairscrew.com/pages/how-its-made",
+      "short_description": "Rancho Cordova factory manufacturing propellers for civilian multirotor drones and model aircraft.",
+      "overview": "Master Airscrew identifies Rancho Cordova as its manufacturing location and offers both stock multirotor propellers and custom propeller work. Its published factory capabilities include production tooling, prototyping and batch manufacture. A civil drone developer can ask for a compatible catalog part or a quote for a defined prototype or production requirement.\n\nUse the company's customer service or custom quote contact. Confirm compatibility and which qualification data and quantities the company can provide. The listed operation manufactures components, not complete drone systems; the contact address does not imply factory tour access.",
+      "unmanned_systems_relevance": "Civilian small drone propeller production and custom component sourcing.",
+      "contact_url": "https://www.masterairscrew.com/pages/contact-us",
+      "contact_email": "customers@masterairscrew.com",
+      "contact_phone": "916-631-8385",
+      "strategic_categories": [
+        "Manufacturing facilities",
+        "Manufacturing and supply chain",
+        "Core unmanned-systems asset"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "capabilities": [
+        "Manufacturing, materials, and prototyping",
+        "Propulsion, batteries, fuels, and energy systems"
+      ],
+      "sources": [
+        {
+          "title": "Master Airscrew factory manufacturing process",
+          "url": "https://www.masterairscrew.com/pages/how-its-made",
+          "supports": "Own production capability for small aircraft propellers."
+        },
+        {
+          "title": "Master Airscrew multirotor product identifies Rancho Cordova production",
+          "url": "https://www.masterairscrew.com/products/dji-mini-4-3-pro-super-stealth-upgrade-propellers-x4-red",
+          "supports": "Connects drone propeller production with Rancho Cordova."
+        },
+        {
+          "title": "Master Airscrew custom design and quotation service",
+          "url": "https://www.masterairscrew.com/pages/custom-propeller-design",
+          "supports": "Documents prototype and production inquiry channels."
+        },
+        {
+          "title": "Master Airscrew facility address and contacts",
+          "url": "https://www.masterairscrew.com/pages/contact-us",
+          "supports": "Rancho Cordova address, public phone and email."
+        }
+      ]
+    },
+    {
+      "state": "CA",
+      "name": "NeuMotors San Diego Electric Motor Production and Test",
+      "record_type": "facility",
+      "city": "San Diego",
+      "address_line": "4631 Viewridge Avenue, Unit B",
+      "postal_code": "92123",
+      "location_role": "manufacturing",
+      "location_source_url": "https://neumotors.com/contact-us-worksheet/",
+      "website_url": "https://neumotors.com/",
+      "short_description": "San Diego engineering, motor production and test facility for brushless drives, including civilian uncrewed aircraft applications.",
+      "overview": "NeuMotors describes brushless motor production and individual testing at its San Diego operation. The published scope for the address covers design and production of commercial electric motors; the customer application form includes unmanned aircraft. Some products are assembled at other locations. Do not infer the country of origin or exact production site for a particular motor without confirmation.\n\nUse the company's application worksheet to enquire about a catalog motor or a custom production request. Ask which part is a fit, where your order will be assembled, and what qualification information the supplier can share. The site is not a retail storefront.",
+      "unmanned_systems_relevance": "Supply-chain manufacturing and product testing for civilian UAS propulsion components.",
+      "contact_url": "https://neumotors.com/contact-us-worksheet/",
+      "contact_email": "info@neutronics.com",
+      "contact_phone": "858-674-2250",
+      "strategic_categories": [
+        "Manufacturing facilities",
+        "Manufacturing and supply chain",
+        "Core unmanned-systems asset"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "capabilities": [
+        "Manufacturing, materials, and prototyping",
+        "Propulsion, batteries, fuels, and energy systems"
+      ],
+      "sources": [
+        {
+          "title": "NeuMotors commercial manufacturing, test and sourcing scope",
+          "url": "https://neumotors.com/",
+          "supports": "Confirms San Diego design and test, and identifies California and overseas assembly routes."
+        },
+        {
+          "title": "NeuMotors site quality certificate",
+          "url": "https://neumotors.com/wp-content/uploads/2025/01/NEUT-001-12-24-1.pdf#page=1",
+          "supports": "Certification scope explicitly names commercial motor production at the published San Diego site."
+        },
+        {
+          "title": "NeuMotors application engineering intake",
+          "url": "https://neumotors.com/contact-us-worksheet/",
+          "supports": "UAS motor product inquiries, business contact, and site address."
+        }
+      ]
+    },
+    {
+      "state": "CA",
+      "name": "Amprius Fremont Battery Pilot Manufacturing Facility",
+      "record_type": "facility",
+      "city": "Fremont",
+      "address_line": "1180 Page Avenue",
+      "postal_code": "94538",
+      "location_role": "manufacturing",
+      "location_source_url": "https://ir.amprius.com/company-information",
+      "website_url": "https://amprius.com/manufacturing/",
+      "short_description": "Fremont pilot manufacturing site producing silicon-anode battery cells, including batches supplied to drone customers.",
+      "overview": "Amprius operates a Fremont pilot production line for lithium-ion cells and silicon anodes. Its public financial reporting describes shipment of Fremont-manufactured cells to uncrewed aircraft customers. This is an actual battery component production site, separate from higher-volume partner factories. It is not a complete aircraft or battery-pack assembly plant for every product in Amprius's catalog.\n\nContact Amprius about a civil small-aircraft battery application. Ask whether pilot quantities or samples are available and verify exact cell production origin, qualification, purchasing and delivery terms with the company.",
+      "unmanned_systems_relevance": "Pilot battery cell manufacturing for civilian aviation and drone developers.",
+      "contact_url": "https://ir.amprius.com/company-information",
+      "contact_email": "inquire@amprius.com",
+      "contact_phone": "800-425-8803",
+      "strategic_categories": [
+        "Manufacturing facilities",
+        "Manufacturing and supply chain",
+        "Core unmanned-systems asset"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "capabilities": [
+        "Manufacturing, materials, and prototyping",
+        "Propulsion, batteries, fuels, and energy systems"
+      ],
+      "sources": [
+        {
+          "title": "Amprius Fremont pilot line versus partner manufacturing",
+          "url": "https://amprius.com/manufacturing/",
+          "supports": "Identifies the plant's role, ongoing production, and difference from volume partner sites."
+        },
+        {
+          "title": "Amprius filing documenting deliveries of Fremont-made cells to UAV customers",
+          "url": "https://ir.amprius.com/sec-filings/all-sec-filings/content/0001628280-25-050308/0001628280-25-050308.pdf#page=22",
+          "supports": "Confirms physical Fremont production and shipped drone cells."
+        },
+        {
+          "title": "Amprius plant and business contact",
+          "url": "https://ir.amprius.com/company-information",
+          "supports": "Official Fremont address, production scope, phone and contact email."
+        }
+      ]
+    }
+  ]
+}

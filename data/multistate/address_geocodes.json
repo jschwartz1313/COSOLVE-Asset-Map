@@ -1,12 +1,89 @@
 {
   "retrieved": "2026-11-18",
   "last_incremental_update": "2026-12-04",
-  "incremental_update_note": "Five new matches from Census single-address lookups on 2026-12-04; earlier cached matches were retained. Exact describes the address match, not surveyed positional accuracy.",
+  "incremental_update_note": "Twelve matches added in two batches using Census single-address lookups on 2026-12-04; earlier cached matches were retained. Exact describes the address match, not surveyed positional accuracy.",
   "source": "https://geocoding.geo.census.gov/geocoder/Geocoding_Services_API.html",
   "endpoint": "https://geocoding.geo.census.gov/geocoder/locations/addressbatch",
   "benchmark": "Public_AR_Current",
   "note": "Address-range interpolation, not surveyed facility coordinates. Exact denotes the address match, not positional accuracy.",
   "matches": [
+  {
+    "state": "PA",
+    "name": "Penn State UAS Research Laboratory at State College Regional Airport",
+    "address_line": "2535 Fox Hill Road",
+    "city": "State College",
+    "postal_code": "16803",
+    "latitude": 40.853237,
+    "longitude": -77.849928,
+    "matched_address": "2535 FOX HILL RD, STATE COLLEGE, PA, 16803",
+    "match_type": "Exact"
+  },
+  {
+    "state": "FL",
+    "name": "Full Sail University Drone Innovation Center",
+    "address_line": "3300 University Boulevard",
+    "city": "Winter Park",
+    "postal_code": "32792",
+    "latitude": 28.597294,
+    "longitude": -81.301155,
+    "matched_address": "3300 UNIVERSITY BLVD, WINTER PARK, FL, 32792",
+    "match_type": "Exact"
+  },
+  {
+    "state": "CA",
+    "name": "Zipline South San Francisco Delivery Drone Manufacturing Facility",
+    "address_line": "582 Eccles Avenue",
+    "city": "South San Francisco",
+    "postal_code": "94080",
+    "latitude": 37.65927,
+    "longitude": -122.391798,
+    "matched_address": "582 ECCLES AVE, SOUTH SAN FRANCISCO, CA, 94080",
+    "match_type": "Exact"
+  },
+  {
+    "state": "CA",
+    "name": "APC Propellers Woodland Manufacturing Plant",
+    "address_line": "1222 Harter Avenue",
+    "city": "Woodland",
+    "postal_code": "95776",
+    "latitude": 38.693385,
+    "longitude": -121.764475,
+    "matched_address": "1222 HARTER AVE, WOODLAND, CA, 95776",
+    "match_type": "Exact"
+  },
+  {
+    "state": "CA",
+    "name": "Master Airscrew Rancho Cordova Drone Propeller Manufacturing",
+    "address_line": "3219 Monier Circle",
+    "city": "Rancho Cordova",
+    "postal_code": "95742",
+    "latitude": 38.584556,
+    "longitude": -121.264246,
+    "matched_address": "3219 MONIER CIR, RANCHO CORDOVA, CA, 95742",
+    "match_type": "Exact"
+  },
+  {
+    "state": "CA",
+    "name": "NeuMotors San Diego Electric Motor Production and Test",
+    "address_line": "4631 Viewridge Avenue, Unit B",
+    "city": "San Diego",
+    "postal_code": "92123",
+    "latitude": 32.823754,
+    "longitude": -117.123572,
+    "matched_address": "4631 VIEWRIDGE AVE, SAN DIEGO, CA, 92123",
+    "match_type": "Exact"
+  },
+  {
+    "state": "CA",
+    "name": "Amprius Fremont Battery Pilot Manufacturing Facility",
+    "address_line": "1180 Page Avenue",
+    "city": "Fremont",
+    "postal_code": "94538",
+    "latitude": 37.468086,
+    "longitude": -121.927002,
+    "matched_address": "1180 PAGE AVE, FREMONT, CA, 94538",
+    "match_type": "Exact"
+  },
   {
     "state": "MI",
     "name": "FT Techno Fowlerville Proving Ground",

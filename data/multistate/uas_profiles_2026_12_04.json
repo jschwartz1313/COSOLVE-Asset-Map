@@ -1,0 +1,107 @@
+{
+  "research_date": "2026-12-04",
+  "scope": "Three existing peer-preview flight resources. Add operator-confirmed use and project contact without creating another record for the same facility.",
+  "profiles": [
+    {
+      "state": "ND",
+      "name": "Gorman Training Area - FAA-recognized flying area",
+      "before": {
+        "short_description": "FAA-recognized drone flying area in Emerado; a potential training resource subject to site access and applicable flight rules.",
+        "overview": "The FAA lists Gorman Training Area under recognition 2023-EDU-02744-FRIA, with the listed applicant as the sponsoring organization. This identifies a real flying area that may be useful for visual-line-of-sight drone/model-aircraft practice and education, where the operator permits the activity. It is not evidence of commercial testing services, available equipment, launch facilities, aircraft weight acceptance or counter-UAS capability. Check the current FAA polygon and contact the site operator before planning a visit.",
+        "website_url": "",
+        "contact_url": "",
+        "contact_email": "",
+        "contact_phone": "",
+        "contact_text": ""
+      },
+      "after": {
+        "short_description": "University of North Dakota's Gorman Field UAS site, used for university flight instruction and research.",
+        "overview": "UND Aerospace identifies Gorman Field as a permanent uncrewed aircraft flight-training and research facility. The university reports that it has used the site for student flights and research and intended it to accommodate coordinated activity with local UAS companies. This record is the documented Gorman site, not a separate record for its mapped FAA recognition.\n\nUse the UND Aviation department contact for proposed research or training. Ask whether the program accepts outside projects and what sponsorship, site access and approvals apply. FAA recognition does not grant access to the property or approval for a flight.",
+        "website_url": "https://blogs.und.edu/jdosas/2023/10/gorman-field-uas-test-range/",
+        "contact_url": "https://aero.und.edu/aviation/faculty-and-staff.html",
+        "contact_email": "paul.snyder@und.edu",
+        "contact_phone": "701-777-7813",
+        "contact_text": "UND Aviation Assistant Chair of UAS, Paul Snyder. Ask about research project or supervised training access at Gorman Field."
+      },
+      "sources": [
+        {
+          "title": "UND Aerospace Gorman Field and training/research history",
+          "url": "https://blogs.und.edu/jdosas/2023/10/gorman-field-uas-test-range/",
+          "supports": "Identifies the operating university flight-training site and documented research uses."
+        },
+        {
+          "title": "UND Aviation public UAS contact",
+          "url": "https://aero.und.edu/aviation/faculty-and-staff.html",
+          "supports": "Public email and phone of UND Aviation's UAS contact."
+        }
+      ]
+    },
+    {
+      "state": "OH",
+      "name": "Sinclair National UAS Training and Certification Center",
+      "before": {
+        "short_description": "Dedicated UAS education and applied-research center with flight, simulation, integration and prototyping resources.",
+        "overview": "Sinclair describes applied UAS research including systems integration, flight testing, cybersecurity and rapid prototyping. Its current academic page lists stackable UAS certificates and degrees, including maintenance, sensing and data skills. The center also documents an indoor flying pavilion. Users can inquire about training or applied development without assuming every resource is available for outside rental.",
+        "website_url": "https://uas.sinclair.edu/",
+        "test_access": "",
+        "test_source_url": "",
+        "test_last_verified_at": null
+      },
+      "after": {
+        "short_description": "Dayton applied drone research center with a permanent indoor flying pavilion, simulation, prototyping and customized workforce training.",
+        "overview": "Sinclair's Dayton center operates a physical indoor flying pavilion for drone research and instruction. The college describes work in integrating and flight testing new equipment, prototype development and environmental surveys. A civil developer or employer can discuss a contained prototype trial, an applied project or customized training. This profile includes the pavilion rather than counting it twice.\n\nUse the UAS Center's published contact to ask what equipment and services are available. Confirm eligibility, supervision, facility assignment and scheduling; the center is not advertised as open-access flight space.",
+        "website_url": "https://uas.sinclair.edu/center-overview/indoor-flying-pavilion/",
+        "test_access": "Coordinate applied research or customized training with Sinclair's UAS Center. Do not assume standalone rental or permission to fly.",
+        "test_source_url": "https://uas.sinclair.edu/center-overview/indoor-flying-pavilion/",
+        "test_last_verified_at": "2026-12-04"
+      },
+      "sources": [
+        {
+          "title": "Sinclair's physical indoor flying pavilion",
+          "url": "https://uas.sinclair.edu/center-overview/indoor-flying-pavilion/",
+          "supports": "Operating facility, standing applied research and instruction capabilities."
+        },
+        {
+          "title": "Sinclair center services and contact",
+          "url": "https://uas.sinclair.edu/",
+          "supports": "Describes applied projects and customized consulting."
+        },
+        {
+          "title": "Sinclair UAS program contact",
+          "url": "https://uas.sinclair.edu/services/directory/",
+          "supports": "Published UAS Center phone, email and other contacts."
+        }
+      ]
+    },
+    {
+      "state": "NC",
+      "name": "NC State AERIS Laboratory",
+      "before": {
+        "overview": "AERIS researches safe autonomous aerial systems and multi-agent robotics using experimental and computational tools. Its facility-request page provides a real route for shared-resource requests and describes approval and flight-safety requirements. The lab's current notice says its Vicon system is not yet ready for general use, so that capability is not treated as unrestricted operational capacity.",
+        "contact_email": "",
+        "test_access": "The lab's request page requires facility-manager approval and at least two people during indoor flying; its November 2026 notice says Vicon is not ready for general use.",
+        "test_source_url": "https://research.csc.ncsu.edu/aerislab/about/",
+        "test_last_verified_at": "2026-11-17"
+      },
+      "after": {
+        "overview": "NC State's AERIS Laboratory has a netted indoor drone arena and conducts field research at the university's Lake Wheeler Road Field Laboratory. Its published civil work includes environmental sensing and precision agriculture. Researchers can ask about testing an indoor flight experiment or about collaborating on a separate outdoor field study.\n\nSubmit the lab's space request form for indoor use or contact the lab team to discuss an external research collaboration. Confirm facility-manager approval, supervision and aircraft fit. The request page does not yet advertise the indoor motion-capture system for general use. Indoor approval does not grant access to the field site.",
+        "contact_email": "jmbradley@ncsu.edu",
+        "test_access": "Indoor requests go to the AERIS facility managers. The lab publishes operating and supervision rules; confirm equipment availability and coordinate any outdoor research separately.",
+        "test_source_url": "https://research.csc.ncsu.edu/aerislab/requests/",
+        "test_last_verified_at": "2026-12-04"
+      },
+      "sources": [
+        {
+          "title": "NC State AERIS indoor flight arena and field research",
+          "url": "https://research.csc.ncsu.edu/aerislab/about/",
+          "supports": "Describes separate indoor and agricultural field work and publishes the lab inbox."
+        },
+        {
+          "title": "NC State AERIS lab booking request and rules",
+          "url": "https://research.csc.ncsu.edu/aerislab/requests/",
+          "supports": "Current facility-manager approval, safety rules and the status of indoor motion capture."
+        }
+      ]
+    }
+  ]
+}

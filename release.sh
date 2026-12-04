@@ -35,6 +35,7 @@ python manage.py apply_catalog_corrections --corrections data/facility_profiles_
 python manage.py apply_catalog_corrections --corrections data/facility_profiles_2026_12_03.json
 python manage.py apply_catalog_corrections --corrections data/facility_profiles_2026_12_03_followup.json
 python manage.py apply_catalog_corrections --corrections data/facility_profiles_2026_12_04.json
+python manage.py apply_catalog_corrections --corrections data/facility_profiles_2026_12_04_uas_followup.json
 python manage.py apply_catalog_corrections --corrections data/university_identity_2026_12_01.json
 python manage.py enrich_asset_profiles --guarded-corrections data/faa_baa_corrections_2026_10_09.json
 python manage.py apply_catalog_reviews
@@ -52,6 +53,7 @@ python manage.py seed_manufacturing_fit --apply --add-missing-sources
 python manage.py seed_peer_states --apply
 python manage.py correct_peer_websites --apply
 python manage.py enrich_peer_profiles --apply
+python manage.py enrich_peer_profiles --apply --profiles data/multistate/uas_profiles_2026_12_04.json
 python manage.py classify_companies --apply
 python manage.py apply_catalog_corrections --corrections data/education_program_corrections_2026_12_01.json
 python manage.py consolidate_catalog_profiles
