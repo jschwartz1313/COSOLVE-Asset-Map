@@ -1,0 +1,311 @@
+{
+  "research_date": "2026-12-04",
+  "states": [
+    "AZ",
+    "CA",
+    "MI",
+    "NC",
+    "NY"
+  ],
+  "scope": "Seven distinct civil sites: four commercial vehicle proving grounds and three documented manufacturing facilities. No standalone training courses, one-off event listings, warehouses without documented manufacturing, or proposed sites.",
+  "records": [
+    {
+      "state": "AZ",
+      "name": "Arizona Mobility Test Center at Toyota Arizona Proving Grounds",
+      "record_type": "facility",
+      "city": "Wittmann",
+      "address_line": "30700 W Patton Road",
+      "postal_code": "85361",
+      "location_role": "test-site",
+      "location_source_url": "https://www.intertek.com/automotive/arizona-mobility-test-center/",
+      "location_precision": "approximate",
+      "latitude": 33.743685,
+      "longitude": -112.727556,
+      "location_notes": "Reference point from the map linked by Intertek; confirm the meeting location with the operator.",
+      "website_url": "https://www.intertek.com/automotive/arizona-mobility-test-center/",
+      "short_description": "Wittmann vehicle proving ground offering commercial on- and off-road evaluations, hot-weather durability and development testing.",
+      "overview": "Intertek operates commercial test services at the Toyota Arizona Proving Grounds. The site supports hot-weather durability, full-vehicle evaluation and on- and off-road mileage accumulation. A vehicle or sensor supplier can ask whether a proposed durability or performance trial fits the center's test surfaces and instrumentation services.\n\nContact Arizona Mobility Test Center sales to scope the project. Confirm vehicle and equipment acceptance, operating conditions, staff support and available dates. This is a commercially coordinated test facility, not a track open for walk-in use.",
+      "unmanned_systems_relevance": "Supporting proving ground for civil vehicle development and environmental evaluation of vehicle components.",
+      "contact_url": "https://www.intertek.com/automotive/arizona-mobility-test-center/contact/",
+      "contact_email": "Stuart.Jones@intertek.com",
+      "test_access": "Commercial use is coordinated through Arizona Mobility Test Center sales. Ask about project and vehicle acceptance, services and scheduling.",
+      "strategic_categories": [
+        "Test and operational environments",
+        "Supporting ecosystem asset"
+      ],
+      "platform_domains": [
+        "Ground vehicles and robotics"
+      ],
+      "capabilities": [
+        "Testing, evaluation, verification, and validation"
+      ],
+      "sources": [
+        {
+          "title": "Intertek Arizona Mobility Test Center services, address and sales contact",
+          "url": "https://www.intertek.com/automotive/arizona-mobility-test-center/",
+          "supports": "Site-specific commercial test capabilities and Wittmann location."
+        },
+        {
+          "title": "Intertek Arizona Mobility Test Center project inquiry",
+          "url": "https://www.intertek.com/automotive/arizona-mobility-test-center/contact/",
+          "supports": "Facility-specific commercial inquiry form."
+        }
+      ]
+    },
+    {
+      "state": "MI",
+      "name": "FT Techno Fowlerville Proving Ground",
+      "record_type": "facility",
+      "city": "Fowlerville",
+      "address_line": "1750 Smith Road",
+      "postal_code": "48836",
+      "location_role": "test-site",
+      "location_source_url": "https://www.ftt-a.com/contact/",
+      "website_url": "https://www.ftt-a.com/track-facilities/",
+      "short_description": "Michigan closed-course vehicle proving ground offering driver-assistance and active-safety evaluations.",
+      "overview": "FT Techno of America operates closed test tracks and offers vehicle-development and evaluation services at Fowlerville. Published advanced driver-assistance evaluations include emergency braking, pedestrian detection and lane support. A vehicle developer or supplier can discuss using repeatable scenarios to compare performance or check a design against a specified test method.\n\nContact Fowlerville Proving Ground for either a testing services proposal or track access. Identify the test method, vehicle and needed equipment or staff. Confirm scope, schedule and site terms. The tests do not establish approval for deployment on public roads.",
+      "unmanned_systems_relevance": "Documented closed-course validation for automated braking and lane-support functions.",
+      "contact_url": "https://www.ftt-a.com/contact/",
+      "contact_phone": "517-223-6777",
+      "test_access": "Commercial track and vehicle-evaluation access is arranged with the proving ground. Confirm safety requirements, services and scheduling.",
+      "strategic_categories": [
+        "Test and operational environments",
+        "Core unmanned-systems asset"
+      ],
+      "platform_domains": [
+        "Ground vehicles and robotics"
+      ],
+      "capabilities": [
+        "Testing, evaluation, verification, and validation"
+      ],
+      "sources": [
+        {
+          "title": "FT Techno Fowlerville evaluation services and driver-assistance testing",
+          "url": "https://www.ftt-a.com/vehicle-evaluation/",
+          "supports": "Documented emergency braking, pedestrian and lane-support test capabilities."
+        },
+        {
+          "title": "FT Techno test tracks and facilities",
+          "url": "https://www.ftt-a.com/track-facilities/",
+          "supports": "Physical proving ground and its track resources."
+        },
+        {
+          "title": "FT Techno Fowlerville phone, site address and inquiry form",
+          "url": "https://www.ftt-a.com/contact/",
+          "supports": "Site-specific contact and street address."
+        }
+      ]
+    },
+    {
+      "state": "MI",
+      "name": "AUMOVIO Brimley Development Center",
+      "record_type": "facility",
+      "city": "Brimley",
+      "address_line": "9301 South M-221",
+      "postal_code": "49715",
+      "location_role": "test-site",
+      "location_source_url": "https://www.motorsportreg.com/events/brimley-july-development-center-scca-lake-superior-239190",
+      "website_url": "https://www.aumovio.com/en/microsites/brimley-development-center.html",
+      "short_description": "Year-round Brimley proving ground offering winter vehicle tests, low-traction surfaces and a vehicle environmental chamber.",
+      "overview": "AUMOVIO's Brimley Development Center offers snow and ice driving surfaces, warmer-weather tracks and an environmental chamber. An automotive team can discuss comparing vehicle behavior in low-traction conditions or evaluating how components perform after temperature exposure. Confirm the method and setup with the facility rather than assuming a specific automated-vehicle protocol is offered.\n\nContact the published Brimley engineering supervisor for rental and scheduling. Ask about seasonal surface availability, temperature-conditioning services, support and required visitor safety training.",
+      "unmanned_systems_relevance": "Supporting site for environmental and low-traction validation of civil vehicles and vehicle subsystems.",
+      "contact_url": "https://www.aumovio.com/en/microsites/brimley-development-center.html",
+      "contact_email": "vesa.luomaranta@aumovio.com",
+      "contact_phone": "906-248-6750",
+      "test_access": "Contact the center to arrange commercial rental and confirm available surfaces, customer safety training and project terms.",
+      "strategic_categories": [
+        "Test and operational environments",
+        "Supporting ecosystem asset"
+      ],
+      "platform_domains": [
+        "Ground vehicles and robotics"
+      ],
+      "capabilities": [
+        "Testing, evaluation, verification, and validation"
+      ],
+      "sources": [
+        {
+          "title": "AUMOVIO Brimley facilities, rentals and engineering contact",
+          "url": "https://www.aumovio.com/en/microsites/brimley-development-center.html",
+          "supports": "Current operator, test conditions, chamber and customer access."
+        },
+        {
+          "title": "SCCA Lake Superior Region event registration at Brimley Development Center",
+          "url": "https://www.motorsportreg.com/events/brimley-july-development-center-scca-lake-superior-239190",
+          "supports": "First-party facility participant identifies the physical street address under the previous Continental name."
+        },
+        {
+          "title": "AAM description of winter test work at Brimley",
+          "url": "https://www.aam.com/what-we-do/our-testing/winter-test",
+          "supports": "First-party test participant's description of winter vehicle evaluation."
+        }
+      ]
+    },
+    {
+      "state": "NC",
+      "name": "North Carolina Center for Automotive Research Test Track",
+      "record_type": "facility",
+      "city": "Garysburg",
+      "address_line": "310 Technology Drive",
+      "postal_code": "27831",
+      "location_role": "test-site",
+      "location_source_url": "https://nccar.us/contact-us/",
+      "website_url": "https://nccar.us/facilities/",
+      "short_description": "Garysburg automotive proving ground with a closed road course, vehicle dynamics area and off-road test surfaces.",
+      "overview": "NCCAR offers a closed road course and vehicle dynamics area for vehicle development. Its published uses include traction, handling, braking and stability evaluation. Automotive or agricultural vehicle teams can ask about repeatable trials on the surfaces available for their project. This is general vehicle-testing infrastructure, not evidence of a dedicated automated-driving certification program.\n\nRequest a booking through NCCAR's contact form. Describe the vehicle and planned use; the operator applies site safety rules and may require insurance. Confirm scheduling, support requirements and any provisions for uncrewed testing before making plans.",
+      "unmanned_systems_relevance": "Supporting closed-course vehicle-dynamics test infrastructure for mobility developers.",
+      "contact_url": "https://nccar.us/contact-us/",
+      "contact_phone": "252-308-2825",
+      "test_access": "Prearrange track use with NCCAR. The site evaluates the proposed activity and applies safety and any applicable insurance requirements.",
+      "strategic_categories": [
+        "Test and operational environments",
+        "Supporting ecosystem asset"
+      ],
+      "platform_domains": [
+        "Ground vehicles and robotics"
+      ],
+      "capabilities": [
+        "Testing, evaluation, verification, and validation"
+      ],
+      "sources": [
+        {
+          "title": "NCCAR vehicle dynamics and closed-course testing",
+          "url": "https://nccar.us/vehicle-dynamics-area-testing-training/",
+          "supports": "Braking, traction control and stability evaluation."
+        },
+        {
+          "title": "NCCAR facility inventory and session options",
+          "url": "https://nccar.us/facilities/",
+          "supports": "Physical road course, vehicle dynamics area and bookable use."
+        },
+        {
+          "title": "NCCAR proposed use and insurance notice",
+          "url": "https://nccar.us/faqs/",
+          "supports": "Site rules and possible insurance requirements."
+        },
+        {
+          "title": "NCCAR inquiry, phone and physical address",
+          "url": "https://nccar.us/contact-us/",
+          "supports": "Booking contact and Garysburg street address."
+        }
+      ]
+    },
+    {
+      "state": "MI",
+      "name": "FANUC America West Campus Robotics Manufacturing",
+      "record_type": "facility",
+      "city": "Auburn Hills",
+      "address_line": "2600 Featherstone Road",
+      "postal_code": "48326",
+      "location_role": "manufacturing",
+      "location_source_url": "https://www.fanucamerica.com/locations/west-campus",
+      "website_url": "https://www.fanucamerica.com/locations/west-campus",
+      "short_description": "FANUC's Auburn Hills advanced manufacturing and automation campus supporting configured industrial robotics systems.",
+      "overview": "FANUC identifies its Auburn Hills West Campus as a physical manufacturing and automation site. The campus supports advanced product manufacturing and configured industrial automation, alongside parts and robot distribution. A manufacturer can enquire about integrating robots into an assembly, machine-tending or material-handling operation.\n\nContact FANUC through the West Campus location page and describe the application, parts and required production output. Confirm which work will be performed in Auburn Hills or by an integrator. Distribution from this address does not establish that every supplied robot was manufactured there.",
+      "unmanned_systems_relevance": "Physical industrial robotics manufacturing and automation integration site.",
+      "contact_url": "https://www.fanucamerica.com/locations/west-campus",
+      "contact_phone": "888-326-8287",
+      "strategic_categories": [
+        "Manufacturing facilities",
+        "Manufacturing and supply chain",
+        "Core unmanned-systems asset"
+      ],
+      "platform_domains": [
+        "Ground vehicles and robotics"
+      ],
+      "capabilities": [
+        "Manufacturing, materials, and prototyping"
+      ],
+      "sources": [
+        {
+          "title": "FANUC West Campus manufacturing, contact and address",
+          "url": "https://www.fanucamerica.com/locations/west-campus",
+          "supports": "Facility-specific manufacturing, warehouse distinction and Auburn Hills location."
+        },
+        {
+          "title": "FANUC announcement of the operating West Campus",
+          "url": "https://www.fanucamerica.com/press-releases/fanuc-america-unveils-new-110-million-robotics-and-automation-campus",
+          "supports": "Opening and advanced manufacturing and automation functions."
+        }
+      ]
+    },
+    {
+      "state": "NY",
+      "name": "The Gleason Works Rochester Gear Equipment Manufacturing",
+      "record_type": "facility",
+      "city": "Rochester",
+      "address_line": "1000 University Avenue",
+      "postal_code": "14607",
+      "location_role": "manufacturing",
+      "location_source_url": "https://www.gleason.com/en/operations/the-gleason-works-rochester-ny-usa",
+      "website_url": "https://www.gleason.com/en/operations/the-gleason-works-rochester-ny-usa",
+      "short_description": "Rochester manufacturing plant producing gearmaking equipment and tooling, with specialized gear process services.",
+      "overview": "The Gleason Works in Rochester produces gearmaking equipment and tooling for bevel and cylindrical gears. Gleason also identifies the Rochester plant as part of its specialized gear-services network. A civil robotics drivetrain or gearbox manufacturer can ask about qualifying a gear process, selecting production equipment or commissioning a limited run.\n\nUse the Gleason gear-services inquiry form and specify your application, quantities and inspection requirements. Confirm what can be done at Rochester, since services vary by location. Treat the list of companywide processes as a starting point rather than a promise of a specific production process or capacity.",
+      "unmanned_systems_relevance": "Supports robotics and mobility drivetrain production through gearmaking equipment, tooling and process development.",
+      "contact_url": "https://www.gleason.com/en/products/services/manufacturing-services/gear-manufacturing-services/gear-manufacturing-services",
+      "strategic_categories": [
+        "Manufacturing facilities",
+        "Manufacturing and supply chain",
+        "Supporting ecosystem asset"
+      ],
+      "platform_domains": [
+        "Ground vehicles and robotics"
+      ],
+      "capabilities": [
+        "Manufacturing, materials, and prototyping"
+      ],
+      "sources": [
+        {
+          "title": "Gleason Rochester plant, gear manufacturing equipment and address",
+          "url": "https://www.gleason.com/en/operations/the-gleason-works-rochester-ny-usa",
+          "supports": "Local production of machines and tooling and Rochester address."
+        },
+        {
+          "title": "Gleason gear-services locations and customer inquiry",
+          "url": "https://www.gleason.com/en/products/services/manufacturing-services/gear-manufacturing-services/gear-manufacturing-services",
+          "supports": "Rochester is part of the gear-services network; route for project inquiries."
+        },
+        {
+          "title": "Gleason gear technology milestones",
+          "url": "https://www.gleason.com/en/facts-and-news/about-gleason/milestones-in-gear-technology",
+          "supports": "Company gear production equipment applications include robotic drives."
+        }
+      ]
+    },
+    {
+      "state": "CA",
+      "name": "Intra Aerospace Rancho Cucamonga Precision Gear Manufacturing",
+      "record_type": "facility",
+      "city": "Rancho Cucamonga",
+      "address_line": "10671 Civic Center Drive",
+      "postal_code": "91730",
+      "location_role": "manufacturing",
+      "location_source_url": "https://www.gleason.com/en/products/services/manufacturing-services/gear-manufacturing-services/gear-manufacturing-services",
+      "website_url": "https://www.gleason.com/en/products/services/manufacturing-services/gear-manufacturing-services/gear-manufacturing-services",
+      "short_description": "Gleason's Rancho Cucamonga aerospace gear and precision-component production facility.",
+      "overview": "Gleason lists Intra Aerospace in Rancho Cucamonga as its aerospace location in the specialized gear-services network. The company identifies Intra as a supplier of precision gears and other aerospace components. A civil aircraft supplier can enquire about producing a specified component or inspecting it to a customer drawing.\n\nSubmit an enquiry through Gleason gear services and name the Rancho Cucamonga facility. Confirm the processes actually performed there, applicable quality requirements, quantity, delivery and quoting terms. The facility is not presented as a complete aircraft factory.",
+      "unmanned_systems_relevance": "Supporting supplier of precision gearing and components for civil aerospace systems.",
+      "contact_url": "https://www.gleason.com/en/products/services/manufacturing-services/gear-manufacturing-services/gear-manufacturing-services",
+      "strategic_categories": [
+        "Manufacturing facilities",
+        "Manufacturing and supply chain",
+        "Supporting ecosystem asset"
+      ],
+      "capabilities": [
+        "Manufacturing, materials, and prototyping"
+      ],
+      "sources": [
+        {
+          "title": "Gleason specialized gear services and Intra Aerospace facility address",
+          "url": "https://www.gleason.com/en/products/services/manufacturing-services/gear-manufacturing-services/gear-manufacturing-services",
+          "supports": "Active aero gear-services site, address and commercial inquiry form."
+        },
+        {
+          "title": "Gleason acquisition of Intra Aerospace and description of precision component production",
+          "url": "https://www.gleason.com/en/facts-and-news/news-room/gleason-corporation-acquires-intra-group-of-companies",
+          "supports": "Confirms ownership, Rancho Cucamonga operation and Intra's production scope."
+        }
+      ]
+    }
+  ]
+}

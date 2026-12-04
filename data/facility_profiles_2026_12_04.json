@@ -1,0 +1,178 @@
+{
+  "reviewed_at": "2026-12-04",
+  "scope": "Six Virginia facility profiles with public evidence for documented uses, project coordination or customer intake. Retains existing location, review status and protected staff decisions.",
+  "corrections": [
+    {
+      "name": "Mid-Atlantic Regional Spaceport",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Virginia spaceport providing launch, range, integration, and advanced-aerospace infrastructure.",
+        "overview": "The Mid-Atlantic Regional Spaceport is Virginia Spaceport Authority infrastructure at NASA Wallops for launch-vehicle integration, payload preparation, launch operations, and mission control. Its separately listed MARS UAS Airfield supports unmanned training, testing, and demonstrations. A project needing launch support or space-enabled systems can use the spaceport's integration and processing resources; a drone flight project should inquire about the UAS airfield specifically. These facilities are within a secure federal environment and require operator coordination.",
+        "contact_email": "",
+        "contact_phone": ""
+      },
+      "after": {
+        "short_description": "Virginia Spaceport Authority facility for civil space missions, payload processing and integration at Wallops Island.",
+        "overview": "Virginia Spaceport Authority operates the Mid-Atlantic Regional Spaceport at NASA Wallops. Its services include payload preparation, integration and mission support for small and medium launch vehicles. A civil remote-sensing team can ask whether its spacecraft or instrument can be accommodated and what payload processing is available. This is not the separately listed MARS Unmanned Aircraft Systems Airfield.\n\nStart with Virginia Spaceport Authority External Relations. Describe the payload, integration services and target schedule so the operator can route the inquiry. Confirm project eligibility, availability and any handling or visitor arrangements directly; the facility is not open for unarranged use.",
+        "contact_email": "external.relations@vaspace.org",
+        "contact_phone": "757-440-4020"
+      },
+      "add_sources": [
+        {
+          "title": "Virginia Spaceport Authority facilities and payload services",
+          "url": "https://www.vaspace.org/our-facilities"
+        },
+        {
+          "title": "Virginia Spaceport Authority External Relations contact",
+          "url": "https://www.vaspace.org/contact-us"
+        }
+      ],
+      "reason": "Identify a documented civil payload integration use and the operator's business inquiry route."
+    },
+    {
+      "name": "NASA Langley ROAM UAS Operations Center",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Building 1268 operations center for BVLOS research, live-virtual-constructive flight operations, and human-autonomy teaming with multiple vehicles.",
+        "overview": "ROAM is NASA Langley's remote UAS operations center in Building Complex 1268. It combines live aircraft, virtual vehicles, and simulated traffic to examine air-ground integration and human-autonomy teaming. Researchers study prospective multi-aircraft supervision, operator workload, and shared situational awareness; preliminary studies are not proof of unrestricted operational readiness. Delivery, emergency surveillance, and urban-air-mobility concepts are published examples. ROAM is a coordination and research environment, not a separate launch field or a transferable BVLOS authorization.",
+        "contact_url": "https://csaob.larc.nasa.gov/",
+        "test_access": "Research is governed by NASA project requirements, policies, and flight-safety procedures. Use the published technical contact to discuss a project."
+      },
+      "after": {
+        "short_description": "NASA Langley research center for remote supervision of uncrewed aircraft and human-in-the-loop flight simulation.",
+        "overview": "NASA's Remote Operations for Autonomous Missions center studies how operators supervise remotely operated and increasingly automated aircraft. It combines simulations and aircraft research to examine operator workload, alerts and coordination. Civil applications studied include delivery and advanced air mobility. This is a research and simulation facility, not a separate launch field.\n\nUse NASA Langley's partnership interest form for an external research proposal. Describe the research question, the operator role or interface to be evaluated, and the simulation or data you would need. NASA determines technical fit, project eligibility, approvals and access. Existing research does not grant a visiting operator flight permission.",
+        "contact_url": "https://www.nasa.gov/langley/frontdoor/partnership-interest-form/",
+        "test_access": "External research inquiries go through NASA Langley's partnership interest form. Project acceptance, scheduling, and use of NASA resources require NASA coordination and approval."
+      },
+      "add_sources": [
+        {
+          "title": "NASA technical publication: ROAM development and research capabilities",
+          "url": "https://ntrs.nasa.gov/api/citations/20240001820/downloads/NASA_TP-20240001820.pdf"
+        },
+        {
+          "title": "NASA Langley research partnership intake",
+          "url": "https://www.nasa.gov/langley/frontdoor/partnership-interest-form/"
+        }
+      ],
+      "reason": "Add the NASA technical publication and replace the generic branch-homepage contact with NASA's current partnership intake."
+    },
+    {
+      "name": "NASA Flight Dynamics Research Facility",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "NASA Langley's Flight Dynamics Research Facility is a vertical subsonic wind tunnel for stability, controllability, free-fall, spin, and recovery research using captive and free-flight techniques. NASA publishes a 20-ft-diameter, 24-ft-high test section and air speeds up to 172 ft/s. The 25,000-square-foot building area is not a flight envelope, and test-section dimensions do not define an acceptable aircraft size.\n\nA developer can discuss characterizing difficult flight dynamics or validating a model/control approach before outdoor testing. Bring the proposed model geometry, scaling, mounting or free-flight method, required measurements, and intended conditions to the facility manager. Confirm available configuration, schedule, model acceptance, instrumentation, cost and project agreement; the published characteristics are not a general flight authorization."
+      },
+      "after": {
+        "overview": "NASA opened this vertical subsonic wind tunnel at Langley in July 2026. It supports model experiments on aircraft stability, controllability, spin and recovery using captive or free-flight research techniques. A civil drone or aircraft team can discuss comparing changes in vehicle handling in a controlled setting before considering outdoor testing.\n\nContact facility manager Tom Ivanco with the research objective, proposed model and measurements. Ask which equipment configurations, instrumentation, model acceptance criteria and partner agreements apply. NASA's opening announcement establishes that the facility opened; it does not establish capacity or approval for a particular project."
+      },
+      "add_sources": [
+        {
+          "title": "NASA opening announcement for the Flight Dynamics Research Facility",
+          "url": "https://www.nasa.gov/news-release/nasa-opens-new-flight-dynamics-research-facility-in-virginia/"
+        },
+        {
+          "title": "NASA Flight Dynamics Research Facility capabilities and facility manager",
+          "url": "https://www.nasa.gov/directorates/armd/flight-dynamics-research-facility/"
+        }
+      ],
+      "reason": "Confirm the July 2026 opening with NASA's announcement and retain the documented facility manager."
+    },
+    {
+      "name": "Virginia Tech VTTI Smart Airspace Vertiport",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "Virginia Tech Vertiport, FAA identifier 8VA2, is a private-use VTTI Smart Airspace node near Blacksburg. The FAA feature service records an operational heliport and provides its reference coordinates. The September 2026 briefing reports completed site improvements, Virginia private/PPR licensing and flight validation, with an instrument-procedure package submitted to the FAA. It reports Aerosonde and Electra EL2 demonstrations linking the node with Blackstone and Roanoke. A submitted procedure package is not proof of current published procedures; private-use status requires prior permission.",
+        "website_url": "https://www.vtti.vt.edu/",
+        "contact_url": "https://www.vtti.vt.edu/",
+        "contact_email": "",
+        "contact_phone": ""
+      },
+      "after": {
+        "overview": "Virginia Tech identifies this private-use research vertiport as a Smart Airspace demonstration site at the Virginia Tech Transportation Institute. Virginia Tech reports that the site supported a 2026 industry-partner demonstration. A civil advanced air mobility developer can discuss whether a future research collaboration involving ground operations or airport integration fits the program.\n\nAsk VTTI to route the inquiry to the Smart Airspace team, or contact the Mid-Atlantic Aviation Partnership. Access is by prior permission and project coordination, not public booking. A past demonstration does not establish new participants' eligibility, availability, or flight permission.",
+        "website_url": "https://news.vt.edu/articles/2026/09/virginia-s-smart-airspace-network-lands-first-flight.html",
+        "contact_url": "https://www.vtti.vt.edu/contact/index.html",
+        "contact_email": "inquiries@vtti.vt.edu",
+        "contact_phone": "540-231-1500"
+      },
+      "add_sources": [
+        {
+          "title": "Virginia Tech first Smart Airspace demonstration and VTTI research node",
+          "url": "https://news.vt.edu/articles/2026/09/virginia-s-smart-airspace-network-lands-first-flight.html"
+        },
+        {
+          "title": "Virginia Tech Transportation Institute project inquiry contact",
+          "url": "https://www.vtti.vt.edu/contact/index.html"
+        }
+      ],
+      "reason": "Use the university's public demonstration record and give teams a documented institutional contact for new projects."
+    },
+    {
+      "name": "Virginia International Raceway Automated Vehicle Test Environment",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Road-course test environment identified by VEDP as part of Virginia's automated-vehicle ecosystem.",
+        "overview": "VTTI's collaboration with Virginia International Raceway provides a configurable road-course environment for vehicle research in closed-course and open-traffic conditions. The operator describes five course configurations ranging from 1.1 to 4.2 miles, including hairpin curves and blind passes. Such controlled routes support vehicle evaluations before live-road deployment. The adjacent GCAPS center provides separate tire-modeling and simulation resources; the two are not the same facility. Testing requires an agreed project and schedule with the operators.",
+        "website_url": "https://www.vtti.vt.edu/facilities/vir.html",
+        "contact_url": "https://virnow.com/contact/",
+        "contact_email": "",
+        "contact_phone": "",
+        "test_access": "Discuss the project, operating conditions, and track availability with VTTI and VIR; ordinary visitor or driving-event access is not research authorization."
+      },
+      "after": {
+        "short_description": "Closed road-course environment that Virginia Tech lists for automated-vehicle research in Alton.",
+        "overview": "Virginia Tech lists Virginia International Raceway as a closed-road facility in the Virginia Automated Corridors program. An automotive research team can ask about repeatable runs to assess vehicle behavior on a closed circuit before studying it in public traffic. The nearby GCAPS tire and simulation operation is listed separately.\n\nFor a VTTI research project, start with the institute's project inquiry contact. For circuit availability, contact VIR's track rentals team through the operator's rental page. Confirm that the planned vehicle, experiment, support requirements and track conditions can be accommodated. Ordinary track participation does not authorize an automated-vehicle experiment.",
+        "website_url": "https://www.vtti.vt.edu/facilities/vac.html",
+        "contact_url": "https://www.vtti.vt.edu/contact/index.html",
+        "contact_email": "inquiries@vtti.vt.edu",
+        "contact_phone": "540-231-1500",
+        "test_access": "Coordinate research with VTTI and reserve any necessary track time with VIR. Project acceptance, availability and test conditions must be confirmed with both operators."
+      },
+      "add_sources": [
+        {
+          "title": "VTTI Virginia Automated Corridors and closed-road sites",
+          "url": "https://www.vtti.vt.edu/facilities/vac.html"
+        },
+        {
+          "title": "VTTI project inquiry contact",
+          "url": "https://www.vtti.vt.edu/contact/index.html"
+        },
+        {
+          "title": "Virginia International Raceway track rentals",
+          "url": "https://virnow.com/track/rentals/"
+        }
+      ],
+      "reason": "Separate a VTTI research inquiry from booking the circuit and avoid implying tests can go directly into open traffic."
+    },
+    {
+      "name": "Micron Manassas Semiconductor Fabrication Plant",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Manassas semiconductor fabrication plant producing long-lifecycle memory used in drones, autonomous vehicles, aerospace, defense, and industrial systems.",
+        "overview": "Micron's Manassas Fab 6 manufactures memory for long-lifecycle automotive, aerospace/defense, industrial and networking applications. Its Virginia page identifies 300-millimeter NAND, DRAM and NOR manufacturing and reports the start of 1-alpha DRAM production in May 2026, including DDR4 and LP4 products. The plant is a component supply-chain resource for embedded computing and vehicle electronics, not a drone-assembly facility or a publicly bookable semiconductor foundry.\n\nA hardware team can use Micron's sales and technical-support channels to evaluate a specific memory part, lifecycle support, temperature range, quality documentation and purchasing route. Confirm product-to-fab traceability and supply commitments rather than assuming every Micron part is produced in Virginia. The published Manassas number is facility information; engineering support, sample orders and any plant visit require the appropriate company arrangements.",
+        "website_url": "https://www.micron.com/us-expansion/va",
+        "contact_url": "https://www.micron.com/about/locations"
+      },
+      "after": {
+        "short_description": "Manassas semiconductor fabrication plant producing long-lifecycle memory for automotive and industrial electronics, among other uses.",
+        "overview": "Micron's Manassas Fab 6 manufactures semiconductor memory. Its Virginia site page reports that 1-alpha DRAM production started in May 2026. For designers of civil vehicle or industrial robotics electronics, the plant is relevant to long-lifecycle memory supply, not contract fabrication or drone assembly.\n\nUse Micron's sales support or authorized distribution network to discuss part selection, samples, purchasing and lifecycle commitments. Ask Micron to confirm the manufacturing origin for a particular part if it matters to procurement. The Manassas facility number is a general site contact, not the sales or factory-access desk.",
+        "website_url": "https://www.micron.com/us-expansion/virginia",
+        "contact_url": "https://www.micron.com/sales-support/sales"
+      },
+      "add_sources": [
+        {
+          "title": "Micron Virginia manufacturing and start of 1-alpha DRAM production",
+          "url": "https://www.micron.com/us-expansion/virginia"
+        },
+        {
+          "title": "Micron sales support and authorized distribution",
+          "url": "https://www.micron.com/sales-support/sales"
+        },
+        {
+          "title": "Micron Manassas facility address and phone",
+          "url": "https://www.micron.com/about/locations"
+        }
+      ],
+      "reason": "Separate facility information from parts purchasing; remove the unsubstantiated claim that specific drones use memory made in Manassas."
+    }
+  ]
+}

@@ -1,12 +1,67 @@
 {
   "retrieved": "2026-11-18",
-  "last_incremental_update": "2026-12-03",
-  "incremental_update_note": "Seven new matches from Census single-address lookups on 2026-12-03; earlier cached matches were retained. Exact describes the address match, not surveyed positional accuracy.",
+  "last_incremental_update": "2026-12-04",
+  "incremental_update_note": "Five new matches from Census single-address lookups on 2026-12-04; earlier cached matches were retained. Exact describes the address match, not surveyed positional accuracy.",
   "source": "https://geocoding.geo.census.gov/geocoder/Geocoding_Services_API.html",
   "endpoint": "https://geocoding.geo.census.gov/geocoder/locations/addressbatch",
   "benchmark": "Public_AR_Current",
   "note": "Address-range interpolation, not surveyed facility coordinates. Exact denotes the address match, not positional accuracy.",
   "matches": [
+  {
+    "state": "MI",
+    "name": "FT Techno Fowlerville Proving Ground",
+    "address_line": "1750 Smith Road",
+    "city": "Fowlerville",
+    "postal_code": "48836",
+    "latitude": 42.62523,
+    "longitude": -84.051986,
+    "matched_address": "1750 SMITH RD, FOWLERVILLE, MI, 48836",
+    "match_type": "Exact"
+  },
+  {
+    "state": "MI",
+    "name": "AUMOVIO Brimley Development Center",
+    "address_line": "9301 South M-221",
+    "city": "Brimley",
+    "postal_code": "49715",
+    "latitude": 46.374085,
+    "longitude": -84.571987,
+    "matched_address": "9301 S M 221, BRIMLEY, MI, 49715",
+    "match_type": "Exact"
+  },
+  {
+    "state": "MI",
+    "name": "FANUC America West Campus Robotics Manufacturing",
+    "address_line": "2600 Featherstone Road",
+    "city": "Auburn Hills",
+    "postal_code": "48326",
+    "latitude": 42.649181,
+    "longitude": -83.238091,
+    "matched_address": "2600 FEATHERSTONE RD, AUBURN HILLS, MI, 48326",
+    "match_type": "Exact"
+  },
+  {
+    "state": "NY",
+    "name": "The Gleason Works Rochester Gear Equipment Manufacturing",
+    "address_line": "1000 University Avenue",
+    "city": "Rochester",
+    "postal_code": "14607",
+    "latitude": 43.153103,
+    "longitude": -77.575518,
+    "matched_address": "1000 UNIVERSITY AVE, ROCHESTER, NY, 14607",
+    "match_type": "Exact"
+  },
+  {
+    "state": "CA",
+    "name": "Intra Aerospace Rancho Cucamonga Precision Gear Manufacturing",
+    "address_line": "10671 Civic Center Drive",
+    "city": "Rancho Cucamonga",
+    "postal_code": "91730",
+    "latitude": 34.101296,
+    "longitude": -117.572605,
+    "matched_address": "10671 CIVIC CENTER DR, RANCHO CUCAMONGA, CA, 91730",
+    "match_type": "Exact"
+  },
     {
       "state": "CO",
       "name": "MSU Denver Advanced Manufacturing Sciences Institute Labs",
