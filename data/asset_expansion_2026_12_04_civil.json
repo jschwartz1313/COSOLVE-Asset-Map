@@ -1,0 +1,436 @@
+{
+  "generated_at": "2026-12-04",
+  "record_count": 8,
+  "methodology": "Additive Virginia catalog. Direct operator or administering agency sources document the identified facility or service. Mobile operators use a service-area designation instead of a guessed street-level point.",
+  "records": [
+    {
+      "name": "Virginia Tech Alexandria Drone Testing Cage",
+      "state": "VA",
+      "provenance": "curated-public-source",
+      "record_type": "facility",
+      "city": "Alexandria",
+      "region": "Northern Virginia",
+      "address_line": "3625 Potomac Avenue",
+      "postal_code": "22305",
+      "latitude": 38.83784,
+      "longitude": -77.04866,
+      "location_precision": "site",
+      "location_role": "test-site",
+      "location_method": "published",
+      "location_source_url": "https://www.openstreetmap.org/way/1127889610",
+      "location_last_verified_at": "2026-12-04",
+      "location_notes": "Virginia Tech publishes the street address. Map position represents Academic Building One, not the enclosure or a public entrance.",
+      "website_url": "https://dcarea.vt.edu/about/locations/alexandria-academic-building-one.html",
+      "contact_url": "https://dcarea.vt.edu/about/contact_us.html",
+      "contact_phone": "703-538-8400",
+      "contact_text": "Academic Building One main desk; ask to be referred to the team responsible for the indoor testing cage.",
+      "identity_guard_terms": [
+        "Alexandria Drone Testing Cage",
+        "Academic Building One Drone",
+        "Potomac Yard Drone Cage"
+      ],
+      "search_aliases": "Academic Building One drone cage\nVirginia Tech Innovation Campus drone cage\nPotomac Yard drone lab",
+      "short_description": "Two-story indoor flight enclosure for engineering research and student projects at Virginia Tech's Alexandria campus.",
+      "overview": "Virginia Tech identifies a dedicated two-story drone cage in Academic Building One in North Potomac Yard. The university describes the enclosure alongside its adjacent computing laboratory and graduate design projects. It is a separate Northern Virginia test facility, not the Blacksburg Drone Park or an outdoor flight area.\n\nA project team can contact Academic Building One and ask who manages the enclosure, what projects it supports and which aircraft it accepts. The university does not publish a public booking policy, so confirm eligibility, supervision and scheduling before relying on this facility.",
+      "unmanned_systems_relevance": "Physical indoor environment for evaluating small uncrewed aircraft and supporting engineering projects.",
+      "test_access": "Contact Virginia Tech Academic Building One for an introduction to the facility team. Confirm permission and supervision; no walk-in flight access is documented.",
+      "test_source_url": "https://dcarea.vt.edu/about/locations/alexandria-academic-building-one.html",
+      "test_last_verified_at": "2026-12-04",
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "strategic_categories": [
+        "Test and operational environments",
+        "Core unmanned-systems asset"
+      ],
+      "capabilities": [
+        "Testing, evaluation, verification, and validation"
+      ],
+      "missions": [
+        "Training and experimentation"
+      ],
+      "sources": [
+        {
+          "title": "Virginia Tech Academic Building One and drone test cage",
+          "url": "https://dcarea.vt.edu/about/locations/alexandria-academic-building-one.html"
+        },
+        {
+          "title": "Virginia Tech overview of the dedicated indoor enclosure",
+          "url": "https://news.vt.edu/articles/2025/01/inside-academic-building-one.html"
+        },
+        {
+          "title": "Virginia Tech Alexandria main desk",
+          "url": "https://dcarea.vt.edu/about/contact_us.html"
+        }
+      ]
+    },
+    {
+      "name": "Captured Ag",
+      "state": "VA",
+      "provenance": "curated-public-source",
+      "record_type": "company",
+      "city": "New Kent",
+      "region": "Greater Richmond",
+      "latitude": null,
+      "longitude": null,
+      "location_precision": "regional",
+      "location_method": "unmapped",
+      "location_role": "service-area",
+      "location_notes": "Operator area and published business locality only. It provides services at customer sites; no public office or flight venue is shown.",
+      "location_source_url": "https://allcaptured.com/ag/",
+      "location_last_verified_at": "2026-12-04",
+      "website_url": "https://allcaptured.com/ag/",
+      "contact_url": "https://allcaptured.com/ag/",
+      "identity_guard_terms": [
+        "Captured Ag",
+        "Captured Media",
+        "All Captured"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "strategic_categories": [
+        "Companies and solution providers",
+        "Core unmanned-systems asset"
+      ],
+      "contact_phone": "757-705-2699",
+      "contact_text": "Published Captured Ag project intake for growers and landowners.",
+      "short_description": "New Kent agricultural drone operator offering aerial application, cover crop seeding, and field imaging in eastern Virginia.",
+      "overview": "Captured Ag is the agricultural service of the New Kent-based All Captured business. It offers drone-based seeding for cover crops and habitat projects, agricultural application, and property and crop imagery. Landowners can ask for aerial maps to assess field conditions or to plan a job across multiple parcels.\n\nUse the operator's inquiry page with the county, acreage, desired service and timing. Ask about current availability, job constraints and the deliverables. The listing represents a mobile provider, not a public facility.",
+      "unmanned_systems_relevance": "Direct operator of uncrewed aircraft for agricultural application, seeding and field mapping.",
+      "capabilities": [
+        "Operations, maintenance, and sustainment",
+        "Perception, sensing, and sensor fusion"
+      ],
+      "missions": [
+        "Agriculture and natural resources",
+        "Surveying and mapping"
+      ],
+      "sources": [
+        {
+          "title": "Captured Ag advertised services, New Kent base and inquiry",
+          "url": "https://allcaptured.com/ag/"
+        },
+        {
+          "title": "All Captured operator and business information",
+          "url": "https://allcaptured.com/"
+        }
+      ]
+    },
+    {
+      "name": "Osprey Drone Services Virginia",
+      "state": "VA",
+      "provenance": "curated-public-source",
+      "record_type": "company",
+      "city": "Gordonsville",
+      "region": "Central Virginia",
+      "latitude": null,
+      "longitude": null,
+      "location_precision": "regional",
+      "location_method": "unmapped",
+      "location_role": "service-area",
+      "location_notes": "Operator area and published business locality only. It provides services at customer sites; no public office or flight venue is shown.",
+      "location_source_url": "https://osprey-drones.com/virginia",
+      "location_last_verified_at": "2026-12-04",
+      "website_url": "https://osprey-drones.com/virginia",
+      "contact_url": "https://osprey-drones.com/contact-us",
+      "identity_guard_terms": [
+        "Osprey Drone Services"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "strategic_categories": [
+        "Companies and solution providers",
+        "Core unmanned-systems asset"
+      ],
+      "contact_email": "pete@osprey-drones.com",
+      "contact_phone": "413-884-5022",
+      "contact_text": "Published Virginia division inquiry, not the Kentucky office.",
+      "short_description": "Gordonsville-based Virginia division providing agricultural drone services and equipment sales.",
+      "overview": "Osprey Drone Services publishes separate Virginia and Kentucky operations. Its Gordonsville division is the entry point for Virginia farm customers seeking aerial application services or agricultural drone equipment. The business supports a service territory rather than offering a bookable flight range.\n\nContact the Virginia team with the project area, timing and whether you need contracted field service or equipment. Confirm availability, service scope and any delivery or training arrangements directly.",
+      "unmanned_systems_relevance": "Virginia agricultural drone service and sales operation.",
+      "capabilities": [
+        "Operations, maintenance, and sustainment"
+      ],
+      "missions": [
+        "Agriculture and natural resources"
+      ],
+      "sources": [
+        {
+          "title": "Osprey Virginia division",
+          "url": "https://osprey-drones.com/virginia"
+        },
+        {
+          "title": "Osprey agricultural service and sales offerings",
+          "url": "https://osprey-drones.com/"
+        },
+        {
+          "title": "Osprey direct Virginia and Kentucky inquiry routes",
+          "url": "https://osprey-drones.com/contact-us"
+        }
+      ]
+    },
+    {
+      "name": "Just Aerial Application",
+      "state": "VA",
+      "provenance": "curated-public-source",
+      "record_type": "company",
+      "city": "New Market",
+      "region": "Shenandoah Valley",
+      "latitude": null,
+      "longitude": null,
+      "location_precision": "regional",
+      "location_method": "unmapped",
+      "location_role": "service-area",
+      "location_notes": "Operator area and published business locality only. It provides services at customer sites; no public office or flight venue is shown.",
+      "location_source_url": "https://www.dof.virginia.gov/forest-management-health/landowner-assistance/business-directory/name/just-aerial-application-llc/",
+      "location_last_verified_at": "2026-12-04",
+      "website_url": "",
+      "contact_url": "https://www.dof.virginia.gov/forest-management-health/landowner-assistance/business-directory/name/just-aerial-application-llc/",
+      "identity_guard_terms": [
+        "Just Aerial Application"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "strategic_categories": [
+        "Companies and solution providers",
+        "Core unmanned-systems asset"
+      ],
+      "contact_email": "justaerialapplication@gmail.com",
+      "contact_phone": "540-630-5244",
+      "contact_text": "Business contact published in Virginia Department of Forestry's provider listing; no operator website verified.",
+      "short_description": "Shenandoah Valley drone application and spreading contractor listed by the Virginia Department of Forestry.",
+      "overview": "The Virginia Department of Forestry lists this New Market service provider for drone application and describes cover crop seeding and fertilizer spreading among its services. A farm or land manager can ask about contracting for a specific site and season. The state listing is a point of reference, not a state endorsement or confirmation that any particular job can be accepted.\n\nUse the public business contact to confirm coverage, availability and relevant qualifications. The record describes a mobile service, not a customer-facing site or flight facility.",
+      "unmanned_systems_relevance": "Working agricultural and forestry drone application service in the Shenandoah Valley.",
+      "capabilities": [
+        "Operations, maintenance, and sustainment"
+      ],
+      "missions": [
+        "Agriculture and natural resources"
+      ],
+      "sources": [
+        {
+          "title": "Virginia Department of Forestry provider profile and business contact",
+          "url": "https://www.dof.virginia.gov/forest-management-health/landowner-assistance/business-directory/name/just-aerial-application-llc/"
+        }
+      ]
+    },
+    {
+      "name": "Tidewater Drone",
+      "state": "VA",
+      "provenance": "curated-public-source",
+      "record_type": "company",
+      "city": "Virginia Beach",
+      "region": "Hampton Roads",
+      "latitude": null,
+      "longitude": null,
+      "location_precision": "regional",
+      "location_method": "unmapped",
+      "location_role": "service-area",
+      "location_notes": "Operator area and published business locality only. It provides services at customer sites; no public office or flight venue is shown.",
+      "location_source_url": "https://tidewaterdrone.com/",
+      "location_last_verified_at": "2026-12-04",
+      "website_url": "https://tidewaterdrone.com/",
+      "contact_url": "https://tidewaterdrone.com/contact-info/",
+      "identity_guard_terms": [
+        "Tidewater Drone"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "strategic_categories": [
+        "Companies and solution providers",
+        "Core unmanned-systems asset"
+      ],
+      "contact_phone": "757-219-2123",
+      "contact_text": "Company estimates form and published business phone.",
+      "short_description": "Virginia Beach commercial drone operator providing georeferenced imagery, 3D models, and construction documentation.",
+      "overview": "Tidewater Drone offers drone-derived 3D models and orthomosaics in Hampton Roads. Construction or property teams can request a mapped visual record, progress documentation or a 3D representation for review. The operator also describes multispectral imagery for agricultural and environmental analysis.\n\nUse the published estimate form to describe the site and identify the output needed. Confirm accuracy, file formats and delivery schedule. The site does not establish that every imagery product is a licensed boundary survey.",
+      "unmanned_systems_relevance": "Local civil UAS operator that processes drone imagery into usable mapping products.",
+      "capabilities": [
+        "Perception, sensing, and sensor fusion",
+        "Data engineering, analytics, and edge computing"
+      ],
+      "missions": [
+        "Surveying and mapping",
+        "Environmental monitoring"
+      ],
+      "sources": [
+        {
+          "title": "Tidewater Drone company and Virginia Beach base",
+          "url": "https://tidewaterdrone.com/"
+        },
+        {
+          "title": "Tidewater Drone 3D mapping and imagery products",
+          "url": "https://tidewaterdrone.com/drone-services/drone-3d-mapping/"
+        },
+        {
+          "title": "Tidewater Drone estimates and contact",
+          "url": "https://tidewaterdrone.com/contact-info/"
+        }
+      ]
+    },
+    {
+      "name": "XG Imaging",
+      "state": "VA",
+      "provenance": "curated-public-source",
+      "record_type": "company",
+      "city": "Fredericksburg",
+      "region": "Fredericksburg Region",
+      "latitude": null,
+      "longitude": null,
+      "location_precision": "regional",
+      "location_method": "unmapped",
+      "location_role": "service-area",
+      "location_notes": "Operator area and published business locality only. It provides services at customer sites; no public office or flight venue is shown.",
+      "location_source_url": "https://www.xgimaging.com/",
+      "location_last_verified_at": "2026-12-04",
+      "website_url": "https://www.xgimaging.com/",
+      "contact_url": "https://www.xgimaging.com/contact",
+      "identity_guard_terms": [
+        "XG Imaging",
+        "XG Remote Imaging"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems",
+        "Undersea systems"
+      ],
+      "strategic_categories": [
+        "Companies and solution providers",
+        "Core unmanned-systems asset"
+      ],
+      "contact_text": "Operator contact form for aerial mapping and underwater inspection inquiries.",
+      "short_description": "Fredericksburg-based provider of aerial mapping, remote inspection, and submersible imaging.",
+      "overview": "XG Imaging advertises remotely operated and uncrewed platforms for capturing imagery in the air and underwater. Its published deliverables include aerial topographic models and mapped imagery, plus specialized inspection with optical and thermal sensors. A project owner comparing approaches can ask the firm to scope both aerial and underwater work through one provider.\n\nUse its project inquiry form to specify the type of asset being inspected, required data products and approximate project area. Confirm the appropriate survey or inspection standard, sensor, terms and availability. There is no public test range or single field operations location.",
+      "unmanned_systems_relevance": "Civil aerial and submersible data gathering and analysis with uncrewed platforms.",
+      "capabilities": [
+        "Perception, sensing, and sensor fusion",
+        "Data engineering, analytics, and edge computing"
+      ],
+      "missions": [
+        "Infrastructure inspection",
+        "Surveying and mapping"
+      ],
+      "sources": [
+        {
+          "title": "XG Imaging aerial and underwater platform services",
+          "url": "https://www.xgimaging.com/"
+        },
+        {
+          "title": "XG Imaging mapping products",
+          "url": "https://www.xgimaging.com/mapping-modeling"
+        },
+        {
+          "title": "XG Imaging direct project contact",
+          "url": "https://www.xgimaging.com/contact"
+        }
+      ]
+    },
+    {
+      "name": "S&T AIR",
+      "state": "VA",
+      "provenance": "curated-public-source",
+      "record_type": "company",
+      "city": "Broad Run",
+      "region": "Northern Virginia",
+      "latitude": null,
+      "longitude": null,
+      "location_precision": "regional",
+      "location_method": "unmapped",
+      "location_role": "service-area",
+      "location_notes": "Operator area and published business locality only. It provides services at customer sites; no public office or flight venue is shown.",
+      "location_source_url": "https://sandtair.com/",
+      "location_last_verified_at": "2026-12-04",
+      "website_url": "https://sandtair.com/",
+      "contact_url": "https://sandtair.com/mapping/",
+      "identity_guard_terms": [
+        "S&T AIR",
+        "S and T AIR"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "strategic_categories": [
+        "Companies and solution providers",
+        "Core unmanned-systems asset"
+      ],
+      "contact_email": "spencer@sandtair.com",
+      "contact_phone": "805-814-5803",
+      "contact_text": "Published quote contact for mapping, construction and inspection deliverables.",
+      "short_description": "Broad Run drone data contractor for terrain mapping, construction records, and thermal inspections.",
+      "overview": "S&T AIR offers drone-based terrain mapping, construction documentation, stockpile measurement and thermal imaging for roofs and solar projects. Its mapping page lists both LiDAR and image-based data collection in Northern and Central Virginia. The provider distinguishes its data collection from land surveying services; work that requires a professional seal must be managed by a licensed Virginia surveyor.\n\nAsk for a quote with the project location, acreage and decision the data needs to support. Confirm delivery format, accuracy requirements and survey responsibility up front.",
+      "unmanned_systems_relevance": "Drone data acquisition and processed civil mapping for construction, land and property applications.",
+      "capabilities": [
+        "Perception, sensing, and sensor fusion",
+        "Data engineering, analytics, and edge computing"
+      ],
+      "missions": [
+        "Infrastructure inspection",
+        "Surveying and mapping"
+      ],
+      "sources": [
+        {
+          "title": "S&T AIR company, service territory and survey distinction",
+          "url": "https://sandtair.com/"
+        },
+        {
+          "title": "S&T AIR mapping and published quote contact",
+          "url": "https://sandtair.com/mapping/"
+        }
+      ]
+    },
+    {
+      "name": "S&E Engineers",
+      "state": "VA",
+      "provenance": "curated-public-source",
+      "record_type": "company",
+      "city": "Fairfax",
+      "region": "Northern Virginia",
+      "latitude": null,
+      "longitude": null,
+      "location_precision": "regional",
+      "location_method": "unmapped",
+      "location_role": "service-area",
+      "location_notes": "Operator area and published business locality only. It provides services at customer sites; no public office or flight venue is shown.",
+      "location_source_url": "https://www.sandepllc.com/",
+      "location_last_verified_at": "2026-12-04",
+      "website_url": "https://www.sandepllc.com/",
+      "contact_url": "https://www.sandepllc.com/",
+      "identity_guard_terms": [
+        "S&E Engineers",
+        "S and E Engineers",
+        "sandepllc"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "strategic_categories": [
+        "Companies and solution providers",
+        "Core unmanned-systems asset"
+      ],
+      "contact_email": "sdeshpande@sandepllc.com",
+      "contact_phone": "614-302-9231",
+      "contact_text": "Published project partnership contact at S&E Engineers.",
+      "short_description": "Fairfax engineering firm offering drone mapping, ground surveying, and civil and floodplain analysis.",
+      "overview": "S&E Engineers publishes drone-based LiDAR and imaging services alongside ground survey, GIS and hydrologic analysis. Clients evaluating a site can ask how aerial data will be combined with ground measurements, terrain models or floodplain analysis. The company specializes in engineering and mapping services; it does not list a dedicated aircraft test site or an aircraft production operation.\n\nContact the firm with the expected survey and engineering deliverables. Confirm which services require a licensed professional and what field coverage and technical standards the project needs.",
+      "unmanned_systems_relevance": "Uses civil drone mapping as an input to survey, terrain and water-resource engineering.",
+      "capabilities": [
+        "Perception, sensing, and sensor fusion",
+        "Data engineering, analytics, and edge computing"
+      ],
+      "missions": [
+        "Surveying and mapping",
+        "Environmental monitoring"
+      ],
+      "sources": [
+        {
+          "title": "S&E Engineers drone mapping, survey services and inquiry",
+          "url": "https://www.sandepllc.com/"
+        }
+      ]
+    }
+  ],
+  "relationships": []
+}
