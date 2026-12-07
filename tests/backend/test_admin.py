@@ -66,6 +66,7 @@ class AdminWorkflowTests(TestCase):
             last_verified_at=timezone.localdate(),
             is_public=True,
         )
+        Source.objects.create(asset=eligible, title="Internal reference note", is_public=False)
         Source.objects.create(
             asset=ineligible,
             title="Unreviewed source",
@@ -127,6 +128,7 @@ class AdminWorkflowTests(TestCase):
                 last_verified_at=timezone.localdate(),
                 is_public=True,
             )
+        Source.objects.create(asset=eligible, title="Internal reference note", is_public=False)
 
         publish_eligible(self.admin, self.request, Asset.objects.all())
 

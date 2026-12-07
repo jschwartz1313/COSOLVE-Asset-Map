@@ -17,6 +17,18 @@ FACETS = {
     "region": "region__slug",
     "activity": "activity_status",
 }
+VERIFICATION_CHOICES = (
+    ("verified", "Editorially verified"),
+    ("pending", "Review pending"),
+)
+EDITORIALLY_VERIFIED = Q(
+    status=Asset.Status.PUBLISHED, reviewed_at__isnull=False, last_verified_at__isnull=False,
+)
+
+
+def verification_filter(params, allowed):
+    value = params.get("verification")
+    return value if allowed and value in dict(VERIFICATION_CHOICES) else None
 
 
 def requested_values(params, key):
@@ -36,7 +48,7 @@ def public_localities():
     return list(unique.values())
 
 
-def filter_public_assets(params, include_related=True):
+def filter_public_assets(params, include_related=True, *, allow_verification=False):
     queryset = Asset.public.select_related("region")
     if include_related:
         queryset = queryset.prefetch_related(
@@ -57,6 +69,11 @@ def filter_public_assets(params, include_related=True):
         if len(locality) > Asset._meta.get_field("city").max_length:
             return queryset.none()
         queryset = queryset.filter(city__iexact=locality)
+    verification = verification_filter(params, allow_verification)
+    if verification:
+        queryset = queryset.filter(
+            EDITORIALLY_VERIFIED if verification == "verified" else ~EDITORIALLY_VERIFIED,
+        )
     if params.get("portfolio") == "vipc":
         queryset = queryset.filter(vipc_portfolio_sector__in=Asset.VipcPortfolioSector.values)
     purpose = params.get("purpose", "")
@@ -85,7 +102,7 @@ def filter_public_assets(params, include_related=True):
     return queryset.distinct()
 
 
-def active_filters(params):
+def active_filters(params, *, allow_verification=False):
     filters = {
         key: requested_values(params, key)
         for key in FACETS
@@ -95,6 +112,9 @@ def active_filters(params):
         filters["q"] = params["q"]
     if params.get("portfolio") == "vipc":
         filters["portfolio"] = "vipc"
+    verification = verification_filter(params, allow_verification)
+    if verification:
+        filters["verification"] = verification
     for key in ("purpose", "test_specs", "min_runway", "access", "locality"):
         if params.get(key):
             filters[key] = params[key]

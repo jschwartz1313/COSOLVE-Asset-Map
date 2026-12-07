@@ -144,8 +144,8 @@ def mark_verified(modeladmin, request, queryset):
         sources__is_public=True,
         sources__verification_status="verified",
         sources__last_verified_at__isnull=False,
+        sources__url__gt="",
     ).distinct()
-    eligible = eligible.exclude(sources__url="")
     updated = 0
     for asset in eligible:
         asset.status = Asset.Status.VERIFIED
@@ -195,8 +195,8 @@ def publish_eligible(modeladmin, request, queryset):
         sources__is_public=True,
         sources__verification_status="verified",
         sources__last_verified_at__isnull=False,
+        sources__url__gt="",
     ).distinct()
-    eligible = eligible.exclude(sources__url="")
     updated = 0
     for asset in eligible:
         asset.status = Asset.Status.PUBLISHED

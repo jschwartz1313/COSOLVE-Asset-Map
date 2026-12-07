@@ -8,13 +8,15 @@ from django.contrib.auth.decorators import permission_required
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.db.models import Case, Count, IntegerField, Max, Q, When
-from django.http import HttpResponse
+from django.http import FileResponse, Http404, HttpResponse
 from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST
 
 from apps.api.query import filter_public_assets
-from apps.assets.access import can_access_all_states, inventory_object_allowed, restrict_peer_assets
+from apps.assets.access import (
+    can_access_all_states, can_view_asset_verification, inventory_object_allowed, restrict_peer_assets,
+)
 from apps.assets.geography import current_state
 from apps.assets.models import Asset, AssetReviewComment, DuplicateCandidate
 from apps.assets.quality import sync_duplicate_candidates
@@ -30,6 +32,31 @@ from .services import (
     save_import_source,
     split_values,
 )
+
+STAFF_DOCUMENTS = (
+    ("staff_orientation.md", "Staff orientation", "Roles and a practice review and publication workflow."),
+    ("data_dictionary.md", "Data dictionary", "Field definitions, accepted values, and review boundaries."),
+    ("import_guide.md", "CSV import guide", "Required columns, import decisions, and safe update procedure."),
+    ("virginia_aims_launch_checklist.md", "Asset Map checklist", "Deliverables, coverage, and acceptance checks."),
+)
+
+
+@staff_member_required
+@permission_required("assets.view_asset", raise_exception=True)
+def staff_guide(request):
+    return render(request, "imports/staff_guide.html", {"documents": STAFF_DOCUMENTS})
+
+
+@staff_member_required
+@permission_required("assets.view_asset", raise_exception=True)
+def staff_document(request, filename):
+    if filename not in {name for name, _title, _summary in STAFF_DOCUMENTS}:
+        raise Http404
+    document = settings.BASE_DIR / "docs" / filename
+    if not document.is_file():
+        raise Http404
+    return FileResponse(document.open("rb"), as_attachment=True, filename=filename,
+                        content_type="text/markdown; charset=utf-8")
 
 
 @staff_member_required
@@ -136,7 +163,9 @@ def export_assets(request):
             .order_by("name")
         )
     else:
-        queryset = filter_public_assets(request.GET)
+        queryset = filter_public_assets(
+            request.GET, allow_verification=can_view_asset_verification(request.user),
+        )
     queryset = restrict_peer_assets(queryset, request.user)
     state = current_state.get()
     if include_internal and state and state.code != "VA":

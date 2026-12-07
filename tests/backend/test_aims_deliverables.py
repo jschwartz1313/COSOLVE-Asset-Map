@@ -7,6 +7,7 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Permission
 from django.test import SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
+from django.utils import timezone
 
 from apps.assets.models import Asset, SavedView
 
@@ -28,11 +29,17 @@ class LocalityDeliverablesTests(TestCase):
         cls.readonly.user_permissions.add(Permission.objects.get(
             content_type__app_label="assets", codename="view_asset",
         ))
+        cls.viewer = users.objects.create_user("viewer")
+        cls.unprivileged_staff = users.objects.create_user("staff_without_assets", is_staff=True)
         base = dict(
             record_type="facility", status="source-backed", visibility="public",
             short_description="Catalog example.", unmanned_systems_relevance="Research test fixture.",
         )
-        Asset.objects.create(name="First facility", city="Virginia Beach", **base)
+        Asset.objects.create(
+            name="First facility", city="Virginia Beach", reviewed_at=timezone.now(),
+            reviewed_by=cls.owner, last_verified_at=timezone.localdate(), published_at=timezone.now(),
+            **{**base, "status": "published"},
+        )
         Asset.objects.create(name="Second facility", city="Norfolk", **base)
         Asset.objects.create(name="Private facility", city="Private locality",
                              **{**base, "visibility": "internal"})
@@ -78,6 +85,53 @@ class LocalityDeliverablesTests(TestCase):
         self.assertTrue(any(row["Group"] == "Locality" and row["Name"] == "Norfolk" for row in rows))
         self.assertEqual({row["Inventory"] for row in rows}, {"VA"})
 
+    def test_staff_verification_filters_map_directory_api_and_filtered_csv(self):
+        self.client.force_login(self.staff)
+        verified = {"verification": "verified"}
+        result = self.client.get(reverse("api:asset-geojson"), verified)
+        self.assertEqual(result.json()["active_filters"], verified)
+        self.assertEqual(
+            [feature["properties"]["name"] for feature in result.json()["features"]],
+            ["First facility"],
+        )
+        self.assertIn("no-store", result["Cache-Control"])
+        self.assertContains(self.client.get("/map/", verified), 'name="verification"')
+        directory = self.client.get("/directory/", {"verification": "pending"})
+        self.assertContains(directory, "Second facility")
+        self.assertNotContains(directory, "First facility")
+        exported = self.client.get(reverse("imports:export"), verified)
+        self.assertContains(exported, "First facility")
+        self.assertNotContains(exported, "Second facility")
+        SavedView(owner=self.staff, view_type="map", name="Reviewed",
+                  query_string="verification=verified&locality=Virginia+Beach").full_clean()
+
+    def test_unauthorized_users_cannot_infer_review_status_by_filtering(self):
+        for user in (None, self.viewer, self.unprivileged_staff):
+            with self.subTest(user=user):
+                if user is not None:
+                    self.client.force_login(user)
+                params = {"verification": "verified"}
+                result = self.client.get(reverse("api:asset-geojson"), params).json()
+                self.assertEqual(result["result_count"], 2)
+                self.assertNotIn("verification", result["active_filters"])
+                self.assertNotIn("verification", self.client.get("/api/filters/").json())
+                self.assertNotContains(self.client.get("/map/", params), 'name="verification"')
+                self.assertNotContains(self.client.get("/directory/", params), "Editorially verified")
+
+    def test_staff_guide_offers_only_approved_project_docs(self):
+        path = reverse("imports:staff-guide")
+        self.assertEqual(self.client.get(path).status_code, 302)
+        self.client.force_login(self.unprivileged_staff)
+        self.assertEqual(self.client.get(path).status_code, 403)
+        self.client.force_login(self.readonly)
+        self.assertContains(self.client.get(path), "Data dictionary")
+        download_path = reverse("imports:staff-document", args=("data_dictionary.md",))
+        response = self.client.get(download_path)
+        self.assertIn("attachment", response["Content-Disposition"])
+        self.assertIn(b"# Data dictionary", b"".join(response.streaming_content))
+        unrelated = reverse("imports:staff-document", args=("deployment.md",))
+        self.assertEqual(self.client.get(unrelated).status_code, 404)
+
 
 class LocalityGeometryTests(SimpleTestCase):
     def test_generated_overlay_contains_virginia_places_only(self):
@@ -93,27 +147,13 @@ class LocalityGeometryTests(SimpleTestCase):
             self.assertIn(feature["geometry"]["type"], {"Polygon", "MultiPolygon"})
 
 
-@override_settings(VIRGINIA_AIMS_LANDING=False, VIRGINIA_AIMS_RESOURCES=(
-    ("Opportunity Brief", ""), ("Events", "https://vipc.org/events/"),
-))
-class AimsLandingTests(TestCase):
+class StandaloneMapTests(TestCase):
     @override_settings(REQUIRE_SITE_LOGIN=True)
-    def test_preview_does_not_bypass_site_sign_in(self):
-        self.assertRedirects(self.client.get("/virginia-aims/"), "/login/?next=%2Fvirginia-aims%2F",
+    def test_direct_map_link_remains_private(self):
+        self.assertRedirects(self.client.get("/map/"), "/login/?next=%2Fmap%2F",
                              fetch_redirect_response=False)
 
     @override_settings(REQUIRE_SITE_LOGIN=False)
-    def test_preview_links_only_configured_resources_and_does_not_replace_map(self):
+    def test_map_is_home_and_retired_landing_page_only_redirects(self):
         self.assertContains(self.client.get("/"), "data-map-app")
-        preview = self.client.get("/virginia-aims/")
-        self.assertContains(preview, "Open the asset map")
-        self.assertContains(preview, "https://vipc.org/events/")
-        self.assertNotContains(preview, "Opportunity Brief")
-
-    @override_settings(REQUIRE_SITE_LOGIN=False, VIRGINIA_AIMS_LANDING=True)
-    def test_launch_landing_and_map_can_share_virginia_hostname(self):
-        self.assertContains(self.client.get("/"), "Open the asset map")
-        map_response = self.client.get("/map/")
-        self.assertContains(map_response, "data-map-app")
-        self.assertContains(map_response, 'aria-label="Virginia AIMS home"')
-        self.assertContains(map_response, "Locality boundaries")
+        self.assertRedirects(self.client.get("/virginia-aims/"), "/map/")

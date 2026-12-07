@@ -729,6 +729,7 @@ class SavedView(models.Model):
             "mission",
             "region",
             "locality",
+            "verification",
             "sort",
             "page",
             "map_lat",

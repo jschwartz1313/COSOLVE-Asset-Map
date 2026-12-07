@@ -10,4 +10,6 @@ urlpatterns = [
     path("data-quality/", views.data_quality, name="data-quality"),
     path("data-quality/scan-duplicates/", views.scan_duplicates, name="scan-duplicates"),
     path("audit-log/", views.audit_log, name="audit-log"),
+    path("staff-guide/", views.staff_guide, name="staff-guide"),
+    path("staff-guide/<str:filename>/", views.staff_document, name="staff-document"),
 ]

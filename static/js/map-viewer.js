@@ -23,11 +23,11 @@ import {
   serializePolygonAnalysis,
   serializeRadiusAnalysis,
   serializeRectangleAnalysis,
-} from "./map-state.js?v=20261207-1";
+} from "./map-state.js?v=20261207-2";
 import { bindPanelResizers } from "./panel-resize.js?v=20260821-1";
 import { captureResultOrigin, restoreResultOrigin } from "./result-navigation.js?v=20261203-1";
 import { bindResultBreakdown, renderResults, selectResult } from "./results.js?v=20261203-1";
-import { hydrateForm, paramsFromForm, updateUrl } from "./state.js?v=20261207-1";
+import { hydrateForm, paramsFromForm, updateUrl } from "./state.js?v=20261207-2";
 
 const root = document.querySelector("[data-map-app]");
 const form = document.querySelector("#asset-filters");
@@ -100,11 +100,22 @@ const initialPageParams = pageMapParams(initialResultOrigin);
 const defaultBasemap = root.dataset.basemapDefault || "street";
 const initialMapState = mapStateFromParams(initialPageParams, defaultBasemap);
 const initialAnalysisState = analysisStateFromParams(initialPageParams);
-const initialFilterParams = filterParamsFromMapUrl(initialPageParams);
+const initialFilterParams = viewerFilters(initialPageParams);
 const defaultVisibleLayers = ["assets", "state"];
 const breakdown = bindResultBreakdown(root, (type) => applyQuickFilter("record_type", type));
 const explorer = root.querySelector("[data-explorer-v3]")
   ? (await import("./experience-v3.js?v=20261202-1")).bindExplorer(root, applyQuickFilter) : null;
+
+function viewerFilters(params) {
+  const filters = filterParamsFromMapUrl(params);
+  const verification = filters.get("verification");
+  if (form.elements.namedItem("verification") && ["verified", "pending"].includes(verification)) {
+    filters.set("verification", verification);
+  } else {
+    filters.delete("verification");
+  }
+  return filters;
+}
 
 function applyQuickFilter(key, value) {
   const next = new URLSearchParams(activeFilterParams);
@@ -881,7 +892,7 @@ async function load(
   assetRequestController?.abort();
   const controller = new AbortController();
   assetRequestController = controller;
-  const requestedFilterParams = filterParamsFromMapUrl(params);
+  const requestedFilterParams = viewerFilters(params);
   activeFilterParams = requestedFilterParams;
   explorer?.syncFilters(activeFilterParams);
   setAssetsLoading(true);
@@ -993,7 +1004,7 @@ clearActiveFiltersButton.addEventListener("click", () => {
 window.addEventListener("popstate", () => {
   const resultOrigin = restoreResultOrigin();
   const pageParams = pageMapParams(resultOrigin);
-  const filters = filterParamsFromMapUrl(pageParams);
+  const filters = viewerFilters(pageParams);
   const viewState = mapStateFromParams(pageParams, defaultBasemap);
   const analysisState = analysisStateFromParams(pageParams);
   applyLayerToggleState(viewState);

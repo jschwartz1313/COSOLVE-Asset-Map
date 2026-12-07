@@ -14,9 +14,9 @@ from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
-from apps.api.query import filter_public_assets, public_localities
+from apps.api.query import VERIFICATION_CHOICES, filter_public_assets, public_localities
 from apps.api.search import PUBLIC_NAME_ORDER
-from apps.assets.access import can_browse_peer_states, can_preview_peer_states
+from apps.assets.access import can_browse_peer_states, can_preview_peer_states, can_view_asset_verification
 from apps.assets.consolidations import catalog_consolidations, consolidation_marker
 from apps.assets.discovery import RESOURCE_CHOICES
 from apps.assets.geography import BY_CODE, BY_SLUG, current_state, scoped_regions
@@ -54,7 +54,7 @@ DIRECTORY_ORDERING = {
 }
 
 
-def filter_context():
+def filter_context(request):
     regions = scoped_regions()
     if public_region_slug():
         regions = regions.filter(slug=public_region_slug())
@@ -69,6 +69,7 @@ def filter_context():
         "missions": MissionArea.objects.filter(is_active=True),
         "regions": regions,
         "localities": public_localities(),
+        "verification_choices": VERIFICATION_CHOICES if can_view_asset_verification(request.user) else (),
     }
 
 
@@ -173,29 +174,17 @@ def test_sites(request):
     })
 
 
-def aims_landing(request):
-    if getattr(request, "inventory_state", BY_CODE["VA"]).code != "VA":
-        raise Http404
-    return render(request, "core/aims_landing.html", {
-        "aims_resources": [(label, url) for label, url in settings.VIRGINIA_AIMS_RESOURCES if url],
-    })
-
-
-def home(request):
-    if settings.VIRGINIA_AIMS_LANDING and getattr(request, "inventory_state", BY_CODE["VA"]).code == "VA":
-        return aims_landing(request)
-    return map_view(request)
-
-
 def map_view(request):
-    context = filter_context()
+    context = filter_context(request)
     context["total_assets"] = Asset.public.count()
     context["layer_freshness"] = layer_freshness()
     return render(request, "map/viewer.html", context)
 
 
 def directory_view(request):
-    queryset = filter_public_assets(request.GET).select_related("manufacturing_profile")
+    queryset = filter_public_assets(
+        request.GET, allow_verification=can_view_asset_verification(request.user),
+    ).select_related("manufacturing_profile")
     default_sort = "relevance" if request.GET.get("q", "").strip() else "name"
     sort_key = request.GET.get("sort", default_sort)
     if sort_key not in {*DIRECTORY_ORDERING, "relevance"}:
@@ -203,7 +192,7 @@ def directory_view(request):
     if sort_key != "relevance":
         queryset = queryset.order_by(*DIRECTORY_ORDERING[sort_key])
     paginator = Paginator(queryset, 12)
-    context = filter_context()
+    context = filter_context(request)
     context.update(
         {
             "page_obj": paginator.get_page(request.GET.get("page")),

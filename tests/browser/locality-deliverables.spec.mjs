@@ -39,10 +39,9 @@ test("locality filter and overlay work independently and follow a copied map URL
   );
 });
 
-test("Virginia AIMS landing preview links to the working asset map", async ({ page }) => {
+test("old preview bookmarks open the private site's standalone map", async ({ page }) => {
   await page.goto("/virginia-aims/");
-  await expect(page.getByRole("heading", { level: 1, name: "Virginia AIMS" })).toBeVisible();
-  await page.screenshot({ path: test.info().outputPath("aims-landing.png") });
-  await page.getByRole("link", { name: "Open the asset map", exact: true }).click();
+  await expect(page).toHaveURL(/\/map\/$/);
   await expect(page.locator("[data-map-app]")).toBeVisible();
+  await expect(page.locator('header a[href*="virginia-aims"]')).toHaveCount(0);
 });

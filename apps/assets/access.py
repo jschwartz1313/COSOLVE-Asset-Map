@@ -31,6 +31,10 @@ def can_access_all_states(user):
     return settings.MULTISTATE_PUBLIC or can_preview_peer_states(user)
 
 
+def can_view_asset_verification(user):
+    return user.is_active and user.is_staff and user.has_perm("assets.view_asset")
+
+
 def can_browse_peer_states(user):
     return not settings.VIRGINIA_PRESENTATION_MODE and can_access_all_states(user)
 

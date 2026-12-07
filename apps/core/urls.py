@@ -1,4 +1,5 @@
 from django.urls import path
+from django.views.generic import RedirectView
 
 from . import decision_tools, manufacturing_views, operator_views, views
 
@@ -6,8 +7,9 @@ app_name = "core"
 urlpatterns = [
     path("select-state/", views.select_state, name="select-state"),
     path("design-preview/", views.design_preview, name="design-preview"),
-    path("", views.home, name="home"),
-    path("virginia-aims/", views.aims_landing, name="aims-landing"),
+    path("", views.map_view, name="home"),
+    # Old preview bookmarks now open the map directly.
+    path("virginia-aims/", RedirectView.as_view(pattern_name="core:map")),
     path("map/", views.map_view, name="map"),
     path("directory/", views.directory_view, name="directory"),
     path("test-sites/", views.test_sites, name="test-sites"),

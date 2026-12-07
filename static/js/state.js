@@ -1,4 +1,4 @@
-export const FILTER_KEYS = ["q", "purpose", "record_type", "region", "locality", "category", "domain", "capability", "mission", "activity", "test_specs", "min_runway", "access", "portfolio"];
+export const FILTER_KEYS = ["q", "purpose", "record_type", "region", "locality", "verification", "category", "domain", "capability", "mission", "activity", "test_specs", "min_runway", "access", "portfolio"];
 
 export function paramsFromEntries(entries) {
   const params = new URLSearchParams();

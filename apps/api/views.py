@@ -2,6 +2,7 @@ from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404
 from django.views.decorators.http import require_GET
 
+from apps.assets.access import can_view_asset_verification
 from apps.assets.discovery import RESOURCE_CHOICES
 from apps.assets.geography import scoped_regions
 from apps.assets.models import Asset
@@ -9,7 +10,7 @@ from apps.assets.scoping import public_region_slug
 from apps.assets.testing import ACCESS_CHOICES
 from apps.catalog.models import Capability, MissionArea, PlatformDomain, Region, StrategicCategory
 
-from .query import active_filters, filter_public_assets, public_localities
+from .query import VERIFICATION_CHOICES, active_filters, filter_public_assets, public_localities
 from .serializers import asset_feature, public_asset_dict
 
 
@@ -38,7 +39,8 @@ def limited_assets(queryset, limit):
 
 @require_GET
 def asset_list(request):
-    queryset = filter_public_assets(request.GET)
+    allowed = can_view_asset_verification(request.user)
+    queryset = filter_public_assets(request.GET, allow_verification=allowed)
     limit = requested_limit(request, 100, 500)
     assets, result_count = limited_assets(queryset, limit)
     records = [public_asset_dict(asset, include_detail=False) for asset in assets]
@@ -47,7 +49,7 @@ def asset_list(request):
             "result_count": result_count,
             "returned_count": len(records),
             "truncated": result_count > len(records),
-            "active_filters": active_filters(request.GET),
+            "active_filters": active_filters(request.GET, allow_verification=allowed),
             "results": records,
         }
     )
@@ -55,7 +57,8 @@ def asset_list(request):
 
 @require_GET
 def asset_geojson(request):
-    queryset = filter_public_assets(request.GET)
+    allowed = can_view_asset_verification(request.user)
+    queryset = filter_public_assets(request.GET, allow_verification=allowed)
     limit = requested_limit(request, 2000, 5000)
     assets, result_count = limited_assets(queryset, limit)
     features = [asset_feature(asset) for asset in assets]
@@ -65,7 +68,7 @@ def asset_geojson(request):
             "result_count": result_count,
             "returned_count": len(features),
             "truncated": result_count > len(features),
-            "active_filters": active_filters(request.GET),
+            "active_filters": active_filters(request.GET, allow_verification=allowed),
             "features": features,
         }
     )
@@ -100,6 +103,9 @@ def filter_values(request):
             "missions": taxonomy_values(MissionArea),
             "regions": taxonomy_values(Region),
             "localities": public_localities(),
+            **({"verification": [
+                {"slug": value, "name": label} for value, label in VERIFICATION_CHOICES
+            ]} if can_view_asset_verification(request.user) else {}),
         }
     )
 
@@ -111,7 +117,8 @@ def region_summary(request, slug):
     region = get_object_or_404(scoped_regions(), slug=slug)
     params = request.GET.copy()
     params.pop("region", None)
-    queryset = filter_public_assets(params).filter(region=region)
+    allowed = can_view_asset_verification(request.user)
+    queryset = filter_public_assets(params, allow_verification=allowed).filter(region=region)
     by_type = {
         value: queryset.filter(record_type=value).count()
         for value, _label in Asset.RecordType.choices
@@ -126,6 +133,6 @@ def region_summary(request, slug):
             "total": queryset.count(),
             "by_type": by_type,
             "by_category": by_category,
-            "active_filters": active_filters(params),
+            "active_filters": active_filters(params, allow_verification=allowed),
         }
     )

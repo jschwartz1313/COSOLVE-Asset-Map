@@ -1,0 +1,26 @@
+{% extends "admin/base_site.html" %}
+{% block title %}Staff guide | COSOLVE Admin{% endblock %}
+{% block content %}
+<div id="content-main">
+  <h1>Staff guide</h1>
+  <section class="quality-workspace" aria-labelledby="staff-workflow">
+    <h2 id="staff-workflow">Record review and publication</h2>
+    <ol>
+      <li>Search the catalog for duplicates before adding an asset or previewing a CSV import.</li>
+      <li>Check the name, description, locality, capabilities, and contact details against public sources.</li>
+      <li>Verify and date the supporting source in Sources, then verify the asset in Asset records.</li>
+      <li>A Publisher can publish verified records. Check the result in Map and Directory.</li>
+    </ol>
+    <p><a href="{% url 'imports:data-quality' %}">Coverage and review workspace</a></p>
+  </section>
+  <section class="quality-workspace" aria-labelledby="staff-documents">
+    <h2 id="staff-documents">Reference documents</h2>
+    <dl>
+      {% for filename, title, summary in documents %}
+      <dt><a href="{% url 'imports:staff-document' filename %}">{{ title }}</a></dt>
+      <dd>{{ summary }}</dd>
+      {% endfor %}
+    </dl>
+  </section>
+</div>
+{% endblock %}

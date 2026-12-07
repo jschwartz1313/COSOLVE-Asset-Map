@@ -24,6 +24,8 @@ Catalog-loaded records include an internal provenance marker. The public source 
 
 Asset and source verification dates, editorial status, field-specific review dates,
 review assignments, and review due dates remain in the database and staff tools.
+The staff-only Map and Directory verification filter distinguishes listings published
+after dated editorial verification from listings that have not reached that state.
 The staff data-quality queue still uses `STALE_VERIFICATION_DAYS` and explicit due
 dates to identify records for another check. Public profiles, map layers and
 summaries, API responses, and public planning downloads omit this maintenance
