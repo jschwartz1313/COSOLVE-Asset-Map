@@ -1,0 +1,353 @@
+{
+  "generated_at": "2026-12-06",
+  "record_count": 5,
+  "methodology": "Permanent, physically identified Virginia facilities with documented civil drone flights, ground safety tests, or working-prototype fabrication. Addresses represent public site references, not access or operating authorizations.",
+  "records": [
+    {
+      "state": "VA",
+      "provenance": "curated-public-source",
+      "record_type": "facility",
+      "name": "University of Virginia Morven Sustainability Lab",
+      "city": "Charlottesville",
+      "region": "Central Virginia",
+      "address_line": "600 Morven Drive",
+      "postal_code": "22902",
+      "latitude": 37.961162,
+      "longitude": -78.465259,
+      "location_precision": "approximate",
+      "location_role": "test-site",
+      "location_method": "geocoded",
+      "location_source_url": "https://geocoding.geo.census.gov/geocoder/Geocoding_Services_API.html",
+      "location_last_verified_at": "2026-12-06",
+      "location_notes": "Approximate position for UVA's published research-property address, not a flight boundary or takeoff location.",
+      "website_url": "https://morven.virginia.edu/",
+      "contact_url": "https://morven.virginia.edu/research",
+      "contact_phone": "434-906-3517",
+      "contact_email": "uvamorven@virginia.edu",
+      "contact_text": "Use the research interest form to discuss project fit with Morven staff.",
+      "identity_guard_terms": [
+        "Morven Sustainability Lab",
+        "UVA Morven"
+      ],
+      "search_aliases": "UVA Morven\nMorven drone agricultural field trials\nPrecision agriculture remote sensing",
+      "short_description": "UVA field research property where a university and NASA team flew drones to evaluate crop-stress sensing.",
+      "overview": "In 2026, UVA, NASA and University at Buffalo researchers used the Morven fields to evaluate aerial thermal and optical sensing for plant stress and productivity. The site is relevant to university-led precision agriculture, including comparing aerial observations against measurements taken on the ground.\n\nUVA researchers can use Morven's research interest form. External teams should ask Morven about a UVA collaboration. Morven says it must be included as a collaborator before grant proposals are submitted. Separate site and flight approvals are needed; this is not a walk-in flight range.",
+      "unmanned_systems_relevance": "Documented on-site drone field research for precision agriculture and remote sensing.",
+      "test_access": "Contact Morven through the research intake. Confirm collaboration, site access and flight approval.",
+      "test_source_url": "https://morven.virginia.edu/research",
+      "test_last_verified_at": "2026-12-06",
+      "test_suitability_source_url": "https://news.virginia.edu/content/drones-take-farming-new-heights",
+      "test_suitability_reviewed_at": "2026-12-06",
+      "test_activities": [
+        "flight",
+        "autonomy"
+      ],
+      "test_access_types": [],
+      "strategic_categories": [
+        "Test and operational environments",
+        "Core unmanned-systems asset"
+      ],
+      "capabilities": [
+        "Testing, evaluation, verification, and validation",
+        "Perception, sensing, and sensor fusion"
+      ],
+      "missions": [
+        "Agriculture and natural resources",
+        "Training and experimentation"
+      ],
+      "sources": [
+        {
+          "title": "UVA's account of the 2026 on-site drone field study",
+          "url": "https://news.virginia.edu/content/drones-take-farming-new-heights"
+        },
+        {
+          "title": "Morven research proposal and collaboration intake",
+          "url": "https://morven.virginia.edu/research"
+        },
+        {
+          "title": "Morven lab and public site address",
+          "url": "https://morven.virginia.edu/"
+        }
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ]
+    },
+    {
+      "state": "VA",
+      "provenance": "curated-public-source",
+      "record_type": "facility",
+      "name": "Virginia Tech Tidewater Agricultural Research and Extension Center",
+      "city": "Suffolk",
+      "region": "Hampton Roads",
+      "address_line": "6321 Holland Road",
+      "postal_code": "23437",
+      "latitude": 36.684122,
+      "longitude": -76.773656,
+      "location_precision": "approximate",
+      "location_role": "test-site",
+      "location_method": "geocoded",
+      "location_source_url": "https://geocoding.geo.census.gov/geocoder/Geocoding_Services_API.html",
+      "location_last_verified_at": "2026-12-06",
+      "location_notes": "Approximate point for the published center address. Confirm the assigned research plot and access with the center.",
+      "website_url": "https://www.arec.vaes.vt.edu/arec/tidewater.html",
+      "contact_url": "https://www.arec.vaes.vt.edu/arec/tidewater/about/contact.html",
+      "contact_phone": "757-807-6535",
+      "contact_email": "tarec@vt.edu",
+      "contact_text": "Contact the center office for the Precision Agriculture and Data Management program.",
+      "identity_guard_terms": [
+        "Tidewater Agricultural Research and Extension Center",
+        "Tidewater AREC"
+      ],
+      "search_aliases": "Tidewater AREC\nTAREC Suffolk\nPrecision Agriculture and Data Management",
+      "short_description": "Suffolk field station with documented drone-mounted sensor trials in crops and a continuing precision agriculture program.",
+      "overview": "A published field study at this station used a drone carrying ground-penetrating radar over a corn plot to see how vegetation and water content affect readings. Virginia Tech also documents aerial imaging and drone application work in its precision agriculture program. The facility is relevant to researchers evaluating crop or soil sensors under real field conditions.\n\nAsk the center about an appropriate plot, crop conditions, staff support and a partnership. Virginia Tech requires separate approval through the center and its drone safety process; the research station is not a public flight range.",
+      "unmanned_systems_relevance": "On-site drone sensor evaluation and applied precision agriculture research.",
+      "test_access": "Coordinate the project with the station. Obtain the required Virginia Tech site and aircraft approvals before flying.",
+      "test_source_url": "https://drones.ictas.vt.edu/offcampus/arecs.html",
+      "test_last_verified_at": "2026-12-06",
+      "test_suitability_source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13030204/",
+      "test_suitability_reviewed_at": "2026-12-06",
+      "test_activities": [
+        "flight",
+        "autonomy"
+      ],
+      "test_access_types": [],
+      "strategic_categories": [
+        "Test and operational environments",
+        "Core unmanned-systems asset"
+      ],
+      "capabilities": [
+        "Testing, evaluation, verification, and validation",
+        "Perception, sensing, and sensor fusion"
+      ],
+      "missions": [
+        "Agriculture and natural resources",
+        "Training and experimentation"
+      ],
+      "sources": [
+        {
+          "title": "Virginia Tech Tidewater research station",
+          "url": "https://www.arec.vaes.vt.edu/arec/tidewater.html"
+        },
+        {
+          "title": "Primary study documenting drone sensor flights at Tidewater AREC",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13030204/"
+        },
+        {
+          "title": "Virginia Tech's 2026 Tidewater station factsheet",
+          "url": "https://www.arec.vaes.vt.edu/content/dam/arec_vaes_vt_edu/fact-sheets/2026-fact-sheets/AREC-303-Tidewater-2026.pdf"
+        },
+        {
+          "title": "Published Tidewater center address and office contact",
+          "url": "https://www.arec.vaes.vt.edu/arec/tidewater/about/contact.html"
+        },
+        {
+          "title": "Virginia Tech drone approvals at agricultural research centers",
+          "url": "https://drones.ictas.vt.edu/offcampus/arecs.html"
+        }
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ]
+    },
+    {
+      "state": "VA",
+      "provenance": "curated-public-source",
+      "record_type": "facility",
+      "name": "Virginia Tech Southern Piedmont Agricultural Research and Extension Center",
+      "city": "Blackstone",
+      "region": "Southside Virginia",
+      "address_line": "2375 Darvills Road",
+      "postal_code": "23824",
+      "latitude": 37.087478,
+      "longitude": -77.956705,
+      "location_precision": "approximate",
+      "location_role": "test-site",
+      "location_method": "geocoded",
+      "location_source_url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer",
+      "location_last_verified_at": "2026-12-06",
+      "location_notes": "Address-level reference for the published research station. It does not identify a flight site boundary, launch area or permission to fly.",
+      "website_url": "https://www.arec.vaes.vt.edu/arec/southern-piedmont.html",
+      "contact_url": "https://www.arec.vaes.vt.edu/arec/southern-piedmont.html",
+      "contact_phone": "434-292-5331",
+      "contact_text": "Call the station office about a collaborative field trial or demonstration.",
+      "identity_guard_terms": [
+        "Southern Piedmont Agricultural Research and Extension Center",
+        "Southern Piedmont AREC"
+      ],
+      "search_aliases": "SPAREC\nBlackstone agricultural drone research\nSouthern Piedmont AREC",
+      "short_description": "Blackstone agricultural field station with documented spray-drone trials in crop research.",
+      "overview": "Virginia Tech identifies an agricultural spray-drone application trial in tobacco as an example of work at its Southern Piedmont research center. It is a candidate for collaborative field evaluation of aerial application in crops, rather than an open flight range. This is the agricultural research station, not the Blackstone airfield.\n\nContact the station office to discuss the crop, project scope and research support. Ask the operator what trial approvals and pesticide or flight requirements apply. Do not assume a previous trial means a new project is permitted.",
+      "unmanned_systems_relevance": "Documented field use of agricultural drones for crop application research.",
+      "test_access": "Coordinate with the station and the Virginia Tech drone safety office. Access and flight approval are project-specific.",
+      "test_source_url": "https://drones.ictas.vt.edu/offcampus/arecs.html",
+      "test_last_verified_at": "2026-12-06",
+      "test_suitability_source_url": "https://www.arec.vaes.vt.edu/content/dam/arec_vaes_vt_edu/southern-piedmont/AREC-301-Southernpiedmont-2025-1.pdf",
+      "test_suitability_reviewed_at": "2026-12-06",
+      "test_activities": [
+        "flight"
+      ],
+      "test_access_types": [],
+      "strategic_categories": [
+        "Test and operational environments",
+        "Core unmanned-systems asset"
+      ],
+      "capabilities": [
+        "Testing, evaluation, verification, and validation"
+      ],
+      "missions": [
+        "Agriculture and natural resources",
+        "Training and experimentation"
+      ],
+      "sources": [
+        {
+          "title": "Virginia Tech factsheet documenting an agricultural spray-drone trial",
+          "url": "https://www.arec.vaes.vt.edu/content/dam/arec_vaes_vt_edu/southern-piedmont/AREC-301-Southernpiedmont-2025-1.pdf"
+        },
+        {
+          "title": "Official Southern Piedmont research station",
+          "url": "https://www.arec.vaes.vt.edu/arec/southern-piedmont.html"
+        },
+        {
+          "title": "Virginia Cooperative Extension facility profile, address and partner contact",
+          "url": "https://www.pubs.ext.vt.edu/AREC/AREC-70/AREC-70.html"
+        },
+        {
+          "title": "Virginia Tech drone approvals at agricultural research centers",
+          "url": "https://drones.ictas.vt.edu/offcampus/arecs.html"
+        }
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ]
+    },
+    {
+      "state": "VA",
+      "provenance": "curated-public-source",
+      "record_type": "facility",
+      "name": "Virginia Tech Center for Injury Biomechanics",
+      "city": "Blacksburg",
+      "region": "New River Valley",
+      "address_line": "325 Stanger Street",
+      "postal_code": "24061",
+      "latitude": 37.231273,
+      "longitude": -80.42194,
+      "location_precision": "approximate",
+      "location_role": "research",
+      "location_method": "geocoded",
+      "location_source_url": "https://geocoding.geo.census.gov/geocoder/Geocoding_Services_API.html",
+      "location_last_verified_at": "2026-12-06",
+      "location_notes": "Kelly Hall is the published center address. Confirm the assigned test location with MAAP; no outdoor flight site is shown.",
+      "website_url": "https://cib.bme.vt.edu/",
+      "contact_url": "https://maap.ictas.vt.edu/capabilities/test-evaluation/OOP-MOC.html",
+      "contact_phone": "540-231-9373",
+      "contact_email": "rcbriggs@vt.edu",
+      "contact_text": "Robert Briggs is MAAP's published contact for the operations-over-people assessment.",
+      "identity_guard_terms": [
+        "Center for Injury Biomechanics"
+      ],
+      "search_aliases": "CIB Virginia Tech\nDrone impact safety testing\nMAAP operations over people",
+      "short_description": "Blacksburg biomechanics lab that has conducted small-drone impact safety research with Virginia Tech's aviation test team.",
+      "overview": "The Center for Injury Biomechanics worked with the Mid-Atlantic Aviation Partnership to evaluate how small drones could injure a bystander on impact. The resulting test method supports civilian aircraft developers evaluating bystander safety for potential operations over people. This listing describes a ground safety-testing capability, not a flight range.\n\nContact MAAP about the aircraft and proposed use. Ask about the applicable test path, test location, data requirements and current eligibility. A test result alone is not regulatory permission to fly over people.",
+      "unmanned_systems_relevance": "Documented experimental testing of small uncrewed aircraft for civilian bystander safety.",
+      "test_access": "Contact MAAP for an aircraft-specific project review. This is ground safety testing, not independent flight access.",
+      "test_source_url": "https://maap.ictas.vt.edu/capabilities/test-evaluation/OOP-MOC.html",
+      "test_last_verified_at": "2026-12-06",
+      "strategic_categories": [
+        "Test and operational environments",
+        "Core unmanned-systems asset"
+      ],
+      "capabilities": [
+        "Testing, evaluation, verification, and validation"
+      ],
+      "missions": [
+        "Training and experimentation"
+      ],
+      "sources": [
+        {
+          "title": "MAAP test scope and published technical contact",
+          "url": "https://maap.ictas.vt.edu/capabilities/test-evaluation/OOP-MOC.html"
+        },
+        {
+          "title": "Virginia Tech report confirming testing with the Center for Injury Biomechanics",
+          "url": "https://news.vt.edu/articles/2024/04/research-updatedtestmethoddronesoverpeople.html"
+        },
+        {
+          "title": "Virginia Tech Center for Injury Biomechanics labs",
+          "url": "https://cib.bme.vt.edu/facilities.html"
+        },
+        {
+          "title": "Virginia Tech center director and Kelly Hall address",
+          "url": "https://bme.vt.edu/people/faculty/vandevord.html"
+        }
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ]
+    },
+    {
+      "state": "VA",
+      "provenance": "curated-public-source",
+      "record_type": "facility",
+      "name": "Virginia Tech DREAMS Additive Manufacturing Laboratory",
+      "city": "Blacksburg",
+      "region": "New River Valley",
+      "address_line": "635 Prices Fork Road",
+      "postal_code": "24061",
+      "latitude": 37.232967,
+      "longitude": -80.425595,
+      "location_precision": "approximate",
+      "location_role": "research",
+      "location_method": "geocoded",
+      "location_source_url": "https://geocoding.geo.census.gov/geocoder/Geocoding_Services_API.html",
+      "location_last_verified_at": "2026-12-06",
+      "location_notes": "The pin represents Goodwin Hall, one of several DREAMS Lab facilities, not a particular fabrication bay.",
+      "website_url": "https://dreams.me.vt.edu/facility.html",
+      "contact_url": "https://dreams.me.vt.edu/people/christopher-williams.html",
+      "contact_phone": "540-231-3422",
+      "contact_email": "cbwill@vt.edu",
+      "contact_text": "Contact the lab director for a research collaboration. The facility page lists a separate lab tour contact.",
+      "identity_guard_terms": [
+        "DREAMS Additive Manufacturing Laboratory",
+        "Design Research and Education for Additive Manufacturing Systems",
+        "DREAMS Lab"
+      ],
+      "search_aliases": "DREAMS Lab Virginia Tech\nDesign Research and Education for Additive Manufacturing Systems\nAdditive drone prototyping",
+      "short_description": "Blacksburg research lab that fabricated a working drone prototype and maintains additive manufacturing facilities.",
+      "overview": "Virginia Tech documents a project that produced a working additively manufactured drone prototype. The continuing DREAMS Lab operates a range of additive manufacturing equipment. It is relevant to research on how aircraft parts can be made or evaluated before production, not evidence of an operating drone factory or a contract production line.\n\nContact the lab director to discuss research collaboration and materials or prototyping needs. Confirm whether the lab can support the project, which equipment is appropriate and what access terms apply.",
+      "unmanned_systems_relevance": "Documented working uncrewed aircraft prototype and ongoing additive-manufacturing research.",
+      "strategic_categories": [
+        "Research and technical depth",
+        "Supporting ecosystem asset"
+      ],
+      "capabilities": [
+        "Manufacturing, materials, and prototyping"
+      ],
+      "missions": [
+        "Training and experimentation"
+      ],
+      "sources": [
+        {
+          "title": "Virginia Tech retrospective documenting the working drone prototype",
+          "url": "https://news.vt.edu/articles/2026/09/CM-Williams-WHYseries-2026.html"
+        },
+        {
+          "title": "DREAMS Lab facilities and tour contact",
+          "url": "https://dreams.me.vt.edu/facility.html"
+        },
+        {
+          "title": "Virginia Tech address for Goodwin Hall",
+          "url": "https://www.vt.edu/about/locations/buildings/signature-engineering.html"
+        },
+        {
+          "title": "DREAMS Lab director profile",
+          "url": "https://dreams.me.vt.edu/people/christopher-williams.html"
+        }
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ]
+    }
+  ]
+}

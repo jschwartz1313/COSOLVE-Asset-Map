@@ -8,6 +8,7 @@ python manage.py setup_staff_roles
 python manage.py seed_real_data --add-missing
 python manage.py seed_real_data --add-missing --catalog data/asset_expansion_2026_12_04_civil.json
 python manage.py seed_real_data --add-missing --catalog data/asset_expansion_2026_12_06_civil.json
+python manage.py seed_real_data --add-missing --catalog data/asset_expansion_2026_12_06_test_facilities.json
 python manage.py apply_catalog_corrections
 python manage.py apply_catalog_corrections --corrections data/asset_corrections_2026_09_06.json
 python manage.py apply_catalog_corrections --corrections data/airport_website_corrections_2026_09_06.json

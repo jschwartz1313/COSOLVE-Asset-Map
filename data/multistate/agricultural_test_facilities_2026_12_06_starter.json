@@ -1,0 +1,61 @@
+{
+  "research_date": "2026-12-06",
+  "states": [
+    "OH"
+  ],
+  "scope": "State-owner-only inventory of operator-documented civil drone test facilities.",
+  "records": [
+    {
+      "state": "OH",
+      "name": "Ohio State Molly Caren Agricultural Center UAS Test Site",
+      "record_type": "facility",
+      "city": "London",
+      "address_line": "135 State Route 38 NE",
+      "postal_code": "43140",
+      "latitude": 39.937967,
+      "longitude": -83.448242,
+      "location_precision": "approximate",
+      "location_source_url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer",
+      "location_role": "test-site",
+      "location_notes": "Address match for Ohio State's published agricultural center address, not an approved flight boundary or takeoff point.",
+      "website_url": "https://arc.osu.edu/faa-approved-uas-test-sites-ohio",
+      "contact_url": "https://arc.osu.edu/welcome-aerospace-research-center/connect-us",
+      "contact_phone": "614-292-5491",
+      "search_aliases": "Molly Caren Agricultural Center\nOhio State UAS field test\nOSU Farm Science Review",
+      "short_description": "University agricultural center listed by Ohio State's Aerospace Research Center as a UAS flight testing venue near London, Ohio.",
+      "overview": "Ohio State's Aerospace Research Center lists the Molly Caren Agricultural Center as one of its drone flight test venues. It is an existing agricultural research and education property, distinct from the university airport and from the Farm Science Review event held on the property.\n\nContact the Aerospace Research Center about research or partner access. Ask which activities the site supports today. Event attendance, venue rental and university flight approvals do not grant independent flight access.",
+      "unmanned_systems_relevance": "University-designated field venue for UAS flight research and evaluation.",
+      "test_access": "Contact Ohio State's Aerospace Research Center for a project review. Confirm current land access and flight approvals separately.",
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "strategic_categories": [
+        "Test and operational environments",
+        "Core unmanned-systems asset"
+      ],
+      "capabilities": [
+        "Testing, evaluation, verification, and validation"
+      ],
+      "missions": [
+        "Training and experimentation"
+      ],
+      "sources": [
+        {
+          "title": "Ohio State UAS facilities list",
+          "url": "https://arc.osu.edu/research-and-testing-facilities/uas-facilities-and-flight-vehicle-fleet",
+          "supports": "Identifies the agricultural center as a UAS test site."
+        },
+        {
+          "title": "Ohio State Agricultural Center venue guide",
+          "url": "https://fsr.osu.edu/sites/fsr/files/imce/FSR_Exhibitor%20Information%20Guide_v4-final.pdf",
+          "supports": "Documents the continuing physical agricultural center and its public address."
+        },
+        {
+          "title": "Ohio State Aerospace Research Center contact",
+          "url": "https://arc.osu.edu/welcome-aerospace-research-center/connect-us",
+          "supports": "Publishes the facility program's inquiry phone."
+        }
+      ]
+    }
+  ]
+}
