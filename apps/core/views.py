@@ -14,7 +14,7 @@ from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
-from apps.api.query import filter_public_assets
+from apps.api.query import filter_public_assets, public_localities
 from apps.api.search import PUBLIC_NAME_ORDER
 from apps.assets.access import can_browse_peer_states, can_preview_peer_states
 from apps.assets.consolidations import catalog_consolidations, consolidation_marker
@@ -68,6 +68,7 @@ def filter_context():
         "capabilities": Capability.objects.filter(is_active=True),
         "missions": MissionArea.objects.filter(is_active=True),
         "regions": regions,
+        "localities": public_localities(),
     }
 
 
@@ -170,6 +171,20 @@ def test_sites(request):
         "form": form, "page_obj": Paginator(rows, 12).get_page(request.GET.get("page")),
         "result_count": len(rows), "download_query": params.urlencode(),
     })
+
+
+def aims_landing(request):
+    if getattr(request, "inventory_state", BY_CODE["VA"]).code != "VA":
+        raise Http404
+    return render(request, "core/aims_landing.html", {
+        "aims_resources": [(label, url) for label, url in settings.VIRGINIA_AIMS_RESOURCES if url],
+    })
+
+
+def home(request):
+    if settings.VIRGINIA_AIMS_LANDING and getattr(request, "inventory_state", BY_CODE["VA"]).code == "VA":
+        return aims_landing(request)
+    return map_view(request)
 
 
 def map_view(request):

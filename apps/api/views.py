@@ -9,7 +9,7 @@ from apps.assets.scoping import public_region_slug
 from apps.assets.testing import ACCESS_CHOICES
 from apps.catalog.models import Capability, MissionArea, PlatformDomain, Region, StrategicCategory
 
-from .query import active_filters, filter_public_assets
+from .query import active_filters, filter_public_assets, public_localities
 from .serializers import asset_feature, public_asset_dict
 
 
@@ -99,6 +99,7 @@ def filter_values(request):
             "capabilities": taxonomy_values(Capability),
             "missions": taxonomy_values(MissionArea),
             "regions": taxonomy_values(Region),
+            "localities": public_localities(),
         }
     )
 

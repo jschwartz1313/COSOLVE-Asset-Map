@@ -24,7 +24,7 @@
     <div class="guide-sections">
       <section aria-labelledby="find-assets">
         <h2 id="find-assets">Find assets</h2>
-        <p>Start on the <a href="{% url 'core:map' %}">Map</a> or in the <a href="{% url 'core:directory' %}">Directory</a>. Search by name, capability, or city. Use filters such as <strong>Resource Type</strong> and <strong>Asset type</strong> to narrow the list, then select <strong>Apply filters</strong>. On the mobile map, open <strong>Filters</strong> first. If you get no results, remove a filter or select <strong>Clear all</strong> and try a broader search.</p>
+        <p>Start on the <a href="{% url 'core:map' %}">Map</a> or in the <a href="{% url 'core:directory' %}">Directory</a>. Search by name, capability, or city. Use filters such as <strong>Resource Type</strong> and <strong>Asset type</strong> to narrow the list, then select <strong>Apply filters</strong>. <strong>Locality</strong> uses the city, town, or community recorded on a profile, not the position of its map pin. On the mobile map, open <strong>Filters</strong> first.</p>
         <p>Select <strong>View asset</strong> beside a map result or select a name in the Directory. The profile shows what the asset does, where it is based, and any published contact or website details. Select <strong>Back to results</strong> to pick up where you left off.</p>
         {% if inventory_is_virginia %}<h3>Starting views</h3>
         <ul>
@@ -39,6 +39,7 @@
       <section aria-labelledby="read-the-map">
         <h2 id="read-the-map">Read the map</h2>
         <p>Use the <strong>Legend</strong> to identify marker types. Select a numbered cluster or zoom in to see individual locations. Use <strong>Layers</strong> to show or hide overlays, or use the previews at the lower right to change the background map. <strong>Reset</strong> restores the map view without clearing your filters.</p>
+        {% if inventory_is_virginia %}<p><strong>Locality boundaries</strong> show incorporated cities and towns and Census-designated places. <strong>County boundaries</strong> include Virginia's independent cities as county equivalents. <strong>Ecosystem regions</strong> show the map's working regional groupings.</p>{% endif %}
         <p><strong>Result breakdown</strong> shows the types of assets in your current results. Select a type to filter the list, or select it again to remove that type filter. Some assets serve a region and have no single point on the map; you can still open them from the results or Directory.</p>
       </section>
 

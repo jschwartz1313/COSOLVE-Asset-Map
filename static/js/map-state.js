@@ -1,4 +1,4 @@
-import { FILTER_KEYS } from "./state.js?v=20261103-1";
+import { FILTER_KEYS } from "./state.js?v=20261207-1";
 
 const MAP_LAYER_STATE_VERSION = "5";
 export const MAP_LAYER_ORDER = [
@@ -7,6 +7,7 @@ export const MAP_LAYER_ORDER = [
   "regions",
   "mpz",
   "counties",
+  "localities",
   "heliports",
   "controlled-airspace",
   "uas-facility-map",

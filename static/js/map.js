@@ -400,6 +400,19 @@ export function createMap(root) {
   let countyLayerLoaded = false;
   let countyLayerVisible = false;
 
+  map.createPane("locality-boundaries");
+  map.getPane("locality-boundaries").style.zIndex = 352;
+  const localityLayer = window.L.geoJSON(null, {
+    pane: "locality-boundaries",
+    style: { color: "#146e79", dashArray: "2 3", fill: false, opacity: 0.85, weight: 1.5 },
+    onEachFeature(feature, boundary) {
+      const label = document.createElement("span");
+      label.textContent = feature.properties.NAME;
+      boundary.bindTooltip(label, { direction: "center", sticky: true });
+    },
+  });
+  let localityData = null;
+
   map.createPane("heliports");
   map.getPane("heliports").style.zIndex = 360;
   const heliportLayer = window.L.layerGroup();
@@ -933,6 +946,26 @@ export function createMap(root) {
     if (countyLayerVisible) countyLayer.addTo(map);
   }
 
+  async function setLocalityLayerVisible(visible) {
+    if (!visible) {
+      localityLayer.removeFrom(map);
+      return;
+    }
+    if (!localityData) {
+      localityData = fetch(root.dataset.localitiesUrl, {
+        headers: { Accept: "application/geo+json, application/json" },
+      }).then(async (response) => {
+        if (!response.ok) throw new Error(`Locality boundary request failed: ${response.status}`);
+        localityLayer.addData(await response.json());
+      }).catch((error) => {
+        localityData = null;
+        throw error;
+      });
+    }
+    await localityData;
+    if (root.querySelector("#locality-layer-toggle").checked) localityLayer.addTo(map);
+  }
+
   async function setRegionLayerVisible(visible) {
     regionLayerVisible = visible;
     if (!visible) {
@@ -1369,6 +1402,7 @@ export function createMap(root) {
     setBasemap,
     setControlledAirspaceVisible,
     setCountyLayerVisible,
+    setLocalityLayerVisible,
     setFlightConstraintsVisible,
     setHeliportLayerVisible,
     setMpzLayerVisible,

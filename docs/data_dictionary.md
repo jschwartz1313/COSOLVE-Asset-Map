@@ -2,7 +2,7 @@
 
 ## Asset
 
-The public-facing ecosystem record. `record_type` distinguishes universities, organizations, facilities, programs, infrastructure, and operating environments. `short_description` supports compact directory and map displays, `overview` explains what the asset is, and `unmanned_systems_relevance` separately explains why the record belongs in the system.
+The public-facing ecosystem record. `record_type` distinguishes universities, organizations, companies, facilities, programs, infrastructure, and operating environments. `short_description` supports compact directory and map displays, `overview` explains what the asset is, and `unmanned_systems_relevance` separately explains why the record belongs in the system.
 
 Public contact data is structured as `contact_text`, `contact_phone`, `contact_email`, and `contact_url`. `contact_text` identifies the scope of the contact, such as an airport manager, institution-level inquiries, or a parent organization. Phone and email remain blank when an official source does not publish a reliable value; `contact_url` provides the source-backed public route instead.
 
@@ -13,6 +13,8 @@ Economic-development and site-readiness data use `owner_operator`, `available_ac
 Lifecycle values are `draft`, `needs-review`, `source-backed`, `verified`, `published`, and `archived`. Visibility values are `public`, `partner`, and `internal`. Public-facing queries include `source-backed` and `published` records with `public` visibility, subject to the configured regional scope and specialized-institution exclusions. Hosted access can still require sign-in. A source-backed listing remains pending editorial review; a listed-asset total does not mean every included record is editorially reviewed.
 
 Location uses WGS84 decimal latitude and longitude. `location_precision` is `exact`, `site`, `approximate`, `locality`, `regional`, or `hidden`. The public API suppresses geometry when coordinates are absent. Regional records identify a service area without asserting a point; hidden locations cannot be public.
+
+`city` is the city, town, or community documented on the record. The Map and Directory `locality` filter matches that field without regard to case; it does not assign administrative membership by map position or ZIP code. Leave the field blank when a locality is not documented. This is independent of the Virginia Locality boundaries overlay, which depicts Census incorporated places and Census-designated places, not postal service areas.
 
 Internal-only fields such as `internal_notes` and source notes are never emitted by public serializers.
 

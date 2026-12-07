@@ -286,6 +286,9 @@ summary { margin-bottom: 8px; cursor: pointer; font: var(--font-text-action); co
 .about-grid { display: grid; grid-template-columns: minmax(0,1fr) 320px; gap: 70px; padding-top: 38px; }
 .about-grid article section { padding-bottom: 26px; margin-bottom: 26px; border-bottom: 1px solid var(--line); }
 .about-grid h2 { font-size: 20px; }.about-grid p { color: var(--ink-muted); line-height: 1.7; }
+.aims-landing .about-grid { gap: 28px; }
+.aims-landing .about-grid article section { margin-bottom: 0; }
+.aims-landing ul { padding-inline-start: 1.2em; line-height: 1.7; }
 .maap-reference-specs { display: grid; grid-template-columns: minmax(110px, 0.4fr) minmax(0, 1fr); gap: 8px 16px; margin: 16px 0; }
 .maap-reference-specs dt { font-weight: 700; }
 .maap-reference-specs dd { margin: 0; overflow-wrap: anywhere; }

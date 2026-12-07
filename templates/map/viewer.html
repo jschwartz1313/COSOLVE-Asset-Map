@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">
   <link rel="stylesheet" href="{% static 'vendor/leaflet-markercluster/MarkerCluster.css' %}">
   <link rel="stylesheet" href="{% static 'vendor/leaflet-markercluster/MarkerCluster.Default.css' %}">
-  <link rel="stylesheet" href="{% static 'css/map.css' %}?v=20261204-1">
+  <link rel="stylesheet" href="{% static 'css/map.css' %}?v=20261207-1">
 {% endblock %}
 {% block content %}
 <main id="main-content" class="map-workspace" data-map-app
@@ -19,6 +19,7 @@
       data-basemap-imagery-url="{{ imagery_basemap_tile_url }}" data-basemap-imagery-attribution="{{ imagery_basemap_attribution }}"
       data-basemap-topo-url="{{ topo_basemap_tile_url }}" data-basemap-topo-attribution="{{ topo_basemap_attribution }}"
       data-counties-url="{% static county_boundary_path %}?v={{ boundary_version }}"
+      {% if inventory_is_virginia %}data-localities-url="{% static 'data/virginia-localities.geojson' %}?v=2025"{% endif %}
       data-regions-url="{% static 'data/virginia-regions.geojson' %}?v=20260728"
       data-mpz-candidates-url="{% static 'data/virginia-maritime-prosperity-candidates.geojson' %}?v=20260729"
       data-heliports-url="{% static 'data/virginia-heliports.geojson' %}?v={{ layer_freshness.heliports.version }}"
@@ -89,7 +90,7 @@
       <summary>Sources &amp; notes</summary>
       <div class="map-source-content">
         <p class="map-use-disclaimer"><strong>Use limitations:</strong> This map supports ecosystem research and planning. Counts and percentages describe the current documented inventory, so a low or zero count does not establish that a real-world capability is absent. The map is not navigation, flight authorization, facility-access, security, or operational guidance. Check current FAA sources, NOTAMs, TFRs, charts, site owners, and applicable rules before making operational decisions. Locations may be generalized, records may change, and potential MPZ tracts are not federal designations.</p>
-        <p><strong>Boundaries:</strong> U.S. Census Bureau TIGERweb{% if inventory_is_virginia %} (2025){% endif %}.</p>
+        <p><strong>Boundaries:</strong> U.S. Census Bureau TIGERweb{% if inventory_is_virginia %} (2025). Localities include incorporated cities and towns and Census-designated places. The county layer also includes independent cities{% endif %}.</p>
         {% if inventory_is_virginia %}<p><strong>Ecosystem regions:</strong> COSOLVE working analytical groupings derived from Virginia regional organizations.</p>
         <p><strong>Potential MPZ tracts:</strong> U.S. Census Bureau geography cross-referenced with public information from MARAD, the Port of Virginia, and the U.S. Navy.</p>
         {% endif %}
@@ -160,7 +161,8 @@
             <label title="Shade COSOLVE's working Virginia ecosystem regions"><input id="region-layer-toggle" type="checkbox"{% if not inventory_is_virginia %} disabled data-unavailable-layer{% endif %}><span>Ecosystem regions</span></label>
             <label title="Show planning-candidate census tracts for the proposed federal Maritime Prosperity Zone program"><input id="mpz-layer-toggle" type="checkbox"{% if not inventory_is_virginia %} disabled data-unavailable-layer{% endif %}><span>Potential MPZ tracts</span></label>
             </div>
-            <label title="Show {{ inventory_state.name }} county boundaries"><input id="county-layer-toggle" type="checkbox"><span>County boundaries</span></label>
+            <label title="Show counties and county equivalents"><input id="county-layer-toggle" type="checkbox"><span>County boundaries</span></label>
+            {% if inventory_is_virginia %}<label title="Show cities, towns, and Census-designated places"><input id="locality-layer-toggle" type="checkbox"><span>Locality boundaries</span></label>{% endif %}
             <div{% if not inventory_is_virginia %} hidden{% endif %} data-virginia-layers>
             <label title="Show FAA-recorded operational private-use heliports for reference"><input id="heliport-layer-toggle" type="checkbox"{% if not inventory_is_virginia %} disabled data-unavailable-layer{% endif %}><span>FAA heliports{% include "includes/layer_freshness.html" with layer=layer_freshness.heliports %}</span></label>
             <strong>Drone airspace</strong>
@@ -189,6 +191,7 @@
             <span data-legend-toggle="asset-layer-toggle"><i class="legend-dot operating-environment" aria-hidden="true"><img src="{% static 'img/icons/legend/radar.svg' %}" alt=""></i>Operating environment</span>
             <span data-legend-toggle="state-boundary-toggle"><i class="legend-line state-boundary"></i>{{ inventory_state.name }} boundary</span>
             <span data-legend-toggle="county-layer-toggle" hidden><i class="legend-line county-boundary"></i>County boundary</span>
+            {% if inventory_is_virginia %}<span data-legend-toggle="locality-layer-toggle" hidden><i class="legend-line locality-boundary"></i>Locality boundary</span>{% endif %}
             <span data-legend-toggle="region-layer-toggle" hidden><i class="legend-region-fill"></i>Ecosystem region</span>
             <span data-legend-toggle="mpz-layer-toggle" hidden><i class="legend-mpz-fill"></i>Potential MPZ tract</span>
             <span data-legend-toggle="heliport-layer-toggle" hidden><i class="legend-heliport" aria-hidden="true">H</i>FAA heliport</span>
@@ -271,6 +274,6 @@
 </main>
 <script src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
 <script src="{% static 'vendor/leaflet-markercluster/leaflet.markercluster.js' %}"></script>
-<script type="module" src="{% static 'js/map-viewer.js' %}?v=20261203-1"></script>
+<script type="module" src="{% static 'js/map-viewer.js' %}?v=20261207-1"></script>
 {% endblock %}
 {% block site_footer %}{% endblock %}

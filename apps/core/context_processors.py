@@ -37,6 +37,7 @@ def map_settings(request):
         "inventory_state": state,
         "inventory_prefix": state.prefix,
         "inventory_is_virginia": virginia,
+        "aims_brand": virginia and settings.VIRGINIA_AIMS_LANDING,
         "inventory_has_regions": virginia or scoped_regions().exists(),
         "inventory_preview": getattr(request, "inventory_preview", False),
         "can_access_all_states": settings.MULTISTATE_PUBLIC or can_preview,

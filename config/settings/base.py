@@ -1,4 +1,5 @@
 import os
+from urllib.parse import urlsplit
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 
@@ -179,6 +180,27 @@ MULTISTATE_PREVIEW_USERS = tuple(
     if name.strip()
 )
 PUBLIC_SITE_URL = os.getenv("PUBLIC_SITE_URL", "http://127.0.0.1:8000")
+VIRGINIA_AIMS_LANDING = os.getenv("VIRGINIA_AIMS_LANDING", "false").lower() == "true"
+
+
+def public_material_url(variable, fallback=""):
+    value = os.getenv(variable, fallback).strip()
+    if not value or any(char.isspace() or char == "\\" for char in value):
+        return ""
+    try:
+        url = urlsplit(value)
+    except ValueError:
+        return ""
+    return value if url.scheme == "https" and url.hostname and not url.username and not url.password else ""
+
+
+VIRGINIA_AIMS_RESOURCES = (
+    ("Opportunity Brief", public_material_url("AIMS_OPPORTUNITY_BRIEF_URL")),
+    ("Press release", public_material_url("AIMS_PRESS_RELEASE_URL")),
+    ("Strategic Advisory Council materials", public_material_url("AIMS_ADVISORY_COUNCIL_URL")),
+    ("Events", public_material_url("AIMS_EVENTS_URL", "https://vipc.org/events/")),
+    ("Subscribe to the calendar", public_material_url("AIMS_EVENTS_FEED_URL")),
+)
 STALE_VERIFICATION_DAYS = int(os.getenv("STALE_VERIFICATION_DAYS", "180"))
 REQUIRE_SITE_LOGIN = os.getenv("REQUIRE_SITE_LOGIN", "false").lower() == "true"
 REQUIRE_STAFF_MFA = os.getenv("REQUIRE_STAFF_MFA", "false").lower() == "true"

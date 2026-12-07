@@ -1,4 +1,5 @@
 from django.db.models import Q
+from django.db.models.functions import Lower
 
 from apps.assets.discovery import RESOURCE_QUERIES
 from apps.assets.models import Asset
@@ -25,6 +26,16 @@ def requested_values(params, key):
     return values
 
 
+def public_localities():
+    names = Asset.public.exclude(city="").order_by(Lower("city"), "city").values_list(
+        "city", flat=True,
+    ).distinct()
+    unique = {}
+    for name in names:
+        unique.setdefault(name.casefold(), name)
+    return list(unique.values())
+
+
 def filter_public_assets(params, include_related=True):
     queryset = Asset.public.select_related("region")
     if include_related:
@@ -41,6 +52,11 @@ def filter_public_assets(params, include_related=True):
             values = ["" if value == "undocumented" else value for value in values]
         if values:
             queryset = queryset.filter(**{f"{field}__in": values})
+    locality = params.get("locality", "").strip()
+    if locality:
+        if len(locality) > Asset._meta.get_field("city").max_length:
+            return queryset.none()
+        queryset = queryset.filter(city__iexact=locality)
     if params.get("portfolio") == "vipc":
         queryset = queryset.filter(vipc_portfolio_sector__in=Asset.VipcPortfolioSector.values)
     purpose = params.get("purpose", "")
@@ -79,7 +95,7 @@ def active_filters(params):
         filters["q"] = params["q"]
     if params.get("portfolio") == "vipc":
         filters["portfolio"] = "vipc"
-    for key in ("purpose", "test_specs", "min_runway", "access"):
+    for key in ("purpose", "test_specs", "min_runway", "access", "locality"):
         if params.get(key):
             filters[key] = params[key]
     return {key: value for key, value in filters.items() if value}

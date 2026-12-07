@@ -5,7 +5,8 @@
   <h1>Data quality dashboard</h1>
   <p>Records older than {{ stale_cutoff|date:"M j, Y" }} are stale. Source-backed records remain pending until a publisher completes an editorial review.</p>
   <div class="quality-actions">
-    {% if perms.assets.can_export_asset %}<a class="button" href="{% url 'imports:export' %}?scope=all">Export complete working CSV</a>{% endif %}
+    {% if perms.assets.can_export_asset %}<a class="button" href="{% url 'imports:export' %}?scope=all">Export complete working CSV</a>
+    <a class="button" href="?download=coverage">Download coverage assessment</a>{% endif %}
     {% if perms.assets.add_asset %}<a class="button" href="{% url 'imports:preview' %}">Import reviewed CSV</a>{% endif %}
     <a class="button" href="{% url 'imports:audit-log' %}">Open audit log</a>
     {% if perms.assets.change_duplicatecandidate %}<form method="post" action="{% url 'imports:scan-duplicates' %}">{% csrf_token %}<button class="button" type="submit">Refresh duplicate scan</button></form>{% endif %}

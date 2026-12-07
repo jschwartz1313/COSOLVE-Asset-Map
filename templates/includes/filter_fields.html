@@ -33,6 +33,18 @@
   </label>
 {% endif %}
 
+{% if localities %}
+  <label>
+    <span>Locality</span>
+    <span class="filter-select"><select name="locality">
+      <option value="">All localities</option>
+      {% for locality in localities %}
+        <option value="{{ locality }}" {% if request.GET.locality|lower == locality|lower %}selected{% endif %}>{{ locality }}</option>
+      {% endfor %}
+    </select></span>
+  </label>
+{% endif %}
+
 {% if inventory_is_virginia %}<label class="check-row portfolio-filter"><input type="checkbox" name="portfolio" value="vipc" {% if request.GET.portfolio == "vipc" %}checked{% endif %}><span>VIPC portfolio listings</span></label>{% endif %}
 
 <details class="project-site-filters" {% if request.GET.activity or request.GET.test_specs or request.GET.min_runway or request.GET.access %}open{% endif %}>

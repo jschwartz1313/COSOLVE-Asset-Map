@@ -1,4 +1,4 @@
-export const FILTER_KEYS = ["q", "purpose", "record_type", "region", "category", "domain", "capability", "mission", "activity", "test_specs", "min_runway", "access", "portfolio"];
+export const FILTER_KEYS = ["q", "purpose", "record_type", "region", "locality", "category", "domain", "capability", "mission", "activity", "test_specs", "min_runway", "access", "portfolio"];
 
 export function paramsFromEntries(entries) {
   const params = new URLSearchParams();
@@ -21,7 +21,12 @@ export function hydrateForm(form, params = new URLSearchParams(window.location.s
     if (!element.name) continue;
     const values = params.getAll(element.name);
     if (element.type === "checkbox") element.checked = values.includes(element.value);
-    else if (element.type !== "submit" && element.type !== "reset") element.value = values[0] || "";
+    else if (element.type !== "submit" && element.type !== "reset") {
+      const value = values[0] || "";
+      element.value = element.name === "locality" && element.tagName === "SELECT"
+        ? [...element.options].find((option) => option.value.toLowerCase() === value.toLowerCase())?.value || ""
+        : value;
+    }
   }
 }
 

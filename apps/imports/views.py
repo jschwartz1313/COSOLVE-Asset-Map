@@ -146,12 +146,74 @@ def export_assets(request):
     return response
 
 
+def coverage_rows(assets, group_field):
+    rows = assets.values(group_field).annotate(
+        total=Count("id", distinct=True),
+        reviewed=Count(
+            "id", filter=Q(reviewed_at__isnull=False, last_verified_at__isnull=False), distinct=True,
+        ),
+        verified_source=Count(
+            "id",
+            filter=Q(
+                sources__is_public=True,
+                sources__verification_status="verified",
+                sources__last_verified_at__isnull=False,
+            ),
+            distinct=True,
+        ),
+        located=Count(
+            "id",
+            filter=Q(
+                latitude__isnull=False,
+                longitude__isnull=False,
+                location_precision__in=[Asset.LocationPrecision.EXACT, Asset.LocationPrecision.SITE],
+            ),
+            distinct=True,
+        ),
+    ).order_by(group_field)
+    for row in rows:
+        total = row["total"]
+        row["review_rate"] = round(row["reviewed"] * 100 / total)
+        row["source_rate"] = round(row["verified_source"] * 100 / total)
+        row["location_rate"] = round(row["located"] * 100 / total)
+        yield row
+
+
+def coverage_csv(assets):
+    response = HttpResponse(content_type="text/csv; charset=utf-8")
+    response["Content-Disposition"] = 'attachment; filename="asset-coverage-assessment.csv"'
+    response["Cache-Control"] = "private, no-store"
+    writer = csv.writer(response)
+    writer.writerow(["Inventory", "Group", "Name", "Active records", "Reviewed",
+                     "With verified public source", "At exact or site precision"])
+    record_types = dict(Asset.RecordType.choices)
+    for state in assets.order_by("state").values_list("state", flat=True).distinct():
+        state_assets = assets.filter(state=state)
+        for field, kind in (("region__name", "Region"), ("record_type", "Asset type"),
+                            ("city", "Locality")):
+            for row in coverage_rows(state_assets, field):
+                label = record_types.get(row[field], row[field]) if field == "record_type" else row[field]
+                label = label or "Unassigned"
+                if label.lstrip().startswith(("=", "+", "-", "@")):
+                    label = "'" + label
+                writer.writerow([state, kind, label, row["total"], row["reviewed"],
+                                 row["verified_source"], row["located"]])
+    return response
+
+
 @staff_member_required
 @permission_required("assets.view_asset", raise_exception=True)
 def data_quality(request):
     active_assets = restrict_peer_assets(
         Asset.objects.exclude(status=Asset.Status.ARCHIVED), request.user,
     )
+    if request.GET.get("download") == "coverage":
+        if not request.user.has_perm("assets.can_export_asset"):
+            raise PermissionDenied
+        state = current_state.get()
+        if state:
+            active_assets = active_assets.filter(state=state.code)
+        return coverage_csv(active_assets)
     sources = restrict_peer_assets(Source.objects.all(), request.user)
     stale_cutoff = timezone.localdate() - timedelta(days=settings.STALE_VERIFICATION_DAYS)
     stale = active_assets.filter(
@@ -306,49 +368,8 @@ def data_quality(request):
         .order_by("-total", "review_assignee__username")
     )
 
-    def coverage_rows(group_field):
-        rows = list(
-            active_assets.values(group_field)
-            .annotate(
-                total=Count("id", distinct=True),
-                reviewed=Count(
-                    "id",
-                    filter=Q(reviewed_at__isnull=False, last_verified_at__isnull=False),
-                    distinct=True,
-                ),
-                verified_source=Count(
-                    "id",
-                    filter=Q(
-                        sources__is_public=True,
-                        sources__verification_status="verified",
-                        sources__last_verified_at__isnull=False,
-                    ),
-                    distinct=True,
-                ),
-                located=Count(
-                    "id",
-                    filter=Q(
-                        latitude__isnull=False,
-                        longitude__isnull=False,
-                        location_precision__in=[
-                            Asset.LocationPrecision.EXACT,
-                            Asset.LocationPrecision.SITE,
-                        ],
-                    ),
-                    distinct=True,
-                ),
-            )
-            .order_by(group_field)
-        )
-        for row in rows:
-            total = row["total"] or 1
-            row["review_rate"] = round(row["reviewed"] * 100 / total)
-            row["source_rate"] = round(row["verified_source"] * 100 / total)
-            row["location_rate"] = round(row["located"] * 100 / total)
-        return rows
-
-    region_coverage = coverage_rows("region__name")
-    type_coverage = coverage_rows("record_type")
+    region_coverage = list(coverage_rows(active_assets, "region__name"))
+    type_coverage = list(coverage_rows(active_assets, "record_type"))
     record_type_labels = dict(Asset.RecordType.choices)
     for row in type_coverage:
         row["label"] = record_type_labels.get(row["record_type"], row["record_type"])

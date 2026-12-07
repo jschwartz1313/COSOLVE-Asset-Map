@@ -14,7 +14,7 @@ import {
   featuresWithinRadius,
   summarizeRegion,
 } from "./map-analysis.js?v=20261124-4";
-import { createMap } from "./map.js?v=20261203-1";
+import { createMap } from "./map.js?v=20261207-1";
 import {
   analysisStateFromParams,
   filterParamsFromMapUrl,
@@ -23,11 +23,11 @@ import {
   serializePolygonAnalysis,
   serializeRadiusAnalysis,
   serializeRectangleAnalysis,
-} from "./map-state.js?v=20261124-4";
+} from "./map-state.js?v=20261207-1";
 import { bindPanelResizers } from "./panel-resize.js?v=20260821-1";
 import { captureResultOrigin, restoreResultOrigin } from "./result-navigation.js?v=20261203-1";
 import { bindResultBreakdown, renderResults, selectResult } from "./results.js?v=20261203-1";
-import { hydrateForm, paramsFromForm, updateUrl } from "./state.js?v=20261103-1";
+import { hydrateForm, paramsFromForm, updateUrl } from "./state.js?v=20261207-1";
 
 const root = document.querySelector("[data-map-app]");
 const form = document.querySelector("#asset-filters");
@@ -53,6 +53,7 @@ const printReportContext = document.querySelector("#print-report-context");
 const printReportRows = document.querySelector("#print-report-rows");
 const assetLayerToggle = document.querySelector("#asset-layer-toggle");
 const countyLayerToggle = document.querySelector("#county-layer-toggle");
+const localityLayerToggle = document.querySelector("#locality-layer-toggle");
 const regionLayerToggle = document.querySelector("#region-layer-toggle");
 const mpzLayerToggle = document.querySelector("#mpz-layer-toggle");
 const heliportLayerToggle = document.querySelector("#heliport-layer-toggle");
@@ -129,6 +130,7 @@ function applyLayerToggleState(state) {
   regionLayerToggle.checked = layers.includes("regions");
   mpzLayerToggle.checked = layers.includes("mpz");
   countyLayerToggle.checked = layers.includes("counties");
+  if (localityLayerToggle) localityLayerToggle.checked = layers.includes("localities");
   heliportLayerToggle.checked = layers.includes("heliports");
   controlledAirspaceToggle.checked = layers.includes("controlled-airspace");
   uasFacilityMapToggle.checked = layers.includes("uas-facility-map");
@@ -267,6 +269,7 @@ function currentLayers() {
   if (regionLayerToggle.checked) layers.push("regions");
   if (mpzLayerToggle.checked) layers.push("mpz");
   if (countyLayerToggle.checked) layers.push("counties");
+  if (localityLayerToggle?.checked) layers.push("localities");
   if (heliportLayerToggle.checked) layers.push("heliports");
   if (controlledAirspaceToggle.checked) layers.push("controlled-airspace");
   if (uasFacilityMapToggle.checked) layers.push("uas-facility-map");
@@ -649,6 +652,7 @@ root.addEventListener("cosolve:basemap-fallback", () => {
 
 function bindReferenceLayer({ toggle, setVisible, failureMessage }) {
   async function updateLayer() {
+    if (toggle.hasAttribute("data-unavailable-layer")) return;
     toggle.disabled = true;
     updateLegendVisibility();
     try {
@@ -672,6 +676,11 @@ const updateCountyLayer = bindReferenceLayer({
   setVisible: (visible) => mapController.setCountyLayerVisible(visible),
   failureMessage: "County boundaries could not be loaded.",
 });
+const updateLocalityLayer = localityLayerToggle ? bindReferenceLayer({
+  toggle: localityLayerToggle,
+  setVisible: (visible) => mapController.setLocalityLayerVisible(visible),
+  failureMessage: "Locality boundaries could not be loaded.",
+}) : null;
 const updateRegionLayer = bindReferenceLayer({
   toggle: regionLayerToggle,
   setVisible: (visible) => mapController.setRegionLayerVisible(visible),
@@ -854,6 +863,7 @@ async function syncLayerVisibility() {
     updateRegionLayer(),
     updateMpzLayer(),
     updateCountyLayer(),
+    updateLocalityLayer?.(),
     updateHeliportLayer(),
     updateControlledAirspaceLayer(),
     updateUasFacilityMapLayer(),
