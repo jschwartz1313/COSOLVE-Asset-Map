@@ -110,7 +110,7 @@ const explorer = root.querySelector("[data-explorer-v3]")
 function viewerFilters(params) {
   const filters = filterParamsFromMapUrl(params);
   const verification = filters.get("verification");
-  if (form.elements.namedItem("verification") && ["verified", "pending"].includes(verification)) {
+  if (root.hasAttribute("data-allow-verification-filter") && ["verified", "pending"].includes(verification)) {
     filters.set("verification", verification);
   } else {
     filters.delete("verification");
@@ -504,6 +504,7 @@ function applyNearbySelection(center, radius, { revealResults = true } = {}) {
 
 function filterDescription(key, value) {
   if (key === "portfolio" && value === "vipc") return "VIPC portfolio listings";
+  if (key === "verification") return value === "verified" ? "Editorially verified" : "Editorial review pending";
   const fields = [...form.querySelectorAll(`[name="${CSS.escape(key)}"]`)];
   const field = fields.find((candidate) => candidate.value === value) || fields[0];
   const fallbackLabel = key.replaceAll("_", " ");

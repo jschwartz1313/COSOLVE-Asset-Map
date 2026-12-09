@@ -6,7 +6,7 @@ Use this checklist to review the Asset Map. The map is currently a sign-in-prote
 | --- | --- |
 | Interactive Commonwealth map | Open Map, check all Virginia regions are available, select an asset, and inspect its profile. In signed-out launch testing, Virginia should be the only inventory. |
 | Searchable directory and profiles | Search the directory, apply type, capability and locality filters, and compare the results with Map and CSV. |
-| Verification filter and record dates | Authorized staff can filter Map and Directory by editorial verification status. Admin has the complete asset lifecycle and source review filters and dates. Nonstaff do not see or receive verification status or review dates. Profiles show public citations and original source publication dates where recorded. |
+| Editorial verification and record dates | Admin retains the asset lifecycle and source review filters and dates. Map and Directory do not show a verification dropdown. Existing verification-filtered links remain staff-only. Profiles show public citations and original source publication dates where recorded. |
 | Geographic reference layers | Toggle state, county, locality, and ecosystem regional layers separately. Census county equivalents include independent cities; the locality overlay also includes towns and Census-designated places. |
 | Mobile and desktop | Check map controls, filters, search, profile links, layers, and keyboard focus on both layouts. |
 | Private administration and data exchange | Verify a named staff login, use CSV Preview before Import, review a record and its evidence, and verify that the correct role can publish. Check public filtered CSV and separately permissioned working CSV. |

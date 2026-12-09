@@ -47,16 +47,6 @@
 
 {% if inventory_is_virginia %}<label class="check-row portfolio-filter"><input type="checkbox" name="portfolio" value="vipc" {% if request.GET.portfolio == "vipc" %}checked{% endif %}><span>VIPC portfolio listings</span></label>{% endif %}
 
-{% if verification_choices %}
-  <label>
-    <span>Verification status</span>
-    <span class="filter-select"><select name="verification">
-      <option value="">All verification statuses</option>
-      {% for value, label in verification_choices %}<option value="{{ value }}" {% if request.GET.verification == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
-    </select></span>
-  </label>
-{% endif %}
-
 <details class="project-site-filters" {% if request.GET.activity or request.GET.test_specs or request.GET.min_runway or request.GET.access %}open{% endif %}>
   <summary>Project and site details</summary>
   <div class="project-site-fields">

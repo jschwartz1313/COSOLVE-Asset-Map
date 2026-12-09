@@ -95,8 +95,11 @@ class LocalityDeliverablesTests(TestCase):
             ["First facility"],
         )
         self.assertIn("no-store", result["Cache-Control"])
-        self.assertContains(self.client.get("/map/", verified), 'name="verification"')
+        map_page = self.client.get("/map/", verified)
+        self.assertContains(map_page, "data-allow-verification-filter")
+        self.assertNotContains(map_page, 'name="verification"')
         directory = self.client.get("/directory/", {"verification": "pending"})
+        self.assertNotContains(directory, 'name="verification"')
         self.assertContains(directory, "Second facility")
         self.assertNotContains(directory, "First facility")
         exported = self.client.get(reverse("imports:export"), verified)
@@ -115,7 +118,9 @@ class LocalityDeliverablesTests(TestCase):
                 self.assertEqual(result["result_count"], 2)
                 self.assertNotIn("verification", result["active_filters"])
                 self.assertNotIn("verification", self.client.get("/api/filters/").json())
-                self.assertNotContains(self.client.get("/map/", params), 'name="verification"')
+                map_page = self.client.get("/map/", params)
+                self.assertNotContains(map_page, "data-allow-verification-filter")
+                self.assertNotContains(map_page, 'name="verification"')
                 self.assertNotContains(self.client.get("/directory/", params), "Editorially verified")
 
     def test_staff_guide_offers_only_approved_project_docs(self):

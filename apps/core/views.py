@@ -14,7 +14,7 @@ from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
-from apps.api.query import VERIFICATION_CHOICES, filter_public_assets, public_localities
+from apps.api.query import filter_public_assets, public_localities
 from apps.api.search import PUBLIC_NAME_ORDER
 from apps.assets.access import can_browse_peer_states, can_preview_peer_states, can_view_asset_verification
 from apps.assets.consolidations import catalog_consolidations, consolidation_marker
@@ -54,7 +54,7 @@ DIRECTORY_ORDERING = {
 }
 
 
-def filter_context(request):
+def filter_context():
     regions = scoped_regions()
     if public_region_slug():
         regions = regions.filter(slug=public_region_slug())
@@ -69,7 +69,6 @@ def filter_context(request):
         "missions": MissionArea.objects.filter(is_active=True),
         "regions": regions,
         "localities": public_localities(),
-        "verification_choices": VERIFICATION_CHOICES if can_view_asset_verification(request.user) else (),
     }
 
 
@@ -175,7 +174,8 @@ def test_sites(request):
 
 
 def map_view(request):
-    context = filter_context(request)
+    context = filter_context()
+    context["allow_verification_filter"] = can_view_asset_verification(request.user)
     context["total_assets"] = Asset.public.count()
     context["layer_freshness"] = layer_freshness()
     return render(request, "map/viewer.html", context)
@@ -192,7 +192,7 @@ def directory_view(request):
     if sort_key != "relevance":
         queryset = queryset.order_by(*DIRECTORY_ORDERING[sort_key])
     paginator = Paginator(queryset, 12)
-    context = filter_context(request)
+    context = filter_context()
     context.update(
         {
             "page_obj": paginator.get_page(request.GET.get("page")),
