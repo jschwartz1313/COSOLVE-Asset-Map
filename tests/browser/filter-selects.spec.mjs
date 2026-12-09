@@ -2,9 +2,12 @@ import { expect, test } from "@playwright/test";
 
 const face = (select) => select.locator("..").locator(".filter-select-value");
 
+const supportsThemedPicker = (select) => select.evaluate(() =>
+  CSS.supports("appearance: base-select") && CSS.supports("selector(::picker(select))"));
+
 async function expectInsetArrow(select) {
   const wrapper = select.locator("..");
-  await expect(select).toHaveCSS("appearance", "none");
+  await expect(select).toHaveCSS("appearance", await supportsThemedPicker(select) ? "base-select" : "none");
   const geometry = await wrapper.evaluate((el) => {
     const arrow = getComputedStyle(el, "::after");
     const select = el.querySelector("select");
@@ -20,6 +23,54 @@ async function expectInsetArrow(select) {
   expect(geometry.pointerEvents).toBe("none");
   expect(geometry.heightDifference).toBe(0);
 }
+
+test("open filter menus fit their fields and support keyboard and pointer selection", async ({ page }, testInfo) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/map/");
+  if (await page.locator(".filter-open").isVisible()) await page.locator(".filter-open").click();
+  const resource = page.getByRole("combobox", { name: "Resource Type", exact: true });
+  test.skip(!await supportsThemedPicker(resource), "Browser uses its system picker");
+
+  await resource.press("Space");
+  await expect(resource).toHaveJSProperty("value", "");
+  await expect.poll(() => resource.evaluate((el) => el.matches(":open"))).toBe(true);
+  const menu = await resource.evaluate((el) => {
+    const control = getComputedStyle(el);
+    const picker = getComputedStyle(el, "::picker(select)");
+    const selected = getComputedStyle(el.selectedOptions[0]);
+    const field = el.getBoundingClientRect();
+    const option = el.selectedOptions[0].getBoundingClientRect();
+    return {
+      width: parseFloat(picker.width),
+      fieldWidth: field.width,
+      optionInset: option.left - field.left,
+      fontsMatch: selected.font === control.font,
+      themedSelection: selected.backgroundColor !== picker.backgroundColor,
+    };
+  });
+  expect(menu.width).toBeCloseTo(menu.fieldWidth, 0);
+  expect(menu.optionInset).toBeCloseTo(5, 0);
+  expect(menu.fontsMatch).toBe(true);
+  expect(menu.themedSelection).toBe(true);
+  await page.screenshot({ path: testInfo.outputPath("resource-picker-open.png") });
+
+  const nextValue = await resource.locator("option").nth(1).getAttribute("value");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(resource).toHaveValue(nextValue);
+  await expect(face(resource)).toHaveText(await resource.locator("option:checked").innerText());
+  await resource.click();
+  await expect.poll(() => resource.evaluate((el) => el.matches(":open"))).toBe(true);
+  await resource.getByRole("option", { name: "Test sites and environments" }).click();
+  await expect(resource).toHaveValue("testing");
+  await expect(face(resource)).toHaveText("Test sites and environments");
+  await resource.click();
+  await expect.poll(() => resource.evaluate((el) => el.matches(":open"))).toBe(true);
+  await page.keyboard.press("Escape");
+  await expect.poll(() => resource.evaluate((el) => el.matches(":open"))).toBe(false);
+  await expect(resource).toBeVisible();
+  await expect(resource).toBeFocused();
+});
 
 test("region dropdowns have inset arrows and align with the comparison button", async ({ page }, testInfo) => {
   for (const width of [320, 390, 768, 1440]) {
@@ -59,6 +110,14 @@ test("Analyze dropdowns match the region filters and still open the selected sum
   const region = drawer.getByRole("combobox", { name: "Region" });
   await expectInsetArrow(radius);
   await expectInsetArrow(region);
+  if (await supportsThemedPicker(radius)) {
+    await radius.click();
+    await expect.poll(() => radius.evaluate((el) => el.matches(":open"))).toBe(true);
+    await page.keyboard.press("Escape");
+    await expect.poll(() => radius.evaluate((el) => el.matches(":open"))).toBe(false);
+    await expect(drawer).toHaveJSProperty("open", true);
+    await expect(radius).toBeFocused();
+  }
   await radius.selectOption("50");
   await expect(radius).toHaveValue("50");
   await region.selectOption("hampton-roads");
@@ -122,7 +181,7 @@ test("directory filters and sorting preserve native form submissions", async ({ 
   const form = page.locator("#directory-filters");
   const resource = form.getByRole("combobox", { name: "Resource Type", exact: true });
   await expect(face(resource)).toHaveText("Business support and partnerships");
-  await expect(form.locator(".filter-select.is-enhanced")).toHaveCount(6);
+  await expect(form.locator(".filter-select:not(.is-enhanced) select")).toHaveCount(0);
   await expect(form.locator('select[name="access"]')).toHaveValue("");
   await resource.selectOption("workforce");
   await form.getByRole("button", { name: "Apply filters", exact: true }).click();

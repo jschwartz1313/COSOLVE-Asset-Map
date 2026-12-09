@@ -96,6 +96,49 @@ summary { margin-bottom: 8px; cursor: pointer; font: var(--font-text-action); co
 .filter-select:has(select:disabled) { opacity: .6; }
 .filter-select select:disabled { cursor: not-allowed; }
 
+/* Keep the browser's picker behavior, including its native fallback. */
+@supports (appearance: base-select) and selector(::picker(select)) {
+  .filter-select select:not([multiple]):not([size]),
+  .filter-select select:not([multiple]):not([size])::picker(select) {
+    appearance: base-select;
+  }
+  .filter-select select:not([multiple]):not([size]) { display: flex; align-items: center; }
+  .filter-select select::picker-icon { display: none; }
+  .filter-select select::picker(select) {
+    box-sizing: border-box;
+    inline-size: anchor-size(self-inline);
+    min-inline-size: 0;
+    max-block-size: min(18rem, 50dvh);
+    margin-block: 4px;
+    padding: 4px;
+    overflow: auto;
+    border: 1px solid var(--line-strong);
+    border-radius: 5px;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    box-shadow: var(--shadow);
+  }
+  .filter-select select:not([multiple]):not([size]) option {
+    display: block;
+    position: relative;
+    min-block-size: 32px;
+    padding: 6px 26px 6px 5px;
+    border-radius: 3px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+  .filter-select option:checked:not(:disabled) {
+    background: color-mix(in srgb, var(--brand) 12%, var(--paper));
+    color: var(--brand-dark);
+  }
+  .filter-select option:hover:not(:disabled) { background: var(--surface-hover); }
+  .filter-select option:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .filter-select option:disabled { color: var(--ink-muted); cursor: not-allowed; }
+  .filter-select option::checkmark { position: absolute; inset-block-start: 6px; inset-inline-end: 6px; }
+}
+
 .messages { position: fixed; z-index: 2000; right: 16px; top: 82px; display: grid; gap: 8px; }
 .message { background: var(--ink); color: white; padding: 11px 14px; border-radius: var(--radius); box-shadow: var(--shadow); }
 .login-page, .account-page { min-height: calc(100vh - var(--header-height)); display: grid; place-items: center; padding: 30px 18px; }

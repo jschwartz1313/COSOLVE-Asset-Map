@@ -5,8 +5,9 @@ import { sitePath } from "./geography.js?v=20261117-1";
 import {
   bindFilterDrawer,
   bindFilterIndicators,
+  filterPickerIsOpen,
   withoutFilterValue,
-} from "./filters.js?v=20261130-5";
+} from "./filters.js?v=20261209-1";
 import {
   downloadFeatureCsv,
   featuresWithinBounds,
@@ -846,7 +847,7 @@ closeInsightButton.addEventListener("click", () => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key !== "Escape" || event.defaultPrevented) return;
+  if (event.key !== "Escape" || event.defaultPrevented || filterPickerIsOpen()) return;
   if (polygonDrawing) {
     mapController.cancelSelection();
     clearAnalysis();

@@ -1,3 +1,7 @@
+export function filterPickerIsOpen() {
+  return CSS.supports("selector(select:open)") && Boolean(document.querySelector(".filter-select select:open"));
+}
+
 export function bindFilterDrawer(root, { alwaysDrawer = false } = {}) {
   const panel = root.querySelector(".filters-panel");
   const openButton = root.querySelector(".filter-open");
@@ -38,7 +42,7 @@ export function bindFilterDrawer(root, { alwaysDrawer = false } = {}) {
   });
   closeButton?.addEventListener("click", () => closeDrawer({ restoreFocus: true }));
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && isOpen) {
+    if (event.key === "Escape" && isOpen && !filterPickerIsOpen()) {
       event.preventDefault();
       closeDrawer({ restoreFocus: true });
     }
