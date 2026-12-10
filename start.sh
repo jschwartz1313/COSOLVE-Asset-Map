@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export DJANGO_SETTINGS_MODULE="${DJANGO_SETTINGS_MODULE:-config.settings.production}"
 
 # Free Render services cannot run a dedicated pre-deploy command.
 python manage.py release_database

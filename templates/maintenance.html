@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Planned maintenance | COSOLVE Asset Map</title>
+  <title>{% block title %}Planned maintenance | COSOLVE Asset Map{% endblock %}</title>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; background: #f6f8f8; color: #172d38; font: 1.125rem/1.55 system-ui, sans-serif; }
@@ -15,8 +15,10 @@
 <body>
   <main>
     <p class="brand">COSOLVE Asset Map</p>
+    {% block message %}
     <h1>Planned maintenance</h1>
     <p>The map is temporarily unavailable. Please try again in a few minutes.</p>
+    {% endblock %}
   </main>
 </body>
 </html>

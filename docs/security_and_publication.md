@@ -34,6 +34,8 @@ Never store or publish classified information, CUI, export-controlled technical 
 
 ### Go or no-go
 
+On a new host, bound the **actual** body size at the proxy, including streamed or chunked uploads, before they reach the app. Django checks declared lengths early (64 KiB for public forms and sign-in, 3 MiB for admin requests including multipart overhead); the CSV file itself is limited to 2 MiB. Apply request timeouts there too. The app's checks cannot protect the upstream connection or buffer.
+
 1. Keep `REQUIRE_SITE_LOGIN=true` on staging. Configure the final domain, private cache, exact allowed hosts, and trusted proxy chain there. Run `python manage.py check --deploy` and `python manage.py check_public_launch`.
 2. Require staff MFA on staging, rotate any passwords or secrets previously shared in messages or screenshots, retire the shared guest credential, and test sign-in and recovery with at least two named administrators. Review the repository separately: a website login does not hide files already in a public repository.
 3. Configure edge safeguards with the hosting owner. Render provides [baseline DDoS protection](https://render.com/docs/ddos-protection); apply stricter provider-side controls to auth, submissions and expensive API reads. Restrict admin access to approved staff networks or identity access where feasible. If using a custom edge proxy, prevent direct requests from bypassing it; on Render [disable the default subdomain](https://render.com/docs/custom-domains#disabling-your-onrendercom-subdomain) after validating the custom domain and origin configuration.

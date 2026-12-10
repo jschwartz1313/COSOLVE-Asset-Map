@@ -11,7 +11,7 @@ for platform_host_variable in ("RENDER_EXTERNAL_HOSTNAME", "RAILWAY_PUBLIC_DOMAI
     if platform_host and platform_host not in ALLOWED_HOSTS:  # noqa: F405
         ALLOWED_HOSTS.append(platform_host)  # noqa: F405
 
-if SECRET_KEY == "local-development-only":  # noqa: F405
+if not SECRET_KEY or SECRET_KEY in {"change-me-in-production", "local-development-only"}:  # noqa: F405
     raise ImproperlyConfigured("DJANGO_SECRET_KEY must be set in production.")
 if not os.getenv("DATABASE_URL"):
     raise ImproperlyConfigured("DATABASE_URL must be set in production.")
@@ -19,6 +19,9 @@ if not ALLOWED_HOSTS or set(ALLOWED_HOSTS) <= {"localhost", "127.0.0.1"}:  # noq
     raise ImproperlyConfigured("DJANGO_ALLOWED_HOSTS must name the production host.")
 
 DEBUG = False
+REQUIRE_RELEASE_REVISION = True
+if DATABASES["default"]["ENGINE"] == "django.db.backends.postgresql":  # noqa: F405
+    DATABASES["default"].setdefault("OPTIONS", {}).setdefault("connect_timeout", 5)  # noqa: F405
 # Missing configuration must not silently publish a private working inventory.
 REQUIRE_SITE_LOGIN = os.getenv("REQUIRE_SITE_LOGIN", "true").lower() != "false"
 ENABLE_REQUEST_BUDGETS = True
@@ -45,7 +48,12 @@ CSRF_COOKIE_SECURE = True
 SECURE_HSTS_SECONDS = 31_536_000
 SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 SECURE_HSTS_PRELOAD = True
-SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+# Other hosts must explicitly opt in after configuring a trusted TLS terminator.
+_managed_proxy = bool(os.getenv("RENDER_EXTERNAL_HOSTNAME") or os.getenv("RAILWAY_PUBLIC_DOMAIN"))
+_trust_proxy = os.getenv("DJANGO_TRUST_PROXY_HTTPS", str(_managed_proxy)).strip().lower()
+if _trust_proxy not in {"true", "false"}:
+    raise ImproperlyConfigured("DJANGO_TRUST_PROXY_HTTPS must be true or false.")
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https") if _trust_proxy == "true" else None
 
 EMAIL_BACKEND = os.getenv("EMAIL_BACKEND", "django.core.mail.backends.smtp.EmailBackend")
 

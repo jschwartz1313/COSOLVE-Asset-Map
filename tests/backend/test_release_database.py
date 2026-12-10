@@ -4,12 +4,24 @@ from unittest.mock import patch
 
 from django.core.management import CommandError, call_command
 from django.db import connection
-from django.test import TestCase
+from django.test import TestCase, override_settings
 
 from apps.core.models import CompletedRelease
 
 
 class ReleaseDatabaseTests(TestCase):
+    @override_settings(REQUIRE_RELEASE_REVISION=True)
+    @patch("apps.assets.management.commands.release_database.subprocess.run")
+    def test_non_render_production_requires_and_reuses_its_build_revision(self, run):
+        with patch.dict("os.environ", {"RENDER_GIT_COMMIT": "", "APP_RELEASE_SHA": ""}):
+            with self.assertRaisesMessage(CommandError, "Set APP_RELEASE_SHA"):
+                call_command("release_database")
+            run.assert_not_called()
+            for sha in ("A" * 40, "a" * 40):
+                with patch.dict("os.environ", {"APP_RELEASE_SHA": sha}):
+                    call_command("release_database", stdout=StringIO())
+        run.assert_called_once()
+
     def run_release(self, version="a" * 40, *, force=False):
         with patch.dict("os.environ", {"RENDER_GIT_COMMIT": version}):
             call_command("release_database", force=force, stdout=StringIO())

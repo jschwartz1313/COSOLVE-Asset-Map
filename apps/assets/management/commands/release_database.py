@@ -19,9 +19,12 @@ class Command(BaseCommand):
         parser.add_argument("--force", action="store_true", help="Reapply a completed release.")
 
     def handle(self, *args, **options):
-        version = os.getenv("RENDER_GIT_COMMIT", "").strip()
-        if version and not re.fullmatch(r"[0-9a-fA-F]{40,64}", version):
-            raise CommandError("RENDER_GIT_COMMIT must be a full commit SHA.")
+        version = (os.getenv("APP_RELEASE_SHA") or os.getenv("RENDER_GIT_COMMIT", "")).strip()
+        if version and not re.fullmatch(r"(?:[0-9a-fA-F]{40}|[0-9a-fA-F]{64})", version):
+            raise CommandError("The release identifier must be a full commit SHA.")
+        if not version and getattr(settings, "REQUIRE_RELEASE_REVISION", False):
+            raise CommandError("Set APP_RELEASE_SHA to the deployed commit before releasing.")
+        version = version.lower()
 
         # The lock survives child processes and is released even if a release fails.
         postgres = connection.vendor == "postgresql"

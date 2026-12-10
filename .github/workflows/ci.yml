@@ -77,6 +77,19 @@ jobs:
       - name: Check Django configuration
         run: python manage.py check
 
+      - name: Check production security settings for a new host
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.production
+          DJANGO_ALLOWED_HOSTS: map.example.org
+          REQUIRE_SITE_LOGIN: "false"
+          PUBLIC_LAUNCH_APPROVED: "true"
+          CACHE_URL: redis://127.0.0.1:6379
+          DJANGO_TRUSTED_PROXY_COUNT: "1"
+          DJANGO_TRUST_PROXY_HTTPS: "true"
+        run: |
+          export DJANGO_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(64))')"
+          python manage.py check --deploy --fail-level WARNING
+
       - name: Check migrations
         run: python manage.py makemigrations --check
 

@@ -1,4 +1,9 @@
-from django.test import Client, SimpleTestCase, TestCase, override_settings
+from unittest.mock import patch
+
+from django.db import OperationalError
+from django.test import Client, RequestFactory, SimpleTestCase, TestCase, override_settings
+
+from apps.core.views import server_error
 
 
 @override_settings(PLANNED_MAINTENANCE=True, REQUIRE_SITE_LOGIN=True)
@@ -47,6 +52,21 @@ class MaintenanceResponseTests(SimpleTestCase):
 
 
 class MaintenanceHealthTests(TestCase):
+    @override_settings(REQUIRE_SITE_LOGIN=True)
+    def test_outage_probe_is_generic_and_not_cached(self):
+        with patch("apps.core.views.connection.cursor", side_effect=OperationalError("private")):
+            response = self.client.get("/health/")
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(response.json(), {"status": "unavailable"})
+        self.assertIn("no-store", response["Cache-Control"])
+        self.assertEqual(response["Retry-After"], "30")
+
+    def test_outage_page_needs_no_database_or_session(self):
+        with self.assertNumQueries(0):
+            response = server_error(RequestFactory().get("/map/"))
+        self.assertContains(response, "Something went wrong", status_code=500)
+        self.assertEqual(response["Cache-Control"], "no-store")
+
     @override_settings(PLANNED_MAINTENANCE=True, REQUIRE_SITE_LOGIN=True)
     def test_render_probe_keeps_real_database_check(self):
         with self.assertNumQueries(1) as queries:

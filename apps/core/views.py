@@ -6,13 +6,14 @@ from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
-from django.db import connection
+from django.db import OperationalError, connection
 from django.db.models import Count, Q
 from django.http import Http404, HttpResponse, HttpResponseBadRequest, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
 from apps.api.query import filter_public_assets, public_localities
 from apps.api.search import PUBLIC_NAME_ORDER
@@ -76,12 +77,14 @@ def filter_context():
     }
 
 
+@require_safe
 def connect(request):
     return render(request, "core/connect.html", {"contact_assets": Asset.public.exclude(
         contact_url=""
     ).order_by(PUBLIC_NAME_ORDER)[:12]})
 
 
+@require_safe
 def select_state(request):
     state = BY_SLUG.get(request.GET.get("state", ""))
     if not state:
@@ -124,6 +127,7 @@ def design_preview(request):
     return response
 
 
+@require_safe
 def test_sites(request):
     form = TestSiteSearchForm(request.GET)
     rows = []
@@ -177,6 +181,7 @@ def test_sites(request):
     })
 
 
+@require_safe
 def map_view(request):
     context = filter_context()
     context["allow_verification_filter"] = can_view_asset_verification(request.user)
@@ -185,6 +190,7 @@ def map_view(request):
     return render(request, "map/viewer.html", context)
 
 
+@require_safe
 def directory_view(request):
     queryset = filter_public_assets(
         request.GET, include_related=False,
@@ -209,6 +215,7 @@ def directory_view(request):
     return render(request, "assets/directory.html", context)
 
 
+@require_safe
 def asset_detail(request, slug):
     public_assets = Asset.public.all()
     asset = public_assets.select_related("region").prefetch_related(
@@ -301,6 +308,7 @@ def _browsable_saved_views(queryset, user):
 
 
 @login_required
+@require_http_methods(["GET", "HEAD", "POST"])
 def saved_views(request):
     initial = {
         "view_type": request.GET.get("view_type", SavedView.ViewType.MAP),
@@ -330,6 +338,7 @@ def saved_views(request):
     )
 
 
+@require_safe
 def open_saved_view(request, token):
     saved_view = get_object_or_404(
         _browsable_saved_views(SavedView.objects.all(), request.user), share_token=token,
@@ -402,6 +411,7 @@ def region_metrics(region):
     }
 
 
+@require_safe
 def region_compare(request):
     if public_region_slug():
         raise Http404
@@ -430,10 +440,12 @@ def region_compare(request):
     )
 
 
+@require_safe
 def about(request):
     return render(request, "core/about.html")
 
 
+@require_safe
 def about_data(request):
     public_assets = Asset.public.all()
     return render(
@@ -450,6 +462,7 @@ def about_data(request):
     )
 
 
+@require_safe
 def maap_reference(request):
     state = current_state.get()
     if state and state.code != "VA":
@@ -458,6 +471,7 @@ def maap_reference(request):
     return render(request, "core/maap_reference.html", {"reference": reference})
 
 
+@require_http_methods(["GET", "HEAD", "POST"])
 def suggest_update(request, slug=None):
     asset = get_object_or_404(Asset.public, slug=slug) if slug else None
     form = UpdateSubmissionForm(request.POST or None, asset=asset)
@@ -482,11 +496,22 @@ def page_not_found(request, exception):
 
 
 def server_error(request):
-    return render(request, "500.html", status=500)
+    # Rendering the normal site navigation can require the session and database.
+    response = HttpResponse(render_to_string("500.html"), status=500)
+    response["Cache-Control"] = "no-store"
+    return response
 
 
+@require_safe
 def health(request):
-    with connection.cursor() as cursor:
-        cursor.execute("SELECT 1")
-        cursor.fetchone()
-    return JsonResponse({"status": "ok"})
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT 1")
+            cursor.fetchone()
+    except OperationalError:
+        response = JsonResponse({"status": "unavailable"}, status=503)
+        response["Retry-After"] = "30"
+    else:
+        response = JsonResponse({"status": "ok"})
+    response["Cache-Control"] = "no-store"
+    return response

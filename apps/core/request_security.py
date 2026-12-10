@@ -50,9 +50,12 @@ def write_budget(path):
 
 
 def read_budget(path):
-    if path.startswith(("/api/", "/compare/", "/assets/")) or path in {
+    if path.startswith((
+        "/api/", "/compare/", "/assets/", "/saved-views/", "/operator-review/",
+    )) or path in {
         "/", "/map/", "/directory/", "/test-sites/", "/manufacturing/",
         "/about/", "/about-data/", "/regions/compare/", "/references/maap/", "/connect/",
+        "/select-state/", "/suggest-update/",
     }:
         return "browse"
     return None
@@ -110,11 +113,17 @@ class RequestSizeMiddleware:
             or len(request.META.get("QUERY_STRING", "")) > settings.MAX_QUERY_STRING_LENGTH
         ):
             return HttpResponse("The requested address is too long.", status=414)
-        if request.method == "POST" and write_budget(app_path(request)):
-            size = request.META.get("CONTENT_LENGTH") or "0"
+        size = request.META.get("CONTENT_LENGTH")
+        if size:
             if not size.isascii() or not size.isdecimal() or len(size) > 10:
                 return HttpResponse("Invalid request size.", status=400)
-            if int(size) > settings.MAX_PUBLIC_FORM_BYTES:
+            path = app_path(request)
+            limit = (
+                settings.MAX_ADMIN_REQUEST_BYTES
+                if path.startswith("/admin/") and not account_path(path)
+                else settings.MAX_PUBLIC_FORM_BYTES
+            )
+            if int(size) > limit:
                 return HttpResponse("The form submission is too large.", status=413)
         return self.get_response(request)
 

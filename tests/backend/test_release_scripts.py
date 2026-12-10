@@ -9,6 +9,28 @@ from django.test import SimpleTestCase
 
 
 class ReleaseScriptTests(SimpleTestCase):
+    def test_new_host_requires_opt_in_to_trust_forwarded_https(self):
+        for extras, expected in [
+            ({}, False),
+            ({"DJANGO_TRUST_PROXY_HTTPS": "true"}, True),
+            ({"RENDER_EXTERNAL_HOSTNAME": "app.onrender.com"}, True),
+            ({"RENDER_EXTERNAL_HOSTNAME": "app.onrender.com",
+              "DJANGO_TRUST_PROXY_HTTPS": "false"}, False),
+        ]:
+            with self.subTest(config=extras):
+                result = subprocess.run(
+                    [sys.executable, "-c", "from unittest.mock import patch\n"
+                     "with patch('dotenv.load_dotenv'):\n"
+                     " from config.settings import production as s\n"
+                     " assert s.DATABASES['default']['OPTIONS']['connect_timeout'] == 5\n"
+                     " print(bool(s.SECURE_PROXY_SSL_HEADER))"],
+                    cwd=settings.BASE_DIR, check=True, capture_output=True, text=True,
+                    env={"DJANGO_SECRET_KEY": "test-production-secret-not-used-on-any-real-server!",
+                         "DJANGO_ALLOWED_HOSTS": "example.org",
+                         "DATABASE_URL": "postgresql://localhost/test", **extras},
+                )
+                self.assertEqual(result.stdout.strip(), str(expected))
+
     def test_production_requires_approval_and_shared_protections_to_publish(self):
         for value, configured, expected in [
             (None, False, "True"), ("", False, "True"), ("false", False, None),

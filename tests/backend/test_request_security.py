@@ -20,7 +20,12 @@ from django.test import Client, RequestFactory, SimpleTestCase, TestCase, overri
 from django.urls import reverse
 from redis.exceptions import ConnectionError as RedisConnectionError
 
-from apps.core.request_security import STAFF_MFA_SESSION_KEY, rate_identity, take_request_budget
+from apps.core.request_security import (
+    STAFF_MFA_SESSION_KEY,
+    RequestSizeMiddleware,
+    rate_identity,
+    take_request_budget,
+)
 
 
 @override_settings(
@@ -66,6 +71,20 @@ class RequestSecurityTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["result_count"], 0)
 
+    def test_search_and_profile_pages_only_accept_read_methods(self):
+        for path in ("/", "/map/", "/directory/", "/test-sites/", "/manufacturing/",
+                     "/regions/compare/", "/assets/example/", "/health/"):
+            with self.subTest(path=path), self.assertNumQueries(0):
+                response = self.client.post(path)
+                self.assertEqual(response.status_code, 405)
+                self.assertEqual(response["Allow"], "GET, HEAD")
+
+    def test_public_forms_also_share_the_read_budget(self):
+        self.client.get("/suggest-update/")
+        self.client.get("/operator-review/" + str(uuid4()) + "/")
+        self.assertEqual(self.client.get("/saved-views/").status_code, 429)
+        self.assertEqual(self.client.get("/health/").status_code, 200)
+
     def test_forms_keep_csrf_protection_and_have_a_submission_budget(self):
         secure_client = Client(enforce_csrf_checks=True)
         self.assertEqual(secure_client.post(
@@ -73,6 +92,21 @@ class RequestSecurityTests(TestCase):
         ).status_code, 403)
         self.assertEqual(self.client.post("/suggest-update/").status_code, 200)
         self.assertEqual(self.client.post("/suggest-update/").status_code, 429)
+
+    def test_declared_body_limits_run_before_reading_the_request(self):
+        from django.http import HttpResponse
+
+        check = RequestSizeMiddleware(lambda request: HttpResponse(status=204))
+        cases = [
+            ("/map/", 65537, 413), ("/admin/login/", 65537, 413),
+            ("/admin/imports/preview/", 2 * 1024**2 + 1024, 204),
+            ("/states/ohio/admin/imports/preview/", 3 * 1024**2 + 1, 413),
+        ]
+        for path, declared, expected in cases:
+            request = RequestFactory().post(path)
+            request.META["CONTENT_LENGTH"] = str(declared)
+            with self.subTest(path=path):
+                self.assertEqual(check(request).status_code, expected)
 
     def test_protection_headers_block_inline_scripts_and_private_caching(self):
         response = self.client.get("/login/")

@@ -187,6 +187,9 @@ PROTECT_BROWSER_RESPONSES = os.getenv("PROTECT_BROWSER_RESPONSES", "false").lowe
 MAX_REQUEST_PATH_LENGTH = 2048
 MAX_QUERY_STRING_LENGTH = 8192
 MAX_PUBLIC_FORM_BYTES = 64 * 1024
+# The admin importer accepts one 2 MiB CSV plus the multipart envelope.
+MAX_ADMIN_REQUEST_BYTES = 3 * 1024 * 1024
+DATA_UPLOAD_MAX_NUMBER_FILES = 1
 REQUEST_BUDGETS = {
     "browse": (120, 60),
     "submission": (12, 600),

@@ -49,8 +49,8 @@ class OptionalSiteLoginMiddleware:
     def __call__(self, request):
         if (
             settings.REQUIRE_SITE_LOGIN
-            and not request.user.is_authenticated
             and not request.path.startswith(self.public_prefixes)
+            and not request.user.is_authenticated
         ):
             return redirect(f"{settings.LOGIN_URL}?{urlencode({'next': request.get_full_path()})}")
         return self.get_response(request)
