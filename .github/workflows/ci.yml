@@ -101,17 +101,32 @@ jobs:
       - name: Run frontend tests
         run: node --test tests/frontend/*.test.mjs
 
-      - name: Prepare browser test database
+      - name: Build the browser test database using the deployment pipeline
+        env:
+          APP_RELEASE_SHA: ${{ github.sha }}
+          DJANGO_SUPERUSER_USERNAME: ci-bootstrap
         run: |
-          python manage.py migrate
-          python manage.py seed_real_data --replace-demo --prune
-          python manage.py seed_manufacturing_fit --apply --add-missing-sources
-          python manage.py classify_companies --apply
-          python manage.py apply_catalog_corrections --corrections data/education_program_corrections_2026_12_01.json
-          python manage.py consolidate_catalog_profiles
-          python manage.py seed_profile_photos --apply
+          export DJANGO_SUPERUSER_PASSWORD="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+          python manage.py release_database
+
+      - name: Rehearse database transfer and compare contents
+        shell: bash
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          docker exec "$PG_CONTAINER" createdb -U postgres transfer_ci
+          docker exec "$PG_CONTAINER" pg_dump -Fc -U postgres cosolve_ci |
+            docker exec -i "$PG_CONTAINER" pg_restore --exit-on-error --single-transaction --no-owner --no-acl -U postgres -d transfer_ci
+          for db in cosolve_ci transfer_ci; do
+            docker exec -i "$PG_CONTAINER" psql -XqAt -U postgres -d "$db" < scripts/transfer_manifest.sql > "$RUNNER_TEMP/$db.manifest"
+            grep -q '^table:assets_asset|' "$RUNNER_TEMP/$db.manifest"
+          done
+          cmp "$RUNNER_TEMP/cosolve_ci.manifest" "$RUNNER_TEMP/transfer_ci.manifest"
 
       - name: Run browser tests
+        env:
+          DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/transfer_ci
         run: npx playwright test
 
       - name: Lint Python

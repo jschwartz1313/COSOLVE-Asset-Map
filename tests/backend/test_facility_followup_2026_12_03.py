@@ -11,7 +11,6 @@ from apps.assets.geography import BY_CODE
 from apps.assets.management.commands.seed_peer_states import TAXONOMIES
 from apps.assets.models import Asset
 
-
 MANIFEST = settings.BASE_DIR / "data" / "facility_profiles_2026_12_03_followup.json"
 PEER_MANIFEST = settings.BASE_DIR / "data/multistate/facility_expansion_2026_12_03_starter.json"
 
@@ -68,7 +67,9 @@ class FacilityFollowupTests(TestCase):
         self.assertNotContains(response, "Editorially reviewed")
 
     def test_previous_landing_facility_update_can_retire_unreachable_links(self):
-        item = next(correction for correction in self.corrections if correction.get("replace_sources"))
+        item = next(
+            correction for correction in self.corrections if correction.get("replace_sources")
+        )
         asset = Asset.objects.get(name=item["name"])
         for field, value in item["accepted_baselines"][0].items():
             setattr(asset, field, value)
@@ -91,7 +92,9 @@ class FacilityFollowupTests(TestCase):
         wallops.save(update_fields=["contact_url"])
         radian = Asset.objects.get(name="Radian Forge Portsmouth Manufacturing Facility")
         source = radian.sources.create(
-            title="Radian Forge quality page", url="https://radianforge.com/quality/", is_public=False,
+            title="Radian Forge quality page",
+            url="https://radianforge.com/quality/",
+            is_public=False,
         )
         self.assertIn("Applied 8 catalog corrections; preserved 2 conflicts", self.apply())
         wallops.refresh_from_db()
@@ -117,9 +120,15 @@ class PeerFacilityExpansionTests(TestCase):
 
     def test_facilities_import_once_with_sources_and_matching_precision(self):
         self.assertEqual(Asset.objects.count(), 9)
-        self.assertEqual(Asset.objects.filter(location_method=Asset.LocationMethod.GEOCODED).count(), 7)
-        self.assertEqual(Asset.objects.filter(location_method=Asset.LocationMethod.PUBLISHED).count(), 1)
-        self.assertEqual(Asset.objects.filter(location_method=Asset.LocationMethod.LOCALITY).count(), 1)
+        self.assertEqual(
+            Asset.objects.filter(location_method=Asset.LocationMethod.GEOCODED).count(), 7
+        )
+        self.assertEqual(
+            Asset.objects.filter(location_method=Asset.LocationMethod.PUBLISHED).count(), 1
+        )
+        self.assertEqual(
+            Asset.objects.filter(location_method=Asset.LocationMethod.LOCALITY).count(), 1
+        )
         for item in self.records:
             asset = Asset.objects.get(state=item["state"], name=item["name"])
             self.assertEqual(asset.record_type, Asset.RecordType.FACILITY)
@@ -134,7 +143,9 @@ class PeerFacilityExpansionTests(TestCase):
     def test_peer_profiles_are_owner_only_and_not_in_the_virginia_catalog(self):
         self.client.force_login(self.viewer)
         for state_code in sorted({item["state"] for item in self.records}):
-            self.assertEqual(self.client.get(BY_CODE[state_code].prefix + "/directory/").status_code, 404)
+            self.assertEqual(
+                self.client.get(BY_CODE[state_code].prefix + "/directory/").status_code, 404
+            )
         self.client.force_login(self.owner)
         self.assertEqual(self.client.get("/api/assets.geojson").json()["result_count"], 0)
         for asset in Asset.objects.all():

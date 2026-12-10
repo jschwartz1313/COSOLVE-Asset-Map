@@ -1,4 +1,3 @@
-import subprocess
 from io import StringIO
 from unittest.mock import patch
 
@@ -10,8 +9,24 @@ from apps.core.models import CompletedRelease
 
 
 class ReleaseDatabaseTests(TestCase):
+    @override_settings(ALLOW_LOCAL_CATALOG_REBUILD=False)
+    def test_hosted_seed_commands_refuse_destructive_modes(self):
+        for command, flags in [
+            ("seed_real_data", []), ("seed_real_data", ["--prune"]),
+            ("seed_real_data", ["--only-if-empty", "--replace-demo"]), ("seed_demo_data", []),
+        ]:
+            with self.subTest(command=command, flags=flags), self.assertRaisesMessage(
+                CommandError, "outside local development"
+            ):
+                call_command(command, *flags)
+
+    @override_settings(ALLOW_LOCAL_CATALOG_REBUILD=True)
+    def test_partial_seed_cannot_prune_even_in_development(self):
+        with self.assertRaisesMessage(CommandError, "partial catalog"):
+            call_command("seed_real_data", "--prune", "--catalog", "batch.json")
+
     @override_settings(REQUIRE_RELEASE_REVISION=True)
-    @patch("apps.assets.management.commands.release_database.subprocess.run")
+    @patch("apps.assets.management.commands.release_database.call_command")
     def test_non_render_production_requires_and_reuses_its_build_revision(self, run):
         with patch.dict("os.environ", {"RENDER_GIT_COMMIT": "", "APP_RELEASE_SHA": ""}):
             with self.assertRaisesMessage(CommandError, "Set APP_RELEASE_SHA"):
@@ -26,7 +41,7 @@ class ReleaseDatabaseTests(TestCase):
         with patch.dict("os.environ", {"RENDER_GIT_COMMIT": version}):
             call_command("release_database", force=force, stdout=StringIO())
 
-    @patch("apps.assets.management.commands.release_database.subprocess.run")
+    @patch("apps.assets.management.commands.release_database.call_command")
     def test_release_runs_once_per_version_and_repeats_for_new_version(self, run):
         self.run_release()
         self.run_release()
@@ -35,16 +50,16 @@ class ReleaseDatabaseTests(TestCase):
         self.assertEqual(run.call_count, 2)
         self.assertEqual(CompletedRelease.objects.count(), 2)
 
-    @patch("apps.assets.management.commands.release_database.subprocess.run")
+    @patch("apps.assets.management.commands.release_database.call_command")
     def test_forced_release_reapplies_without_duplicate_record(self, run):
         self.run_release()
         self.run_release(force=True)
         self.assertEqual(run.call_count, 2)
         self.assertEqual(CompletedRelease.objects.count(), 1)
 
-    @patch("apps.assets.management.commands.release_database.subprocess.run")
+    @patch("apps.assets.management.commands.release_database.call_command")
     def test_failed_release_is_not_marked_complete_and_can_retry(self, run):
-        run.side_effect = subprocess.CalledProcessError(1, "release.sh")
+        run.side_effect = CommandError("fixture step failed")
         with self.assertRaisesMessage(CommandError, "completion was not recorded"):
             self.run_release()
         self.assertFalse(CompletedRelease.objects.exists())
@@ -57,19 +72,19 @@ class ReleaseDatabaseTests(TestCase):
         self.run_release()
         self.assertTrue(CompletedRelease.objects.exists())
 
-    @patch("apps.assets.management.commands.release_database.subprocess.run")
+    @patch("apps.assets.management.commands.release_database.call_command")
     def test_missing_version_runs_manual_release_without_recording(self, run):
         self.run_release("")
         self.assertEqual(run.call_count, 1)
         self.assertFalse(CompletedRelease.objects.exists())
 
-    @patch("apps.assets.management.commands.release_database.subprocess.run")
+    @patch("apps.assets.management.commands.release_database.call_command")
     def test_invalid_version_fails_without_running_release(self, run):
         with self.assertRaisesMessage(CommandError, "full commit SHA"):
             self.run_release("invalid")
         run.assert_not_called()
 
-    @patch("apps.assets.management.commands.release_database.subprocess.run")
+    @patch("apps.assets.management.commands.release_database.call_command")
     def test_first_deployment_handles_missing_marker_table(self, run):
         with patch.object(connection.introspection, "table_names", return_value=[]):
             self.run_release()

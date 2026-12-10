@@ -1,9 +1,8 @@
 import os
 import re
-import subprocess
-import sys
 
 from django.conf import settings
+from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
 from django.db import connection
 
@@ -26,7 +25,7 @@ class Command(BaseCommand):
             raise CommandError("Set APP_RELEASE_SHA to the deployed commit before releasing.")
         version = version.lower()
 
-        # The lock survives child processes and is released even if a release fails.
+        # The process holding the session lock must also own the release work.
         postgres = connection.vendor == "postgresql"
         if postgres:
             self.stdout.write("Waiting for the database release lock.")
@@ -46,12 +45,8 @@ class Command(BaseCommand):
                 )
                 return
             try:
-                subprocess.run(
-                    [sys.executable, "-u", "manage.py", "apply_release_steps"],
-                    cwd=settings.BASE_DIR,
-                    check=True,
-                )
-            except subprocess.CalledProcessError as exc:
+                call_command("apply_release_steps", stdout=self.stdout, stderr=self.stderr)
+            except CommandError as exc:
                 raise CommandError(
                     "Database release failed; completion was not recorded "
                     "and server will not start."

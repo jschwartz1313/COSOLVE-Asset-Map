@@ -40,7 +40,7 @@ class ReleaseScriptTests(SimpleTestCase):
                 environment = {
                     "DJANGO_SECRET_KEY": "test-production-secret-not-used-on-any-real-server!123",
                     "DJANGO_ALLOWED_HOSTS": ".onrender.com,example.com",
-                    "DATABASE_URL": "sqlite:///:memory:",
+                    "DATABASE_URL": "postgresql://db.example.com/cosolve",
                 }
                 if value is not None:
                     environment["REQUIRE_SITE_LOGIN"] = value
@@ -67,6 +67,17 @@ class ReleaseScriptTests(SimpleTestCase):
                 else:
                     self.assertEqual(result.returncode, 0, result.stderr)
                     self.assertEqual(result.stdout.strip(), expected)
+
+    def test_private_deployment_also_requires_postgres(self):
+        result = subprocess.run(
+            [sys.executable, "-c", "from unittest.mock import patch\n"
+             "with patch('dotenv.load_dotenv'):\n from config.settings import production"],
+            cwd=settings.BASE_DIR, capture_output=True, text=True, check=False,
+            env={"DJANGO_SECRET_KEY": "test-only-not-used-on-a-server",
+                 "DJANGO_ALLOWED_HOSTS": "map.example.test", "DATABASE_URL": "sqlite:///:memory:"},
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Production requires PostgreSQL", result.stderr)
 
     def run_script(self, name, *, failure=""):
         with tempfile.TemporaryDirectory() as directory:

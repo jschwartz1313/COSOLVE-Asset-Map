@@ -2,12 +2,19 @@ import {expect,test} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 
 const changes=JSON.parse(readFileSync(new URL('../../data/facility_profiles_2026_11_10_followup.json',import.meta.url))).corrections;
+const merged=JSON.parse(readFileSync(new URL('../../data/catalog_consolidations_2026_12_01.json',import.meta.url)));
 const slug=name=>name.toLowerCase().replace(/[^\w\s-]/g,'').trim().replace(/[-\s]+/g,'-');
 
 test('30 remaining facility profiles render practical detail and fit desktop and phone',async({page},testInfo)=>{
   test.setTimeout(180_000);
   for(const change of changes){
     await page.goto(`/assets/${slug(change.name)}/`);
+    const parent=merged.find(item=>item.name===change.name);
+    if(parent){
+      expect(new URL(page.url()).pathname).toBe(`/assets/${parent.parent}/`);
+      await expect(page.locator('.overview-section')).toContainText(parent.summary);
+      continue;
+    }
     await expect(page.locator('.overview-section')).toContainText(change.after.overview.split('\n\n')[0]);
     await expect(page.locator('.contact-section')).toContainText(change.after.contact_text);
     const contact=page.getByRole('link',{name:'Open contact information',exact:true});

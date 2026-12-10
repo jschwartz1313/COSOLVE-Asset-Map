@@ -32,12 +32,19 @@ class LocalityDeliverablesTests(TestCase):
         cls.viewer = users.objects.create_user("viewer")
         cls.unprivileged_staff = users.objects.create_user("staff_without_assets", is_staff=True)
         base = dict(
-            record_type="facility", status="source-backed", visibility="public",
-            short_description="Catalog example.", unmanned_systems_relevance="Research test fixture.",
+            record_type="facility",
+            status="source-backed",
+            visibility="public",
+            short_description="Catalog example.",
+            unmanned_systems_relevance="Research test fixture.",
         )
         Asset.objects.create(
-            name="First facility", city="Virginia Beach", reviewed_at=timezone.now(),
-            reviewed_by=cls.owner, last_verified_at=timezone.localdate(), published_at=timezone.now(),
+            name="First facility",
+            city="Virginia Beach",
+            reviewed_at=timezone.now(),
+            reviewed_by=cls.owner,
+            last_verified_at=timezone.localdate(),
+            published_at=timezone.now(),
             **{**base, "status": "published"},
         )
         Asset.objects.create(name="Second facility", city="Norfolk", **base)
@@ -62,15 +69,21 @@ class LocalityDeliverablesTests(TestCase):
         )
         self.assertEqual(self.client.get("/states/ohio/api/filters/").status_code, 404)
         self.client.force_login(self.owner)
-        self.assertEqual(self.client.get("/states/ohio/api/filters/").json()["localities"], ["London"])
+        self.assertEqual(
+            self.client.get("/states/ohio/api/filters/").json()["localities"], ["London"]
+        )
 
     def test_locality_filter_carries_through_filtered_csv_and_saved_view(self):
         self.client.force_login(self.staff)
         response = self.client.get(reverse("imports:export"), {"locality": "Norfolk"})
         self.assertContains(response, "Second facility")
         self.assertNotContains(response, "First facility")
-        view = SavedView(owner=self.staff, name="Virginia Beach",
-                         view_type="map", query_string="locality=Virginia+Beach&map_layers=assets,state,localities")
+        view = SavedView(
+            owner=self.staff,
+            name="Virginia Beach",
+            view_type="map",
+            query_string="locality=Virginia+Beach&map_layers=assets,state,localities",
+        )
         view.full_clean()
 
     def test_coverage_download_keeps_staff_and_peer_boundaries(self):
@@ -82,7 +95,9 @@ class LocalityDeliverablesTests(TestCase):
         response = self.client.get(path)
         self.assertEqual(response["Cache-Control"], "private, no-store")
         rows = list(csv.DictReader(response.content.decode().splitlines()))
-        self.assertTrue(any(row["Group"] == "Locality" and row["Name"] == "Norfolk" for row in rows))
+        self.assertTrue(
+            any(row["Group"] == "Locality" and row["Name"] == "Norfolk" for row in rows)
+        )
         self.assertEqual({row["Inventory"] for row in rows}, {"VA"})
 
     def test_staff_verification_filters_map_directory_api_and_filtered_csv(self):
@@ -121,7 +136,9 @@ class LocalityDeliverablesTests(TestCase):
                 map_page = self.client.get("/map/", params)
                 self.assertNotContains(map_page, "data-allow-verification-filter")
                 self.assertNotContains(map_page, 'name="verification"')
-                self.assertNotContains(self.client.get("/directory/", params), "Editorially verified")
+                self.assertNotContains(
+                    self.client.get("/directory/", params), "Editorially verified"
+                )
 
     def test_staff_guide_offers_only_approved_project_docs(self):
         path = reverse("imports:staff-guide")
@@ -146,7 +163,9 @@ class LocalityGeometryTests(SimpleTestCase):
         self.assertGreater(len(features), 500)
         self.assertEqual({feature["properties"]["kind"] for feature in features},
                          {"census-designated", "incorporated"})
-        self.assertEqual(len(features), len({feature["properties"]["GEOID"] for feature in features}))
+        self.assertEqual(
+            len(features), len({feature["properties"]["GEOID"] for feature in features})
+        )
         for feature in features:
             self.assertTrue(feature["properties"]["GEOID"].startswith("51"))
             self.assertIn(feature["geometry"]["type"], {"Polygon", "MultiPolygon"})

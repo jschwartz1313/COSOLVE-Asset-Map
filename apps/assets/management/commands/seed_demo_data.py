@@ -1,6 +1,8 @@
 from datetime import date
 
-from django.core.management.base import BaseCommand
+from django.conf import settings
+from django.core.management.base import BaseCommand, CommandError
+from django.db import transaction
 
 from apps.assets.models import Asset, Relationship
 from apps.catalog.models import Capability, MissionArea, PlatformDomain, Region, StrategicCategory
@@ -317,7 +319,10 @@ RECORDS = [
 class Command(BaseCommand):
     help = "Seed taxonomy values and 20 clearly fictional development records."
 
+    @transaction.atomic
     def handle(self, *args, **options):
+        if not getattr(settings, "ALLOW_LOCAL_CATALOG_REBUILD", False):
+            raise CommandError("Demo records are disabled outside local development.")
         category_objects = [
             StrategicCategory.objects.get_or_create(name=name)[0] for name in CATEGORIES
         ]
@@ -381,9 +386,9 @@ class Command(BaseCommand):
                 asset=asset,
                 title="Development fixture - no factual claim",
                 defaults={
-                    "verification_status": "verified",
-                    "last_verified_at": date(2026, 7, 1),
-                    "is_public": True,
+                    "verification_status": "unreviewed",
+                    "last_verified_at": None,
+                    "is_public": False,
                 },
             )
             assets.append(asset)

@@ -43,7 +43,9 @@ To create a Hampton Roads-only release:
 
 Setting `PUBLIC_REGION_SLUG` to another active region creates a different regional release without copying the application or database. A separate database is needed only when contractual or confidentiality requirements prohibit storing statewide working records in the same environment.
 
-The release adds missing catalog records, applies conservative profile enrichment, applies newly checked-in editorial review decisions once, creates baseline history, and leaves later staff review decisions intact. Normal redeployments therefore preserve coworker edits and any later decision to unverify a record. To intentionally refresh catalog-managed fields from the checked-in catalog, back up the database, review the catalog diff, and run `python manage.py seed_real_data --prune` manually.
+The release adds missing catalog records, applies conservative profile enrichment, applies newly checked-in editorial review decisions once, creates baseline history, and leaves later staff review decisions intact. Production settings refuse wholesale catalog reseeding, pruning, and fictional demo fixtures. Deliver corrections as reviewed, targeted batches. The release job must use a direct or session-pooled PostgreSQL connection (not transaction pooling) so its session-level lock covers the entire release.
+
+Before changing servers, complete the [database transfer acceptance checks](database_transfer.md) against an actual production backup. Loading the seed catalog is not a substitute for restoring the live database.
 
 ```bash
 export DJANGO_SETTINGS_MODULE=config.settings.production
