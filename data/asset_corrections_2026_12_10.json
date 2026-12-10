@@ -1,0 +1,373 @@
+{
+  "reviewed_at": "2026-12-10",
+  "corrections": [
+    {
+      "name": "George Mason Starship Autonomous Delivery Fleet",
+      "provenance": "curated-public-source",
+      "reason": "George Mason's fall 2026 update names Avride as the new fleet and Grubhub as the ordering channel. Keep the existing URL and Starship as historic search context.",
+      "before": {
+        "display_name": "",
+        "search_aliases": "",
+        "short_description": "Operational campus fleet of autonomous sidewalk robots providing recurring food-delivery service at George Mason.",
+        "overview": "Operational campus fleet of autonomous sidewalk robots providing recurring food-delivery service at George Mason. Public sources support its classification as a Virginia program. Documented capabilities include Autonomy and artificial intelligence and Perception, sensing, and sensor fusion. Relevant mission areas include Training and experimentation.",
+        "unmanned_systems_relevance": "Develops robotics, perception, planning, control, or connected-vehicle capabilities that support autonomous ground and cross-domain systems.",
+        "website_url": "https://abs.gmu.edu/services/dining/transition-updates/",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_source_url": "",
+        "activity_last_verified_at": null,
+        "missions": [
+          "Training and experimentation"
+        ]
+      },
+      "after": {
+        "display_name": "George Mason University Campus Robot Delivery",
+        "search_aliases": "George Mason Starship Autonomous Delivery Fleet\nStarship\nAvride\nGrubhub\nMason Dining",
+        "short_description": "George Mason's campus dining delivery program uses Avride autonomous sidewalk robots for orders placed through Grubhub.",
+        "overview": "George Mason University announced Avride as its new campus robot delivery partner for fall 2026, with orders placed through Grubhub. Starship operated the earlier campus fleet and remains part of the program's history. The current listing represents the university's dining service, not an open test site or proof of research access.",
+        "unmanned_systems_relevance": "A documented civilian use of autonomous ground robots for last-mile food delivery in a campus environment.",
+        "website_url": "https://ao.gmu.edu/august-2026/",
+        "activity_status": "active",
+        "current_activity": "George Mason announced that Avride robots were delivering campus dining orders through Grubhub in fall 2026.",
+        "activity_source_url": "https://ao.gmu.edu/august-2026/",
+        "activity_last_verified_at": "2026-12-10",
+        "missions": []
+      },
+      "replace_sources": [
+        {
+          "old_url": "https://abs.gmu.edu/services/dining/transition-updates/",
+          "source": {
+            "url": "https://ao.gmu.edu/august-2026/",
+            "title": "George Mason Administration and Operations: Avride campus delivery launch"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "url": "https://abs.gmu.edu/celebrating-seven-years-of-starship-robots/",
+          "title": "George Mason Dining: historical Starship delivery program, April 2026"
+        }
+      ]
+    },
+    {
+      "name": "AURA Network Systems",
+      "provenance": "curated-public-source",
+      "reason": "Replace the retired infrastructure and inquiry pages with the operator's current communications and company pages.",
+      "before": {
+        "website_url": "https://auranetworksystems.com/infrastructure",
+        "activity_source_url": "https://auranetworksystems.com/infrastructure",
+        "activity_last_verified_at": "2026-08-24",
+        "contact_url": "https://auranetworksystems.com/contact",
+        "contact_text": "AURA Network Systems public inquiry form"
+      },
+      "after": {
+        "website_url": "https://auranetworksystems.com/communications",
+        "activity_source_url": "https://auranetworksystems.com/communications",
+        "activity_last_verified_at": "2026-12-10",
+        "contact_url": "https://auranetworksystems.com/company",
+        "contact_text": "AURA Network Systems public headquarters information."
+      },
+      "replace_sources": [
+        {
+          "old_url": "https://auranetworksystems.com/infrastructure",
+          "source": {
+            "url": "https://auranetworksystems.com/communications",
+            "title": "AURA communications capabilities"
+          }
+        },
+        {
+          "old_url": "https://auranetworksystems.com/contact",
+          "source": {
+            "url": "https://auranetworksystems.com/company",
+            "title": "AURA company and headquarters"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Amherst County Fire and EMS Drone Program",
+      "provenance": "curated-public-source",
+      "reason": "The county's current Fire page documents the equipment and its official directory provides Fire and EMS contact information; do not infer fleet assignment, aircraft models or availability.",
+      "before": {
+        "short_description": "County Fire and EMS drone capability documented in emergency-services minutes and the department's insured equipment schedule.",
+        "overview": "County Fire and EMS drone capability documented in emergency-services minutes and the department's insured equipment schedule. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "current_activity": "Amherst County emergency-services minutes document field assistance from the Fire Department drone, and the county Fire and EMS equipment schedule lists two DJI Mavic 3T unmanned aircraft.",
+        "website_url": "",
+        "activity_source_url": "https://www.countyofamherst.com/egov/documents/1730910273_75599.pdf",
+        "activity_last_verified_at": "2026-08-21",
+        "contact_url": "https://www.countyofamherst.com/department/index.php?structureid=23"
+      },
+      "after": {
+        "short_description": "Amherst County lists drones among the equipment supporting its county fire services.",
+        "overview": "Amherst County's Fire page lists two drones in its countywide equipment inventory. The public list confirms a capability but does not identify which unit deploys each aircraft, the current aircraft models, or whether any particular operation is available.",
+        "current_activity": "The county publishes a fire-service equipment inventory that includes two drones.",
+        "website_url": "https://www.amherstcountyva.gov/200/Fire",
+        "activity_source_url": "https://www.amherstcountyva.gov/200/Fire",
+        "activity_last_verified_at": "2026-12-10",
+        "contact_url": "https://www.amherstcountyva.gov/m/directory/department?did=35"
+      },
+      "replace_sources": [
+        {
+          "old_url": "https://www.countyofamherst.com/egov/documents/1730910273_75599.pdf",
+          "source": {
+            "url": "https://www.amherstcountyva.gov/200/Fire",
+            "title": "Amherst County fire-service equipment inventory"
+          }
+        },
+        {
+          "old_url": "https://www.countyofamherst.com/egov/documents/1749654223_53408.pdf",
+          "source": {
+            "url": "https://www.amherstcountyva.gov/200/Fire",
+            "title": "Amherst County fire-service equipment inventory"
+          }
+        },
+        {
+          "old_url": "https://www.countyofamherst.com/department/index.php?structureid=23",
+          "source": {
+            "url": "https://www.amherstcountyva.gov/m/directory/department?did=35",
+            "title": "Amherst County Fire and EMS directory"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Blue Ridge Defense Works",
+      "provenance": "curated-public-source",
+      "reason": "The old company URL returns 404. Keep the remaining entity reference as an unconfirmed lead, not as evidence of an operating location or deployable capability.",
+      "before": {
+        "website_url": "https://blueridgedefense.com/",
+        "contact_url": "https://blueridgedefense.com/",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "overview": "This previously cataloged Winchester counter-UAS record needs fresh editorial review. On September 4, 2026 the company homepage returned 404; exact-name research and the available SAM page did not independently corroborate its current Virginia presence or interceptor-development claims. This is an evidence gap, not proof that the business has closed. The existing point remains locality-level."
+      },
+      "after": {
+        "website_url": "",
+        "contact_url": "",
+        "contact_text": "No independently confirmed public contact.",
+        "overview": "This previously cataloged Winchester record remains a research lead. The company site is unavailable, and the cited SAM entity page does not independently establish current Virginia operations or current capabilities. The locality marker is not confirmation of a physical operating site."
+      },
+      "replace_sources": [
+        {
+          "old_url": "https://blueridgedefense.com/",
+          "source": {
+            "url": "https://sam.gov/entity/MV3AMKSSPZR1/coreData?status=Active",
+            "title": "SAM entity reference, not confirmation of current operations"
+          }
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "name": "Dewberry Gainesville sUAS Acquisition Team",
+      "provenance": "curated-public-source",
+      "reason": "Replace the retired paper URL with Dewberry's current drone-services page. Separate the Gainesville office from claims about exactly where flights are based.",
+      "before": {
+        "short_description": "Gainesville-based small-UAS lidar and surveying acquisition team serving the mid-Atlantic region.",
+        "overview": "Gainesville-based small-UAS lidar and surveying acquisition team serving the mid-Atlantic region. Dewberry explicitly locates its sUAS acquisition team in Gainesville and describes aerial lidar, imagery, inspection, and ground-survey support. The contact directory supplies the Gainesville office address.",
+        "unmanned_systems_relevance": "Dewberry explicitly locates its sUAS acquisition team in Gainesville and describes aerial lidar, imagery, inspection, and ground-survey support. The contact directory supplies the Gainesville office address.",
+        "activity_source_url": "https://www.dewberry.com/docs/default-source/documents/lidar-suas-one-pager.pdf",
+        "current_activity": "Gainesville-based small-UAS lidar and surveying acquisition team serving the mid-Atlantic region.",
+        "activity_last_verified_at": "2026-09-04"
+      },
+      "after": {
+        "short_description": "Dewberry's drone surveying and imaging services, with a Gainesville office contact.",
+        "overview": "Dewberry documents using small uncrewed aircraft for mapping, imagery, three-dimensional models and inspection. Its company lidar brief places its Mid-Atlantic drone acquisition operations in Northern Virginia. The Gainesville pin identifies the published office contact site, not a specific launch site or service boundary.",
+        "unmanned_systems_relevance": "Documented small-drone mapping, imagery, surveying, and inspection services. Confirm project scope and use of drone lidar directly with Dewberry.",
+        "activity_source_url": "https://www.dewberry.com/services/geospatial-mapping-and-survey/unmanned-aerial-vehicles-drones/",
+        "current_activity": "Dewberry advertises drone services for mapping, survey and inspection projects.",
+        "activity_last_verified_at": "2026-12-10"
+      },
+      "replace_sources": [
+        {
+          "old_url": "https://www.dewberry.com/docs/default-source/documents/lidar-suas-one-pager.pdf",
+          "source": {
+            "url": "https://www.dewberry.com/services/geospatial-mapping-and-survey/unmanned-aerial-vehicles-drones/",
+            "title": "Dewberry drone services and project examples"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Germanna Community College",
+      "provenance": "nces-ipeds-higher-education",
+      "reason": "Replace the unavailable draft-minute URL with the college's current board archive. Minutes document the 2022 approval, not a current offering.",
+      "before": {
+        "overview": "Germanna Community College is included at the institution level as part of Virginia's education and workforce infrastructure. The listing does not claim a dedicated unmanned-systems program unless a separate source-backed program is documented.\n\nDocumented drone training: Germanna's board approved a Drone Foundations Career Studies Certificate in 2022, and the Virginia Space Grant Consortium documents the curriculum. These sources do not confirm current enrollment or a current section of the formerly listed FAA pilot class. Check with Germanna about availability."
+      },
+      "after": {
+        "overview": "Germanna Community College is included at the institution level as part of Virginia's education and workforce infrastructure.\n\nHistorical training context: Germanna's board approved the Drone Foundations Career Studies Certificate in 2022, and the Virginia Space Grant Consortium documents the college's GeoTEd-UAS participation. Neither source establishes current enrollment or a current class offering. Ask Germanna about availability."
+      },
+      "replace_sources": [
+        {
+          "old_url": "https://germanna.edu/sites/default/files/2022-11/Board%20Meeting%20Minutes%20Draft%20for%20September%208%2C%202022.pdf",
+          "source": {
+            "url": "https://germanna.edu/about-germanna/leadership-governance/local-college-board-meeting-schedule-information",
+            "title": "Germanna College Board archive: September 8, 2022 minutes"
+          },
+          "old_notes": ""
+        }
+      ]
+    },
+    {
+      "name": "Global Center for Automotive Performance Simulation",
+      "provenance": "curated-public-source",
+      "reason": "The former GCAPS domain now leads to the current VTTI center, which documents tire testing and simulation. Keep the operator's current page distinct from historical sensor research.",
+      "before": {
+        "short_description": "VTTI research center in Alton providing automated-driving simulation, sensor assessment, and tire/vehicle testing.",
+        "overview": "GCAPS provides tire characterization, vehicle modeling, sensor testing, and simulation services in Alton. A vehicle developer can commission indoor tire measurements, compare dry and wet behavior in repeatable conditions, or use measured data to build a tire model for its simulator. A completed VTTI sensor-degradation project illustrates a different service: assessing how changes in lidar and radar inputs affect simulated driving behavior.\n\nContact GCAPS with the tire or vehicle, conditions to reproduce, simulation software, and whether you need raw test data, a fitted model, or a comparative analysis. Confirm model compatibility, data rights, deliverables and pricing in the project scope. Indoor characterization and simulation do not include a reservation at the adjacent raceway or VTTI's Smart Roads.",
+        "activity_source_url": "https://www.vtti.vt.edu/PDFs/one-pagers/GCAPS.pdf",
+        "test_source_url": "https://www.vtti.vt.edu/PDFs/one-pagers/GCAPS.pdf",
+        "location_source_url": "https://www.gcaps.net/contact-us/",
+        "activity_last_verified_at": "2026-11-06"
+      },
+      "after": {
+        "short_description": "Virginia Tech Transportation Institute center in Alton providing controlled tire testing, tire modeling, and vehicle simulation.",
+        "overview": "VTTI describes GCAPS as a research center specializing in indoor tire testing, high-fidelity tire models, and vehicle simulation. A developer can inquire about repeatable tire measurements and models for virtual vehicle development. A completed sensor-degradation study illustrates past research; confirm whether comparable work is currently offered rather than assuming it is part of a standard service.\n\nContact GCAPS through VTTI with the vehicle or tire, test conditions, simulator, and data or model deliverables you need. Confirm capacity, pricing, and project terms with the operator. This does not reserve an outdoor track.",
+        "activity_source_url": "https://www.vtti.vt.edu/research/gcaps/index.html",
+        "test_source_url": "https://www.vtti.vt.edu/research/gcaps/index.html",
+        "location_source_url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=1020+Lotus+Drive%2C+Alton%2C+VA+24520&outFields=Match_addr%2CAddr_type%2CCity%2CRegion%2CPostal&maxLocations=1&f=json",
+        "activity_last_verified_at": "2026-12-10"
+      },
+      "replace_sources": [
+        {
+          "old_url": "https://www.vtti.vt.edu/PDFs/one-pagers/GCAPS.pdf",
+          "source": {
+            "url": "https://www.vtti.vt.edu/research/gcaps/index.html",
+            "title": "VTTI GCAPS testing and simulation"
+          }
+        },
+        {
+          "old_url": "https://www.gcaps.net/contact-us/",
+          "source": {
+            "url": "https://www.vtti.vt.edu/contact/index.html",
+            "title": "VTTI's published GCAPS contact"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Global Planning Initiatives Autonomous Systems Division",
+      "provenance": "curated-public-source",
+      "reason": "The operator's specific Autonomous Systems Division page supports the entry in place of the unavailable mission-area link.",
+      "before": {},
+      "after": {},
+      "replace_sources": [
+        {
+          "old_url": "https://www.gpi-llc.com/missionareas",
+          "source": {
+            "url": "https://www.gpi-llc.com/asd",
+            "title": "GPI Autonomous Systems Division and contact"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Kentland Experimental Aerial Systems Laboratory",
+      "provenance": "curated-public-source",
+      "reason": "Use Virginia Tech's current facility page instead of the unavailable rules PDF. Do not infer access or authorization from a facility listing.",
+      "before": {
+        "contact_text": "Contact MAAP for external research and test projects. Virginia Tech student groups should use the lab contact listed in the access rules."
+      },
+      "after": {
+        "contact_text": "Contact MAAP for external research and test projects. Virginia Tech student groups should contact the laboratory through its official facility page to confirm the current approval process."
+      },
+      "replace_sources": [
+        {
+          "old_url": "https://www.aoe.vt.edu/content/dam/aoe_vt_edu/research/facilities/keas/KEASLabRules.pdf",
+          "source": {
+            "url": "https://www.aoe.vt.edu/research/facilities/keaslab.html",
+            "title": "Virginia Tech Kentland Laboratory facility and contact"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Loudoun County Sheriff's Office Drone Unit",
+      "provenance": "curated-public-source",
+      "reason": "The sheriff's strategic plan confirms the drone capability. A future drone-as-first-responder objective is not treated as an active program.",
+      "before": {},
+      "after": {},
+      "replace_sources": [
+        {
+          "old_url": "https://sheriff.loudoun.gov/m/newsflash/home/detail/9418",
+          "source": {
+            "url": "https://www.loudoun.gov/DocumentCenter/View/215358/2025-LCSO-Strategic-Plan",
+            "title": "Loudoun County Sheriff's Office strategic plan, technology section"
+          }
+        }
+      ]
+    },
+    {
+      "name": "New Kent County",
+      "provenance": "faa-public-airport",
+      "reason": "The county airport page returned 404 on repeat checks. Use the airport-specific FAA record and state-listed W96 contact route rather than a dead operator link.",
+      "before": {
+        "website_url": "https://www.newkent-va.us/177/Airport",
+        "contact_url": "https://www.newkent-va.us/177/Airport",
+        "contact_text": "Airport public contact: Russell L. Peaden, Manager"
+      },
+      "after": {
+        "website_url": "https://adip.faa.gov/agis/public/#/airportData/W96",
+        "contact_url": "https://doav.virginia.gov/airport_sponsors/",
+        "contact_text": "Virginia Department of Aviation airport sponsor directory: New Kent County Airport (W96)."
+      },
+      "replace_sources": [
+        {
+          "old_url": "https://www.newkent-va.us/177/Airport",
+          "source": {
+            "url": "https://doav.virginia.gov/airport_sponsors/",
+            "title": "Virginia Airport Sponsor and Manager Directory (W96)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Virginia Smart Road",
+      "provenance": "curated-public-source",
+      "reason": "Replace the unavailable weather capability PDF with the current operator page documenting the highway section's weather and lighting equipment.",
+      "before": {},
+      "after": {},
+      "replace_sources": [
+        {
+          "old_url": "https://www.vtti.vt.edu/PDFs/one-pagers/Weather.pdf",
+          "source": {
+            "url": "https://www.vtti.vt.edu/facilities/highway-section.html",
+            "title": "Virginia Smart Roads Highway Section: weather and lighting"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Virginia Tech Transportation Institute",
+      "provenance": "curated-public-source",
+      "reason": "Replace the unavailable weather capability PDF with the current operator page documenting the highway section's weather and lighting equipment.",
+      "before": {},
+      "after": {},
+      "replace_sources": [
+        {
+          "old_url": "https://www.vtti.vt.edu/PDFs/one-pagers/Weather.pdf",
+          "source": {
+            "url": "https://www.vtti.vt.edu/facilities/highway-section.html",
+            "title": "Virginia Smart Roads Highway Section: weather and lighting"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Zenith Aerotech",
+      "provenance": "curated-public-source",
+      "reason": "Replace the retired product-solutions URL with the operator's current manufacturing and mission-integration page.",
+      "before": {},
+      "after": {},
+      "replace_sources": [
+        {
+          "old_url": "https://zenithaerotech.com/tethered-drone-custom-solutions/",
+          "source": {
+            "url": "https://zenithaerotech.com/about/",
+            "title": "Zenith Aerotech design, integration and manufacturing"
+          }
+        }
+      ]
+    }
+  ]
+}

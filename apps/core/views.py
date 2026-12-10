@@ -16,7 +16,11 @@ from django.views.decorators.http import require_POST
 
 from apps.api.query import filter_public_assets, public_localities
 from apps.api.search import PUBLIC_NAME_ORDER
-from apps.assets.access import can_browse_peer_states, can_preview_peer_states, can_view_asset_verification
+from apps.assets.access import (
+    can_browse_peer_states,
+    can_preview_peer_states,
+    can_view_asset_verification,
+)
 from apps.assets.consolidations import catalog_consolidations, consolidation_marker
 from apps.assets.discovery import RESOURCE_CHOICES
 from apps.assets.geography import BY_CODE, BY_SLUG, current_state, scoped_regions
@@ -183,8 +187,9 @@ def map_view(request):
 
 def directory_view(request):
     queryset = filter_public_assets(
-        request.GET, allow_verification=can_view_asset_verification(request.user),
-    ).select_related("manufacturing_profile")
+        request.GET, include_related=False,
+        allow_verification=can_view_asset_verification(request.user),
+    ).select_related("manufacturing_profile").prefetch_related("strategic_categories", "sources")
     default_sort = "relevance" if request.GET.get("q", "").strip() else "name"
     sort_key = request.GET.get("sort", default_sort)
     if sort_key not in {*DIRECTORY_ORDERING, "relevance"}:
@@ -196,7 +201,7 @@ def directory_view(request):
     context.update(
         {
             "page_obj": paginator.get_page(request.GET.get("page")),
-            "result_count": queryset.count(),
+            "result_count": paginator.count,
             "sort_key": sort_key,
             "sort_options": DIRECTORY_SORTS,
         }

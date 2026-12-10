@@ -40,7 +40,7 @@ def limited_assets(queryset, limit):
 @require_GET
 def asset_list(request):
     allowed = can_view_asset_verification(request.user)
-    queryset = filter_public_assets(request.GET, allow_verification=allowed)
+    queryset = filter_public_assets(request.GET, allow_verification=allowed, include_sources=False)
     limit = requested_limit(request, 100, 500)
     assets, result_count = limited_assets(queryset, limit)
     records = [public_asset_dict(asset, include_detail=False) for asset in assets]
@@ -58,7 +58,7 @@ def asset_list(request):
 @require_GET
 def asset_geojson(request):
     allowed = can_view_asset_verification(request.user)
-    queryset = filter_public_assets(request.GET, allow_verification=allowed)
+    queryset = filter_public_assets(request.GET, allow_verification=allowed, include_sources=False)
     limit = requested_limit(request, 2000, 5000)
     assets, result_count = limited_assets(queryset, limit)
     features = [asset_feature(asset) for asset in assets]

@@ -48,12 +48,16 @@ def public_localities():
     return list(unique.values())
 
 
-def filter_public_assets(params, include_related=True, *, allow_verification=False):
+def filter_public_assets(
+    params, include_related=True, *, allow_verification=False, include_sources=True,
+):
     queryset = Asset.public.select_related("region")
     if include_related:
         queryset = queryset.prefetch_related(
-            "strategic_categories", "platform_domains", "capabilities", "missions", "sources"
+            "strategic_categories", "platform_domains", "capabilities", "missions",
         )
+        if include_sources:
+            queryset = queryset.prefetch_related("sources")
     for parameter, field in FACETS.items():
         if parameter == "region" and public_region_slug():
             continue

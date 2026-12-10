@@ -394,6 +394,27 @@ class CatalogCorrectionTests(TestCase):
         self.assertTrue(old.is_public)
         self.assertEqual(self.asset.sources.count(), 1)
 
+    def test_explicit_source_notes_baseline_still_requires_unattributed_history(self):
+        old = self.source_replacement()
+        old.notes = ""
+        old._history_user = get_user_model().objects.create_user("catalog-editor")
+        old.save()
+        self.item["replace_sources"][0]["old_notes"] = ""
+        self.apply()
+        old.refresh_from_db()
+        self.assertTrue(old.is_public)
+        self.assertEqual(self.asset.sources.count(), 1)
+
+    def test_explicit_source_notes_baseline_matches_catalog_consolidation(self):
+        old = self.source_replacement()
+        old.notes = ""
+        old.save()
+        self.item["replace_sources"][0]["old_notes"] = ""
+        self.apply()
+        old.refresh_from_db()
+        self.assertFalse(old.is_public)
+        self.assertTrue(self.asset.sources.filter(url="https://example.org/current").exists())
+
     def test_hidden_replacement_source_is_not_republished(self):
         old = self.source_replacement()
         Source.objects.create(

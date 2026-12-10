@@ -200,8 +200,11 @@ class Command(BaseCommand):
                 ):
                     source_conflict = True
                     break
+                expected_notes = replacement.get(
+                    "old_notes", f"Catalog provenance: {item['provenance']}"
+                )
                 if old and (
-                    old.notes != f"Catalog provenance: {item['provenance']}"
+                    old.notes != expected_notes
                     or not old.is_public
                     or old.history.filter(history_user_id__isnull=False).exists()
                 ):

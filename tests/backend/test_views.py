@@ -380,8 +380,12 @@ class CoreViewTests(TestCase):
             'target="_blank" rel="noopener noreferrer">Visit website</a>',
             html=True,
         )
+        self.assertContains(
+            response,
+            f'<a href="{reverse("core:directory")}" data-results-return>Directory</a>',
+            html=True,
+        )
         for href, label in (
-            (reverse("core:directory"), "Directory"),
             ("mailto:contact@example.org", "contact@example.org"),
             ("tel:757-555-0100", "757-555-0100"),
         ):
@@ -390,7 +394,7 @@ class CoreViewTests(TestCase):
         response = self.client.get(reverse("core:directory"))
         self.assertContains(
             response,
-            f'<a href="{asset.get_absolute_url()}">{asset.public_name}</a>',
+            f'<a href="{asset.get_absolute_url()}" data-results-profile>{asset.public_name}</a>',
             html=True,
         )
 

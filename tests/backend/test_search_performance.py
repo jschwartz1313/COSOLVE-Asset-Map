@@ -1,8 +1,12 @@
 import json
 from unittest.mock import patch
 
+from django.contrib.auth.models import AnonymousUser
+from django.db import connection
 from django.http import QueryDict
 from django.test import RequestFactory, TestCase, override_settings
+from django.test.utils import CaptureQueriesContext
+from django.urls import reverse
 
 from apps.api.query import filter_public_assets
 from apps.api.views import asset_geojson, asset_list, limited_assets
@@ -36,6 +40,11 @@ class SearchPerformanceTests(TestCase):
         params = QueryDict(mutable=True)
         params.update({"q": query, **filters})
         return list(filter_public_assets(params).values_list("pk", flat=True))
+
+    def public_request(self, **params):
+        request = RequestFactory().get("/", params)
+        request.user = AnonymousUser()
+        return request
 
     def test_terms_can_match_different_rows_in_each_taxonomy(self):
         for relation, model in (
@@ -97,21 +106,41 @@ class SearchPerformanceTests(TestCase):
         self.assertEqual(count, 0)
 
     def test_api_does_not_recount_complete_search_results(self):
-        factory = RequestFactory()
         for view in (asset_list, asset_geojson):
             for query in ("", "airport", "Missing"):
                 with self.subTest(view=view.__name__, query=query), patch(
                     "django.db.models.query.QuerySet.count",
                     side_effect=AssertionError("Complete results must not be counted twice"),
                 ):
-                    response = view(factory.get("/", {"q": query, "limit": 2}))
+                    response = view(self.public_request(q=query, limit=2))
                     self.assertEqual(response.status_code, 200)
 
     def test_api_keeps_exact_total_when_results_are_truncated(self):
-        factory = RequestFactory()
         for view in (asset_list, asset_geojson):
             with self.subTest(view=view.__name__):
-                body = json.loads(view(factory.get("/", {"limit": 1})).content)
+                body = json.loads(view(self.public_request(limit=1)).content)
                 self.assertEqual(body["result_count"], 2)
                 self.assertEqual(body["returned_count"], 1)
                 self.assertTrue(body["truncated"])
+
+    def test_listing_apis_search_citations_without_prefetching_them(self):
+        Source.objects.create(
+            asset=self.asset, title="Hangar beacon", url="https://example.org/beacon"
+        )
+        for view in (asset_list, asset_geojson):
+            with self.subTest(view=view.__name__), CaptureQueriesContext(connection) as queries:
+                response = view(self.public_request(q="beacon"))
+                self.assertEqual(json.loads(response.content)["result_count"], 1)
+            self.assertFalse(any(
+                query["sql"].startswith('SELECT "sources_source".') for query in queries
+            ))
+
+    def test_directory_only_counts_matching_assets_once(self):
+        with CaptureQueriesContext(connection) as queries:
+            response = self.client.get(reverse("core:directory"), {"q": "airport"})
+        self.assertEqual(response.context["result_count"], 1)
+        asset_counts = [
+            query["sql"] for query in queries
+            if query["sql"].startswith("SELECT COUNT(") and '"assets_asset"' in query["sql"]
+        ]
+        self.assertEqual(len(asset_counts), 1)

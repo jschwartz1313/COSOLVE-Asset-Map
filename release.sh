@@ -62,6 +62,7 @@ python manage.py enrich_peer_profiles --apply --profiles data/multistate/uas_pro
 python manage.py classify_companies --apply
 python manage.py apply_catalog_corrections --corrections data/education_program_corrections_2026_12_01.json
 python manage.py consolidate_catalog_profiles
+python manage.py apply_catalog_corrections --corrections data/asset_corrections_2026_12_10.json
 python manage.py seed_profile_photos --apply
 python manage.py scan_asset_duplicates
 python manage.py populate_history --auto --batchsize 500
