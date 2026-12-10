@@ -26,8 +26,7 @@ test("new testing profiles fit desktop and mobile", async ({ page }, testInfo) =
   const profiles = [
     ["nasa-langley-landing-and-impact-research-facility", "crash-test"],
     ["virginia-tech-stability-wind-tunnel", "aeroacoustic"],
-    ["global-center-for-automotive-performance-simulation", "sensor fusion"],
-    ["xelevate-luray-mountain-range", "mountainous range"],
+    ["global-center-for-automotive-performance-simulation", "high-fidelity tire models"],
     ["nasa-wallops-uas-test-and-integration-facility", "bench checkout"],
   ];
   for (const [slug, use] of profiles) {
@@ -49,4 +48,17 @@ test("new testing profiles fit desktop and mobile", async ({ page }, testInfo) =
     path: testInfo.outputPath("testing-profiles-light.png"),
     fullPage: true, animations: "disabled",
   });
+});
+
+test("Luray preserves its historical listing without offering unsupported test specifications", async ({ page }) => {
+  await page.goto("/assets/xelevate-luray-mountain-range/");
+  await expect(page.locator("main")).toContainText("Current access and operating limits are unconfirmed");
+  await expect(page.locator(".overview-section")).toContainText("does not establish that the site closed");
+  await expect(page.locator(".test-specifications")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Open contact information" }))
+    .toHaveAttribute("href", "https://xelevateus.com/contact/");
+  await page.goto("/test-sites/?access=commercial");
+  await expect(page.getByRole("heading", { name: "Xelevate Leesburg Unmanned Systems Facility" }))
+    .toBeVisible();
+  await expect(page.getByRole("heading", { name: "Xelevate Luray Mountain Range" })).toHaveCount(0);
 });

@@ -1,0 +1,89 @@
+{
+  "reviewed_at": "2026-12-10",
+  "corrections": [
+    {
+      "name": "Xelevate Leesburg Unmanned Systems Facility",
+      "provenance": "curated-public-source",
+      "reason": "The current Leesburg page supports Leesburg's own facilities and aircraft criteria. Remove the outdated cross-reference to Luray without changing the Leesburg limits.",
+      "before": {
+        "overview": "Xelevate's Leesburg site is a 66-acre fenced campus for unmanned air/ground testing, training, and technology demonstrations. The operator lists Group 1-2 UAS under 55 lb, dedicated fiber connectivity, storage, and configurable innovation suites with power, HVAC, and lighting. Those resources can support prototype integration, controlled demonstrations, data work and operational preparation near Northern Virginia stakeholders.\n\nDiscuss the aircraft, payload, proposed test scenarios, communications needs, required workspace and observer/customer arrangements when requesting a booking. Verify which facilities and approvals the specific mission requires and agree staffing, schedule and pricing. The separately advertised 300-acre mountain range is in Luray, not part of this campus; neither acreage figure is a universal flight authorization.",
+        "test_dimensions": "Leesburg: 66-acre fenced campus with configurable powered/HVAC innovation suites and storage. The operator separately lists a 300-acre mountain range in Luray; it is not additional Leesburg acreage.",
+        "location_notes": "Leesburg operating campus only. Xelevate's Luray mountain range is a separate location.",
+        "test_last_verified_at": "2026-11-06",
+        "test_suitability_reviewed_at": "2026-11-06"
+      },
+      "after": {
+        "overview": "Xelevate's Leesburg site is a 66-acre fenced campus for unmanned air/ground testing, training, and technology demonstrations. The operator lists Group 1-2 UAS under 55 lb, dedicated fiber connectivity, storage, and configurable innovation suites with power, HVAC, and lighting. Those resources can support prototype integration, controlled demonstrations, data work and operational preparation near Northern Virginia stakeholders.\n\nDiscuss the aircraft, payload, proposed test scenarios, communications needs, required workspace and observer/customer arrangements when requesting a booking. Verify which facilities and approvals the specific mission requires and agree staffing, schedule and pricing. The published acreage describes the property, not a flight boundary or permission to operate.",
+        "test_dimensions": "Leesburg: 66-acre fenced campus with configurable powered and climate-controlled workspaces and storage. This acreage does not describe a flight boundary.",
+        "location_notes": "This point represents the Leesburg operating campus only.",
+        "test_last_verified_at": "2026-12-10",
+        "test_suitability_reviewed_at": "2026-12-10"
+      }
+    },
+    {
+      "name": "Xelevate Luray Mountain Range",
+      "provenance": "curated-public-source",
+      "reason": "The operator previously announced Luray, but its current public range pages no longer substantiate Luray's advertised limits or access. Preserve the listing as an unconfirmed lead and remove unsupported searchable criteria.",
+      "before": {
+        "short_description": "Operator-described 300-acre mountain range for Group 1-3 UAS testing, distinct from Xelevate's Leesburg campus.",
+        "overview": "Xelevate's Virginia range page separately identifies a 300-acre mountainous range in Luray for Group 1-3 UAS. This offers a different terrain context from the company's 66-acre Leesburg campus and can be discussed for terrain-dependent aircraft, sensor, or communications evaluation. The published aircraft-group label is not a confirmed maximum mass/span or a complete operating envelope.\n\nAsk Xelevate to assess the exact aircraft and scenario, launch/recovery plan, communications coverage, instrumentation, support facilities and safety case. Confirm range boundaries, permissions, current access, staffing, costs and dates directly. A precise publicly supported site address and launch point remain unestablished, so the record stays unmapped rather than borrowing Leesburg's address or publishing a guessed mountain-range pin.",
+        "unmanned_systems_relevance": "A documented mountain-terrain option for UAS evaluation; terrain-specific trial design is a potential use, not a published authorization for BVLOS or other restricted operations.",
+        "website_url": "https://xelevateus.com/leesburg-virginia/",
+        "contact_url": "https://xelevateus.com/leesburg-virginia/",
+        "contact_text": "Published Xelevate range contact. Specify the separate Luray mountain range; do not use Leesburg's address as the test location.",
+        "location_notes": "Xelevate describes a distinct range in Luray but does not publish a precise site address or operating boundary on the page reviewed. No town-center point is substituted.",
+        "location_source_url": "https://xelevateus.com/leesburg-virginia/",
+        "location_last_verified_at": "2026-09-29",
+        "test_aircraft": "Operator-reported Group 1-3 UAS; confirm the particular aircraft and proposed operation.",
+        "test_dimensions": "Operator's Virginia range page lists a separate 300-acre mountain range in Luray. Usable flight boundaries, launch/recovery dimensions and site support specifications are not published here.",
+        "test_access": "Scope the aircraft and terrain-dependent experiment directly with Xelevate. Confirm the Luray operating boundary, launch/recovery location, current permissions, support resources and booking terms.",
+        "test_source_url": "https://xelevateus.com/leesburg-virginia/",
+        "test_last_verified_at": "2026-11-06",
+        "test_activities": [
+          "flight"
+        ],
+        "test_access_types": [
+          "commercial"
+        ],
+        "test_suitability_source_url": "https://xelevateus.com/leesburg-virginia/",
+        "test_suitability_reviewed_at": "2026-11-06"
+      },
+      "after": {
+        "short_description": "Previously announced Xelevate drone test and training site near Luray. Current access and operating limits are unconfirmed.",
+        "overview": "Xelevate previously announced a separate Luray location for drone testing and training. Its current public range directory and Leesburg page do not list usable Luray specifications or confirm availability. That omission does not establish that the site closed.\n\nAsk Xelevate whether it still accepts projects at Luray and which requirements apply. Do not use the Leesburg address or aircraft criteria for Luray. This record has no map pin because an operator-published location suitable for public mapping is not available.",
+        "unmanned_systems_relevance": "Historical operator announcement of a separate drone testing and training location. Do not treat it as confirmed test capacity, access or authorization.",
+        "website_url": "",
+        "contact_url": "https://xelevateus.com/contact/",
+        "contact_text": "Xelevate general inquiries. Ask specifically about current Luray availability and access conditions.",
+        "location_notes": "Xelevate's earlier announcement identifies Luray. This record has no public point or mapped operating boundary.",
+        "location_source_url": "https://www.linkedin.com/posts/xelevateus_were-proud-to-announce-the-launch-of-our-activity-7351616729304678401-EpXP",
+        "location_last_verified_at": "2026-12-10",
+        "test_aircraft": "",
+        "test_dimensions": "",
+        "test_access": "",
+        "test_source_url": "",
+        "test_last_verified_at": null,
+        "test_activities": [],
+        "test_access_types": [],
+        "test_suitability_source_url": "",
+        "test_suitability_reviewed_at": null
+      },
+      "review_required": true,
+      "replace_sources": [
+        {
+          "old_url": "https://xelevateus.com/leesburg-virginia/",
+          "source": {
+            "title": "Xelevate's earlier Luray launch announcement",
+            "url": "https://www.linkedin.com/posts/xelevateus_were-proud-to-announce-the-launch-of-our-activity-7351616729304678401-EpXP"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "title": "Xelevate's current public range directory",
+          "url": "https://xelevateus.com/locations/"
+        }
+      ]
+    }
+  ]
+}

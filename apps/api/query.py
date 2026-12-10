@@ -1,10 +1,12 @@
-from django.db.models import Q
+from django.db.models import Exists, OuterRef, Q
 from django.db.models.functions import Lower
+from django.utils import timezone
 
 from apps.assets.discovery import RESOURCE_QUERIES
 from apps.assets.models import Asset
 from apps.assets.scoping import public_region_slug
-from apps.assets.testing import filter_access
+from apps.assets.testing import UNUSABLE_EVIDENCE_STATUSES, filter_access
+from apps.sources.models import Source
 
 from .search import PUBLIC_NAME_ORDER, apply_search
 
@@ -48,6 +50,19 @@ def public_localities():
     return list(unique.values())
 
 
+def with_usable_test_specs(queryset):
+    matching = Source.objects.filter(asset_id=OuterRef("pk"), url=OuterRef("test_source_url"))
+    unusable = matching.filter(
+        Q(is_public=False)
+        | Q(verification_status__in=UNUSABLE_EVIDENCE_STATUSES)
+        | Q(link_review_status=Source.LinkReviewStatus.NEEDS_REPLACEMENT)
+    )
+    # An unusable duplicate must not be rescued by a second entry for the same source.
+    return queryset.exclude(test_source_url="").filter(
+        Exists(matching), ~Exists(unusable), test_last_verified_at__lte=timezone.localdate(),
+    )
+
+
 def filter_public_assets(
     params, include_related=True, *, allow_verification=False, include_sources=True,
 ):
@@ -83,11 +98,11 @@ def filter_public_assets(
     purpose = params.get("purpose", "")
     if purpose in RESOURCE_QUERIES:
         queryset = queryset.filter(RESOURCE_QUERIES[purpose])
-    if params.get("test_specs") == "1":
-        queryset = queryset.exclude(test_source_url="").filter(
+    published_specs = params.get("test_specs") == "1"
+    if published_specs:
+        queryset = queryset.filter(
             Q(test_aircraft__gt="") | Q(test_dimensions__gt="")
             | Q(test_runway_length_ft__isnull=False) | Q(test_access__gt=""),
-            test_last_verified_at__isnull=False,
         )
     runway = params.get("min_runway", "").strip()
     if runway:
@@ -96,6 +111,8 @@ def filter_public_assets(
             queryset = queryset.filter(test_runway_length_ft__gte=int(runway))
         else:
             return queryset.none()
+    if published_specs or runway:
+        queryset = with_usable_test_specs(queryset)
     if params.get("access"):
         queryset = filter_access(queryset, params["access"])
     query = params.get("q", "").strip()

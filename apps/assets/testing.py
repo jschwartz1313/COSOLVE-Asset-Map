@@ -3,6 +3,8 @@
 from django.db.models import Q
 from django.utils import timezone
 
+UNUSABLE_EVIDENCE_STATUSES = ("stale", "rejected")
+
 ACCESS_CHOICES = (
     ("commercial", "Commercial inquiries"),
     ("research", "Research access"),
@@ -42,7 +44,7 @@ def evidence_usable(asset, url, reviewed):
         and matching
         and all(
             source.is_public
-            and source.verification_status not in {"stale", "rejected"}
+            and source.verification_status not in UNUSABLE_EVIDENCE_STATUSES
             and source.link_review_status != "needs-replacement"
             for source in matching
         )

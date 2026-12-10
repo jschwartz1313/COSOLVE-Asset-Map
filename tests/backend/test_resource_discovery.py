@@ -1,6 +1,6 @@
 import csv
 import json
-from datetime import date
+from datetime import date, timedelta
 from io import StringIO
 
 from django.conf import settings
@@ -10,10 +10,12 @@ from django.core.management import call_command
 from django.http import QueryDict
 from django.test import TestCase, override_settings
 from django.urls import reverse
+from django.utils import timezone
 
 from apps.api.query import filter_public_assets
 from apps.assets.discovery import RESOURCE_CHOICES, TEST_SPEC_FIELDS
 from apps.assets.models import Asset, SavedView
+from apps.assets.testing import compare_site
 from apps.catalog.models import Capability, MissionArea, PlatformDomain, Region, StrategicCategory
 from apps.imports.services import asset_csv_row, prepare_import_asset
 from apps.sources.models import Source
@@ -56,6 +58,9 @@ class ResourceDiscoveryTests(TestCase):
             Capability.objects.create(name="Safety, policy, regulatory, and airspace integration")
         )
         cls.site.missions.add(MissionArea.objects.create(name="Counter-UAS"))
+        cls.runway_source = Source.objects.create(
+            asset=cls.site, title="Operator specifications", url=cls.site.test_source_url,
+        )
         cls.unknown = Asset.objects.create(
             name="Workforce program",
             record_type="program",
@@ -93,6 +98,51 @@ class ResourceDiscoveryTests(TestCase):
         self.assertEqual(self.results("min_runway=3001"), [])
         for invalid in ("NaN", "-5", "0", "1.5", "999999999999999999999"):
                 self.assertEqual(self.results(f"min_runway={invalid}"), [])
+
+    def test_test_filters_reject_unusable_sources_like_the_comparison(self):
+        for updates in (
+            {"is_public": False},
+            {"verification_status": "stale"},
+            {"verification_status": "rejected"},
+            {"link_review_status": "needs-replacement"},
+            {"url": "https://example.org/unrelated"},
+        ):
+            with self.subTest(updates=updates):
+                values = dict(
+                    is_public=True, verification_status="unreviewed",
+                    link_review_status="automatic", url=self.site.test_source_url,
+                )
+                values.update(updates)
+                Source.objects.filter(pk=self.runway_source.pk).update(**values)
+                self.assertEqual(self.results("min_runway=3000"), [])
+                self.assertEqual(self.results("test_specs=1"), [])
+                runway_check = compare_site(self.site, {"runway": 3000})["checks"][0]
+                self.assertEqual(runway_check["status"], "unknown")
+
+    def test_test_filters_reject_future_reviews_and_conflicting_duplicate_citations(self):
+        Asset.objects.filter(pk=self.site.pk).update(
+            test_last_verified_at=timezone.localdate() + timedelta(days=1),
+        )
+        self.assertEqual(self.results("min_runway=3000"), [])
+        self.assertEqual(self.results("test_specs=1"), [])
+        Asset.objects.filter(pk=self.site.pk).update(test_last_verified_at=timezone.localdate())
+        Source.objects.create(
+            asset=self.site, title="Private duplicate", url=self.site.test_source_url,
+            is_public=False,
+        )
+        self.assertEqual(self.results("min_runway=3000"), [])
+        self.assertEqual(self.results("test_specs=1"), [])
+
+    def test_directory_map_api_and_csv_exclude_retired_specs(self):
+        Source.objects.filter(pk=self.runway_source.pk).update(link_review_status="needs-replacement")
+        params = {"min_runway": "2500", "test_specs": "1"}
+        directory = self.client.get(reverse("core:directory"), params)
+        self.assertEqual(directory.context["result_count"], 0)
+        geojson = self.client.get(reverse("api:asset-geojson"), params).json()
+        self.assertEqual(geojson["features"], [])
+        self.client.force_login(self.user)
+        response = self.client.get(reverse("imports:export"), params)
+        self.assertEqual(list(csv.DictReader(StringIO(response.content.decode()))), [])
 
     def test_counter_uas_shortcut_includes_domain_and_mission_without_duplicates(self):
         domain = PlatformDomain.objects.create(name="Counter-UAS")
