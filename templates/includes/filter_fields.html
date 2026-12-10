@@ -4,20 +4,10 @@
   <input type="search" name="q" value="{{ request.GET.q }}" placeholder="Name, capability, city">
 </label>
 <label>
-  <span>Resource Type</span>
+  <span>Find</span>
   <span class="filter-select"><select name="purpose">
     <option value="">All resources</option>
     {% for value, label in resource_choices %}<option value="{{ value }}" {% if request.GET.purpose == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
-  </select></span>
-</label>
-
-<label>
-  <span>Asset type</span>
-  <span class="filter-select"><select name="record_type">
-    <option value="">All asset types</option>
-    {% for value, label in record_types %}
-      <option value="{{ value }}" {% if request.GET.record_type == value %}selected{% endif %}>{{ label }}</option>
-    {% endfor %}
   </select></span>
 </label>
 
@@ -46,6 +36,19 @@
 {% endif %}
 
 {% if inventory_is_virginia %}<label class="check-row portfolio-filter"><input type="checkbox" name="portfolio" value="vipc" {% if request.GET.portfolio == "vipc" %}checked{% endif %}><span>VIPC portfolio listings</span></label>{% endif %}
+
+<details class="asset-type-filter" {% if request.GET.record_type %}open{% endif %}>
+  <summary>More filters</summary>
+  <label>
+    <span>Asset type</span>
+    <span class="filter-select"><select name="record_type">
+      <option value="">All asset types</option>
+      {% for value, label in record_types %}
+        <option value="{{ value }}" {% if request.GET.record_type == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select></span>
+  </label>
+</details>
 
 <details class="project-site-filters" {% if request.GET.activity or request.GET.test_specs or request.GET.min_runway or request.GET.access %}open{% endif %}>
   <summary>Project and site details</summary>

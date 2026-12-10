@@ -57,10 +57,12 @@ test("map and directory filters put search first and advanced fields below Regio
     await page.goto(path);
     const open = page.getByRole("button", { name: "Open filters", exact: true });
     if (await open.isVisible()) await open.click();
-    const firstFields = await page.locator(".search-field, label:has(> span > select[name=purpose]), label:has(> span > select[name=record_type]), label:has(> span > select[name=region]), .project-site-filters, .portfolio-filter")
+    const firstFields = await page.locator(".search-field, label:has(> span > select[name=purpose]), label:has(> span > select[name=region]), label:has(> span > select[name=locality]), .asset-type-filter, .project-site-filters, .portfolio-filter")
       .evaluateAll(fields => fields.map(field => field.firstElementChild.nodeName === "INPUT"
         ? field.querySelector("span").textContent.trim() : field.firstElementChild.textContent.trim()));
-    expect(firstFields).toEqual(["Search", "Resource Type", "Asset type", "Region", "VIPC portfolio listings", "Project and site details"]);
+    expect(firstFields).toEqual(["Search", "Find", "Region", "Locality", "VIPC portfolio listings", "More filters", "Project and site details"]);
+    await expect(page.locator(".asset-type-filter")).toHaveJSProperty("open", false);
+    await expect(page.locator('select[name="record_type"]')).toBeHidden();
     const color = await page.locator("label:has(select[name=purpose]) > .filter-select")
       .evaluate(field => getComputedStyle(field).backgroundColor);
     await expect(page.getByRole("searchbox", { name: "Search", exact: true })).toHaveCSS("background-color", color);

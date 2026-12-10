@@ -383,6 +383,7 @@ test("Company filters map and directory results independently of Organization", 
   const allCount = Number(await page.locator("#result-count").textContent());
   const filterButton = page.locator(".filter-open");
   if (await filterButton.isVisible()) await filterButton.click();
+  await page.locator(".asset-type-filter > summary").click();
   await page.locator('#asset-filters select[name="record_type"]').selectOption("company");
   await page.locator("#asset-filters button[type=submit]").click();
   await expect(page).toHaveURL(/record_type=company/);

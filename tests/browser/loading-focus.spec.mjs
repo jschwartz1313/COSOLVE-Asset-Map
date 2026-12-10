@@ -77,7 +77,7 @@ for(const version of ['2.0','Beta']) {
       await page.locator('.filter-open').click();
       await expect(page.locator('.filters-panel')).toBeVisible();
     }
-    const select=page.getByRole('combobox',{name:'Resource Type',exact:true});
+    const select=page.getByRole('combobox',{name:'Find',exact:true});
     await select.press('Home');
     const wrapper=select.locator('..');
     await expect(wrapper).toHaveCSS('outline-style','solid');

@@ -28,7 +28,7 @@ test("open filter menus fit their fields and support keyboard and pointer select
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/map/");
   if (await page.locator(".filter-open").isVisible()) await page.locator(".filter-open").click();
-  const resource = page.getByRole("combobox", { name: "Resource Type", exact: true });
+  const resource = page.getByRole("combobox", { name: "Find", exact: true });
   test.skip(!await supportsThemedPicker(resource), "Browser uses its system picker");
 
   await resource.press("Space");
@@ -131,7 +131,7 @@ test("long filter selections fit a narrow panel", async ({ page }, testInfo) => 
   await page.goto("/map/?purpose=business&record_type=operating-environment&activity=undocumented");
   await page.locator(".panel-resizer-left").press("Home");
   await expect(page.locator(".filters-panel")).toHaveCSS("width", "220px");
-  const resource = page.getByRole("combobox", { name: "Resource Type", exact: true });
+  const resource = page.getByRole("combobox", { name: "Find", exact: true });
   await expect(face(resource)).toHaveText("Business support and partnerships");
   await expect(face(resource)).toHaveCSS("font-size", "14px");
   await expect(face(resource)).toHaveAttribute("aria-hidden", "true");
@@ -153,7 +153,7 @@ test("long filter selections fit a narrow panel", async ({ page }, testInfo) => 
 test("native keyboard selection and filter resets keep the displayed value synchronized", async ({ page }) => {
   await page.goto("/map/?purpose=business");
   if (await page.locator(".filter-open").isVisible()) await page.locator(".filter-open").click();
-  const resource = page.getByRole("combobox", { name: "Resource Type", exact: true });
+  const resource = page.getByRole("combobox", { name: "Find", exact: true });
   await expect(face(resource)).toHaveText("Business support and partnerships");
   await resource.press("Home");
   await resource.press("ArrowDown");
@@ -179,7 +179,7 @@ test("native keyboard selection and filter resets keep the displayed value synch
 test("directory filters and sorting preserve native form submissions", async ({ page }, testInfo) => {
   await page.goto("/directory/?purpose=business&sort=type");
   const form = page.locator("#directory-filters");
-  const resource = form.getByRole("combobox", { name: "Resource Type", exact: true });
+  const resource = form.getByRole("combobox", { name: "Find", exact: true });
   await expect(face(resource)).toHaveText("Business support and partnerships");
   await expect(form.locator(".filter-select:not(.is-enhanced) select")).toHaveCount(0);
   await expect(form.locator('select[name="access"]')).toHaveValue("");
@@ -191,6 +191,34 @@ test("directory filters and sorting preserve native form submissions", async ({ 
   await page.screenshot({ path: testInfo.outputPath("directory-filters.png"), animations: "disabled" });
 });
 
+test("Find combines with Asset type under More filters and restores existing links", async ({ page }, info) => {
+  for (const [view, formId] of [["map", "asset-filters"], ["directory", "directory-filters"]]) {
+    await page.goto(`/${view}/`);
+    const openFilters = page.locator(".filter-open");
+    if (await openFilters.isVisible()) await openFilters.click();
+    const form = page.locator(`#${formId}`);
+    const find = form.getByRole("combobox", { name: "Find", exact: true });
+    const more = form.locator(".asset-type-filter");
+    const type = more.locator('select[name="record_type"]');
+    await expect(find).toBeVisible();
+    await expect(type).toBeHidden();
+    await find.selectOption("testing");
+    await more.locator("summary").click();
+    await expect(type).toBeVisible();
+    await type.selectOption("facility");
+    await more.scrollIntoViewIfNeeded();
+    await more.screenshot({ path: info.outputPath(`${view}-more-filters.png`), animations: "disabled" });
+    await form.getByRole("button", { name: /^Apply filters/ }).click();
+    await expect(page).toHaveURL(/purpose=testing.*record_type=facility/);
+    const filteredUrl = page.url();
+    await page.goto(filteredUrl);
+    if (await openFilters.isVisible()) await openFilters.click();
+    await expect(find).toHaveValue("testing");
+    await expect(more).toHaveJSProperty("open", true);
+    await expect(type).toHaveValue("facility");
+  }
+});
+
 test("native dropdowns remain usable without JavaScript", async ({ browser, baseURL }) => {
   const context = await browser.newContext({
     javaScriptEnabled: false, baseURL, viewport: { width: 1280, height: 800 },
@@ -200,7 +228,7 @@ test("native dropdowns remain usable without JavaScript", async ({ browser, base
   try {
     for (const path of ["/map/", "/directory/"]) {
       await page.goto(path);
-      const resource = page.getByRole("combobox", { name: "Resource Type", exact: true });
+      const resource = page.getByRole("combobox", { name: "Find", exact: true });
       await expect(resource).toBeVisible();
       await expect(resource).toHaveCSS("opacity", "1");
       await expect(page.locator(".filter-select.is-enhanced")).toHaveCount(0);
