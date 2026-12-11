@@ -3,7 +3,7 @@ import {test,expect} from '@playwright/test';
 test('practical profiles retain direct sources and fit desktop and phone layouts',async({page},testInfo)=>{
   for(const [slug,text] of [
     ['commonwealth-center-for-advanced-manufacturing','intellectual-property'],
-    ['advanced-aircraft-company','alternative configuration-dependent'],
+    ['advanced-aircraft-company','confirm the model, available configuration and project scope'],
     ['vidarr-virginia-beach-manufacturing-facility','by appointment'],
     ['liquid-robotics-herndon-headquarters-and-production','whether all Herndon production has ceased'],
   ]) {

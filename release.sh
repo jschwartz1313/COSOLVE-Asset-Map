@@ -71,4 +71,5 @@ python manage.py apply_catalog_corrections --corrections data/virginia_contacts_
 python manage.py seed_manufacturing_fit --seed data/manufacturing_fit_2026_12_10.json --apply --add-missing-sources
 python manage.py apply_catalog_corrections --corrections data/virginia_catalog_scope_2026_12_10.json
 python manage.py apply_catalog_corrections --corrections data/virginia_acceptance_batch_01_2026_12_11.json
+python manage.py apply_catalog_corrections --corrections data/virginia_acceptance_batches_02_04_2026_12_11.json
 python manage.py ensure_admin_user --skip-recovery

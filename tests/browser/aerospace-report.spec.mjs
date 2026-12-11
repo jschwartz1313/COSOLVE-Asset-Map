@@ -9,9 +9,9 @@ test("propulsion profile is searchable and fits the standard design", async ({ p
   await page.goto(slug);
   await expect(page.locator(".activity-section"))
     .toContainText("not confirmed completed capacity");
-  await expect(page.locator(".test-specifications")).toContainText("OSTF");
-  await expect(page.locator(".test-specifications"))
-    .toContainText("not a public range-booking service");
+  await expect(page.locator(".test-specifications")).toHaveCount(0);
+  await expect(page.locator(".overview-section"))
+    .toContainText("not establish a standalone unmanned-systems production line");
   await expect(page.locator('.detail-sidebar a[href="https://www.l3harris.com/all-capabilities/solid-rocket-motors"]'))
     .toBeVisible();
   const overflow = await page
