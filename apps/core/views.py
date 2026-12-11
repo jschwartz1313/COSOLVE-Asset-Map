@@ -139,7 +139,7 @@ def test_sites(request):
                 filters.pop(name)
         candidates = testing_candidates(filter_public_assets(filters))
         rows = [compare_site(asset, criteria) for asset in candidates]
-        if criteria.get("outcome"):
+        if criteria.get("outcome") and not form.outcome_notice:
             rows = [row for row in rows if row["state"] == criteria["outcome"]]
         rows.sort(key=lambda row: (
             {"match": 0, "reference": 1, "unknown": 2, "conflict": 3}[row["state"]],
@@ -152,6 +152,8 @@ def test_sites(request):
         writer.writerow([
             "Planning comparison only; not aircraft acceptance or flight authorization",
         ])
+        if form.outcome_notice:
+            writer.writerow([form.outcome_notice])
         writer.writerow(["Requirement", "Value"])
         for field in form:
             if field.name != "outcome":

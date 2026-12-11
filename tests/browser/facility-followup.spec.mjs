@@ -1,6 +1,6 @@
 import {expect,test} from '@playwright/test';
 import {readFileSync} from 'node:fs';
-import {currentProfiles} from './helpers.mjs';
+import {currentProfiles, expectContactRoute} from './helpers.mjs';
 
 const changes=currentProfiles('facility_profiles_2026_11_10_followup.json');
 const merged=JSON.parse(readFileSync(new URL('../../data/catalog_consolidations_2026_12_01.json',import.meta.url)));
@@ -18,9 +18,7 @@ test('30 remaining facility profiles render practical detail and fit desktop and
     }
     await expect(page.locator('.overview-section')).toContainText(change.after.overview.split('\n\n')[0]);
     await expect(page.locator('.contact-section')).toContainText(change.after.contact_text);
-    const contact=page.getByRole('link',{name:'Open contact information',exact:true});
-    if(change.after.contact_url)await expect(contact).toHaveAttribute('href',change.after.contact_url);
-    await expect(contact).toHaveAttribute('target','_blank');
+    await expectContactRoute(page, change.after.contact_url);
     const overflow=await page.locator('main h1,main h2,main p,main dd,main li').evaluateAll(
       els=>els.filter(el=>el.getClientRects().length&&el.scrollWidth>el.clientWidth+1).map(el=>el.textContent));
     expect(overflow,change.name).toEqual([]);

@@ -58,6 +58,15 @@ class TestSiteSearchTests(TestCase):
     def test_no_requirements_does_not_claim_suitability(self):
         self.assertEqual(compare_site(self.site, {})["state"], "reference")
 
+    def test_outcome_without_requirements_preserves_listing_and_export(self):
+        for outcome in ("conflict", "match", "unknown"):
+            response = self.client.get("/test-sites/", {"outcome": outcome})
+            self.assertEqual(response.context["result_count"], 1)
+            self.assertContains(response, "No outcome filter has been applied")
+            exported = self.client.get("/test-sites/", {"outcome": outcome, "download": "csv"})
+            self.assertContains(exported, self.site.name)
+            self.assertContains(exported, "No outcome filter has been applied")
+
     def test_strict_weight_boundary_and_span(self):
         for weight, expected in (("54.99", "match"), ("55", "conflict"), ("55.01", "conflict")):
             with self.subTest(weight=weight):

@@ -20,6 +20,9 @@ PROCESS_CHOICES = (
     ("textile-fabrication", "Engineered textile fabrication"),
     ("additive-manufacturing", "Additive manufacturing"),
     ("reverse-engineering", "Reverse engineering"),
+    ("vehicle-assembly", "Vehicle assembly"),
+    ("semiconductor-fabrication", "Semiconductor fabrication"),
+    ("composite-fabrication", "Composite fabrication"),
 )
 MATERIAL_CHOICES = (
     ("aluminum", "Aluminum"),
@@ -166,7 +169,7 @@ def compare_manufacturing(asset, requirements):
         "asset": asset,
         "state": state,
         "label": {
-            "reference": "Review documented capabilities",
+            "reference": "Review documented capabilities" if supported else "Facility listing",
             "unknown": "Needs confirmation",
             "match": "Documented criteria match",
         }[state],

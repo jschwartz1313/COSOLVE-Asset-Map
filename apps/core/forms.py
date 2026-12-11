@@ -9,7 +9,18 @@ from apps.assets.models import SavedView, UpdateSubmission
 from apps.assets.testing import ACCESS_CHOICES, ACTIVITY_CHOICES, LAUNCH_CHOICES
 
 
-class TestSiteSearchForm(forms.Form):
+class ComparisonSearchForm(forms.Form):
+    @property
+    def outcome_notice(self):
+        if self.is_valid() and self.cleaned_data.get("outcome") and not any(
+            value not in (None, "", "undocumented")
+            for name, value in self.cleaned_data.items() if name != "outcome"
+        ):
+            return "Choose a requirement to compare results. No outcome filter has been applied."
+        return ""
+
+
+class TestSiteSearchForm(ComparisonSearchForm):
     weight = forms.DecimalField(label="Aircraft weight (lb)", required=False,
                                 min_value=Decimal("0.01"), max_value=Decimal("1000000"),
                                 max_digits=10, decimal_places=2)
@@ -35,6 +46,12 @@ class TestSiteSearchForm(forms.Form):
 class SiteResetPasswordForm(ResetPasswordForm):
     @property
     def email_delivery_configured(self):
+        if settings.EMAIL_BACKEND in {
+            "django.core.mail.backends.console.EmailBackend",
+            "django.core.mail.backends.dummy.EmailBackend",
+            "django.core.mail.backends.filebased.EmailBackend",
+        }:
+            return False
         return (
             settings.EMAIL_BACKEND != "django.core.mail.backends.smtp.EmailBackend"
             or bool(settings.EMAIL_HOST.strip())

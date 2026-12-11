@@ -1,0 +1,138 @@
+{
+  "reviewed_at": "2026-12-10",
+  "scope": "Virginia operator-published capabilities and institutional inquiry routes. Preserve staff edits and keep unknown access conditions unclassified.",
+  "corrections": [
+    {
+      "name": "UVA Link Lab",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_url": "https://www.engineering.virginia.edu/labs-groups/link-lab/research/robotics-and-autonomous-systems",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "contact_phone": ""
+      },
+      "after": {
+        "contact_url": "https://engineering.virginia.edu/labs-groups/link-lab/staff",
+        "contact_text": "For research and program inquiries, contact the Link Lab program manager. The staff directory also lists operations and project contacts.",
+        "contact_phone": "434-243-5129"
+      },
+      "add_sources": [
+        {
+          "title": "UVA Link Lab staff directory",
+          "url": "https://engineering.virginia.edu/labs-groups/link-lab/staff"
+        }
+      ],
+      "reason": "UVA's staff directory publishes the program manager's office phone."
+    },
+    {
+      "name": "Virginia Western Autonomous Vehicle Technology Certificate",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "contact_email": "",
+        "contact_phone": ""
+      },
+      "after": {
+        "contact_text": "Use the enrollment contact published on the certificate page for program entry, course sequencing and enrollment questions.",
+        "contact_email": "enroll@virginiawestern.edu",
+        "contact_phone": "855-874-6690"
+      },
+      "add_sources": [
+        {
+          "title": "Virginia Western certificate and enrollment contact",
+          "url": "https://www.virginiawestern.edu/academics/mechatronics/autonomous-vehicle-technology/"
+        }
+      ],
+      "reason": "The program page identifies this enrollment route; it is not an individual instructor's address."
+    },
+    {
+      "name": "New College Institute",
+      "provenance": "curated-public-source",
+      "before": {
+        "display_name": "",
+        "search_aliases": "",
+        "website_url": "https://newcollegeinstitute.org/",
+        "contact_url": "https://newcollegeinstitute.org/",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "contact_phone": "",
+        "contact_email": ""
+      },
+      "after": {
+        "display_name": "West Piedmont Higher Education Center",
+        "search_aliases": "New College Institute",
+        "website_url": "https://wphed.org/",
+        "contact_url": "https://wphed.org/contact/",
+        "contact_text": "The center's main office routes workforce training, employer and learner inquiries. Ask which programs are currently accepting participants.",
+        "contact_email": "info@wphed.org",
+        "contact_phone": "276-403-5671"
+      },
+      "add_sources": [
+        {
+          "title": "West Piedmont Higher Education Center: institutional identity",
+          "url": "https://wphed.org/about/mission/"
+        },
+        {
+          "title": "West Piedmont Higher Education Center: main office",
+          "url": "https://wphed.org/contact/"
+        }
+      ],
+      "reason": "The center identifies New College Institute as its former name and publishes its current main office contacts. Preserve the original catalog identity and links."
+    },
+    {
+      "name": "Virginia Tech Uncrewed Systems Laboratory",
+      "provenance": "curated-public-source",
+      "before": {
+        "test_activities": [],
+        "test_access_types": [],
+        "test_suitability_source_url": "",
+        "test_suitability_reviewed_at": null
+      },
+      "after": {
+        "test_activities": [
+          "flight"
+        ],
+        "test_access_types": [
+          "research"
+        ],
+        "test_suitability_source_url": "https://usl.me.vt.edu/",
+        "test_suitability_reviewed_at": "2026-12-10"
+      },
+      "add_sources": [
+        {
+          "title": "Operator description of the research environment",
+          "url": "https://usl.me.vt.edu/"
+        }
+      ],
+      "reason": "The university laboratory describes air and ground vehicle research and flight testing. Research inquiries do not imply public rental, operating permission or equipment limits."
+    },
+    {
+      "name": "VCU Autonomous Robots and Vehicles Laboratory",
+      "provenance": "curated-public-source",
+      "before": {
+        "test_activities": [],
+        "test_access_types": [],
+        "test_suitability_source_url": "",
+        "test_suitability_reviewed_at": null
+      },
+      "after": {
+        "test_activities": [
+          "autonomy",
+          "enclosed",
+          "multi-aircraft",
+          "flight"
+        ],
+        "test_access_types": [
+          "research"
+        ],
+        "test_suitability_source_url": "https://arvl.lab.vcu.edu/capabilities-and-equipment/",
+        "test_suitability_reviewed_at": "2026-12-10"
+      },
+      "add_sources": [
+        {
+          "title": "Operator description of the research environment",
+          "url": "https://arvl.lab.vcu.edu/capabilities-and-equipment/"
+        }
+      ],
+      "reason": "The laboratory documents research with autonomous ground vehicles and indoor nano-drone flights, including multi-aircraft configurations. This does not establish outdoor flight access or a public booking service."
+    }
+  ]
+}

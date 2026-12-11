@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { currentProfiles } from './helpers.mjs';
+import { currentProfiles, expectContactRoute } from './helpers.mjs';
 
 const changes = currentProfiles('facility_profiles_2026_11_06.json');
 const slug = name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -10,9 +10,7 @@ test('all expanded facility profiles render their evidence-backed uses without o
     await page.goto(`/assets/${slug(change.name)}/`);
     await expect(page.locator('.overview-section')).toContainText(change.after.overview.split('\n\n')[0]);
     await expect(page.locator('.contact-section')).toContainText(change.after.contact_text);
-    const route = page.getByRole('link', {name:'Open contact information', exact:true});
-    if (change.after.contact_url) await expect(route).toHaveAttribute('href', change.after.contact_url);
-    await expect(route).toHaveAttribute('target','_blank');
+    await expectContactRoute(page, change.after.contact_url);
     const overflow = await page.locator('main h1, main h2, main p, main dd, main li')
       .evaluateAll(elements => elements.filter(el=>el.getClientRects().length && el.scrollWidth>el.clientWidth+1).map(el=>el.textContent));
     expect(overflow, change.name).toEqual([]);
