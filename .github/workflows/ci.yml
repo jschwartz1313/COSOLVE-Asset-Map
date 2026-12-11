@@ -109,6 +109,21 @@ jobs:
           export DJANGO_SUPERUSER_PASSWORD="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
           python manage.py release_database
 
+      - name: Add disposable accounts to the CI backup
+        run: |
+          export TRANSFER_QA_PASSWORD="$(python -c 'import secrets; print(secrets.token_urlsafe(36))')"
+          echo "::add-mask::$TRANSFER_QA_PASSWORD"
+          echo "TRANSFER_QA_PASSWORD=$TRANSFER_QA_PASSWORD" >> "$GITHUB_ENV"
+          python manage.py shell -c '
+          import os
+          from django.contrib.auth import get_user_model
+          from django.contrib.auth.models import Permission
+          for name in ("ui-owner", "ui-denied", "ui-guest"):
+              user = get_user_model().objects.create_user(name, password=os.environ["TRANSFER_QA_PASSWORD"], is_staff=name != "ui-guest")
+              if user.is_staff:
+                  user.user_permissions.add(Permission.objects.get(content_type__app_label="assets", codename="view_asset"))
+          '
+
       - name: Rehearse database transfer and compare contents
         shell: bash
         env:
@@ -141,6 +156,16 @@ jobs:
           DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/transfer_ci
           PGOPTIONS: "-c default_transaction_read_only=on"
         run: python manage.py release_database --check-only
+
+      - name: Confirm restored accounts keep their private inventory access
+        env:
+          DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/transfer_ci
+          REQUIRE_SITE_LOGIN: "true"
+          MULTISTATE_PREVIEW_USERS: ui-owner
+          COSOLVE_MULTISTATE_QA_USERNAME: ui-owner
+        run: |
+          export COSOLVE_MULTISTATE_QA_PASSWORD="$TRANSFER_QA_PASSWORD"
+          npx playwright test tests/browser/state-access.spec.mjs --grep "restored owner|other staff and guests" --workers=1
 
       - name: Run browser tests
         env:
