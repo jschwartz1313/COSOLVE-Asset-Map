@@ -15,7 +15,10 @@ class Command(BaseCommand):
     help = "Apply database release steps once per commit, serializing PostgreSQL releases."
 
     def add_arguments(self, parser):
-        parser.add_argument("--force", action="store_true", help="Reapply a completed release.")
+        mode = parser.add_mutually_exclusive_group()
+        mode.add_argument("--force", action="store_true", help="Reapply a completed release.")
+        mode.add_argument("--check-only", action="store_true",
+                          help="Require the deployed revision to have completed; never write.")
 
     def handle(self, *args, **options):
         version = (os.getenv("APP_RELEASE_SHA") or os.getenv("RENDER_GIT_COMMIT", "")).strip()
@@ -24,6 +27,16 @@ class Command(BaseCommand):
         if not version and getattr(settings, "REQUIRE_RELEASE_REVISION", False):
             raise CommandError("Set APP_RELEASE_SHA to the deployed commit before releasing.")
         version = version.lower()
+        if options["check_only"]:
+            if not version:
+                raise CommandError("Set APP_RELEASE_SHA before checking the database release.")
+            if (
+                CompletedRelease._meta.db_table not in connection.introspection.table_names()
+                or not CompletedRelease.objects.filter(pk=version).exists()
+            ):
+                raise CommandError("This database has not completed the expected release.")
+            self.stdout.write("Expected database release confirmed.")
+            return
 
         # The process holding the session lock must also own the release work.
         postgres = connection.vendor == "postgresql"

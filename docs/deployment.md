@@ -8,7 +8,7 @@ Use the website's password-reset email once delivery is configured, or have anot
 
 The free web service can sleep when idle and does not support dedicated pre-deploy commands or outbound SMTP on ports 25, 465, or 587. Do not downgrade the database to the free plan: free PostgreSQL expires after 30 days and has no managed recovery.
 
-The separate `render.production.yaml` is a template for a paid web service and database, with a daily source-monitor cron job and a dedicated pre-deploy step. It creates separate resources; do not apply it to upgrade the current service unless a separate environment is intended. Cron jobs are billed separately. To upgrade the existing service, approve its costs, change its plan, set the pre-deploy command to `python manage.py release_database`, and use the Gunicorn start command shown below. Both templates and production settings default to private access. Set `REQUIRE_SITE_LOGIN=false` only for an explicitly approved public launch.
+The separate `render.production.yaml` is a template for a paid web service and database, with a daily source-monitor cron job and a dedicated pre-deploy step. It creates separate resources; do not apply it to upgrade the current service unless a separate environment is intended. Cron jobs are billed separately. To upgrade the existing service, approve its costs, change its plan, set the pre-deploy command to `python manage.py release_database`, and start the web service with `bash start.sh --check-only`. Both templates and production settings default to private access. Set `REQUIRE_SITE_LOGIN=false` only for an explicitly approved public launch.
 
 Before publishing, follow the go/no-go checklist in [Security and publication](security_and_publication.md). The production launch gate also requires `PUBLIC_LAUNCH_APPROVED=true`, a private Redis-compatible `CACHE_URL`, and a verified proxy count. The current private preview does not require new paid resources.
 
@@ -51,7 +51,8 @@ Before changing servers, complete the [database transfer acceptance checks](data
 export DJANGO_SETTINGS_MODULE=config.settings.production
 bash build.sh
 python manage.py release_database
-gunicorn config.wsgi:application --bind 0.0.0.0:8000
+# Web service: same APP_RELEASE_SHA and database, runtime credentials only.
+bash start.sh --check-only
 ```
 
 Required production choices include a strong `DJANGO_SECRET_KEY`, explicit `DJANGO_ALLOWED_HOSTS`, PostgreSQL `DATABASE_URL`, HTTPS, a working email provider, and a basemap provider whose terms cover expected traffic. Run migrations as a release step before switching application traffic. Back up the database before schema changes.

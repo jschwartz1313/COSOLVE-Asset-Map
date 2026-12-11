@@ -10,9 +10,13 @@ permissions, saved views, or all review history.
    separately; do not grant the web service database-superuser access. Inventory any
    external media, static files, object storage, secrets and scheduled jobs separately.
    On a host with a separate release job, run migrations as the schema owner, then
-   start the web workers at the same release SHA using a non-owner role. Grant the web
-   role schema usage, application table CRUD and sequence usage, including default
-   privileges on future migrations. Test effective permissions rather than copying
+   start the web workers with `bash start.sh --check-only` and the same immutable
+   `APP_RELEASE_SHA` using a non-owner role. Workers refuse to start against a database
+   missing that release and never run migrations or seed jobs in this mode. Grant the web
+   role schema usage, sequence usage and only the table operations needed at runtime.
+   Grant SELECT but not writes on `core_completedrelease`; release tracking and
+   `django_migrations` belong to the release role. Review grants after migrations,
+   including default privileges on new tables. Test effective permissions rather than copying
    credentials or granting CREATE, CREATEDB, CREATEROLE or superuser to the web role.
 2. For the final transfer, take a rollback backup and stop **all writers**, including
    web sessions, staff imports, release tasks, link checks and maintenance jobs.
@@ -38,7 +42,10 @@ permissions, saved views, or all review history.
    contents with SHA-256 and compares counts and sequence positions for the application's
    public schema. It does not verify roles, grants, external files, or infrastructure.
    Verify the archive checksum over a separate trusted channel when moving it between
-   machines. Keep writers stopped until both manifests have been captured.
+   machines. Keep writers stopped until both manifests have been captured. For an
+   older backup, compare against a manifest captured at the same snapshot, not today's
+   live database. Without one, record the drill as a restore and functional check,
+   not proof that every production row transferred.
 5. Start the destination in private mode. Check migrations, health, login, Virginia
    versus restricted-state visibility, search, map layers, saved views, and an authorized
    staff edit in staging. Verify backups, a restore, monitoring, and scheduled jobs under

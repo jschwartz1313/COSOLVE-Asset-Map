@@ -42,6 +42,25 @@ class ReleaseDatabaseTests(TestCase):
             call_command("release_database", force=force, stdout=StringIO())
 
     @patch("apps.assets.management.commands.release_database.call_command")
+    def test_web_worker_only_checks_its_exact_release_without_writes(self, run):
+        CompletedRelease.objects.create(version="a" * 40)
+        for sha in ["", "b" * 40, "A" * 40]:
+            with self.subTest(sha=sha), patch.dict(
+                "os.environ", {"APP_RELEASE_SHA": sha, "RENDER_GIT_COMMIT": ""}
+            ):
+                if sha == "A" * 40:
+                    call_command("release_database", "--check-only", stdout=StringIO())
+                    with patch.object(connection.introspection, "table_names", return_value=[]):
+                        with self.assertRaises(CommandError):
+                            call_command("release_database", "--check-only")
+                else:
+                    with self.assertRaises(CommandError):
+                        call_command("release_database", "--check-only")
+        self.assertEqual(list(CompletedRelease.objects.values_list("version", flat=True)),
+                         ["a" * 40])
+        run.assert_not_called()
+
+    @patch("apps.assets.management.commands.release_database.call_command")
     def test_release_runs_once_per_version_and_repeats_for_new_version(self, run):
         self.run_release()
         self.run_release()

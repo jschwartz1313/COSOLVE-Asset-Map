@@ -124,6 +124,24 @@ jobs:
           done
           cmp "$RUNNER_TEMP/cosolve_ci.manifest" "$RUNNER_TEMP/transfer_ci.manifest"
 
+          # A changed value with identical row counts must not pass the handoff.
+          # Leave the restored database used by the browser tests untouched.
+          docker exec "$PG_CONTAINER" createdb -U postgres -T transfer_ci transfer_negative
+          docker exec "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d transfer_negative \
+            -c "UPDATE auth_group SET name='CI transfer negative control' WHERE id=(SELECT min(id) FROM auth_group)"
+          docker exec -i "$PG_CONTAINER" psql -XqAt -U postgres -d transfer_negative < scripts/transfer_manifest.sql > "$RUNNER_TEMP/negative.manifest"
+          before=$(grep '^table:auth_group|' "$RUNNER_TEMP/transfer_ci.manifest")
+          after=$(grep '^table:auth_group|' "$RUNNER_TEMP/negative.manifest")
+          test "${before%|*}" = "${after%|*}"
+          test "$before" != "$after"
+
+      - name: Verify web startup against the restored release without writes
+        env:
+          APP_RELEASE_SHA: ${{ github.sha }}
+          DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/transfer_ci
+          PGOPTIONS: "-c default_transaction_read_only=on"
+        run: python manage.py release_database --check-only
+
       - name: Run browser tests
         env:
           DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/transfer_ci
