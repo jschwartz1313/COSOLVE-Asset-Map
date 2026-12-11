@@ -1,0 +1,617 @@
+{
+  "reviewed_at": "2026-12-10",
+  "scope": "Correct Virginia visitor-facing website and contact routes, current operator names, and unsupported unmanned-systems classifications using first-party evidence. Preserve staff changes and archive unrelated generic listings without deleting records.",
+  "corrections": [
+    {
+      "name": "Bowman Consulting Unmanned Geospatial Services",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://bowman.com/services/survey-geospatial",
+        "contact_url": "https://investors.bowman.com/corporate-governance/contact-the-board"
+      },
+      "after": {
+        "website_url": "https://bowman.com/services/aerial-mapping-photogrammetry",
+        "contact_url": "https://bowman.com/contact"
+      },
+      "add_sources": [
+        {
+          "title": "Bowman aerial mapping and unmanned aircraft services",
+          "url": "https://bowman.com/services/aerial-mapping-photogrammetry"
+        },
+        {
+          "title": "Bowman Virginia offices",
+          "url": "https://bowman.com/virginia"
+        }
+      ],
+      "reason": "Link to Bowman's UAS-enabled aerial mapping service and replace the board-of-directors inbox with the company office directory.",
+      "replace_sources": [
+        {
+          "old_url": "https://investors.bowman.com/corporate-governance/contact-the-board",
+          "source": {
+            "title": "Bowman office contacts",
+            "url": "https://bowman.com/contact"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dewberry Gainesville sUAS Acquisition Team",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://www.dewberry.com/services/geospatial-mapping-and-survey",
+        "contact_url": "https://www.dewberry.com/contact"
+      },
+      "after": {
+        "website_url": "https://www.dewberry.com/services/geospatial-mapping-and-survey/unmanned-aerial-vehicles-drones/",
+        "contact_url": "https://www.dewberry.com/contact/"
+      },
+      "add_sources": [
+        {
+          "title": "Dewberry unmanned aerial vehicles and drone services",
+          "url": "https://www.dewberry.com/services/geospatial-mapping-and-survey/unmanned-aerial-vehicles-drones/"
+        },
+        {
+          "title": "Dewberry contact",
+          "url": "https://www.dewberry.com/contact/"
+        }
+      ],
+      "reason": "Use the company's dedicated drone services page rather than the broader geospatial practice. The contact is a company route, not proof that all aircraft or operators are based at this office."
+    },
+    {
+      "name": "Danville Rgnl",
+      "provenance": "faa-public-airport",
+      "before": {
+        "website_url": "https://www.danville-va.gov/507/Danville-Regional-Airport",
+        "contact_url": "https://www.danville-va.gov/507/Danville-Regional-Airport"
+      },
+      "after": {
+        "website_url": "https://www.danvilleva.gov/507/Danville-Regional-Airport",
+        "contact_url": "https://www.danvilleva.gov/507/Danville-Regional-Airport"
+      },
+      "add_sources": [
+        {
+          "title": "City of Danville: Danville Regional Airport",
+          "url": "https://www.danvilleva.gov/507/Danville-Regional-Airport"
+        }
+      ],
+      "reason": "Use the current canonical airport-specific URL for the City of Danville."
+    },
+    {
+      "name": "Chase City Muni",
+      "provenance": "faa-public-airport",
+      "before": {
+        "website_url": ""
+      },
+      "after": {
+        "website_url": "https://investinmeckva.com/infrastructure/air-services/"
+      },
+      "add_sources": [
+        {
+          "title": "Mecklenburg County economic development: Chase City Municipal Airport",
+          "url": "https://investinmeckva.com/infrastructure/air-services/"
+        }
+      ],
+      "reason": "The county's air-services page directly profiles this airport. No independent airport website or UAS access is asserted."
+    },
+    {
+      "name": "Lake Country Rgnl",
+      "provenance": "faa-public-airport",
+      "before": {
+        "website_url": ""
+      },
+      "after": {
+        "website_url": "https://investinmeckva.com/infrastructure/air-services/"
+      },
+      "add_sources": [
+        {
+          "title": "Mecklenburg County economic development: Lake Country Regional Airport",
+          "url": "https://investinmeckva.com/infrastructure/air-services/"
+        }
+      ],
+      "reason": "Link to the county's named Lake Country Regional Airport profile. This is general aviation infrastructure, not a confirmed UAS test facility."
+    },
+    {
+      "name": "Lynchburg Police Drone Unit",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://lynchburgva.gov/DocumentCenter/View/4331",
+        "short_description": "Police drone unit documented for municipal law-enforcement and incident-response operations.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety."
+      },
+      "after": {
+        "website_url": "https://www.lynchburgva.gov/m/directory/department?did=64",
+        "short_description": "Drone unit listed by the City of Lynchburg as part of the Police Department.",
+        "unmanned_systems_relevance": "Lynchburg documents a Drone Unit within its police department. The cited city material identifies the unit but does not establish a drone-as-first-responder service or publish its current operating scope."
+      },
+      "add_sources": [
+        {
+          "title": "Lynchburg Police Department staff directory",
+          "url": "https://www.lynchburgva.gov/m/directory/department?did=64"
+        },
+        {
+          "title": "City of Lynchburg: department capabilities, including the Drone Unit",
+          "url": "https://www.lynchburgva.gov/DocumentCenter/View/4248/2025-031-PUBLIC-SAFETY-CONSULTING-SERVICES?bidId=#page=4"
+        }
+      ],
+      "reason": "Use the official department as the website and keep the city document as evidence for the existence of the unit. Remove unsupported operational assertions."
+    },
+    {
+      "name": "Virginia Economic Development Partnership",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://www.vedp.org/industry/unmanned-systems",
+        "contact_url": "https://www.vedp.org/industry/unmanned-systems",
+        "capabilities": [
+          "Manufacturing, materials, and prototyping",
+          "Systems engineering and integration"
+        ]
+      },
+      "after": {
+        "website_url": "https://www.vedp.org/industry/aerospace-defense",
+        "contact_url": "https://www.vedp.org/staff-directory",
+        "capabilities": []
+      },
+      "add_sources": [
+        {
+          "title": "VEDP: aerospace, advanced air mobility and unmanned systems",
+          "url": "https://www.vedp.org/industry/aerospace-defense"
+        },
+        {
+          "title": "VEDP staff directory",
+          "url": "https://www.vedp.org/staff-directory"
+        }
+      ],
+      "reason": "Replace redirected sector URL and remove engineering and production capability tags: VEDP supports sector investment and site selection; it is not a manufacturer or integrator."
+    },
+    {
+      "name": "Volvo Trucks New River Valley Plant",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Truck manufacturing facility connected to Volvo autonomous-truck development documented by VEDP.",
+        "unmanned_systems_relevance": "Develops or integrates documented autonomous-ground-vehicle technology.",
+        "contact_url": "https://www.volvogroup.com/en/about-us/organization/our-production-facilities/new-river-valley-plant.html"
+      },
+      "after": {
+        "short_description": "Dublin truck assembly plant where Volvo says it manufactures its VNL Autonomous trucks.",
+        "unmanned_systems_relevance": "Volvo Autonomous Solutions confirms that the New River Valley plant manufactures its VNL Autonomous trucks. This is an own-product vehicle factory, not an independent test range or a contract assembly service.",
+        "contact_url": "https://www.volvoautonomoussolutions.com/en-en/faq.html"
+      },
+      "add_sources": [
+        {
+          "title": "Volvo Autonomous Solutions: autonomous truck manufacturing FAQ",
+          "url": "https://www.volvoautonomoussolutions.com/en-en/faq.html"
+        }
+      ],
+      "reason": "The operator confirms the site-specific tie to autonomous ground vehicles, so retain the core classification. Link to Volvo's published autonomous truck inquiry route."
+    },
+    {
+      "name": "Micron Manassas Semiconductor Fabrication Plant",
+      "provenance": "curated-public-source",
+      "before": {
+        "unmanned_systems_relevance": "Provides domestic memory-component manufacturing for drones and autonomous systems. It is classified as supporting infrastructure because the plant serves multiple markets and is not dedicated exclusively to uncrewed platforms."
+      },
+      "after": {
+        "unmanned_systems_relevance": "Supporting electronics supply-chain asset: Micron documents Manassas production of memory for automotive, aerospace and industrial markets. The source does not establish dedicated UxS production or identify particular drone customers."
+      },
+      "add_sources": [
+        {
+          "title": "Micron Virginia manufacturing",
+          "url": "https://www.micron.com/us-expansion/virginia"
+        }
+      ],
+      "reason": "Distinguish the fab's published end markets from inferred UAV end users."
+    },
+    {
+      "name": "Lynk Global",
+      "provenance": "curated-public-source",
+      "before": {
+        "display_name": "",
+        "search_aliases": "",
+        "website_url": "https://lynk.world/",
+        "contact_url": "https://lynk.world/contact/",
+        "short_description": "Satellite-to-phone communications company listed in VIPC's Aerospace portfolio.",
+        "overview": "Lynk develops satellite connectivity for ordinary mobile phones and publishes government and commercial communications applications. Federal SBIR and SEC records identify a Falls Church business address at 510 N. Washington Street. The marker is a qualified office-address reference, not proof of satellite manufacturing or a transmission site.",
+        "unmanned_systems_relevance": "A supporting space-communications resource for remote connectivity and resilient communications planning. Mobile-phone connectivity does not by itself establish a qualified command-and-control link for an unmanned vehicle.",
+        "location_notes": "Building-level business-address reference corroborated by the federal SBIR portfolio and July 2025 SEC filing, then positioned with Census address ranges. Public records differ on suite number, so no suite is selected. Not a satellite manufacturing, launch, or ground-station location; confirm current occupancy with Lynk."
+      },
+      "after": {
+        "display_name": "Elveo Mobile (formerly Lynk Global)",
+        "search_aliases": "Lynk Global\nElveo\nElveo Mobile",
+        "website_url": "https://www.elveo.com/",
+        "contact_url": "https://www.elveo.com/",
+        "short_description": "Satellite-to-device connectivity provider created by the merger of Lynk Global and Omnispace. The original Lynk listing is in VIPC's Aerospace portfolio.",
+        "overview": "Lynk Global and Omnispace combined to form Elveo Mobile. Elveo describes satellite connectivity for mobile devices and industrial IoT. The Falls Church point reflects a previously documented Lynk office; the cited sources do not confirm that it is a current Elveo operating site.",
+        "unmanned_systems_relevance": "Supporting communications resource for remote connectivity planning. The operator describes industrial IoT and device connectivity; this is not evidence of an approved command-and-control link for unmanned vehicles.",
+        "location_notes": "The point represents the former Lynk Global business address documented before the merger. Current Elveo occupancy has not been confirmed. It is not a satellite manufacturing, launch or ground-station location."
+      },
+      "add_sources": [
+        {
+          "title": "Elveo Mobile: operator website and inquiry form",
+          "url": "https://www.elveo.com/"
+        },
+        {
+          "title": "SES: completion of Lynk and Omnispace merger",
+          "url": "https://www.ses.com/news/press-release/ses-expands-into-global-directtodevice-services-through-strategic-collaboration"
+        }
+      ],
+      "reason": "Update the operator identity while preserving the catalog slug and VIPC attribution; do not infer that the merged company operates the original Virginia location.",
+      "replace_sources": [
+        {
+          "old_url": "https://lynk.world/contact/",
+          "source": {
+            "title": "Elveo Mobile: operator website and inquiry form",
+            "url": "https://www.elveo.com/"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Blue Ridge Community College",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "short_description": "Public degree-granting community college based in Weyers Cave, Virginia.",
+        "unmanned_systems_relevance": "Blue Ridge Community College is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program."
+      },
+      "after": {
+        "short_description": "Weyers Cave community college with a published drone operations workforce training offering.",
+        "unmanned_systems_relevance": "The college's Drone Operations workforce offering gives prospective pilots a path to learn about safe small-UAS operation and Part 107 test preparation. Check with the college for the next offering."
+      },
+      "add_sources": [
+        {
+          "title": "Blue Ridge Community College: Drone Operations",
+          "url": "https://catalog.brcc.edu/programs-study/drone-operations/"
+        }
+      ],
+      "reason": "Describe the specific published workforce pathway on the college profile rather than counting individual classes as separate assets."
+    },
+    {
+      "name": "New River Community College",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "short_description": "Public degree-granting community college based in Dublin, Virginia.",
+        "unmanned_systems_relevance": "New River Community College is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program."
+      },
+      "after": {
+        "short_description": "Dublin community college offering an Unmanned Systems Career Studies Certificate.",
+        "unmanned_systems_relevance": "The college documents a certificate covering small unmanned-aircraft operations, maintenance and FAA remote-pilot knowledge-test preparation. Course completion is separate from FAA certification."
+      },
+      "add_sources": [
+        {
+          "title": "New River Community College: Unmanned Systems Career Studies Certificate",
+          "url": "https://www.nr.edu/edt/us-csc.php"
+        }
+      ],
+      "reason": "Ground the parent institution's workforce role in the published multicomponent certificate."
+    },
+    {
+      "name": "Virginia Western Community College",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "short_description": "Public degree-granting community college based in Roanoke, Virginia.",
+        "unmanned_systems_relevance": "Virginia Western Community College is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program."
+      },
+      "after": {
+        "short_description": "Roanoke community college offering an Autonomous Vehicle Technology Career Studies Certificate.",
+        "unmanned_systems_relevance": "Its published certificate combines mechatronics with operation and troubleshooting of autonomous vehicles. The college identifies applications in ground robotics and drones; this does not indicate that the campus is a flight-test site."
+      },
+      "add_sources": [
+        {
+          "title": "Virginia Western: Autonomous Vehicle Technology certificate",
+          "url": "https://www.virginiawestern.edu/academics/mechatronics/autonomous-vehicle-technology/"
+        }
+      ],
+      "reason": "Replace generic workforce language with the college's documented autonomy training pathway."
+    },
+    {
+      "name": "Craney Island Marine Terminal Project",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://www.portofvirginia.com/gateway/capabilities/",
+        "unmanned_systems_relevance": "Provides port, intermodal, staging, or semi-automated logistics infrastructure relevant to maritime autonomy, inspection, and deployment.",
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Maritime surface systems"
+        ],
+        "capabilities": [
+          "Data engineering, analytics, and edge computing",
+          "Operations, maintenance, and sustainment"
+        ],
+        "activity_status": "",
+        "activity_source_url": "",
+        "activity_last_verified_at": null
+      },
+      "after": {
+        "website_url": "https://wp.portofvirginia.com/pdfs/2065MasterPanExecutiveSummary.pdf#page=5",
+        "unmanned_systems_relevance": "Long-term potential port expansion. The master plan is background for future cargo and logistics infrastructure, not evidence of an operating terminal or an available UxS facility.",
+        "platform_domains": [],
+        "capabilities": [],
+        "activity_status": "planned",
+        "activity_source_url": "https://wp.portofvirginia.com/pdfs/2065MasterPanExecutiveSummary.pdf#page=5",
+        "activity_last_verified_at": "2026-12-10"
+      },
+      "add_sources": [
+        {
+          "title": "Virginia Port Authority: 2065 master plan executive summary",
+          "url": "https://wp.portofvirginia.com/pdfs/2065MasterPanExecutiveSummary.pdf#page=5"
+        }
+      ],
+      "reason": "Use the asset-specific operator reference and distinguish supporting logistics from documented vehicle autonomy. Remove platform and analytics tags not supported by the operator evidence."
+    },
+    {
+      "name": "Newport News Marine Terminal",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://www.portofvirginia.com/gateway/capabilities/",
+        "unmanned_systems_relevance": "Provides port, intermodal, staging, or semi-automated logistics infrastructure relevant to maritime autonomy, inspection, and deployment.",
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Maritime surface systems"
+        ],
+        "capabilities": [
+          "Data engineering, analytics, and edge computing",
+          "Operations, maintenance, and sustainment"
+        ]
+      },
+      "after": {
+        "website_url": "https://www.portofvirginia.com/wp-content/uploads/2026/08/POV_2026-NNMT.pdf",
+        "unmanned_systems_relevance": "Supporting cargo logistics for oversized equipment and rolling stock. A team considering shipment of maritime or other unmanned equipment would need to arrange handling with the port; this is not a deployment site.",
+        "platform_domains": [],
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ]
+      },
+      "add_sources": [
+        {
+          "title": "Port of Virginia: Newport News Marine Terminal terminal fact sheet",
+          "url": "https://www.portofvirginia.com/wp-content/uploads/2026/08/POV_2026-NNMT.pdf"
+        }
+      ],
+      "reason": "Use the asset-specific operator reference and distinguish supporting logistics from documented vehicle autonomy. Remove platform and analytics tags not supported by the operator evidence."
+    },
+    {
+      "name": "Norfolk International Terminals",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://www.portofvirginia.com/gateway/capabilities/",
+        "unmanned_systems_relevance": "Provides port, intermodal, staging, or semi-automated logistics infrastructure relevant to maritime autonomy, inspection, and deployment.",
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Maritime surface systems"
+        ],
+        "capabilities": [
+          "Data engineering, analytics, and edge computing",
+          "Operations, maintenance, and sustainment"
+        ]
+      },
+      "after": {
+        "website_url": "https://www.portofvirginia.com/wp-content/uploads/2026/08/POV_2026-NIT.pdf",
+        "unmanned_systems_relevance": "Supporting logistics and an example of industrial automation in container handling. The port documents terminal stacking cranes; that is not evidence of unmanned-vessel operations or access for external testing.",
+        "platform_domains": [],
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ]
+      },
+      "add_sources": [
+        {
+          "title": "Port of Virginia: Norfolk International Terminals terminal fact sheet",
+          "url": "https://www.portofvirginia.com/wp-content/uploads/2026/08/POV_2026-NIT.pdf"
+        },
+        {
+          "title": "Virginia Port Authority master plan: terminal operations",
+          "url": "https://operations.portofvirginia.com/wp-content/uploads/2023/09/2021-Master-Plan-Executive-Summary-2.pdf#page=7"
+        }
+      ],
+      "reason": "Use the asset-specific operator reference and distinguish supporting logistics from documented vehicle autonomy. Remove platform and analytics tags not supported by the operator evidence."
+    },
+    {
+      "name": "Portsmouth Marine Terminal",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://www.portofvirginia.com/gateway/capabilities/",
+        "unmanned_systems_relevance": "Provides port, intermodal, staging, or semi-automated logistics infrastructure relevant to maritime autonomy, inspection, and deployment.",
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Maritime surface systems"
+        ],
+        "capabilities": [
+          "Data engineering, analytics, and edge computing",
+          "Operations, maintenance, and sustainment"
+        ]
+      },
+      "after": {
+        "website_url": "https://www.portofvirginia.com/wp-content/uploads/2026/08/POV_2026-PMT.pdf",
+        "unmanned_systems_relevance": "The port describes this as a heavy-lift staging facility for the Coastal Virginia Offshore Wind project. Its equipment logistics may inform offshore project planning; the listing does not show a current public truck gate or UxS access.",
+        "platform_domains": [],
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ]
+      },
+      "add_sources": [
+        {
+          "title": "Port of Virginia: Portsmouth Marine Terminal terminal fact sheet",
+          "url": "https://www.portofvirginia.com/wp-content/uploads/2026/08/POV_2026-PMT.pdf"
+        },
+        {
+          "title": "Port of Virginia terminal directions",
+          "url": "https://operations.portofvirginia.com/terminal-directions/"
+        }
+      ],
+      "reason": "Use the asset-specific operator reference and distinguish supporting logistics from documented vehicle autonomy. Remove platform and analytics tags not supported by the operator evidence."
+    },
+    {
+      "name": "Richmond Marine Terminal",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://www.portofvirginia.com/gateway/capabilities/",
+        "unmanned_systems_relevance": "Provides port, intermodal, staging, or semi-automated logistics infrastructure relevant to maritime autonomy, inspection, and deployment.",
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Maritime surface systems"
+        ],
+        "capabilities": [
+          "Data engineering, analytics, and edge computing",
+          "Operations, maintenance, and sustainment"
+        ]
+      },
+      "after": {
+        "website_url": "https://www.portofvirginia.com/wp-content/uploads/2026/08/POV_2026-RMT.pdf",
+        "unmanned_systems_relevance": "Supporting container logistics through the James River barge connection. The operator documents cargo movement, not an uncrewed barge service or a public test location.",
+        "platform_domains": [],
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ]
+      },
+      "add_sources": [
+        {
+          "title": "Port of Virginia: Richmond Marine Terminal terminal fact sheet",
+          "url": "https://www.portofvirginia.com/wp-content/uploads/2026/08/POV_2026-RMT.pdf"
+        }
+      ],
+      "reason": "Use the asset-specific operator reference and distinguish supporting logistics from documented vehicle autonomy. Remove platform and analytics tags not supported by the operator evidence."
+    },
+    {
+      "name": "Virginia Inland Port",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://www.portofvirginia.com/gateway/capabilities/",
+        "unmanned_systems_relevance": "Provides port, intermodal, staging, or semi-automated logistics infrastructure relevant to maritime autonomy, inspection, and deployment.",
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Maritime surface systems"
+        ],
+        "capabilities": [
+          "Data engineering, analytics, and edge computing",
+          "Operations, maintenance, and sustainment"
+        ]
+      },
+      "after": {
+        "website_url": "https://www.portofvirginia.com/wp-content/uploads/2026/08/POV_2026-VIP.pdf",
+        "unmanned_systems_relevance": "Supporting supply-chain infrastructure linking inland freight to Hampton Roads terminals by rail. This is neither a maritime operating environment nor a documented autonomy facility.",
+        "platform_domains": [],
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ]
+      },
+      "add_sources": [
+        {
+          "title": "Port of Virginia: Virginia Inland Port terminal fact sheet",
+          "url": "https://www.portofvirginia.com/wp-content/uploads/2026/08/POV_2026-VIP.pdf"
+        }
+      ],
+      "reason": "Use the asset-specific operator reference and distinguish supporting logistics from documented vehicle autonomy. Remove platform and analytics tags not supported by the operator evidence."
+    },
+    {
+      "name": "Virginia International Gateway",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://www.portofvirginia.com/gateway/capabilities/",
+        "unmanned_systems_relevance": "Provides port, intermodal, staging, or semi-automated logistics infrastructure relevant to maritime autonomy, inspection, and deployment.",
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Maritime surface systems"
+        ],
+        "capabilities": [
+          "Data engineering, analytics, and edge computing",
+          "Operations, maintenance, and sustainment"
+        ]
+      },
+      "after": {
+        "website_url": "https://www.portofvirginia.com/wp-content/uploads/2026/08/POV_2026-VIG.pdf",
+        "unmanned_systems_relevance": "Supporting container logistics and an example of automation in yard operations. The port's descriptions of stacking cranes do not establish autonomous vessel handling or external UxS testing access.",
+        "platform_domains": [],
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ]
+      },
+      "add_sources": [
+        {
+          "title": "Port of Virginia: Virginia International Gateway terminal fact sheet",
+          "url": "https://www.portofvirginia.com/wp-content/uploads/2026/08/POV_2026-VIG.pdf"
+        },
+        {
+          "title": "Virginia Port Authority master plan: terminal operations",
+          "url": "https://operations.portofvirginia.com/wp-content/uploads/2023/09/2021-Master-Plan-Executive-Summary-2.pdf#page=7"
+        }
+      ],
+      "reason": "Use the asset-specific operator reference and distinguish supporting logistics from documented vehicle autonomy. Remove platform and analytics tags not supported by the operator evidence."
+    },
+    {
+      "name": "Agora University",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "website_url": "https://www.agora.edu/",
+        "short_description": "Private nonprofit degree-granting college or university based in Burke, Virginia.",
+        "unmanned_systems_relevance": "Agora University is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program.",
+        "platform_domains": [],
+        "capabilities": []
+      },
+      "after": {
+        "website_url": "https://www.agora.edu/",
+        "short_description": "Private nonprofit degree-granting college or university based in Burke, Virginia.",
+        "unmanned_systems_relevance": "Agora University is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program.",
+        "platform_domains": [],
+        "capabilities": []
+      },
+      "add_sources": [
+        {
+          "title": "Institution's academic offerings",
+          "url": "https://agora.edu/"
+        }
+      ],
+      "reason": "The institution publishes theology, business and integrative studies offerings; no specific workforce or research connection to unmanned systems is substantiated. Archive the generic listing; do not delete its history.",
+      "archive_out_of_scope": true
+    },
+    {
+      "name": "Appalachian School of Law",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "website_url": "https://www.asl.edu/",
+        "short_description": "Private nonprofit degree-granting college or university based in Grundy, Virginia.",
+        "unmanned_systems_relevance": "Appalachian School of Law is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program.",
+        "platform_domains": [],
+        "capabilities": []
+      },
+      "after": {
+        "website_url": "https://www.asl.edu/",
+        "short_description": "Private nonprofit degree-granting college or university based in Grundy, Virginia.",
+        "unmanned_systems_relevance": "Appalachian School of Law is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program.",
+        "platform_domains": [],
+        "capabilities": []
+      },
+      "add_sources": [
+        {
+          "title": "Institution's academic offerings",
+          "url": "https://www.asl.edu/academic-programs/"
+        }
+      ],
+      "reason": "The institution's published JD and certificate offerings do not establish a UxS-specific legal, airspace or workforce track. Archive the generic listing; do not delete its history.",
+      "archive_out_of_scope": true
+    },
+    {
+      "name": "Virginia University of Lynchburg",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "website_url": "https://www.vul.edu/",
+        "short_description": "Private nonprofit degree-granting college or university based in Lynchburg, Virginia.",
+        "unmanned_systems_relevance": "Virginia University of Lynchburg is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program.",
+        "platform_domains": [],
+        "capabilities": []
+      },
+      "after": {
+        "website_url": "https://www.vul.edu/",
+        "short_description": "Private nonprofit degree-granting college or university based in Lynchburg, Virginia.",
+        "unmanned_systems_relevance": "Virginia University of Lynchburg is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program.",
+        "platform_domains": [],
+        "capabilities": []
+      },
+      "add_sources": [
+        {
+          "title": "Institution's academic offerings",
+          "url": "https://site.vul.edu/programs/"
+        }
+      ],
+      "reason": "Published institutional programs do not substantiate an unmanned-systems or technical training tie. This is not the separately listed University of Lynchburg. Archive the generic listing; do not delete its history.",
+      "archive_out_of_scope": true
+    }
+  ]
+}

@@ -131,6 +131,11 @@ class Command(BaseCommand):
         applied = skipped = 0
         for item in manifest.get("corrections", []):
             before, after = item.get("before", {}), item.get("after", {})
+            archive = item.get("archive_out_of_scope", False)
+            if not isinstance(archive, bool) or (
+                archive and (not before or item.get("review_required"))
+            ):
+                raise CommandError(f"Invalid scope decision for {item['name']}")
             if set(before) != set(after) or not set(after) <= ALLOWED_FIELDS | set(TAXONOMY_FIELDS):
                 raise CommandError(f"Invalid correction fields for {item['name']}")
             accepted_baselines = item.get("accepted_baselines", [])
@@ -147,6 +152,7 @@ class Command(BaseCommand):
             if (
                 asset.internal_notes != f"Catalog provenance: {item['provenance']}."
                 or protected_asset(asset)
+                or (archive and asset.is_vipc_portfolio)
             ):
                 skipped += 1
                 continue
@@ -167,7 +173,7 @@ class Command(BaseCommand):
                 same_value(current_value(asset, field), final_values[item["name"]][field])
                 for field in after
             )
-            if not baseline_matches and not already_current:
+            if not baseline_matches and (archive or not already_current):
                 conflict_marker = f"{CONFLICT_PREFIX} {key}"
                 if not asset.review_comments.filter(body__startswith=conflict_marker).exists():
                     AssetReviewComment.objects.create(
@@ -254,6 +260,9 @@ class Command(BaseCommand):
                         value = Decimal(str(value))
                     setattr(asset, field, model_field.to_python(value))
             scalar_fields = set(changed_values) - set(TAXONOMY_FIELDS)
+            if archive:
+                asset.status = Asset.Status.ARCHIVED
+                scalar_fields.add("status")
             if item.get("review_required"):
                 asset.status = Asset.Status.SOURCE_BACKED
                 asset.last_verified_at = None
