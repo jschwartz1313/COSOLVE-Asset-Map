@@ -262,9 +262,9 @@ body.is-v2 {
 }
 @media (max-width: 390px) {
   .is-v2 .detail-page { padding-inline: 10px; }
-  .is-v2 .detail-header { padding-bottom: 12px; }
-  .is-v2 .detail-header h1 { line-height: 1.15; margin-block: 8px; }
-  .is-v2 .detail-header .lead { margin-top: 6px; line-height: 1.45; }
+  .is-v2 .detail-header { padding-bottom: 8px; }
+  .is-v2 .detail-header h1 { line-height: 1.15; margin-block: 6px; }
+  .is-v2 .detail-header .lead { margin-top: 0; line-height: 1.4; }
   .is-v2 .site-header { grid-template-rows: 46px 66px; }
   .is-v2 .primary-nav { height: 66px; flex-wrap: wrap; align-content: center; gap: 1px 4px; }
   .is-v2 .primary-nav > :is(a, .navigation-menu) { flex: 1 1 22%; min-width: 0; }
