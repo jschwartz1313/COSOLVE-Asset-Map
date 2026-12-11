@@ -1,0 +1,1354 @@
+{
+  "description": "Guarded Virginia catalog corrections from record acceptance batches 08 through 10. Staff-managed values and source decisions are preserved.",
+  "reviewed_at": "2026-12-11",
+  "corrections": [
+    {
+      "name": "ViDARR Virginia Beach Manufacturing Facility",
+      "provenance": "curated-public-source",
+      "before": {
+        "activity_source_url": "https://vidarrinc.com/about/",
+        "missions": [
+          "Force protection and installation security",
+          "ISR",
+          "Search and rescue"
+        ]
+      },
+      "after": {
+        "activity_source_url": "https://vidarrinc.com/capabilities/",
+        "missions": [
+          "Force protection and installation security",
+          "ISR"
+        ]
+      },
+      "reason": "Use the operator's present manufacturing pages; distinguish operations from published estimates.",
+      "add_sources": [
+        {
+          "url": "https://vidarrinc.com/capabilities/",
+          "title": "ViDARR production and manufacturing capabilities"
+        }
+      ]
+    },
+    {
+      "name": "VIMS Autonomous Systems Laboratory",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Laboratory designing and building free-swimming autonomous underwater vehicles for oceanographic sensing and field research.",
+        "overview": "The VIMS Autonomous Systems Laboratory designs and builds free-swimming robots for oceanographic research. Mark Patterson's published research profile describes AUV sampling of the seabed and water column, sonar-based recognition of fish and krill, and measurements associated with oxygen conditions and coral-reef health. These examples connect vehicle autonomy to a defined scientific measurement problem rather than simply listing generic marine-robotics capabilities.\n\nA research partner can discuss a sensing question, sampling strategy, recognition algorithm or vehicle behavior with the laboratory's published faculty contact. Identify the sensors, environmental conditions, survey scale and data products needed. Confirm which platforms and personnel are currently available, project sponsorship, deployment arrangements and applicable permissions. Research objectives such as long-duration swarms should not be treated as a commercially available vehicle specification or guaranteed endurance.",
+        "current_activity": "The laboratory is developing autonomous underwater vehicles, persistent robotic swarms, bio-inspired autonomy, coordinated swarm software, and counter-misuse methods for unmanned systems.",
+        "activity_status": "active",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth",
+          "Test and operational environments"
+        ],
+        "platform_domains": [
+          "Maritime surface systems",
+          "Undersea systems"
+        ],
+        "unmanned_systems_relevance": "Provides documented marine robotics, autonomy, sensing, navigation, or field-test capacity for surface and undersea systems.",
+        "contact_url": "https://www.vims.edu/people/patterson_mr/",
+        "contact_text": "Mark R. Patterson's published VIMS faculty contact; his profile identifies him as directing the Autonomous Systems Laboratory. Confirm current project and platform availability directly.",
+        "contact_phone": "804-684-7374",
+        "partnership_opportunities": "Research and collaboration inquiries can be directed to laboratory director Mark R. Patterson.",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null
+      },
+      "after": {
+        "short_description": "VIMS-affiliated historical research on autonomous underwater vehicles for ocean sensing.",
+        "overview": "VIMS's adjunct faculty profile documents work by Mark Patterson's Autonomous Systems Laboratory on free-swimming ocean-sensing vehicles. Northeastern identifies Patterson's current field-robotics lab in Massachusetts. The Gloucester Point reference is his VIMS affiliation, not confirmation of a currently staffed Virginia lab, available vehicles, or a test range.",
+        "current_activity": "The VIMS profile documents research history but does not confirm current staffing or platforms at Gloucester Point.",
+        "activity_status": "historical",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ],
+        "platform_domains": [
+          "Undersea systems"
+        ],
+        "unmanned_systems_relevance": "Documents Virginia-affiliated research on autonomous underwater sampling and sensing. Current Virginia lab operations are not confirmed.",
+        "contact_url": "https://www.vims.edu/contactus/index.php",
+        "contact_text": "Ask VIMS whether the lab is still operated in Virginia and where current collaboration inquiries should be routed.",
+        "contact_phone": "",
+        "partnership_opportunities": "Contact VIMS to confirm whether a Virginia-based research team can support a proposed collaboration.",
+        "location_role": "campus",
+        "location_notes": "VIMS Gloucester Point campus affiliation; not a confirmed current operating location for this research group.",
+        "location_source_url": "https://www.vims.edu/intranet/street_addresses/",
+        "location_last_verified_at": "2026-12-11"
+      },
+      "reason": "Do not present undated VIMS adjunct-profile research as an active Virginia test facility.",
+      "add_sources": [
+        {
+          "url": "https://provost.northeastern.edu/announcements/honoring-recent-award-recipients-in-the-spotlight-4/",
+          "title": "Northeastern report on Patterson's current research affiliation"
+        }
+      ]
+    },
+    {
+      "name": "VIMS Collaboratory for Physical Oceanography",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth",
+          "Test and operational environments"
+        ],
+        "platform_domains": [
+          "Maritime surface systems",
+          "Undersea systems"
+        ],
+        "unmanned_systems_relevance": "Provides documented marine robotics, autonomy, sensing, navigation, or field-test capacity for surface and undersea systems.",
+        "activity_source_url": ""
+      },
+      "after": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ],
+        "platform_domains": [
+          "Undersea systems"
+        ],
+        "unmanned_systems_relevance": "VIMS research group using autonomous underwater gliders for coastal ocean observations; partner activity is research-specific.",
+        "activity_source_url": "https://www.vims.edu/research/units/labgroups/c4po/"
+      },
+      "reason": "Describe the named glider research group rather than a test facility or surface platform provider."
+    },
+    {
+      "name": "Virginia AAM Smart Airspace Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives",
+          "Test and operational environments"
+        ],
+        "short_description": "Statewide advanced-air-mobility program connecting vertiport nodes at Roanoke, Virginia Tech, and Blackstone.",
+        "overview": "Virginia's Smart Airspace program develops infrastructure and procedures for integrating AAM aircraft into the existing IFR system. Its first described network connects Virginia Tech Vertiport (8VA2, private/PPR), Blackstone Army Airfield (KBKT, Class D/dual use) and a temporary Roanoke demonstration vertiport (KROA, Class C). The September 2026 briefing reports Aerosonde flights on the Virginia Tech-Blackstone segment in July and Electra EL2 network flights in September. It distinguishes active Blackstone procedures from submitted packages at the other nodes. The program spans several sites and is not pinned at its Richmond agency office. Proprietary approach designs and route waypoints are not published in this inventory.",
+        "activity_source_url": "https://cosolve-asset-map.onrender.com/references/maap/#smart-airspace"
+      },
+      "after": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "short_description": "State-funded aviation research program that demonstrated integration of advanced air mobility aircraft at three Virginia sites in 2026.",
+        "overview": "The Virginia Department of Aviation funds the Smart Airspace program and Virginia Tech's Mid-Atlantic Aviation Partnership leads the research. Virginia Tech reported initial demonstrations in 2026 across three sites. These milestones establish research activity, not an open route, permanent facilities at every site, or flight permission. The program has no single map pin.",
+        "activity_source_url": "https://news.vt.edu/articles/2026/09/virginia-s-smart-airspace-network-lands-first-flight.html"
+      },
+      "reason": "Remove the venue classification from the statewide initiative and use public project reporting.",
+      "add_sources": [
+        {
+          "url": "https://news.vt.edu/articles/2026/09/virginia-s-smart-airspace-network-lands-first-flight.html",
+          "title": "Virginia Tech report on first Smart Airspace demonstrations"
+        }
+      ],
+      "replace_sources": [
+        {
+          "old_url": "https://doav.virginia.gov/wp-content/uploads/Files/DocumentLibrary/AAM_Smart_Airspace_Program.pdf",
+          "old_notes": "Catalog provenance: curated-public-source",
+          "source": {
+            "url": "https://doav.virginia.gov/wp-content/uploads/Files/DocumentLibrary/Smart%20Airspace%20Project.pdf",
+            "title": "DOAV public Smart Airspace program overview"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Virginia Capes Range Complex",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "",
+        "short_description": "Navy offshore and inshore Atlantic training and test range documented for UAS, USV, UUV, underwater recovery, and long-range unmanned-surface-vessel activities.",
+        "overview": "The Virginia Capes Range Complex is part of the Navy's Atlantic Fleet Training and Testing area off Virginia. Current and proposed public planning documents identify unmanned aerial, surface, and undersea testing, underwater search and recovery, and long-range unmanned-surface-vessel training in the complex.",
+        "unmanned_systems_relevance": "Provides a documented military operating environment for multi-domain unmanned-system training and testing. It is not a public test range, and the catalog intentionally uses no single point for the large offshore complex.",
+        "current_activity": "The Navy's Atlantic Fleet Training and Testing documentation identifies current and proposed uncrewed-system activities in the Virginia Capes Range Complex.",
+        "activity_source_url": "https://www.nepa.navy.mil/Portals/20/Documents/AFTT%20EIS%204%20Draft/04%20AFTT%20DEIS%20Chapter%202%20Description%20of%20Proposed%20Action%20and%20Alternatives.pdf",
+        "missions": [
+          "ISR",
+          "Maritime domain awareness",
+          "Search and rescue",
+          "Training and experimentation"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Federal and defense customer access",
+          "Multi-domain missions",
+          "Test and operational environments"
+        ],
+        "contact_text": "Atlantic Fleet Training and Testing public information",
+        "activity_status": "active"
+      },
+      "after": {
+        "website_url": "https://www.nepa.navy.mil/AFTTEIS/",
+        "short_description": "Regional Navy training and testing complex described in Atlantic Fleet environmental documents. Not a civilian test site.",
+        "overview": "The Navy identifies the Virginia Capes Range Complex as part of its Atlantic Fleet Training and Testing area. Environmental documents provide historical and planning context about uncrewed systems; they do not publish a current operating schedule or establish civilian access. The inventory retains only a regional reference, without a point or operational boundaries.",
+        "unmanned_systems_relevance": "Government training and research context for unmanned systems; not a civilian facility or an available test service.",
+        "current_activity": "The Navy published its final supplemental Atlantic Fleet environmental analysis in 2025. The analysis is not an activity schedule or a civilian access route.",
+        "activity_source_url": "https://www.nepa.navy.mil/Media/Press-Releases/Article/4275886/navy-releases-final-supplemental-eisoeis-for-atlantic-fleet-training-and-testing/",
+        "missions": [
+          "Training and experimentation"
+        ],
+        "strategic_categories": [
+          "Supporting ecosystem asset"
+        ],
+        "contact_text": "Navy Atlantic Fleet environmental information; not a range reservation contact.",
+        "activity_status": ""
+      },
+      "reason": "Use final agency environmental documentation and remove unsupported mission and access claims.",
+      "add_sources": [
+        {
+          "url": "https://www.nepa.navy.mil/Media/Press-Releases/Article/4275886/navy-releases-final-supplemental-eisoeis-for-atlantic-fleet-training-and-testing/",
+          "title": "Navy final supplemental environmental analysis announcement"
+        }
+      ]
+    },
+    {
+      "name": "Virginia Institute for Spaceflight and Autonomy",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth",
+          "Test and operational environments"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ],
+        "unmanned_systems_relevance": "Provides documented research, engineering, or test capacity for aerial and cross-domain autonomous systems.",
+        "activity_source_url": ""
+      },
+      "after": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems",
+          "Maritime surface systems"
+        ],
+        "unmanned_systems_relevance": "ODU research and partnership organization with documented coastal surface-robotics and advanced air mobility projects.",
+        "activity_source_url": "https://visaatodu.org/"
+      },
+      "reason": "Keep the institute as a research organization, not as a physical test site."
+    },
+    {
+      "name": "Virginia Institute of Marine Science",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth",
+          "Test and operational environments"
+        ],
+        "platform_domains": [
+          "Maritime surface systems",
+          "Undersea systems"
+        ],
+        "short_description": "Marine science institute providing coastal research, field operations, sensing, and autonomous-platform context.",
+        "overview": "Marine science institute providing coastal research, field operations, sensing, and autonomous-platform context. Public sources support its classification as a Virginia organization. Documented capabilities include Autonomy and artificial intelligence, Navigation and positioning, and Perception, sensing, and sensor fusion. Relevant mission areas include Maritime domain awareness and Environmental monitoring.\n\nResearch use case: VIMS documents aerial imaging to study the distribution and duration of harmful algal blooms. Drone imaging is one technique in the institute's wider bloom research, not a separate drone-monitoring service.",
+        "unmanned_systems_relevance": "Provides documented marine robotics, autonomy, sensing, navigation, or field-test capacity for surface and undersea systems."
+      },
+      "after": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems",
+          "Undersea systems"
+        ],
+        "short_description": "William & Mary marine science institute with documented drone imaging and autonomous underwater sampling research.",
+        "overview": "The Virginia Institute of Marine Science studies coastal and estuarine environments. Its harmful algal bloom researchers describe using drones for aerial imaging, and its Collaboratory for Physical Oceanography documents autonomous gliders for ocean observations. The Gloucester Point marker refers to the institute campus, not an operational launch site or a public test range.",
+        "unmanned_systems_relevance": "Documented scientific use of airborne imagery and autonomous underwater gliders for marine environmental research."
+      },
+      "reason": "Tie the parent institute to the actual drone imaging and autonomous sampling research.",
+      "add_sources": [
+        {
+          "url": "https://www.vims.edu/research/units/labgroups/c4po/",
+          "title": "VIMS ocean-observation group and autonomous glider research"
+        }
+      ]
+    },
+    {
+      "name": "Virginia Modeling, Analysis and Simulation Center",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth",
+          "Test and operational environments"
+        ],
+        "contact_url": "https://vmasc.org/staff-profiles/",
+        "contact_text": "Barry Ezell, listed in VMASC's directory as Interim Executive Director; published research-routing email and phone. Ask which lab and investigator fit the project.",
+        "contact_phone": "757-638-4439",
+        "contact_email": "bezell@odu.edu",
+        "unmanned_systems_relevance": "Provides documented marine robotics, autonomy, sensing, navigation, or field-test capacity for surface and undersea systems."
+      },
+      "after": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ],
+        "contact_url": "https://vmasc.org/about-vmasc/contact/",
+        "contact_text": "Use the center's Suffolk contact page for routing to the relevant applied research group.",
+        "contact_phone": "",
+        "contact_email": "",
+        "unmanned_systems_relevance": "Provides ODU modeling, simulation and laboratory research for robotic and autonomous systems; not a standalone field-test range."
+      },
+      "reason": "Use the center's contact page and describe simulation and applied robotics without a field-range classification."
+    },
+    {
+      "name": "Virginia Smart Community Testbed",
+      "provenance": "curated-public-source",
+      "before": {
+        "record_type": "operating-environment",
+        "website_url": "https://vatestbed.com/projects",
+        "contact_url": "https://vatestbed.com/projects",
+        "contact_text": "Use the operator's Submit Your Pilot Project intake and request the testbed team. It asks for technology maturity, use case and a validation approach.",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Test and operational environments"
+        ],
+        "platform_domains": [
+          "Ground vehicles and robotics",
+          "Maritime surface systems",
+          "Unmanned aircraft systems"
+        ],
+        "unmanned_systems_relevance": "Provides a publicly documented environment for unmanned-system testing, training, demonstration, validation, or operational integration.",
+        "test_source_url": "https://vatestbed.com/projects",
+        "short_description": "Stafford living laboratory for emerging technologies with a documented 5G public-safety drone pilot and autonomous-equipment demonstrations."
+      },
+      "after": {
+        "record_type": "program",
+        "website_url": "https://vatestbed.com/",
+        "contact_url": "https://vatestbed.com/",
+        "contact_text": "Use the operator's homepage contact form or the Projects page for a proposed pilot.",
+        "strategic_categories": [
+          "Supporting ecosystem asset",
+          "Programs and initiatives"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems",
+          "Ground vehicles and robotics"
+        ],
+        "unmanned_systems_relevance": "Supports proposed smart-community pilots; the operator documents a public-safety drone pilot and a ground-robot demonstration. Not a dedicated flight range.",
+        "test_source_url": "https://vatestbed.com/projects/",
+        "short_description": "Stafford public-private pilot program with documented public-safety drone and ground-robot demonstrations."
+      },
+      "reason": "Use the official contact form and label Stafford as a pilot program rather than an open range.",
+      "add_sources": [
+        {
+          "url": "https://vatestbed.com/projects/",
+          "title": "Stafford Testbed pilot project examples and intake"
+        }
+      ]
+    },
+    {
+      "name": "Virginia Tech Advanced Control Systems Lab",
+      "provenance": "curated-public-source",
+      "before": {
+        "address_line": "210 Burruss Hall, 800 Drillfield Dr.",
+        "postal_code": "24061-0131",
+        "location_precision": "site",
+        "location_method": "",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "contact_url": "https://www.ise.vt.edu/research/labs/advanced-control-systems-lab.html",
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ],
+        "location_last_verified_at": null
+      },
+      "after": {
+        "address_line": "",
+        "postal_code": "",
+        "location_precision": "locality",
+        "location_method": "locality",
+        "location_role": "research",
+        "location_notes": "Blacksburg locality reference only. The university describes an indoor hangar but does not establish that it is at the listed faculty or administration office.",
+        "location_source_url": "https://www.ise.vt.edu/research/labs/advanced-control-systems-lab.html",
+        "contact_url": "https://www.ise.vt.edu/people/faculty/l%27afflitto.html",
+        "platform_domains": [
+          "Unmanned aircraft systems",
+          "Ground vehicles and robotics"
+        ],
+        "location_last_verified_at": "2026-12-11"
+      },
+      "reason": "Replace a generic university address with an explicitly locality-only reference until the hangar can be located.",
+      "add_sources": [
+        {
+          "url": "https://www.ise.vt.edu/people/faculty/l%27afflitto.html",
+          "title": "Virginia Tech lab investigator contact"
+        }
+      ],
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "old_notes": "Catalog provenance: curated-public-source",
+          "source": {
+            "url": "https://www.ise.vt.edu/research/labs/advanced-control-systems-lab.html",
+            "title": "Virginia Tech Advanced Control Systems Lab"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Virginia Tech Alexandria Drone Testing Cage",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://dcarea.vt.edu/about/locations/alexandria-academic-building-one.html",
+        "test_source_url": "https://dcarea.vt.edu/about/locations/alexandria-academic-building-one.html",
+        "activity_source_url": ""
+      },
+      "after": {
+        "website_url": "https://iac.vt.edu/about/Location.html",
+        "test_source_url": "https://iac.vt.edu/about/Location.html",
+        "activity_source_url": "https://news.vt.edu/articles/2026/06/cbs-news-america-bydesign-to-feature-academic-building-one.html"
+      },
+      "reason": "Link the dedicated facility description rather than only the whole-building page.",
+      "add_sources": [
+        {
+          "url": "https://iac.vt.edu/about/Location.html",
+          "title": "Institute for Advanced Computing drone lab and cage"
+        },
+        {
+          "url": "https://news.vt.edu/articles/2026/06/cbs-news-america-bydesign-to-feature-academic-building-one.html",
+          "title": "Virginia Tech 2026 building and drone enclosure update"
+        }
+      ]
+    },
+    {
+      "name": "Virginia Tech Autonomous Systems and Control Laboratory",
+      "provenance": "curated-public-source",
+      "before": {
+        "record_type": "facility",
+        "address_line": "210 Burruss Hall, 800 Drillfield Dr.",
+        "postal_code": "24061-0131",
+        "location_precision": "site",
+        "location_method": "",
+        "location_notes": "",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth",
+          "Test and operational environments"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ],
+        "unmanned_systems_relevance": "Provides documented research, engineering, or test capacity for aerial and cross-domain autonomous systems.",
+        "location_source_url": "",
+        "location_last_verified_at": null
+      },
+      "after": {
+        "record_type": "organization",
+        "address_line": "",
+        "postal_code": "",
+        "location_precision": "locality",
+        "location_method": "locality",
+        "location_notes": "Historical Virginia Tech research group; Blacksburg reference only. Public archive does not identify a separately operating laboratory at this point.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ],
+        "platform_domains": [
+          "Maritime surface systems",
+          "Undersea systems"
+        ],
+        "unmanned_systems_relevance": "Historical research group documented for autonomous underwater and surface vehicles, not a currently available test facility.",
+        "location_source_url": "https://archive.vtmag.vt.edu/winter10/feature1.html",
+        "location_last_verified_at": "2026-12-11"
+      },
+      "reason": "Correct historic marine research tags and stop presenting an unverified lab address.",
+      "add_sources": [
+        {
+          "url": "https://marinerobotics.centers.vt.edu/people/stilwell.html",
+          "title": "Virginia Tech current marine robotics contact"
+        }
+      ],
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "old_notes": "Catalog provenance: curated-public-source",
+          "source": {
+            "url": "https://archive.vtmag.vt.edu/winter10/feature1.html",
+            "title": "Virginia Tech archive: Autonomous Systems and Control Laboratory"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Virginia Tech Center for Injury Biomechanics",
+      "provenance": "curated-public-source",
+      "before": {
+        "activity_status": "",
+        "activity_source_url": "",
+        "current_activity": "",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Test and operational environments"
+        ],
+        "activity_last_verified_at": null
+      },
+      "after": {
+        "activity_status": "active",
+        "activity_source_url": "https://news.vt.edu/articles/2026/02/research-drone-use-over-people.html",
+        "current_activity": "Virginia Tech reported in 2026 that MAAP and the center conducted drone-impact safety research with an aircraft manufacturer. Arrangements for new projects are confirmed through MAAP.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth",
+          "Test and operational environments"
+        ],
+        "activity_last_verified_at": "2026-12-11"
+      },
+      "reason": "Add current university evidence of civilian ground safety testing.",
+      "add_sources": [
+        {
+          "url": "https://news.vt.edu/articles/2026/02/research-drone-use-over-people.html",
+          "title": "Virginia Tech 2026 drone impact research update"
+        }
+      ]
+    },
+    {
+      "name": "Virginia Tech Center for Marine Autonomy and Robotics",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth",
+          "Test and operational environments"
+        ],
+        "activity_source_url": ""
+      },
+      "after": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ],
+        "activity_source_url": "https://marinerobotics.centers.vt.edu/Research1/Autonomous_vehicles.html"
+      },
+      "reason": "Separate the marine robotics research center from individual operating venues.",
+      "add_sources": [
+        {
+          "url": "https://www.aoe.vt.edu/research/multidisciplinary-centers-labs.html",
+          "title": "Virginia Tech listing of marine robotics research center"
+        }
+      ],
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "old_notes": "Catalog provenance: curated-public-source",
+          "source": {
+            "url": "https://marinerobotics.centers.vt.edu/index.html",
+            "title": "Virginia Tech Center for Marine Autonomy and Robotics"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Virginia Tech Counter UAS Research and Testing Center",
+      "provenance": "curated-public-source",
+      "before": {
+        "activity_status": "",
+        "activity_source_url": "",
+        "current_activity": "",
+        "website_url": "https://nationalsecurity.vt.edu/research/msd.html",
+        "overview": "CTRC offers government and industry partners an instrumented setting to evaluate counter-drone sensing and system performance, combining controlled laboratories with outdoor research at Kentland. The supplied MAAP briefing describes a test-management building, elevated powered equipment platform, storage, mobile-system hookups, and a varied drone library.\n\nA useful project can compare sensor tracks with aircraft truth data and measure detection probability, tracking accuracy, latency, false alerts, or operator workload. Discuss the target aircraft, sensor interfaces, test metrics, data deliverables, and safety process with the center before selecting a campaign. Testing or research access does not itself authorize jamming, interception, or other countermeasures.",
+        "test_aircraft": "Counter-UAS sensor characterization using commercial and custom aircraft, fixed-wing, rotary-wing and hybrid configurations. The briefing describes test targets across Groups 1-3; actual aircraft, payloads and legal authority are agreed for each project.",
+        "test_dimensions": "1,800-acre Kentland research farm; 14-by-50-ft (700 sq ft) test management building; 20-by-25-ft equipment platform elevated 20 ft; secure storage and large/mobile-system parking and hookups. A slide's 2,300-m scenario circle is not an authorized flight boundary or guaranteed sensor range.",
+        "test_access": "Contact VTNSI/MAAP for government or industry testing. Agree on performance metrics, test cards, telemetry and sensor logging, safety review, approvals and release before operations. Counter-UAS research does not confer jamming or drone-defeat authority.",
+        "test_source_url": "https://cosolve-asset-map.onrender.com/references/maap/#ctrc",
+        "activity_last_verified_at": null
+      },
+      "after": {
+        "activity_status": "active",
+        "activity_source_url": "https://news.vt.edu/articles/2026/08/nation-s-drone-defenses-bolstered-by-new-center.html",
+        "current_activity": "Virginia Tech reported the center's opening in August 2026. Government and industry projects require coordination with the university.",
+        "website_url": "https://nationalsecurity.vt.edu/about/centers-facilities.html",
+        "overview": "Virginia Tech's National Security Institute and Mid-Atlantic Aviation Partnership collaborate through this center on research and evaluation of counter-drone sensing. The university reported its opening in August 2026. Contact the center about research sponsorship and approval; a research relationship is not authorization to interfere with aircraft.",
+        "test_aircraft": "Project-specific; the published center information is not an aircraft eligibility list.",
+        "test_dimensions": "Not stated here. Contact the university about project fit.",
+        "test_access": "Contact the university for project eligibility and access; participation is not permission to conduct countermeasures.",
+        "test_source_url": "https://nationalsecurity.vt.edu/about/centers-facilities.html",
+        "activity_last_verified_at": "2026-12-11"
+      },
+      "reason": "Cite the completed 2026 university opening and separate facility existence from access permissions.",
+      "add_sources": [
+        {
+          "url": "https://news.vt.edu/articles/2026/08/nation-s-drone-defenses-bolstered-by-new-center.html",
+          "title": "Virginia Tech report on formal center opening"
+        }
+      ],
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "old_notes": "Catalog provenance: curated-public-source",
+          "source": {
+            "url": "https://nationalsecurity.vt.edu/research/msd.html",
+            "title": "Virginia Tech Mission Systems Division: CTRC facilities"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Virginia Tech Drone Park",
+      "provenance": "curated-public-source",
+      "before": {
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "reason": "Remove cross-domain tag from an explicitly aerial research and training facility.",
+      "add_sources": [
+        {
+          "url": "https://news.vt.edu/notices/adm-evergreens/public-safety-drone-use-on-campus.html",
+          "title": "Virginia Tech Drone Park and campus use guidance"
+        }
+      ]
+    },
+    {
+      "name": "Virginia Tech Mission Systems Division",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth",
+          "Test and operational environments"
+        ],
+        "address_line": "210 Burruss Hall, 800 Drillfield Dr.",
+        "postal_code": "24061-0131",
+        "location_precision": "site",
+        "location_method": "",
+        "location_role": "",
+        "location_notes": "",
+        "activity_source_url": "",
+        "unmanned_systems_relevance": "Provides documented research, engineering, or test capacity for aerial and cross-domain autonomous systems.",
+        "location_source_url": "",
+        "location_last_verified_at": null
+      },
+      "after": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ],
+        "address_line": "",
+        "postal_code": "",
+        "location_precision": "locality",
+        "location_method": "locality",
+        "location_role": "office",
+        "location_notes": "Blacksburg research-organization reference only. The division's activities and partner facilities are spread across sites.",
+        "activity_source_url": "https://nationalsecurity.vt.edu/research/msd.html",
+        "unmanned_systems_relevance": "University research division coordinating aerial, maritime, and space autonomy projects; experiments use separately managed facilities.",
+        "location_source_url": "https://nationalsecurity.vt.edu/research/msd.html",
+        "location_last_verified_at": "2026-12-11"
+      },
+      "reason": "Treat the division as a distributed research organization, not a single bookable venue.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "old_notes": "Catalog provenance: curated-public-source",
+          "source": {
+            "url": "https://nationalsecurity.vt.edu/research/msd.html",
+            "title": "Virginia Tech Mission Systems Division official research and capabilities"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Virginia Tech Southern Piedmont Agricultural Research and Extension Center",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_url": "https://www.arec.vaes.vt.edu/arec/southern-piedmont.html",
+        "activity_source_url": "",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Test and operational environments"
+        ],
+        "current_activity": "",
+        "activity_last_verified_at": null
+      },
+      "after": {
+        "contact_url": "https://www.arec.vaes.vt.edu/arec/southern-piedmont/about/contact.html",
+        "activity_source_url": "https://drones.ictas.vt.edu/offcampus/arecs.html",
+        "strategic_categories": [
+          "Supporting ecosystem asset",
+          "Test and operational environments"
+        ],
+        "current_activity": "Virginia Tech documents aircraft-related crop research through its agricultural research stations. The station coordinates new research inquiries; prior crop trials do not establish repeat access.",
+        "activity_last_verified_at": "2026-12-11"
+      },
+      "reason": "Use the station's direct contact and distinguish a supported crop trial from general flight-testing access.",
+      "add_sources": [
+        {
+          "url": "https://www.arec.vaes.vt.edu/arec/southern-piedmont/about/contact.html",
+          "title": "Southern Piedmont station contact and address"
+        },
+        {
+          "url": "https://www.arec.vaes.vt.edu/arec/field-days/calendar.html",
+          "title": "Virginia Tech 2026 field day calendar"
+        }
+      ]
+    },
+    {
+      "name": "Virginia Tech SpaceDrones Laboratory",
+      "provenance": "curated-public-source",
+      "before": {
+        "address_line": "210 Burruss Hall, 800 Drillfield Dr.",
+        "postal_code": "24061-0131",
+        "location_precision": "site",
+        "location_method": "",
+        "location_role": "",
+        "location_notes": "",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth",
+          "Test and operational environments"
+        ],
+        "activity_source_url": "",
+        "location_source_url": "",
+        "location_last_verified_at": null
+      },
+      "after": {
+        "address_line": "",
+        "postal_code": "",
+        "location_precision": "locality",
+        "location_method": "locality",
+        "location_role": "research",
+        "location_notes": "Blacksburg reference only. The institution documents SpaceDrones research and names the director, but does not identify a visitor or test-lab address on the profile.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ],
+        "activity_source_url": "https://icat.vt.edu/studios/mac/experience-a-b/spacedrones-lab.html",
+        "location_source_url": "https://icat.vt.edu/studios/mac/experience-a-b/spacedrones-lab.html",
+        "location_last_verified_at": "2026-12-11"
+      },
+      "reason": "Remove the unverified administrative street address while preserving named laboratory research.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "old_notes": "Catalog provenance: curated-public-source",
+          "source": {
+            "url": "https://icat.vt.edu/studios/mac/experience-a-b/spacedrones-lab.html",
+            "title": "Virginia Tech ICAT SpaceDrones testbeds, surrogate experiments and dated project examples"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Virginia Tech Stability Wind Tunnel",
+      "provenance": "curated-public-source",
+      "before": {
+        "activity_source_url": "",
+        "current_activity": "",
+        "contact_text": "Dr. William Devenport, tunnel director; prospective-customer information and scheduling.",
+        "activity_last_verified_at": null
+      },
+      "after": {
+        "activity_source_url": "https://www.aoe.vt.edu/research/facilities/stabilitytunnel.html",
+        "current_activity": "The university publishes the wind tunnel's research capabilities and a construction-era upgrade plan. Confirm the current configuration and calendar with the tunnel director.",
+        "contact_text": "Published tunnel director and scheduling contact. Confirm construction-era configuration and availability before planning a test.",
+        "activity_last_verified_at": "2026-12-11"
+      },
+      "reason": "Use the operator's current tunnel page and avoid assuming upgrade-era availability."
+    },
+    {
+      "name": "Virginia Tech Tidewater Agricultural Research and Extension Center",
+      "provenance": "curated-public-source",
+      "before": {
+        "activity_source_url": "",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Test and operational environments"
+        ],
+        "current_activity": "",
+        "activity_last_verified_at": null
+      },
+      "after": {
+        "activity_source_url": "https://www.arec.vaes.vt.edu/arec/tidewater/programs/Precision-Agriculture-And-Data-Management/Precision-Ag-Tech-Expo.html",
+        "strategic_categories": [
+          "Supporting ecosystem asset",
+          "Test and operational environments"
+        ],
+        "current_activity": "Virginia Tech's precision agriculture program documents drone-related research and demonstrations at Tidewater. Individual trial sites and research access require station coordination.",
+        "activity_last_verified_at": "2026-12-11"
+      },
+      "reason": "Cite the current precision-agriculture program and keep this an agricultural research venue.",
+      "add_sources": [
+        {
+          "url": "https://www.arec.vaes.vt.edu/arec/tidewater/programs/Precision-Agriculture-And-Data-Management/Precision-Ag-Tech-Expo.html",
+          "title": "Virginia Tech Tidewater 2026 precision-agriculture event"
+        },
+        {
+          "url": "https://news.vt.edu/articles/2024/06/tidewater-arec-drone-school-program.html",
+          "title": "Virginia Tech report on agricultural drone field instruction"
+        }
+      ]
+    },
+    {
+      "name": "Virginia Tech Uncrewed Systems Laboratory",
+      "provenance": "curated-public-source",
+      "before": {
+        "record_type": "facility",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth",
+          "Test and operational environments"
+        ],
+        "address_line": "210 Burruss Hall, 800 Drillfield Dr.",
+        "postal_code": "24061-0131",
+        "location_precision": "site",
+        "location_method": "",
+        "location_role": "",
+        "location_notes": "",
+        "contact_url": "https://usl.me.vt.edu/",
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ],
+        "location_source_url": "",
+        "location_last_verified_at": null
+      },
+      "after": {
+        "record_type": "organization",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ],
+        "address_line": "",
+        "postal_code": "",
+        "location_precision": "locality",
+        "location_method": "locality",
+        "location_role": "research",
+        "location_notes": "Blacksburg university reference only. Faculty contact, laboratory equipment, and specific field-test sites are separate.",
+        "contact_url": "https://me.vt.edu/people/faculty/kochersberger-kevin.html",
+        "platform_domains": [
+          "Unmanned aircraft systems",
+          "Ground vehicles and robotics"
+        ],
+        "location_source_url": "https://me.vt.edu/people/faculty/kochersberger-kevin.html",
+        "location_last_verified_at": "2026-12-11"
+      },
+      "reason": "Use the named researcher and label the lab as a research group, not a public test facility.",
+      "add_sources": [
+        {
+          "url": "https://me.vt.edu/people/faculty/kochersberger-kevin.html",
+          "title": "Virginia Tech Mechanical Engineering lab director"
+        }
+      ],
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "old_notes": "Catalog provenance: curated-public-source",
+          "source": {
+            "url": "https://usl.me.vt.edu/",
+            "title": "Virginia Tech Uncrewed Systems Laboratory scope and principal-investigator contact"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Virginia Tech VTTI Smart Airspace Vertiport",
+      "provenance": "curated-public-source",
+      "before": {
+        "test_source_url": "https://cosolve-asset-map.onrender.com/references/maap/#smart-airspace",
+        "current_activity": "September 2026 briefing reports completed site improvements, state licensing and flight validation, instrument-procedure submission, and Aerosonde/EL2 demonstrations. These are reported project milestones, not a public commercial service."
+      },
+      "after": {
+        "test_source_url": "https://news.vt.edu/articles/2026/09/virginia-s-smart-airspace-network-lands-first-flight.html",
+        "current_activity": "Virginia Tech reports a 2026 research demonstration involving this vertiport. The FAA airport data identifies 8VA2 as operational and private-use; demonstrations do not establish public access or routine service."
+      },
+      "reason": "Use public university reporting and official airport data to distinguish research use from public service."
+    },
+    {
+      "name": "Wallops Research Park",
+      "provenance": "curated-public-source",
+      "before": {
+        "record_type": "operating-environment",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Test and operational environments"
+        ],
+        "platform_domains": [
+          "Ground vehicles and robotics",
+          "Maritime surface systems",
+          "Unmanned aircraft systems"
+        ],
+        "capabilities": [
+          "Systems engineering and integration",
+          "Testing, evaluation, verification, and validation"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ],
+        "short_description": "Publicly documented aerospace and science research park adjoining NASA Wallops, with land planned for research, education, aircraft, and industrial activity.",
+        "unmanned_systems_relevance": "Provides a publicly documented environment for unmanned-system testing, training, demonstration, validation, or operational integration.",
+        "contact_url": "https://www.accomack.gov/614/Background-Timeline"
+      },
+      "after": {
+        "record_type": "infrastructure",
+        "strategic_categories": [
+          "Supporting ecosystem asset",
+          "Physical infrastructure and logistics"
+        ],
+        "platform_domains": [],
+        "capabilities": [],
+        "missions": [],
+        "short_description": "Accomack County aerospace research and development park adjoining NASA Wallops. Not a flight-test range.",
+        "unmanned_systems_relevance": "Supporting aerospace development land near a documented UAS ecosystem. The park listing does not provide access to NASA or MAAP testing.",
+        "contact_url": "https://www.accomack.gov/731/Wallops-Research-Park-Leadership-Council"
+      },
+      "reason": "Classify Wallops Research Park as development infrastructure distinct from adjacent test and spaceflight facilities.",
+      "add_sources": [
+        {
+          "url": "https://www.accomack.gov/731/Wallops-Research-Park-Leadership-Council",
+          "title": "Accomack County Wallops Research Park Leadership Council"
+        }
+      ]
+    },
+    {
+      "name": "Wrap Technologies Norton Manufacturing Headquarters",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Federal and defense customer access",
+          "Manufacturing and supply chain",
+          "Manufacturing facilities"
+        ],
+        "platform_domains": [
+          "Counter-UAS",
+          "Cross-domain autonomy"
+        ],
+        "short_description": "Norton manufacturing headquarters with active final assembly and a documented roadmap for counter-UAS intercept products and autonomous platforms.",
+        "overview": "Wrap's Norton manufacturing headquarters performs final assembly, testing, quality verification, and shipping, according to its FY2025 annual report filed in March 2026. The company's 2025 opening announcement also describes engineering/R&D and demonstration/training space. Norton is distinct from Wrap's corporate headquarters in Miami and from third-party component suppliers.\n\nFor an agency or potential partner, the useful question is which current product, demonstration, training, or supply-chain requirement the Norton team can support. Ask for the relevant technical or procurement contact, product status, acceptance evidence, and delivery terms. Announced capacity and the counter-UAS development roadmap are not evidence of present output, completed qualification, or availability of every proposed product. A factory visit requires an arrangement with the operator.",
+        "unmanned_systems_relevance": "Provides an active Virginia production, engineering, and test site within a company developing counter-UAS and autonomous-platform products. The public record describes the 1KC assembly line as intended rather than current volume production.",
+        "current_activity": "Wrap's 2026 annual report confirms that the company completed its move to Norton and performs final assembly, testing, quality verification, and shipping at the facility while advancing counter-UAS programs.",
+        "activity_source_url": "https://ir.wrap.com/node/12121/html",
+        "website_url": "https://www.wrap.com/"
+      },
+      "after": {
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Supporting ecosystem asset",
+          "Manufacturing and supply chain"
+        ],
+        "platform_domains": [],
+        "short_description": "Wrap's Norton assembly and shipping facility. Company counter-drone programs are in development; a Norton drone production line isn't confirmed.",
+        "overview": "Wrap reports a Norton manufacturing operation for assembly, inspection, and shipping. It also reports counter-drone development at the corporate level. The company's plans and development disclosures do not establish ongoing production of an unmanned-systems product at Norton. Confirm the facility's current project scope with the company.",
+        "unmanned_systems_relevance": "Supporting industrial context: the company has a counter-drone development program, but the sources do not establish that current Norton assembly includes an unmanned-systems product.",
+        "current_activity": "Wrap's corporate disclosures identify the operating Norton facility and separate product development. They do not confirm a Norton unmanned-systems manufacturing line.",
+        "activity_source_url": "https://ir.wrap.com/static-files/e89a4d67-8782-49f1-b500-792622fee982",
+        "website_url": "https://ir.wrap.com/news-releases/news-release-details/wrap-technologies-opens-new-virginia-facility-scale-bolawrapr"
+      },
+      "reason": "Separate current Norton assembly from corporate-stage unmanned-systems development.",
+      "add_sources": [
+        {
+          "url": "https://ir.wrap.com/static-files/e89a4d67-8782-49f1-b500-792622fee982",
+          "title": "Wrap annual filing, Norton manufacturing and development scope"
+        },
+        {
+          "url": "https://ir.wrap.com/static-files/f999a654-bd9b-4135-aaa8-0fd9bc5e6bb2",
+          "title": "Wrap November 2026 quarterly update"
+        }
+      ]
+    },
+    {
+      "name": "Xelevate Leesburg Unmanned Systems Facility",
+      "provenance": "curated-public-source",
+      "before": {
+        "platform_domains": [
+          "Ground vehicles and robotics",
+          "Maritime surface systems",
+          "Unmanned aircraft systems"
+        ],
+        "contact_url": "https://xelevateus.com/leesburg-virginia/",
+        "contact_email": "jburkel@xelevateus.com",
+        "activity_status": "",
+        "activity_source_url": "",
+        "contact_text": "Published Xelevate range contact. Identify the Leesburg campus and the aircraft, scenario, dates and workspace needed.",
+        "activity_last_verified_at": null
+      },
+      "after": {
+        "platform_domains": [
+          "Unmanned aircraft systems",
+          "Ground vehicles and robotics"
+        ],
+        "contact_url": "https://xelevateus.com/contact/",
+        "contact_email": "",
+        "activity_status": "active",
+        "activity_source_url": "https://xelevateus.com/leesburg-virginia/",
+        "contact_text": "Use Xelevate's operator contact form to ask about a specific Leesburg project and schedule.",
+        "activity_last_verified_at": "2026-12-11"
+      },
+      "reason": "Use the range contact form and restrict the platform tags to operator-documented air and ground work."
+    },
+    {
+      "name": "Xelevate Luray Mountain Range",
+      "provenance": "curated-public-source",
+      "before": {
+        "activity_status": "",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Test and operational environments"
+        ],
+        "contact_email": "jburkel@xelevateus.com",
+        "contact_text": "Xelevate general inquiries. Ask specifically about current Luray availability and access conditions.",
+        "activity_last_verified_at": null,
+        "activity_source_url": ""
+      },
+      "after": {
+        "activity_status": "historical",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ],
+        "contact_email": "",
+        "contact_text": "Xelevate's current operator form; ask whether the earlier Luray project still accepts inquiries.",
+        "activity_last_verified_at": "2026-12-11",
+        "activity_source_url": "https://xelevateus.com/locations/"
+      },
+      "reason": "Keep the earlier Luray announcement historical until the operator corroborates service.",
+      "add_sources": [
+        {
+          "url": "https://xelevateus.com/contact/",
+          "title": "Xelevate operator inquiry form"
+        }
+      ]
+    },
+    {
+      "name": "Zenith Aerotech",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "activity_source_url": "",
+        "contact_phone": "540-456-1147",
+        "contact_text": "Zenith sales and mission engineering: configuration requests, current specifications and product support inquiries."
+      },
+      "after": {
+        "location_source_url": "https://www.usaspending.gov/recipient/2e02672f-25a2-2c46-add5-e019028b0866-C/latest",
+        "activity_source_url": "https://zenithaerotech.com/about/",
+        "contact_phone": "",
+        "contact_text": "Use the current Zenith sales and engineering form for product and project inquiries."
+      },
+      "reason": "Add primary location corroboration for the tethered-aircraft manufacturer and use the current request form.",
+      "add_sources": [
+        {
+          "url": "https://www.usaspending.gov/recipient/2e02672f-25a2-2c46-add5-e019028b0866-C/latest",
+          "title": "Federal recipient profile matching the Virginia business address"
+        }
+      ]
+    },
+    {
+      "name": "Accomack County Emergency Management Drone Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "display_name": "",
+        "website_url": "",
+        "contact_url": "https://www.co.accomack.va.us/departments/public-safety",
+        "short_description": "County emergency-management drone program publicly presented through the Department of Public Safety.",
+        "overview": "County emergency-management drone program publicly presented through the Department of Public Safety. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "current_activity": "The Eastern Shore 911 Communications Manual identifies the Accomack County Drone Team as a Department of Public Safety resource available for operational needs across the Eastern Shore and beyond when requested.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ],
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "location_role": "",
+        "location_notes": "",
+        "contact_text": "Program or parent-organization inquiries",
+        "activity_status": "active",
+        "location_source_url": "",
+        "location_last_verified_at": null
+      },
+      "after": {
+        "display_name": "Accomack County Public Safety Drone Team",
+        "website_url": "https://www.accomack.gov/292/Public-Safety",
+        "contact_url": "https://www.accomack.gov/292/Public-Safety",
+        "short_description": "Department of Public Safety drone team documented by the regional emergency communications authority.",
+        "overview": "The Eastern Shore 9-1-1 Commission's public manual identifies a drone team within Accomack County's Department of Public Safety. The Parksley marker is the department's public office, not a launch or deployment point. The listing does not describe dispatch, availability for public hire, or any ongoing operations.",
+        "current_activity": "Accomack County's public department page and regional emergency communications documentation establish the organizational home of the drone team.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response"
+        ],
+        "unmanned_systems_relevance": "County public-safety drone capability documented by the regional emergency communications authority.",
+        "location_role": "office",
+        "location_notes": "Accomack County Department of Public Safety office, not a drone operating or launch location.",
+        "contact_text": "Use the county's listed public-safety department contact for administrative inquiries.",
+        "activity_status": "",
+        "location_source_url": "https://www.accomack.gov/292/Public-Safety",
+        "location_last_verified_at": "2026-12-11"
+      },
+      "reason": "Use the county's current public-safety page, and scope the listing to the emergency response team."
+    },
+    {
+      "name": "Adaptive Aerospace Group",
+      "provenance": "curated-public-source",
+      "before": {
+        "missions": [
+          "Infrastructure inspection",
+          "Logistics and contested logistics"
+        ],
+        "activity_source_url": "",
+        "unmanned_systems_relevance": "Provides documented UAS technology, aircraft, services, integration, or operations."
+      },
+      "after": {
+        "missions": [
+          "Training and experimentation"
+        ],
+        "activity_source_url": "https://adaptiveaero.com/uas-detect-and-avoid/",
+        "unmanned_systems_relevance": "Hampton engineering company with documented uncrewed-aircraft integration, simulation and detect-and-avoid research experience."
+      },
+      "reason": "Cite the company's direct UAS service evidence and remove unsupported mission tags.",
+      "add_sources": [
+        {
+          "url": "https://adaptiveaero.com/uas-detect-and-avoid/",
+          "title": "Adaptive Aerospace Group's documented UAS engineering work"
+        },
+        {
+          "url": "https://adaptiveaero.com/capabilities/",
+          "title": "Adaptive Aerospace Group capabilities"
+        }
+      ]
+    },
+    {
+      "name": "Advanced Technology Systems Company DroneSting",
+      "provenance": "curated-public-source",
+      "before": {
+        "display_name": "",
+        "search_aliases": "",
+        "website_url": "https://www.atscva.com/",
+        "short_description": "McLean defense company developing the DroneSting family of modular fixed, mobile, and wearable counter-UAS detection and defeat systems.",
+        "overview": "Advanced Technology Systems Company (ATSC) is headquartered in McLean. Its DroneSting counter-UAS family combines RF sensing, radar, electro-optical and infrared cameras, AI-assisted recognition, command and control, and multiple mitigation options for fixed, mobile, and expeditionary use.",
+        "current_activity": "ATSC currently markets the DroneSting family, including the wearable Scout system, and reported a live full kill-chain demonstration of the product family in 2025.",
+        "contact_url": "https://www.atscva.com/",
+        "activity_source_url": "https://www.atscva.com/dronesting-scout/"
+      },
+      "after": {
+        "display_name": "Advanced Technology Systems Company (ATSC)",
+        "search_aliases": "DroneSting",
+        "website_url": "https://www.atscva.com/about/",
+        "short_description": "McLean-headquartered defense systems integrator that markets the DroneSting counter-drone product family.",
+        "overview": "Advanced Technology Systems Company identifies McLean as its corporate office and publicly describes the DroneSting product family. This entry represents the company, not a deployment, production plant, or place to test equipment.",
+        "current_activity": "ATSC's current corporate website lists the DroneSting product family; site-level deployment and McLean manufacturing are not established.",
+        "contact_url": "https://www.atscva.com/about/",
+        "activity_source_url": "https://www.atscva.com/about/"
+      },
+      "reason": "Describe the company office, not an interchangeable product or a test facility.",
+      "add_sources": [
+        {
+          "url": "https://www.atscva.com/about/",
+          "title": "ATSC company profile, product context, and corporate contact"
+        }
+      ]
+    },
+    {
+      "name": "AeroVironment Corporate Headquarters",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://www.avinc.com/domains/",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing and supply chain"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Manufacturing, materials, and prototyping",
+          "Systems engineering and integration"
+        ],
+        "short_description": "Arlington headquarters of a multi-domain autonomous-systems, UAS, UGV, counter-UAS, and robotics company.",
+        "overview": "Arlington headquarters of a multi-domain autonomous-systems, UAS, UGV, counter-UAS, and robotics company. Public sources support its classification as a Virginia organization. Documented capabilities include Autonomy and artificial intelligence, Systems engineering and integration, and Manufacturing, materials, and prototyping. Relevant mission areas include Training and experimentation.",
+        "current_activity": "AeroVironment develops autonomous systems and related capabilities across air, land, sea, space, and cyber domains from its Arlington headquarters.",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null
+      },
+      "after": {
+        "website_url": "https://www.avinc.com/about/",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Systems engineering and integration"
+        ],
+        "short_description": "Arlington corporate headquarters of AeroVironment, a developer of uncrewed systems and related technologies.",
+        "overview": "AeroVironment identifies its corporate headquarters in Arlington. Its product and research activities span several business units and sites. The Arlington marker is a headquarters reference, not proof of on-site manufacturing, testing, or aircraft operation.",
+        "current_activity": "AeroVironment publishes its corporate headquarters and company-wide business scope; no on-site Arlington manufacturing is represented.",
+        "location_role": "headquarters",
+        "location_notes": "Operator's Arlington corporate office. Does not identify a factory, research laboratory, or operating site.",
+        "location_source_url": "https://www.avinc.com/contact/",
+        "location_last_verified_at": "2026-12-11"
+      },
+      "reason": "Use official headquarters information and do not assign company-wide manufacturing to the Arlington office.",
+      "add_sources": [
+        {
+          "url": "https://www.avinc.com/about/",
+          "title": "AeroVironment's official company profile"
+        },
+        {
+          "url": "https://investor.avinc.com/contact-and-faq/contact-us",
+          "title": "AeroVironment investor contact and headquarters address"
+        }
+      ]
+    },
+    {
+      "name": "Albemarle County Fire Rescue UAS Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "display_name": "",
+        "website_url": "https://www.albemarle.org/home/showpublisheddocument/27911/638961259487630000",
+        "contact_url": "https://www.albemarle.org/government/fire-rescue/emergency-services",
+        "overview": "County fire-rescue UAS capability documented for fire investigation and emergency operations. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "location_role": "",
+        "location_notes": "",
+        "contact_text": "Program or parent-organization inquiries",
+        "location_source_url": "",
+        "location_last_verified_at": null
+      },
+      "after": {
+        "display_name": "Albemarle County Fire Marshal UAS Program",
+        "website_url": "https://www.albemarle.org/government/fire-rescue/community-risk-reduction-resiliency",
+        "contact_url": "https://www.albemarle.org/government/fire-rescue/community-risk-reduction-resiliency",
+        "overview": "Albemarle County places its Fire Rescue drone program in the Office of the Fire Marshal. County records document support for incident response and fire investigations. The department office is an administrative reference, not a drone operating site.",
+        "unmanned_systems_relevance": "Fire Marshal's documented uncrewed-aircraft capability for fire investigation and incident response.",
+        "missions": [
+          "Public safety and emergency response"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "location_role": "office",
+        "location_notes": "Albemarle County Fire Rescue administrative headquarters, not a drone base or operating area.",
+        "contact_text": "Use the Fire Rescue Community Risk and Resilience page to reach the Fire Marshal's Office.",
+        "location_source_url": "https://www.albemarle.org/government/fire-rescue",
+        "location_last_verified_at": "2026-12-11"
+      },
+      "reason": "Name the Fire Marshal's UAS program and use the fire department's direct program-related page.",
+      "add_sources": [
+        {
+          "url": "https://www.albemarle.org/government/fire-rescue/community-risk-reduction-resiliency",
+          "title": "County Fire Marshal's Office program and public contact"
+        }
+      ]
+    },
+    {
+      "name": "Albemarle County Police UAS Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://www.albemarle.org/home/showpublisheddocument/26848/638869823368570000",
+        "contact_url": "https://www.albemarle.org/government/police?lv=true",
+        "overview": "County police drone capability documented for public-safety response and operations. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "activity_source_url": "",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "location_role": "",
+        "location_notes": "",
+        "contact_text": "Program or parent-organization inquiries",
+        "location_source_url": "",
+        "location_last_verified_at": null
+      },
+      "after": {
+        "website_url": "https://www.albemarle.org/government/police/about-us",
+        "contact_url": "https://www.albemarle.org/government/police/about-us",
+        "overview": "The Albemarle County Police Department identifies a drone team in its 2025 annual report. This listing represents the department's own public-safety capability, separate from Fire Rescue's Fire Marshal program. The mapped reference is the police department's public office.",
+        "activity_source_url": "https://www.albemarle.org/home/showpublisheddocument/29454/639093579360230000",
+        "unmanned_systems_relevance": "Police department's documented drone capability for local public safety. Specific deployments and services are not represented.",
+        "missions": [
+          "Public safety and emergency response"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "location_role": "office",
+        "location_notes": "Albemarle County Police public office, not a drone operating or deployment point.",
+        "contact_text": "Use the department's published administrative contact for inquiries.",
+        "location_source_url": "https://www.albemarle.org/government/police/about-us",
+        "location_last_verified_at": "2026-12-11"
+      },
+      "reason": "Replace the budget-only home page with a department route and cite its current published program evidence.",
+      "add_sources": [
+        {
+          "url": "https://www.albemarle.org/home/showpublisheddocument/29454/639093579360230000",
+          "title": "Albemarle County Police 2025 annual report"
+        },
+        {
+          "url": "https://www.albemarle.org/government/police/about-us",
+          "title": "Albemarle County Police official department and office address"
+        }
+      ]
+    },
+    {
+      "name": "Allocortech",
+      "provenance": "curated-public-source",
+      "before": {
+        "activity_source_url": "",
+        "current_activity": "",
+        "location_role": "office",
+        "activity_last_verified_at": null
+      },
+      "after": {
+        "activity_source_url": "https://www.allocor.tech/capabilities",
+        "current_activity": "Allocortech publishes standard and custom vehicle power, avionics and integration products. It identifies Virginia as the location of final assembly and testing; the directory pin is its published headquarters.",
+        "location_role": "headquarters",
+        "activity_last_verified_at": "2026-12-11"
+      },
+      "reason": "Document component assembly within Virginia without labeling an unconfirmed address a separate factory.",
+      "add_sources": [
+        {
+          "url": "https://www.allocor.tech/products",
+          "title": "Allocortech's current published product portfolio"
+        }
+      ]
+    }
+  ]
+}
