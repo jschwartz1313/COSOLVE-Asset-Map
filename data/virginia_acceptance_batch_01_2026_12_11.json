@@ -1,0 +1,111 @@
+{
+  "reviewed_at": "2026-12-11",
+  "scope": "Virginia acceptance Batch 01: correct documented production status, inquiry routes and the representation and tags of a multi-site certificate. No other records or website permissions change.",
+  "corrections": [
+    {
+      "name": "Volvo Trucks New River Valley Plant",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "Volvo's Dublin plant provides industrial-scale cab and vehicle assembly for its North American truck range. The operator identifies 2.3 million square feet of manufacturing space, automated cab/paint operations, and a body-in-white/global pilot plant. Volvo's autonomous-truck announcement identifies New River Valley as the intended assembly location for the Volvo VNL Autonomous; that statement should not be read as a public autonomous-driving test service.\n\nThe site is relevant to heavy-vehicle supply chains, production engineering, and scaling autonomous-truck platforms into an established manufacturing system. Potential suppliers should use Volvo Group's supplier process, while fleets should pursue vehicle/autonomous-service discussions through the appropriate commercial team. Confirm the specific programme, current production arrangement, qualification requirements, and site access rather than assuming spare factory capacity is available for unrelated projects.",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_source_url": "https://www.volvogroup.com/en/about-us/organization/our-production-facilities/new-river-valley-plant.html",
+        "activity_last_verified_at": "2026-11-06",
+        "contact_url": "https://www.volvoautonomoussolutions.com/en-en/faq.html",
+        "contact_text": "Operator's New River Valley information page; use Volvo Group supplier channels for manufacturing supply-chain enquiries and the commercial/autonomous-solutions team for vehicle programmes."
+      },
+      "after": {
+        "overview": "Volvo's Dublin plant assembles cabs and complete trucks for its North American product line. Volvo Autonomous Solutions confirms that the VNL Autonomous is assembled there and that autonomous-driving components from its partners are integrated during production. The site illustrates how autonomous freight vehicles move from development into truck manufacturing; it is not a public test site or a contract assembly shop.\n\nFleets can contact Volvo Autonomous Solutions about vehicles and services. Prospective suppliers should use Volvo Group's supply-chain partner process. Confirm qualification, project scope and any site access directly.",
+        "activity_status": "active",
+        "current_activity": "Volvo identifies New River Valley as the production site for the Volvo VNL Autonomous, with autonomous-driving components integrated during truck assembly.",
+        "activity_source_url": "https://www.volvoautonomoussolutions.com/en-en/faq.html",
+        "activity_last_verified_at": "2026-12-11",
+        "contact_url": "https://www.volvoautonomoussolutions.com/en-en/contact-us.html",
+        "contact_text": "For autonomous-vehicle and freight-service inquiries use Volvo Autonomous Solutions. For manufacturing supplier inquiries use Volvo Group's supply-chain partner process."
+      },
+      "add_sources": [
+        {
+          "title": "Volvo Autonomous Solutions: commercial inquiries",
+          "url": "https://www.volvoautonomoussolutions.com/en-en/contact-us.html"
+        },
+        {
+          "title": "Volvo Group: supply-chain partner process",
+          "url": "https://www.volvogroup.com/en/suppliers.html"
+        }
+      ],
+      "reason": "Volvo's current FAQ confirms production and component integration in Dublin. Send inquiries to the dedicated contact page; the plant and the FAQ are evidence, not public access routes."
+    },
+    {
+      "name": "New River Community College sUAS Remote Pilot Ground School",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "The Unmanned Systems Career Studies Certificate includes UMS 107, Small Unmanned Aircraft Systems Remote Pilot Ground School, as part of a broader program. Consult the college's certificate page and class schedule for requirements, enrollment and where each section meets.",
+        "address_line": "782 New River Road NW, Suite 400",
+        "postal_code": "24073",
+        "city": "Christiansburg",
+        "latitude": "37.167574",
+        "longitude": "-80.427915",
+        "location_precision": "site",
+        "location_role": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Systems engineering and integration"
+        ],
+        "contact_url": "https://www.nr.edu/edt/us-csc.php",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "contact_email": ""
+      },
+      "after": {
+        "overview": "New River Community College's Unmanned Systems Career Studies Certificate covers small unmanned-aircraft operations, maintenance and preparation for the FAA remote-pilot knowledge exam. UMS 107 is one course within the certificate, not a separate program. The college lists unmanned-systems coursework at Christiansburg and has scheduled a ground-school section on its Dublin campus. Consult the current class schedule for the location and availability of each section.",
+        "address_line": "",
+        "postal_code": "",
+        "city": "",
+        "latitude": null,
+        "longitude": null,
+        "location_precision": "regional",
+        "location_role": "service-area",
+        "location_method": "unmapped",
+        "location_notes": "Program in the New River Valley. Coursework can be scheduled at the Dublin campus or the Christiansburg site; check locations by section. No single campus pin is assigned to the certificate.",
+        "location_source_url": "https://www.nr.edu/maps/campus.php",
+        "location_last_verified_at": "2026-12-11",
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ],
+        "contact_url": "https://www.nr.edu/edt/",
+        "contact_text": "The college's Engineering Design Technology department publishes this contact for program questions. Use the certificate page and class schedule for application, registration and section locations.",
+        "contact_email": "jlevy@nr.edu"
+      },
+      "add_sources": [
+        {
+          "title": "New River Community College: Christiansburg course offerings",
+          "url": "https://www.nr.edu/christiansburg/programs.php"
+        },
+        {
+          "title": "New River Community College: class schedules by section",
+          "url": "https://www.nr.edu/schedule/classes.php"
+        }
+      ],
+      "replace_sources": [
+        {
+          "old_url": "https://online.vccs.edu/degrees/A652F2866E7511F18C570242AC15010A",
+          "source": {
+            "title": "New River Community College: Engineering Design Technology and program inquiry",
+            "url": "https://www.nr.edu/edt/"
+          }
+        }
+      ],
+      "reason": "The certificate is a documented small-UAS workforce credential, but one Christiansburg address does not represent all sections. Keep a regional directory listing with no pin, remove unsupported taxonomy, and replace the inaccessible duplicate program link with the college's current department and contact page."
+    }
+  ]
+}
