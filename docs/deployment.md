@@ -59,7 +59,7 @@ Required production choices include a strong `DJANGO_SECRET_KEY`, explicit `DJAN
 
 ## Password-reset delivery
 
-As of September 21, the hosted site has no mail-provider configuration. The reset page now explains that delivery is unavailable rather than promising an email or raising a server error. Signing in and existing passwords are unaffected. No `DJANGO_SUPERUSER_RESET` variable remains on the hosted service.
+While no sender is configured, the reset page directs users to the approved COSOLVE recovery mailbox, `jake@letscosolve.com`. A request to this mailbox is not proof of ownership. Verify the requester through an existing trusted contact channel before initiating recovery; do not disclose whether another person's account exists or request passwords or verification codes. Changing hosting does not enable email delivery automatically.
 
 Choose an approved sender service and verify a sender/domain with its owner. Configure `DEFAULT_FROM_EMAIL`, `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, and `EMAIL_USE_TLS` for SMTP on a supported hosting plan. `EMAIL_TIMEOUT` defaults to ten seconds. The free Render web service blocks the usual SMTP ports; staying on that plan requires a supported HTTPS email backend and its provider credentials instead. `EMAIL_BACKEND` is configurable in production, but a provider-specific backend must be installed and configured before enabling it.
 

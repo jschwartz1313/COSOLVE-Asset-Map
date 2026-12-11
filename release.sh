@@ -67,4 +67,6 @@ python manage.py apply_catalog_corrections --corrections data/xelevate_range_cor
 python manage.py seed_profile_photos --apply
 python manage.py scan_asset_duplicates
 python manage.py populate_history --auto --batchsize 500
+python manage.py apply_catalog_corrections --corrections data/virginia_contacts_and_labs_2026_12_10.json
+python manage.py seed_manufacturing_fit --seed data/manufacturing_fit_2026_12_10.json --apply --add-missing-sources
 python manage.py ensure_admin_user --skip-recovery

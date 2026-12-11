@@ -7,8 +7,10 @@ from apps.assets.manufacturing import (
     SERVICE_MODE_CHOICES,
 )
 
+from .forms import ComparisonSearchForm
 
-class ManufacturingSearchForm(forms.Form):
+
+class ManufacturingSearchForm(ComparisonSearchForm):
     process = forms.ChoiceField(
         label="Process", required=False, choices=[("", "Any process"), *PROCESS_CHOICES]
     )

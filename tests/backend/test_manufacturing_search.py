@@ -92,6 +92,15 @@ class ManufacturingSearchTests(ManufacturingFixtures, TestCase):
         self.assertEqual(row["state"], "reference")
         self.assertEqual(row["checks"], [])
 
+    def test_outcome_without_requirements_preserves_listing_and_export(self):
+        for outcome in ("match", "unknown"):
+            response = self.client.get(SEARCH_URL, {"outcome": outcome})
+            self.assertEqual(response.context["result_count"], 1)
+            self.assertContains(response, "No outcome filter has been applied")
+            exported = self.client.get(SEARCH_URL, {"outcome": outcome, "download": "csv"})
+            self.assertContains(exported, self.site.name)
+            self.assertContains(exported, "No outcome filter has been applied")
+
     def test_only_documented_fields_match(self):
         row = self.compare(
             process="cnc-machining", material="aluminum", mode="inspection-services",

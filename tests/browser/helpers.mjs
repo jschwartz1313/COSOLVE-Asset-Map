@@ -22,6 +22,16 @@ export function currentProfiles(batch) {
   return [...profiles].map(([name, after]) => ({ name, after }));
 }
 
+export async function expectContactRoute(page, expectedURL) {
+  const links = page.locator(".contact-section a[target='_blank']");
+  await expect(links.first()).toBeVisible();
+  const destinations = await links.evaluateAll(elements => elements.map(el => el.href));
+  const normalize = url => /[?#]/.test(url) ? url : url.replace(/\/+$/, "");
+  const unique = destinations.map(normalize);
+  expect(new Set(unique).size).toBe(unique.length);
+  if (expectedURL) expect(unique).toContain(normalize(expectedURL));
+}
+
 export async function publicAssetCount(page) {
   const response = await page.request.get("/api/assets/?limit=1");
   expect(response.ok()).toBeTruthy();

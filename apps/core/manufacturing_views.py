@@ -21,7 +21,7 @@ def manufacturing_search(request):
             .prefetch_related("sources")
         )
         rows = [compare_manufacturing(asset, form.cleaned_data) for asset in candidates]
-        if form.cleaned_data.get("outcome"):
+        if form.cleaned_data.get("outcome") and not form.outcome_notice:
             rows = [row for row in rows if row["state"] == form.cleaned_data["outcome"]]
         rows.sort(key=lambda row: (
             {"match": 0, "reference": 1, "unknown": 2}[row["state"]],
@@ -45,7 +45,10 @@ def manufacturing_search(request):
             write(["Planning comparison only; not a quote, capacity or service commitment"])
             write(["Requirement", "Value"])
             for field in form:
-                write([field.label, form.cleaned_data.get(field.name) or "Not specified"])
+                value = form.cleaned_data.get(field.name) or "Not specified"
+                if field.name == "outcome" and form.outcome_notice:
+                    value = form.outcome_notice
+                write([field.label, value])
             write([])
             write([
                 "Asset", "Outcome", "Processes", "Materials", "Service modes", "Access",

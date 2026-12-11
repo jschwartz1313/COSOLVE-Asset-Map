@@ -838,12 +838,14 @@ test("about page keeps review status private and preserves publication-note spac
   expect(directoryButtonBox.y - (publicationBox.y + publicationBox.height)).toBeGreaterThanOrEqual(28);
 });
 
-test("account recovery is available from the sign-in page", async ({ page }) => {
+test("without a sender the sign-in page leads to assisted recovery", async ({ page }) => {
   await page.goto("/login/");
   await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
   await page.getByRole("link", { name: "Forgot your password?" }).click();
   await expect(page.getByRole("heading", { name: "Reset your password" })).toBeVisible();
-  await expect(page.getByLabel("Email address")).toBeVisible();
+  await expect(page.getByRole("link", { name: "jake@letscosolve.com" }))
+    .toHaveAttribute("href", "mailto:jake@letscosolve.com");
+  await expect(page.getByRole("button", { name: "Send reset link" })).toHaveCount(0);
 });
 
 test("update workflow and institutional footer remain within the viewport", async ({ page }) => {

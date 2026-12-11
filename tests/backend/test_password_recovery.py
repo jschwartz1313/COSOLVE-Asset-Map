@@ -23,7 +23,17 @@ class PasswordRecoveryTests(TestCase):
     def test_unconfigured_email_has_clear_message_and_no_submission_form(self):
         response = self.client.get(reverse("account_reset_password"))
         self.assertContains(response, "Password-reset email is not available yet")
+        self.assertContains(response, 'href="mailto:jake@letscosolve.com"')
         self.assertNotContains(response, "Send reset link")
+
+    def test_non_delivery_backends_offer_assisted_recovery(self):
+        for backend in ("dummy", "console", "filebased"):
+            with self.subTest(backend=backend), override_settings(
+                EMAIL_BACKEND=f"django.core.mail.backends.{backend}.EmailBackend"
+            ):
+                response = self.client.get(reverse("account_reset_password"))
+                self.assertContains(response, 'href="mailto:jake@letscosolve.com"')
+                self.assertNotContains(response, "Send reset link")
 
     @override_settings(EMAIL_BACKEND="django.core.mail.backends.smtp.EmailBackend", EMAIL_HOST="")
     def test_unconfigured_email_rejects_posts_equally_for_known_and_unknown_accounts(self):
