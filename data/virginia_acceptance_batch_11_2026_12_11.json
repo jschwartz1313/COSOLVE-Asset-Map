@@ -1,0 +1,579 @@
+{
+  "reviewed_at": "2026-12-11",
+  "description": "Guarded Virginia record review corrections for acceptance batch 11.",
+  "corrections": [
+    {
+      "name": "Alphatec Surveyors UAS Services",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_url": "https://alphatec-surveyors.com/uas-topographic-surveying-hampton-roads/",
+        "contact_text": "Alphatec UAS surveying inquiries",
+        "location_precision": "exact",
+        "location_role": "",
+        "location_source_url": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Multi-domain missions"
+        ],
+        "missions": [
+          "Infrastructure inspection",
+          "Surveying and mapping"
+        ],
+        "capabilities": [
+          "Data engineering, analytics, and edge computing",
+          "Payloads and mission systems",
+          "Perception, sensing, and sensor fusion"
+        ]
+      },
+      "after": {
+        "contact_url": "https://alphatec-surveyors.com/contact-us/",
+        "contact_text": "Use the Chesapeake office's contact form or published phone to discuss a UAS surveying project.",
+        "location_precision": "approximate",
+        "location_role": "office",
+        "location_source_url": "https://alphatec-surveyors.com/contact-us/",
+        "location_notes": "The operator publishes this Chesapeake office address. The retained map point is approximate; its exact position has not been independently verified.",
+        "location_last_verified_at": "2026-12-11",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset"
+        ],
+        "missions": [
+          "Surveying and mapping"
+        ],
+        "capabilities": [
+          "Data engineering, analytics, and edge computing",
+          "Perception, sensing, and sensor fusion"
+        ]
+      },
+      "reason": "Use the company contact page and restrict tags to documented aerial surveying.",
+      "add_sources": [
+        {
+          "url": "https://alphatec-surveyors.com/contact-us/",
+          "title": "Alphatec Chesapeake office and surveying contact"
+        }
+      ]
+    },
+    {
+      "name": "Amherst County Fire and EMS Drone Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "display_name": "",
+        "website_url": "https://www.amherstcountyva.gov/200/Fire",
+        "short_description": "Amherst County lists drones among the equipment supporting its county fire services.",
+        "overview": "Amherst County's Fire page lists two drones in its countywide equipment inventory. The public list confirms a capability but does not identify which unit deploys each aircraft, the current aircraft models, or whether any particular operation is available.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "address_line": "119 Taylor Street",
+        "postal_code": "24521",
+        "latitude": "37.585554",
+        "longitude": "-79.049827",
+        "location_precision": "exact",
+        "location_method": "",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "contact_url": "https://www.amherstcountyva.gov/m/directory/department?did=35",
+        "contact_text": "Amherst County Fire and EMS",
+        "contact_phone": "434-946-9307",
+        "activity_status": "active",
+        "activity_source_url": "https://www.amherstcountyva.gov/200/Fire",
+        "current_activity": "The county publishes a fire-service equipment inventory that includes two drones.",
+        "activity_last_verified_at": "2026-12-10",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Perception, sensing, and sensor fusion"
+        ]
+      },
+      "after": {
+        "display_name": "Amherst County UAS Capability",
+        "website_url": "https://www.dcjs.virginia.gov/grants/programs/cy-26-unmanned-aircraft-trade-and-replace-program",
+        "short_description": "Amherst County appears in Virginia drone replacement grant materials. The operating department and current use have not been confirmed.",
+        "overview": "Public grant materials identify Amherst County in the 2026 Unmanned Aircraft Trade and Replace program. The material reviewed does not establish which county department operates the equipment, how it uses the aircraft, or whether a deployment program is currently active. The record is shown without a map pin.",
+        "unmanned_systems_relevance": "County-level connection to a public-sector UAS replacement program; current operations and responsible department are not confirmed.",
+        "address_line": "",
+        "postal_code": "",
+        "latitude": null,
+        "longitude": null,
+        "location_precision": "regional",
+        "location_method": "unmapped",
+        "location_role": "service-area",
+        "location_notes": "County-level reference only. The reviewed evidence does not establish a department office or an operating site for this equipment.",
+        "location_source_url": "https://www.vaco.org/wp-content/uploads/2025/12/DCJS-Meeting-UAB-Chart.pdf",
+        "location_last_verified_at": "2026-12-11",
+        "contact_url": "https://www.amherstcountyva.gov/",
+        "contact_text": "Use the county's general inquiry route to confirm which department administers the equipment.",
+        "contact_phone": "434-946-9400",
+        "activity_status": "",
+        "activity_source_url": "https://www.vaco.org/wp-content/uploads/2025/12/DCJS-Meeting-UAB-Chart.pdf",
+        "current_activity": "The county is named in published drone replacement grant materials. Current aircraft availability and an operating program are unconfirmed.",
+        "activity_last_verified_at": "2026-12-11",
+        "strategic_categories": [
+          "Supporting ecosystem asset",
+          "Programs and initiatives"
+        ],
+        "missions": [],
+        "capabilities": []
+      },
+      "reason": "Remove the unconfirmed Fire and EMS assignment and mapped location; distinguish a grant listing from actual operations.",
+      "add_sources": [
+        {
+          "url": "https://www.amherstcountyva.gov/",
+          "title": "Amherst County general contact"
+        }
+      ]
+    },
+    {
+      "name": "Analytical Mechanics Associates",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://www.ama-inc.com/engineering/ENG_MissionAnalysisDesign.shtml",
+        "missions": [
+          "Logistics and contested logistics",
+          "Training and experimentation"
+        ],
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null
+      },
+      "after": {
+        "website_url": "https://www.ama-inc.com/about",
+        "missions": [
+          "Training and experimentation"
+        ],
+        "location_role": "headquarters",
+        "location_notes": "Published Hampton headquarters reference. Project facilities, test sites and certification scope must be confirmed for each engagement.",
+        "location_source_url": "https://www.ama-inc.com/contact",
+        "location_last_verified_at": "2026-12-11"
+      },
+      "reason": "Use the company profile as the primary website and distinguish headquarters from project sites.",
+      "add_sources": [
+        {
+          "url": "https://www.ama-inc.com/about",
+          "title": "Analytical Mechanics Associates official company profile"
+        }
+      ]
+    },
+    {
+      "name": "ANRA Technologies",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Reston-based airspace software company providing drone traffic management, sensor integration, mission planning, and fleet operations tools.",
+        "overview": "Virginia-based provider of airspace and mission-management software for drone operators, infrastructure owners, and airspace managers. Its published services include mission planning, strategic deconfliction, flight tracking, conformance monitoring, operational risk assessment, sensor fusion, digital twins, and fleet management. These are software and integration capabilities offered across customer deployments, not evidence of aircraft manufacturing or a flight range at the Reston office.",
+        "address_line": "11710 Plaza America Drive, Suite 200",
+        "city": "Reston",
+        "postal_code": "20190",
+        "latitude": "38.951363",
+        "longitude": "-77.347340",
+        "location_role": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "contact_phone": "",
+        "contact_url": "https://www.anratechnologies.com/home/airspace-management/",
+        "contact_text": "ANRA airspace-management and integration consultation",
+        "missions": [
+          "Infrastructure inspection",
+          "Logistics and contested logistics"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "short_description": "Airspace and mission-management software company with a published Chantilly office.",
+        "overview": "ANRA provides airspace and mission-management software for uncrewed aviation, including flight planning, tracking, coordination and fleet tools. A December 2026 SEC filing identifies Chantilly as the company's principal place of business. The map identifies that business address, not an aircraft manufacturing site or a flight range.",
+        "address_line": "25050 Riding Plaza, Suite 130-190",
+        "city": "Chantilly",
+        "postal_code": "20152",
+        "latitude": "38.924379",
+        "longitude": "-77.521181",
+        "location_role": "headquarters",
+        "location_method": "geocoded",
+        "location_notes": "The December 2026 SEC filing identifies this Chantilly business address. The map uses a Census address-range estimate for the street address, not a verified suite entrance or operating area.",
+        "location_source_url": "https://www.sec.gov/Archives/edgar/data/1878800/000187880026000004/xslFormDX01/primary_doc.xml",
+        "location_last_verified_at": "2026-12-11",
+        "contact_phone": "866-436-9011",
+        "contact_url": "https://www.anratechnologies.com/home/request-platform-demo/",
+        "contact_text": "Use ANRA's platform inquiry form or the business phone listed in its public filing.",
+        "missions": [],
+        "platform_domains": [
+          "Advanced Air Mobility",
+          "Unmanned aircraft systems"
+        ]
+      },
+      "reason": "Replace the older Reston office with the current SEC-listed Chantilly address and route inquiries to the company form.",
+      "add_sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1878800/000187880026000004/xslFormDX01/primary_doc.xml",
+          "title": "ANRA December 2026 SEC filing: principal business address"
+        },
+        {
+          "url": "https://www.anratechnologies.com/home/request-platform-demo/",
+          "title": "ANRA platform demonstration inquiry"
+        }
+      ]
+    },
+    {
+      "name": "Applied Impact Robotics",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Robotics developer for inspecting crude-oil storage tanks while reducing human entry into hazardous confined spaces.",
+        "contact_url": "https://www.appliedimpactrobotics.com/",
+        "activity_status": "",
+        "activity_source_url": "https://www.appliedimpactrobotics.com/",
+        "activity_last_verified_at": "2026-11-05",
+        "current_activity": ""
+      },
+      "after": {
+        "short_description": "Sterling industrial robotics company developing in-service crude-oil tank inspection robots.",
+        "contact_url": "https://www.appliedimpactrobotics.com/team-3",
+        "activity_status": "developing",
+        "activity_source_url": "https://www.appliedimpactrobotics.com/post/applied-impact-robotics-raises-5-million-to-tackle-one-of-oil-and-gas-inspection-s-toughest-challen",
+        "activity_last_verified_at": "2026-12-11",
+        "current_activity": "The company announced December 2026 funding to advance field trials and commercialization of its inspection robot. Confirm commercial availability and inspection scope directly."
+      },
+      "reason": "Use the direct operator contact and state that field trials and commercialization are in development.",
+      "add_sources": [
+        {
+          "url": "https://www.appliedimpactrobotics.com/team-3",
+          "title": "Applied Impact Robotics published location and contact"
+        },
+        {
+          "url": "https://www.appliedimpactrobotics.com/post/applied-impact-robotics-raises-5-million-to-tackle-one-of-oil-and-gas-inspection-s-toughest-challen",
+          "title": "Applied Impact Robotics December 2026 commercialization update"
+        }
+      ]
+    },
+    {
+      "name": "Arlington Joint Public Safety UAS Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Joint county police, fire, and emergency-management UAS capability for approved public-safety missions.",
+        "overview": "Joint county police, fire, and emergency-management UAS capability for approved public-safety missions. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "current_activity": "",
+        "activity_status": "",
+        "activity_source_url": "",
+        "activity_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "contact_text": "Program or parent-organization inquiries",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ]
+      },
+      "after": {
+        "short_description": "Joint Arlington County public-safety drone program involving fire, police, sheriff and emergency management.",
+        "overview": "Arlington County identifies its public-safety drone program as a joint effort of Fire, Police, the Sheriff's Office and Public Safety Communications and Emergency Management. Public agency reporting documents the program. The location is the county coordinating office, not a drone base or deployment point.",
+        "current_activity": "Arlington County publishes its joint program description and police department reporting. This does not indicate current deployments or availability to the public.",
+        "activity_status": "active",
+        "activity_source_url": "https://www.arlingtonva.us/Government/Departments/PSCEM/Unmanned-Aircraft-Systems",
+        "activity_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "location_notes": "County emergency-management coordinating office; not a launch point or aircraft staging area.",
+        "location_source_url": "https://www.arlingtonva.us/Government/Departments/PSCEM",
+        "location_last_verified_at": "2026-12-11",
+        "contact_text": "Use the county Public Safety Communications and Emergency Management public contact for program questions.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue"
+        ]
+      },
+      "reason": "Name all four departments and distinguish the coordination office from a drone site.",
+      "add_sources": [
+        {
+          "url": "https://www.arlingtonva.us/files/sharedassets/public/v/2/police/documents/2025-annual-report-final_06.3.26.pdf",
+          "title": "Arlington County Police 2025 annual report"
+        }
+      ]
+    },
+    {
+      "name": "Ashland Police Department Drone Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://www.ashlandva.gov/DocumentCenter/View/6463/July-2024-1?bidId=",
+        "contact_url": "https://www.ashlandva.gov/300/Department-Overview",
+        "short_description": "Police drone program used for incident response, infrared search support, and public-safety operations.",
+        "overview": "Police drone program used for incident response, infrared search support, and public-safety operations. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "activity_status": "active",
+        "current_activity": "Ashland Police documents operational use of its drone, including infrared support during a missing-person response, and received a CY 2026 award to replace an aircraft already in service.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ],
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "contact_text": "Ashland Police Department"
+      },
+      "after": {
+        "website_url": "https://www.ashlandva.gov/194/Police-Department",
+        "contact_url": "https://www.ashlandva.gov/194/Police-Department",
+        "short_description": "Ashland Police documented drone use in a 2024 incident report. Current operating status is unconfirmed.",
+        "overview": "A 2024 Ashland Police report documents drone use for a public-safety response. Town-level drone replacement grant materials were later published. Neither source establishes that a replacement aircraft is now in service or that the department is currently conducting flights. The marker is the public police office.",
+        "activity_status": "",
+        "current_activity": "Ashland Police documented drone use in 2024, and the town is listed in 2026 replacement grant materials. Current aircraft availability is unconfirmed.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue"
+        ],
+        "location_role": "office",
+        "location_notes": "Published police office, not a drone launch or deployment point.",
+        "location_source_url": "https://www.ashlandva.gov/296/About-Us",
+        "location_last_verified_at": "2026-12-11",
+        "contact_text": "Use the Town of Ashland's Police Department public contact for administrative questions."
+      },
+      "reason": "Distinguish documented past use from unconfirmed current aircraft availability; use the department website.",
+      "add_sources": [
+        {
+          "url": "https://www.ashlandva.gov/194/Police-Department",
+          "title": "Town of Ashland Police Department home and contact"
+        }
+      ]
+    },
+    {
+      "name": "Association for Uncrewed Vehicle Systems International",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_url": "https://www.vedp.org/industry/unmanned-systems",
+        "contact_email": "",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives",
+          "State strategy and coordination"
+        ],
+        "overview": "International unmanned-systems industry association headquartered in Arlington. Public sources support its classification as a Virginia organization. Documented capabilities include Safety, policy, regulatory, and airspace integration. Relevant mission areas include Training and experimentation.",
+        "unmanned_systems_relevance": "Coordinates, funds, regulates, or accelerates Virginia's unmanned-systems ecosystem."
+      },
+      "after": {
+        "contact_url": "https://www.auvsi.org/about-auvsi/contact-us/",
+        "contact_email": "info@auvsi.org",
+        "contact_text": "AUVSI general inquiries, membership and industry engagement.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "overview": "AUVSI is an international uncrewed-systems trade association headquartered in Arlington. It convenes companies, operators and other stakeholders, supports workforce and industry programs, and advocates on policy and standards. It is not a Virginia government body or a test-site operator.",
+        "unmanned_systems_relevance": "Industry association for uncrewed aviation, autonomy and robotics, providing events, outreach, policy advocacy and member connections."
+      },
+      "reason": "Replace a generic state profile link with AUVSI's own contact and remove the state-agency classification.",
+      "add_sources": [
+        {
+          "url": "https://www.auvsi.org/about-auvsi/contact-us/",
+          "title": "AUVSI Arlington headquarters and general inquiries"
+        }
+      ]
+    },
+    {
+      "name": "ATA Aviation",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Aviation systems and integration company leading work in Virginia's AAM test-site initiative.",
+        "overview": "Aviation systems and integration company leading work in Virginia's AAM test-site initiative. Public sources support its classification as a Virginia organization. Documented capabilities include Systems engineering and integration, Operations, maintenance, and sustainment, and Manufacturing, materials, and prototyping. Relevant mission areas include Infrastructure inspection and Logistics and contested logistics.",
+        "unmanned_systems_relevance": "Provides documented UAS technology, aircraft, services, integration, or operations.",
+        "contact_text": "Organization public information and inquiries",
+        "contact_phone": "",
+        "contact_email": "",
+        "capabilities": [
+          "Manufacturing, materials, and prototyping",
+          "Operations, maintenance, and sustainment",
+          "Systems engineering and integration"
+        ],
+        "missions": [
+          "Infrastructure inspection",
+          "Logistics and contested logistics"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "short_description": "Great Falls aviation integration company named as project-management and systems-integration lead in a Virginia AAM test-site initiative.",
+        "overview": "VIPC's announcement identifies ATA Aviation as the project-management and systems-integration lead for Virginia's advanced air mobility and unmanned-systems test-site initiative. ATA's published Great Falls office is an inquiry address. The announcement does not establish a company-operated flight site, manufacturing plant, or public test booking service.",
+        "unmanned_systems_relevance": "Project management and digital infrastructure integration for advanced air mobility and uncrewed aviation.",
+        "contact_text": "Use the published ATA business contact for routing to the aviation initiative team.",
+        "contact_phone": "703-459-9993",
+        "contact_email": "ContactUs@ata-llc.com",
+        "capabilities": [
+          "Systems engineering and integration",
+          "Safety, policy, regulatory, and airspace integration"
+        ],
+        "missions": [],
+        "platform_domains": [
+          "Advanced Air Mobility",
+          "Unmanned aircraft systems"
+        ]
+      },
+      "reason": "Limit the entry to documented integration work or project relationships, not on-site manufacturing or mission services."
+    },
+    {
+      "name": "Augusta County Sheriff's Office Drone Team",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://www.co.augusta.va.us/home/showpublisheddocument/20491/639101430011700000",
+        "contact_url": "https://www.co.augusta.va.us/home/showpublisheddocument/20491/639101430011700000",
+        "short_description": "Sheriff's Office drone team supporting searches, investigations, and regional incident response.",
+        "overview": "Sheriff's Office drone team supporting searches, investigations, and regional incident response. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "current_activity": "",
+        "activity_source_url": "",
+        "activity_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ]
+      },
+      "after": {
+        "website_url": "https://www.co.augusta.va.us/government/departments-and-offices/sheriff",
+        "contact_url": "https://www.co.augusta.va.us/government/departments-and-offices/sheriff",
+        "short_description": "Augusta County Sheriff's Office drone team documented in the department's 2025 report.",
+        "overview": "The Augusta County Sheriff's Office documents its Drone Team in its 2025 public reporting. The map identifies the Sheriff's Office in Verona, not an aircraft base or deployment point. Contact the department for general information about the program.",
+        "current_activity": "The Sheriff's Office describes the Drone Team in its 2025 report. This does not publish or confirm current deployments.",
+        "activity_source_url": "https://www.co.augusta.va.us/home/showpublisheddocument/20491/639101430011700000",
+        "activity_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "location_notes": "Public Sheriff's Office address, not an aircraft location or operating area.",
+        "location_source_url": "https://www.co.augusta.va.us/government/departments-and-offices/sheriff/frequently-asked-questions",
+        "location_last_verified_at": "2026-12-11",
+        "contact_text": "Use the Sheriff's Office public contact page for administrative or program inquiries.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue"
+        ]
+      },
+      "reason": "Point to the operating department's website, retaining the annual report as evidence rather than a contact route.",
+      "add_sources": [
+        {
+          "url": "https://www.co.augusta.va.us/government/departments-and-offices/sheriff/frequently-asked-questions",
+          "title": "Augusta County Sheriff's Office location and public information"
+        }
+      ]
+    },
+    {
+      "name": "AURA Network Systems",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "McLean aviation-communications company providing licensed spectrum, radios, and network infrastructure for UAS command and control and BVLOS operations.",
+        "overview": "AURA Network Systems is headquartered in McLean and develops aviation-dedicated communications infrastructure. Its public materials describe licensed spectrum, airborne radios, ground systems, and deterministic frequency allocation for uncrewed-aircraft command and control, including BVLOS routes.",
+        "contact_text": "AURA Network Systems public headquarters information.",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Physical infrastructure and logistics",
+          "Research and technical depth"
+        ],
+        "missions": [
+          "Communications relay",
+          "Logistics and contested logistics"
+        ],
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null
+      },
+      "after": {
+        "short_description": "McLean aviation communications company developing network services for uncrewed aircraft.",
+        "overview": "AURA publishes aviation communications and network products that support the integration of uncrewed aircraft. The McLean location is its headquarters. Service coverage, integration and operating authorization depend on the project and are not implied by a company listing.",
+        "contact_text": "Use the Contact section of AURA's official company page for business inquiries.",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ],
+        "missions": [
+          "Communications relay"
+        ],
+        "location_role": "headquarters",
+        "location_notes": "Published McLean company office, not a network equipment or operating site.",
+        "location_source_url": "https://auranetworksystems.com/company",
+        "location_last_verified_at": "2026-12-11"
+      },
+      "reason": "Retain the working company contact route and distinguish headquarters from network operations.",
+      "add_sources": [
+        {
+          "url": "https://auranetworksystems.com/",
+          "title": "AURA current company and technology information"
+        }
+      ]
+    },
+    {
+      "name": "Aurora Flight Sciences",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://www.aurora.aero/contact-us/",
+        "missions": [
+          "Infrastructure inspection",
+          "Logistics and contested logistics"
+        ],
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null
+      },
+      "after": {
+        "website_url": "https://www.aurora.aero/about/",
+        "missions": [
+          "Training and experimentation"
+        ],
+        "location_role": "headquarters",
+        "location_notes": "Operator's Manassas headquarters and engineering campus. Flight locations and availability of site resources must be confirmed separately.",
+        "location_source_url": "https://www.aurora.aero/about/",
+        "location_last_verified_at": "2026-12-11"
+      },
+      "reason": "Use the official campus description and remove unsupported mission tags."
+    }
+  ]
+}
