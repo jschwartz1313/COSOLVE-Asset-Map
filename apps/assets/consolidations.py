@@ -7,6 +7,7 @@ from django.conf import settings
 
 COURSE_BATCH = "College course consolidation: 2026-12-01"
 PROJECT_BATCH = "Catalog project consolidation: 2026-12-01"
+ACCEPTANCE_BATCH = "Catalog acceptance consolidation: 2026-12-11"
 
 
 @lru_cache(maxsize=1)
@@ -14,6 +15,7 @@ def catalog_consolidations():
     directory = settings.BASE_DIR / "data"
     courses = json.loads((directory / "college_course_consolidations_2026_12_01.json").read_text())
     projects = json.loads((directory / "catalog_consolidations_2026_12_01.json").read_text())
+    acceptance = json.loads((directory / "catalog_consolidations_2026_12_11.json").read_text())
     entries = [
         {
             "slug": item["course"],
@@ -26,7 +28,9 @@ def catalog_consolidations():
             "batch": COURSE_BATCH,
         }
         for item in courses
-    ] + [dict(item, batch=PROJECT_BATCH) for item in projects]
+    ] + [dict(item, batch=PROJECT_BATCH) for item in projects] + [
+        dict(item, batch=ACCEPTANCE_BATCH) for item in acceptance
+    ]
     by_slug = {item["slug"]: item for item in entries}
     if len(by_slug) != len(entries) or any(item["parent"] in by_slug for item in entries):
         raise ValueError("Consolidations must have distinct source slugs and retained parents.")
