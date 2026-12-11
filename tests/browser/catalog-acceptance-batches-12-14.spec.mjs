@@ -27,6 +27,12 @@ test("Charles City links to the actual Sheriff's Office", async ({ page }) => {
     .toHaveAttribute("href", "https://www.charlescityva.us/m/directory/department?did=20");
 });
 
+test("the Hampton Roads chapter has its own public membership contact", async ({ page }) => {
+  await page.goto("/assets/auvsi-hampton-roads-chapter/");
+  await expect(page.getByRole("link", { name: "info@hrauvsi.org" }))
+    .toHaveAttribute("href", "mailto:info@hrauvsi.org");
+});
+
 test("Chesterfield has distinct countywide and Fire and EMS programs", async ({ page }) => {
   await page.goto("/assets/chesterfield-police-drone-as-first-responder-program/");
   await expect(page.getByRole("heading", { name: "Chesterfield County Drone as First Responder Program", exact: true })).toBeVisible();

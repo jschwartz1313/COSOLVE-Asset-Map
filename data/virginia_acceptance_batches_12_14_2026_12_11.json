@@ -164,12 +164,14 @@
         "activity_source_url": "",
         "current_activity": "",
         "overview": "Regional industry chapter connecting unmanned-systems stakeholders in Hampton Roads. Public sources support its classification as a Virginia organization. Documented capabilities include Safety, policy, regulatory, and airspace integration. Relevant mission areas include Training and experimentation.",
-        "activity_last_verified_at": null
+        "activity_last_verified_at": null,
+        "contact_email": "",
+        "contact_phone": ""
       },
       "after": {
         "website_url": "https://hrauvsi.org/",
-        "contact_url": "https://www.auvsi.org/membership/chapters/",
-        "contact_text": "Use AUVSI's chapter-relations contact for regional membership inquiries.",
+        "contact_url": "https://hrauvsi.org/",
+        "contact_text": "Use the Hampton Roads chapter's published main office number or general inquiry inbox for membership and events.",
         "strategic_categories": [
           "Core unmanned-systems asset",
           "Programs and initiatives"
@@ -178,7 +180,9 @@
         "activity_source_url": "https://www.auvsi.org/event/auvsi-advanced-air-mobility-exposition-2026/",
         "current_activity": "AUVSI published a 2026 regional advanced air mobility exposition.",
         "overview": "The AUVSI Hampton Roads Chapter brings together regional uncrewed-systems industry, academic and government stakeholders for events and networking. The chapter is not a facility or a state authority.",
-        "activity_last_verified_at": "2026-12-11"
+        "activity_last_verified_at": "2026-12-11",
+        "contact_email": "info@hrauvsi.org",
+        "contact_phone": "757-327-0557"
       },
       "reason": "Industry networking, not state coordination or an operating environment.",
       "add_sources": [
@@ -314,7 +318,7 @@
         "location_last_verified_at": null
       },
       "after": {
-        "website_url": "https://sheriff.bedfordcountyva.gov/Home/Components/News/News/1947/3987?arch=1&npage=2",
+        "website_url": "https://sheriff.bedfordcountyva.gov/",
         "contact_url": "https://sheriff.bedfordcountyva.gov/about-us/contact-us",
         "short_description": "Bedford County Sheriff\u2019s Office drone team documented by the county for emergency response and search support.",
         "overview": "The Bedford County Sheriff's Office publicly described its drone team and search support. The listed address is the department office, not a drone operating site. Confirm current program availability with the department.",
@@ -332,7 +336,13 @@
         "location_notes": "Public Bedford County Sheriff's Office address, not an aircraft staging point.",
         "location_last_verified_at": "2026-12-11"
       },
-      "reason": "Search and public safety are documented; unsupported mapping removed."
+      "reason": "Search and public safety are documented; unsupported mapping removed.",
+      "add_sources": [
+        {
+          "url": "https://sheriff.bedfordcountyva.gov/",
+          "title": "Bedford County Sheriff's Office official site"
+        }
+      ]
     },
     {
       "name": "Bedford Fire Department UAS Program",
