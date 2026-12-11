@@ -1,7 +1,7 @@
 import {expect,test} from '@playwright/test';
-import {readFileSync} from 'node:fs';
+import {currentProfiles} from './helpers.mjs';
 
-const changes=JSON.parse(readFileSync(new URL('../../data/facility_profiles_2026_11_10.json',import.meta.url))).corrections;
+const changes=currentProfiles('facility_profiles_2026_11_10.json');
 const slug=name=>name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 
 test('36 practical facility profiles show uses, contact routes and fitting text',async({page},testInfo)=>{

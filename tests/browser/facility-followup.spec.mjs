@@ -1,7 +1,8 @@
 import {expect,test} from '@playwright/test';
 import {readFileSync} from 'node:fs';
+import {currentProfiles} from './helpers.mjs';
 
-const changes=JSON.parse(readFileSync(new URL('../../data/facility_profiles_2026_11_10_followup.json',import.meta.url))).corrections;
+const changes=currentProfiles('facility_profiles_2026_11_10_followup.json');
 const merged=JSON.parse(readFileSync(new URL('../../data/catalog_consolidations_2026_12_01.json',import.meta.url)));
 const slug=name=>name.toLowerCase().replace(/[^\w\s-]/g,'').trim().replace(/[-\s]+/g,'-');
 

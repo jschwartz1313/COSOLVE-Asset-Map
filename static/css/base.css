@@ -60,8 +60,10 @@ h1, h2, h3 { letter-spacing: 0; }
 .button.compact { min-height: 36px; padding: 7px 11px; background: var(--paper); border-color: var(--line-strong); }
 .button.full { width: 100%; }
 .text-link, .card-link, :where(.footer-nav, .account-links) a { color: var(--ink); font: var(--font-text-action); text-decoration: underline; text-underline-offset: 3px; }
-.text-link:not(:disabled):hover, .card-link:hover, :where(.footer-nav, .account-links) a:hover,
 .text-link[aria-pressed="true"] { color: var(--brand-dark); }
+@media (hover: hover) {
+  .text-link:not(:disabled):hover, .card-link:hover, :where(.footer-nav, .account-links) a:hover { color: var(--brand-dark); }
+}
 button.text-link { padding: 0; border: 0; background: none; cursor: pointer; }
 button.text-link:disabled { opacity: .55; cursor: default; }
 .text-link.compact-link, :where(.footer-nav, .account-links) a { font-size: 13px; }
