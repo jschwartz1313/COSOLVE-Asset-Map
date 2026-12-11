@@ -84,7 +84,8 @@ test("operator details and location evidence fit the standard design", async ({ 
   await page.goto("/assets/xelevate-leesburg-unmanned-systems-facility/");
   await expect(page.locator(".test-specifications")).toContainText("66-acre");
   await expect(page.locator(".test-specifications")).toContainText("This acreage does not describe a flight boundary");
-  await expect(page.locator('a[href="mailto:jburkel@xelevateus.com"]')).toBeVisible();
+  await expect(page.getByRole("link", { name: "Open contact information" }))
+    .toHaveAttribute("href", "https://xelevateus.com/contact/");
   const overflow = await page.locator("h1, .test-spec-list dd, .detail-sidebar dd")
     .evaluateAll((els) => els.filter((el) => el.scrollWidth > el.clientWidth + 1)
       .map((el) => el.textContent));
