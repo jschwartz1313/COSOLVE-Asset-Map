@@ -83,3 +83,44 @@ class CatalogProfileConsolidationTests(TestCase):
                 self.assertEqual(data["result_count"], 1)
                 self.assertEqual(data["features"][0]["properties"]["slug"], entry["parent"])
                 self.assertEqual(data["features"][0]["properties"]["record_type"], "infrastructure")
+
+
+@override_settings(REQUIRE_SITE_LOGIN=False, PUBLIC_REGION_SLUG="")
+class PostCorrectionConsolidationTests(TestCase):
+    def test_historical_lab_is_archived_only_after_catalog_corrections(self):
+        entry = catalog_consolidations()["virginia-tech-autonomous-systems-and-control-laboratory"]
+        shared = {
+            "status": Asset.Status.SOURCE_BACKED,
+            "visibility": Asset.Visibility.PUBLIC,
+            "short_description": "Catalog fixture.",
+            "unmanned_systems_relevance": "Catalog fixture.",
+        }
+        child = Asset.objects.create(
+            slug=entry["slug"],
+            name=entry["name"],
+            record_type=Asset.RecordType.FACILITY,
+            internal_notes="Catalog provenance: curated-public-source.",
+            **shared,
+        )
+        parent = Asset.objects.create(
+            slug=entry["parent"],
+            name="Virginia Tech",
+            record_type=Asset.RecordType.UNIVERSITY,
+            overview="Original university overview.",
+            **shared,
+        )
+
+        call_command("consolidate_catalog_profiles", stdout=StringIO())
+        self.assertTrue(Asset.public.filter(pk=child.pk).exists())
+        child.record_type = Asset.RecordType.ORGANIZATION
+        child.save(update_fields=["record_type"])
+
+        for _ in range(2):
+            call_command("consolidate_catalog_profiles", "--after-corrections", stdout=StringIO())
+        child.refresh_from_db()
+        parent.refresh_from_db()
+        self.assertEqual(child.status, Asset.Status.ARCHIVED)
+        self.assertEqual(parent.overview, "Original university overview.\n\n" + entry["summary"])
+        self.assertEqual(parent.search_aliases, entry["name"])
+        self.assertTrue(parent.sources.filter(url=entry["sources"][0]["url"]).exists())
+        self.assertRedirects(self.client.get(child.get_absolute_url()), parent.get_absolute_url())
