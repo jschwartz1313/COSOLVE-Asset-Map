@@ -22,7 +22,7 @@ test("profiles group descriptions and focus without oversized headings or boxed 
   await expect(page.locator(".classification-section")).toBeHidden();
   await supporting.locator("summary").press("Enter");
   await expect(supporting.getByText("Platform domains", { exact: true })).toBeVisible();
-  await expect(page.locator(".location-section")).toContainText("Site or campus");
+  await expect(page.locator(".location-section")).toContainText("Regional; no single site");
   await expect(page.getByRole("link", { name: "Visit website", exact: true })).toBeVisible();
   expect(await page.locator(".detail-page h2").allTextContents())
     .toEqual(["Contact and location", "About this asset", "Capabilities and uses"]);
