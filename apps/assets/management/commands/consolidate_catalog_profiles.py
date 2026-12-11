@@ -25,10 +25,18 @@ def source_can_be_used(asset, url):
 class Command(BaseCommand):
     help = "Move sourced project and course details into retained profiles."
 
+    def add_arguments(self, parser):
+        parser.add_argument(
+            "--after-corrections", action="store_true",
+            help="Apply entries whose guards depend on earlier catalog corrections.",
+        )
+
     @transaction.atomic
     def handle(self, *args, **options):
         merged = kept = 0
         for slug, entry in catalog_consolidations().items():
+            if entry.get("after_corrections", False) != options["after_corrections"]:
+                continue
             candidates = Asset.objects.select_for_update().filter(
                 state="VA", slug__in=(slug, entry["parent"])
             ).order_by("slug")
