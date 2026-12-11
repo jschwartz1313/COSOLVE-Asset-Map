@@ -1,0 +1,871 @@
+{
+  "reviewed_at": "2026-12-11",
+  "scope": "Virginia record acceptance batches 02 through 04. Correct direct routes, profile statements, map representations and unsupported classifications from public first-party evidence. Preserve staff edits and record history.",
+  "corrections": [
+    {
+      "name": "Advanced Aircraft Company",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://advancedaircraftcompany.com/hamr/",
+        "contact_url": "https://advancedaircraftcompany.com/",
+        "short_description": "Hampton manufacturer of HAMR hybrid-electric multirotor UAS with modular payloads for inspection, maritime operations, and logistics.",
+        "overview": "AAC's HAMR is a hybrid-electric multirotor aimed at inspection, surveillance, maritime work, search and rescue, and small-item logistics. The manufacturer publishes a 55-lb maximum takeoff weight, up to 11 lb payload, modular payload bays, and up to 3.5-plus hours endurance. Maximum payload and endurance are alternative configuration-dependent figures, not simultaneous guaranteed performance.\n\nA buyer or payload integrator can start with the payload's mass, dimensions, power needs, required endurance, and operating environment. Request the appropriate configuration, current flight-envelope limitations, demonstration and quote from AAC. The Hampton address is a company contact point; arrange any production visit or flight demonstration separately."
+      },
+      "after": {
+        "website_url": "https://flyaac.com/uas.html",
+        "contact_url": "https://flyaac.com/company.html#contact",
+        "short_description": "Hampton uncrewed-aircraft manufacturer offering hybrid-electric and electric platforms.",
+        "overview": "Advanced Aircraft Company develops hybrid-electric and electric uncrewed aircraft. The current manufacturer site identifies the HAMR and ZEVO product lines. For product or integration inquiries, confirm the model, available configuration and project scope with the company; the catalog does not establish delivery or site access."
+      },
+      "add_sources": [
+        {
+          "title": "Advanced Aircraft Company: product lines",
+          "url": "https://flyaac.com/uas.html"
+        },
+        {
+          "title": "Advanced Aircraft Company: company and contact",
+          "url": "https://flyaac.com/company.html#contact"
+        }
+      ],
+      "reason": "Use the manufacturer's current product and contact pages rather than legacy redirects; scope the narrative to current public product descriptions."
+    },
+    {
+      "name": "AutoBoat at Virginia Tech",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://autoboat.aoe.vt.edu/",
+        "contact_url": "https://autoboat.aoe.vt.edu/",
+        "address_line": "210 Burruss Hall, 800 Drillfield Dr.",
+        "postal_code": "24061-0131",
+        "latitude": "37.229012",
+        "longitude": "-80.423675",
+        "location_precision": "site",
+        "location_method": "",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth",
+          "Test and operational environments"
+        ],
+        "platform_domains": [
+          "Maritime surface systems",
+          "Undersea systems"
+        ],
+        "missions": [
+          "Environmental monitoring",
+          "Maritime domain awareness"
+        ]
+      },
+      "after": {
+        "website_url": "https://www.autoboat.aoe.vt.edu/",
+        "contact_url": "https://www.autoboat.aoe.vt.edu/sponsors/",
+        "address_line": "",
+        "postal_code": "",
+        "latitude": null,
+        "longitude": null,
+        "location_precision": "regional",
+        "location_method": "unmapped",
+        "location_role": "service-area",
+        "location_notes": "Blacksburg engineering team based in Virginia Tech's Ware Lab. This entry represents the team, not a public test location.",
+        "location_source_url": "https://eng.vt.edu/undergraduate/ware-lab.html",
+        "location_last_verified_at": "2026-12-11",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth",
+          "Workforce and talent"
+        ],
+        "platform_domains": [
+          "Maritime surface systems"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ]
+      },
+      "add_sources": [
+        {
+          "title": "Virginia Tech: design teams",
+          "url": "https://www.aoe.vt.edu/undergraduate/design-projects/design-teams.html"
+        },
+        {
+          "title": "Virginia Tech: Ware Lab",
+          "url": "https://eng.vt.edu/undergraduate/ware-lab.html"
+        },
+        {
+          "title": "AutoBoat sponsorship",
+          "url": "https://www.autoboat.aoe.vt.edu/sponsors/"
+        }
+      ],
+      "reason": "The university documents surface-vessel competition projects and a Ware Lab affiliation, not an undersea capability or public test range. Remove the generic administration-building pin."
+    },
+    {
+      "name": "Autonomous Aerial Vehicles at Virginia Tech",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_url": "https://www.vtaav.org/our-team",
+        "address_line": "210 Burruss Hall, 800 Drillfield Dr.",
+        "postal_code": "24061-0131",
+        "latitude": "37.229012",
+        "longitude": "-80.423675",
+        "location_precision": "site",
+        "location_method": "",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth",
+          "Test and operational environments"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "contact_url": "https://www.vtaav.org/join-us",
+        "address_line": "",
+        "postal_code": "",
+        "latitude": null,
+        "longitude": null,
+        "location_precision": "regional",
+        "location_method": "unmapped",
+        "location_role": "service-area",
+        "location_notes": "Blacksburg student team; confirm any meeting, lab or flight location with the team. No single operating point is assigned.",
+        "location_source_url": "https://www.vtaav.org/our-team",
+        "location_last_verified_at": "2026-12-11",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth",
+          "Workforce and talent"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "add_sources": [
+        {
+          "title": "Virginia Tech AAV: participation and team inquiries",
+          "url": "https://www.vtaav.org/join-us"
+        }
+      ],
+      "reason": "Published design work is student UAS training, not a cross-domain operation or public test environment. Do not pin the team to a general university building."
+    },
+    {
+      "name": "Blackstone Smart Airspace Vertiport",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Smart Airspace research and demonstration vertiport at Blackstone Army Airfield (KBKT).",
+        "overview": "The supplied September 2026 Smart Airspace briefing identifies an active vertiport node at Blackstone Army Airfield, within a Class D dual-use civil/military environment. It reports specialized approach and departure procedures activated on March 19, 2026 and Aerosonde/EL2 flight demonstrations. The node is distinct from the public airport record and MAAP Class D flight area. The briefing shows the pad but does not supply surveyed coordinates or pad/load specifications, so no invented exact pin is published. Confirm current procedure availability and site permissions with the project team.",
+        "test_aircraft": "AAM/UAS demonstrations; the supplied briefing reports Aerosonde and Electra EL2 flights, not a generally available aircraft operating envelope.",
+        "test_dimensions": "Vertiport node in the Blackstone dual-use airport environment. Pad dimensions and aircraft/load limits are not supplied.",
+        "test_access": "Arrange access and current instrument/airspace approvals with the project team and airfield. Public airport status does not make this research pad or its procedures available without coordination."
+      },
+      "after": {
+        "short_description": "Virginia Smart Airspace research and demonstration vertiport node in Blackstone.",
+        "overview": "Virginia's Smart Airspace project describes Blackstone as a research and demonstration vertiport node. The project material does not establish unescorted access, a public reservation service or current authorization for a specific aircraft or flight. Confirm the scope of any research engagement with the program contacts.",
+        "test_aircraft": "The program documents demonstration activity; current aircraft acceptance requires operator confirmation.",
+        "test_dimensions": "No public surveyed pad specifications confirmed in the reviewed record.",
+        "test_access": "Program-coordinated demonstrations only as confirmed by the responsible operators; no general access established."
+      },
+      "add_sources": [
+        {
+          "title": "Virginia Department of Aviation: Smart Airspace program",
+          "url": "https://doav.virginia.gov/advanced_air_mobility/"
+        }
+      ],
+      "reason": "Retain the documented program node and avoid presenting demonstration conditions as generally available operating capability."
+    },
+    {
+      "name": "Center for Unmanned Aircraft Systems at Virginia Tech",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth",
+          "Test and operational environments"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ],
+        "address_line": "210 Burruss Hall, 800 Drillfield Dr.",
+        "postal_code": "24061-0131",
+        "latitude": "37.229012",
+        "longitude": "-80.423675",
+        "location_precision": "site",
+        "location_method": "",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null
+      },
+      "after": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "address_line": "",
+        "postal_code": "",
+        "latitude": null,
+        "longitude": null,
+        "location_precision": "regional",
+        "location_method": "unmapped",
+        "location_role": "service-area",
+        "location_notes": "Historical Virginia Tech research affiliation in Blacksburg; the archived consortium listing does not identify an active visitor or test site.",
+        "location_source_url": "https://iucrc.nsf.gov/centers/center-for-unmanned-aircraft-system/",
+        "location_last_verified_at": "2026-12-11"
+      },
+      "reason": "NSF identifies a completed award, not a current test facility. Retain the historical research affiliation without a single point."
+    },
+    {
+      "name": "CNU Autonomous Systems and Drone Lab",
+      "provenance": "curated-public-source",
+      "before": {
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ],
+        "contact_url": "https://cnu.edu/faculty/abhishekphadke.html"
+      },
+      "after": {
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "contact_url": "https://cnu.edu/people/abhishekphadke/"
+      },
+      "add_sources": [
+        {
+          "title": "Christopher Newport University faculty directory",
+          "url": "https://cnu.edu/people/abhishekphadke/"
+        }
+      ],
+      "reason": "Scope platform labels to the documented indoor aircraft lab and use the official faculty directory."
+    },
+    {
+      "name": "Cruz Associates Hampton Roads UAS Engineering Support",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Federal and defense customer access",
+          "Test and operational environments"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Federal and defense customer access"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "reason": "The Yorktown marker represents company contact for engineering support, not an independent current test environment. Keep the documented UAS engineering classification."
+    },
+    {
+      "name": "Defense Maritime Solutions Chesapeake Manufacturing Facility",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://dmsamerica.com/",
+        "platform_domains": [
+          "Maritime surface systems",
+          "Undersea systems"
+        ],
+        "missions": [
+          "Logistics and contested logistics",
+          "Maritime domain awareness"
+        ]
+      },
+      "after": {
+        "website_url": "https://dmsamerica.com/assembly-integration-testing/",
+        "platform_domains": [
+          "Maritime surface systems"
+        ],
+        "missions": [
+          "Logistics and contested logistics"
+        ]
+      },
+      "reason": "Link to the actual marine assembly and integration service. General vessel propulsion support is not evidence of undersea autonomy or maritime surveillance capability."
+    },
+    {
+      "name": "DEVCOM AvMC Maneuver Air Directorate - Fort Eustis",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Federal and defense customer access",
+          "Research and technical depth",
+          "Test and operational environments"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Federal and defense customer access",
+          "Research and technical depth"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "reason": "Classify the aviation R&D organization as such; a documented UAS role does not establish a map-listed external test environment or multiple platform domains."
+    },
+    {
+      "name": "Eagle Aviation Technologies",
+      "provenance": "curated-public-source",
+      "before": {
+        "missions": [
+          "Infrastructure inspection",
+          "Logistics and contested logistics"
+        ]
+      },
+      "after": {
+        "missions": []
+      },
+      "reason": "The operator supports aerospace parts, components, prototypes and ground test work, not the two tagged end-user missions. Keep its documented manufacturing and UAS supply role."
+    },
+    {
+      "name": "Energy-Centric UAS Center for Critical Infrastructure",
+      "provenance": "curated-public-source",
+      "before": {
+        "display_name": "",
+        "search_aliases": "",
+        "record_type": "facility",
+        "website_url": "",
+        "contact_url": "https://www.ccals.com/about-us/contact/",
+        "contact_email": "info@ccals.com",
+        "contact_text": "CCALS organizational inquiry route. Its launch release names Karen Jackson as a media/coordination contact; request the current technical/program lead and actual operating site.",
+        "address_line": "11301 Johnson Road",
+        "postal_code": "23805-7100",
+        "latitude": "37.156972",
+        "longitude": "-77.399932",
+        "location_precision": "site",
+        "location_method": "",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Test and operational environments"
+        ],
+        "platform_domains": [
+          "Ground vehicles and robotics",
+          "Maritime surface systems",
+          "Unmanned aircraft systems"
+        ],
+        "short_description": "Applied UAS center led by CCALS for energy and critical-infrastructure operations, training, and testing."
+      },
+      "after": {
+        "display_name": "Cardinal Center for Autonomy and Energy",
+        "search_aliases": "Energy-Centric UAS Center for Critical Infrastructure\nCardinal Center for Autonomy and Energy",
+        "record_type": "program",
+        "website_url": "https://www.rbc.edu/news-releases/rbc-will-serve-as-operations-site-for-uas-center/",
+        "contact_url": "https://www.rbc.edu/why-rbc/faculty-staff/staff/",
+        "contact_email": "",
+        "contact_text": "Use the Richard Bland College staff directory to request the current Cardinal Center program contact. Confirm which planned operation is active and at which partner site.",
+        "address_line": "",
+        "postal_code": "",
+        "latitude": null,
+        "longitude": null,
+        "location_precision": "regional",
+        "location_method": "unmapped",
+        "location_role": "service-area",
+        "location_notes": "Regional multi-partner program. Richard Bland College is a documented partner and operations location, not a single location for all planned program activities.",
+        "location_source_url": "https://www.rbc.edu/news-releases/rbc-will-serve-as-operations-site-for-uas-center/",
+        "location_last_verified_at": "2026-12-11",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "short_description": "Multi-partner program for uncrewed aircraft, energy and critical-infrastructure applications."
+      },
+      "add_sources": [
+        {
+          "title": "Richard Bland College: center operations partner",
+          "url": "https://www.rbc.edu/news-releases/rbc-will-serve-as-operations-site-for-uas-center/"
+        },
+        {
+          "title": "CCALS: Cardinal Center name",
+          "url": "https://www.ccals.com/2026/07/20/ccals-summer-fellows-work-to-brand-market-new-uas-center-2/"
+        }
+      ],
+      "reason": "Use the published Cardinal name and classify a multi-site program rather than a single facility. No documented ground or marine operating facility is asserted."
+    },
+    {
+      "name": "Fairlead Maritime Systems",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://fairlead.com/",
+        "missions": [
+          "Force protection and installation security",
+          "Logistics and contested logistics",
+          "Maritime domain awareness"
+        ]
+      },
+      "after": {
+        "website_url": "https://fairlead.com/capabilities/maritime-systems-engineering-and-integration/",
+        "missions": [
+          "Logistics and contested logistics",
+          "Maritime domain awareness"
+        ]
+      },
+      "reason": "Give visitors Fairlead's maritime integration page and omit unsupported mission-specific claims for the company listing."
+    },
+    {
+      "name": "George Mason Center for Air Transportation Systems Research",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth",
+          "Test and operational environments"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "reason": "Aviation simulation and airspace analysis are documented; the organization is not a standalone operating environment and no separate non-air domain is established."
+    },
+    {
+      "name": "Hampton Roads Helicopters UAS Chase Support",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Physical infrastructure and logistics",
+          "Supporting ecosystem asset",
+          "Test and operational environments"
+        ],
+        "platform_domains": [
+          "Advanced Air Mobility",
+          "Unmanned aircraft systems"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Safety, policy, regulatory, and airspace integration",
+          "Testing, evaluation, verification, and validation"
+        ]
+      },
+      "after": {
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Physical infrastructure and logistics",
+          "Supporting ecosystem asset"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Testing, evaluation, verification, and validation"
+        ]
+      },
+      "reason": "Keep documented aviation support, not an airspace authority or independent test range."
+    },
+    {
+      "name": "Hampton Roads Mobility Innovation Center",
+      "provenance": "curated-public-source",
+      "before": {
+        "record_type": "operating-environment",
+        "address_line": "Newport News Park Radio Control Club Flying Field, Richneck Road",
+        "postal_code": "23603",
+        "latitude": "37.169681",
+        "longitude": "-76.509008",
+        "location_precision": "site",
+        "location_method": "",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives",
+          "Test and operational environments",
+          "Workforce and talent"
+        ],
+        "short_description": "Funded Newport News dual-site project for FAA-aligned UAS and AAM training, testing, research, BVLOS operations, and workforce development."
+      },
+      "after": {
+        "record_type": "program",
+        "address_line": "",
+        "postal_code": "",
+        "latitude": null,
+        "longitude": null,
+        "location_precision": "regional",
+        "location_method": "unmapped",
+        "location_role": "service-area",
+        "location_notes": "The initiative connects the airport and the club field. This program listing does not assign one pin or imply that either site offers public research access.",
+        "location_source_url": "https://newportnewsva.com/mic/",
+        "location_last_verified_at": "2026-12-11",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives",
+          "Workforce and talent"
+        ],
+        "short_description": "Funded Newport News initiative developing UAS and advanced air mobility workforce and research resources across two sites."
+      },
+      "reason": "The city describes a developing two-location initiative, not a commissioned single public facility."
+    },
+    {
+      "name": "Harrowgate Drone Park",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Test and operational environments"
+        ],
+        "platform_domains": [
+          "Ground vehicles and robotics",
+          "Maritime surface systems",
+          "Unmanned aircraft systems"
+        ],
+        "website_url": "https://www.chesterfield.gov/CivicAlerts.aspx?AID=3280&ARC=6700"
+      },
+      "after": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Test and operational environments"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "website_url": "https://www.chesterfield.gov/m/newsflash/Archive/Item/3280?arcId=6700"
+      },
+      "add_sources": [
+        {
+          "title": "Chesterfield County: dedicated Harrowgate flying field",
+          "url": "https://www.chesterfield.gov/m/newsflash/Archive/Item/3280?arcId=6700"
+        }
+      ],
+      "reason": "County recreational aircraft field: not a company, other platform practice site or commercial test range."
+    },
+    {
+      "name": "HII Unmanned Systems Center of Excellence",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "",
+        "short_description": "Digital manufacturing and engineering facility established for HII unmanned and autonomous systems."
+      },
+      "after": {
+        "website_url": "https://www.hii.com/news/unmanned-systems-center-of-excellence",
+        "short_description": "Hampton campus with operator-documented initial investment in unmanned systems engineering and manufacturing; current site scope unconfirmed."
+      },
+      "reason": "Use the facility-specific announcement as a dated reference. Do not apply later out-of-state expansion announcements to the Hampton facility."
+    },
+    {
+      "name": "Inertial Labs",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Paeonian Springs navigation-system manufacturer producing inertial sensing and positioning products for UAV, UGV, autonomous-underwater, and other platforms.",
+        "strategic_categories": [
+          "Manufacturing and supply chain",
+          "Manufacturing facilities",
+          "Research and technical depth",
+          "Supporting ecosystem asset"
+        ]
+      },
+      "after": {
+        "short_description": "Virginia headquarters and research office for navigation and sensing supplier Inertial Labs, a VIAVI Solutions company.",
+        "strategic_categories": [
+          "Manufacturing and supply chain",
+          "Research and technical depth",
+          "Supporting ecosystem asset"
+        ]
+      },
+      "reason": "A headquarters/research office is not a production-facility record even when the operator manufactures products elsewhere."
+    },
+    {
+      "name": "JMU X-Labs",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://www.jmu.edu/jmuxlabs",
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth",
+          "Test and operational environments"
+        ]
+      },
+      "after": {
+        "website_url": "https://www.jmu.edu/jmuxlabs/index.shtml",
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ]
+      },
+      "add_sources": [
+        {
+          "title": "JMU X-Labs: official homepage",
+          "url": "https://www.jmu.edu/jmuxlabs/index.shtml"
+        }
+      ],
+      "reason": "Use the canonical lab site; the interdisciplinary prototyping facility and historic drone coursework do not establish a standing flight-test environment or cross-domain autonomy facility."
+    },
+    {
+      "name": "Kentland Experimental Aerial Systems Laboratory",
+      "provenance": "curated-public-source",
+      "before": {
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "reason": "The university lists an aircraft research and education facility, not a documented cross-domain asset."
+    },
+    {
+      "name": "L3Harris Orange County Propulsion Manufacturing Site",
+      "provenance": "curated-public-source",
+      "before": {
+        "platform_domains": [
+          "Counter-UAS"
+        ],
+        "missions": [
+          "Counter-UAS",
+          "Force protection and installation security"
+        ],
+        "short_description": "Orange County solid-rocket-motor manufacturing complex producing propulsion for Stinger and Javelin systems, with a documented counter-UAS connection.",
+        "overview": "L3Harris identifies Orange County as a centre for propellant research and small-to-medium solid rocket motor production, with a propellant laboratory and 256,000 square feet of existing manufacturing space. Its operator page also identifies static, aerothermal, and altitude propulsion-test facilities on the campus. These are specialized defense/space propulsion resources, not a public UAS flight field or general drone assembly service.\n\nA qualified customer or supplier can use this entry to route a propulsion, component, or supply-chain discussion through L3Harris's capability or supplier enquiry channels. Confirm programme fit, access and information-handling requirements, and the scope of any proposed work directly. The April 2026 Virginia Advanced Propulsion Facilities expansion is announced future capacity, not a confirmed doubling of today's usable manufacturing space.",
+        "unmanned_systems_relevance": "The site produces propulsion for Stinger, whose official Army mission includes defense against unmanned aircraft systems. It is classified as supporting counter-UAS manufacturing because the Virginia site makes rocket motors rather than complete drone-detection or interception systems.",
+        "test_aircraft": "Propellant and rocket-motor research and component testing; no UAS flight envelope is published.",
+        "test_dimensions": "Published facilities: Orange Static Test Facility (OSTF), Orange Aerothermal Propulsion Lab (OAPL), and Orange Altitude Test Site (OATS). Test limits are not published on the page reviewed.",
+        "test_access": "Proprietary industrial campus. Confirm any proposed project and access with L3Harris; the published logistics contact is not a public range-booking service.",
+        "test_source_url": "https://www.l3harris.com/all-capabilities/solid-rocket-motors",
+        "test_last_verified_at": "2026-09-29"
+      },
+      "after": {
+        "platform_domains": [],
+        "missions": [],
+        "short_description": "Orange County propulsion manufacturer. This is a broader defense supply-chain listing, not a documented unmanned systems or counter-drone facility.",
+        "overview": "L3Harris identifies the Orange County operation as a propulsion manufacturing site. The operator's material does not establish a standalone unmanned-systems production line, a test venue for outside UxS projects, or an open range-booking service.",
+        "unmanned_systems_relevance": "Supporting defense manufacturing context only. The current sources do not establish a direct UxS or counter-UAS capability at this site.",
+        "test_aircraft": "",
+        "test_dimensions": "",
+        "test_access": "",
+        "test_source_url": "",
+        "test_last_verified_at": null
+      },
+      "reason": "Remove unsupported platform and mission labels and specialized test claims from public view. Keep the facility's documented broad manufacturing identity pending a scope decision."
+    },
+    {
+      "name": "Liquid Robotics Herndon Headquarters and Production",
+      "provenance": "curated-public-source",
+      "before": {
+        "display_name": "",
+        "activity_status": "",
+        "activity_last_verified_at": "2026-11-05",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing and supply chain",
+          "Manufacturing facilities"
+        ],
+        "contact_phone": "703-376-9300"
+      },
+      "after": {
+        "display_name": "Former Liquid Robotics Herndon Site",
+        "activity_status": "historical",
+        "activity_last_verified_at": "2026-12-11",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing and supply chain"
+        ],
+        "contact_phone": ""
+      },
+      "reason": "The manufacturer moved its published headquarters and production address to Maryland. Preserve Virginia site history without counting it as current manufacturing or a verified Virginia phone route."
+    },
+    {
+      "name": "Longbow Unmanned Systems Research and Test Center",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Fort Monroe center supporting urban air, ground, and maritime unmanned-system research, testing, and validation.",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Test and operational environments"
+        ],
+        "platform_domains": [
+          "Ground vehicles and robotics",
+          "Maritime surface systems",
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "short_description": "Fort Monroe location documented in a 2021 NASA research collaboration; current test-site operations are unconfirmed.",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "reason": "Retain the historical unmanned-aviation research tie, but not as a current test venue or as a confirmed multi-domain operating facility."
+    },
+    {
+      "name": "MAAP Blackstone Class D Flight Area",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "MAAP's supplied briefing describes research in Blackstone Class D airspace: a 4.2-nm airport radius, approximately 73 sq mi, flights up to 2,500 ft MSL, and aircraft up to 1,320 lb under its described approval. It explicitly excludes R-6602A. No Blackstone boundary file was supplied, so this record has no invented airport-centered polygon or pin.\n\nThe environment is relevant to discussion of UAS research involving civil/military airport coordination. Ask MAAP to confirm the current area, aircraft acceptance, air-traffic coordination, and operating windows. The flight-area record, airport, and Smart Airspace vertiport do not represent interchangeable access permissions.",
+        "test_aircraft": "Aircraft up to 1,320 lb under MAAP's described test-site approval; aircraft and mission eligibility require confirmation",
+        "test_dimensions": "Briefing describes a 4.2-nm radius around KBKT and approximately 73 sq mi. Joint civil/military Blackstone Army Airfield environment; site arrangements are mission-specific. Up to 2,500 ft MSL, as stated in the supplied MAAP briefing."
+      },
+      "after": {
+        "overview": "MAAP materials identify a research flight-area reference for Blackstone. This listing is for project discovery only. The material does not establish current operating approval, current boundaries, aircraft eligibility or access for independent flight. Contact MAAP for project planning and current documentation.",
+        "test_aircraft": "Current aircraft eligibility depends on the operator and project; not established by this listing.",
+        "test_dimensions": "The listed reference is not a current authorization boundary or an operating limit."
+      },
+      "reason": "Keep the attributed research reference while removing potentially stale published limits that do not establish current permission."
+    },
+    {
+      "name": "MAAP Central Virginia Flight Area",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "The supplied MAAP briefing describes an approximately 4,500-sq-mi Central Virginia research environment, aircraft up to 1,320 lb, and flights up to 7,000 ft MSL under its described approval. The supplied geographic file is explicitly labeled COA DRAFT 108625; those figures and the outline do not establish a current operating permission.\n\nA team considering a longer-distance research campaign can ask MAAP about corridor suitability, Crewe Airport ground support, communications coverage, observation/chase arrangements, and data collection. Resolve the draft boundary and obtain current mission-specific conditions before relying on the area for a proposal or schedule.",
+        "test_aircraft": "Aircraft up to 1,320 lb under MAAP's described test-site approval; aircraft and mission eligibility require confirmation",
+        "test_dimensions": "Approximately 4,500 sq mi in the briefing; not a measurement of the supplied polygon. Briefing identifies a 3,000-ft runway and hangar at Crewe Airport as supporting infrastructure. Up to 7,000 ft MSL, as stated in the supplied MAAP briefing."
+      },
+      "after": {
+        "overview": "MAAP materials identify a research flight-area reference for Central Virginia. This listing is for project discovery only. The material does not establish current operating approval, current boundaries, aircraft eligibility or access for independent flight. Contact MAAP for project planning and current documentation.",
+        "test_aircraft": "Current aircraft eligibility depends on the operator and project; not established by this listing.",
+        "test_dimensions": "The supplied outline is identified as a draft. Do not use it to plan a flight."
+      },
+      "reason": "Keep the attributed research reference while removing potentially stale published limits that do not establish current permission."
+    },
+    {
+      "name": "MAAP Eastern Shore Offshore Flight Area",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "The supplied MAAP briefing describes an over-water research environment based at Accomack County Airport, aircraft up to 1,320 lb, and flights up to 3,000 ft MSL under its described approval. Its approximately 990-sq-mi figure is an attributed briefing claim, not a calculation from the supplied outline or a confirmation of current approval.\n\nFor a coastal or over-water UAS study, ask MAAP about the proposed flight geometry, supporting airport resources, communications, recovery planning, and required observation or chase arrangements. Warning-area provisions and adjoining R-6609 require mission-specific review; the outline does not authorize public BVLOS operations.",
+        "test_aircraft": "Aircraft up to 1,320 lb under MAAP's described test-site approval; aircraft and mission eligibility require confirmation",
+        "test_dimensions": "Approximately 990 sq mi in the briefing; not a measurement of the supplied polygon. Accomack County Airport is the described base of operations; overview lists a 5,000-ft runway. Up to 3,000 ft MSL, as stated in the supplied MAAP briefing."
+      },
+      "after": {
+        "overview": "MAAP materials identify a research flight-area reference for the Eastern Shore. This listing is for project discovery only. The material does not establish current operating approval, current boundaries, aircraft eligibility or access for independent flight. Contact MAAP for project planning and current documentation.",
+        "test_aircraft": "Current aircraft eligibility depends on the operator and project; not established by this listing.",
+        "test_dimensions": "The listed reference is not a current authorization boundary or an operating limit."
+      },
+      "reason": "Keep the attributed research reference while removing potentially stale published limits that do not establish current permission."
+    },
+    {
+      "name": "MAAP Kentland Farm Flight Area",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "MAAP's supplied briefing describes a Kentland research flight area near Blacksburg, a reported ceiling up to 700 ft AGL, and aircraft up to 1,320 lb under its described approval. These are attributed briefing figures; current COA validity and aircraft eligibility are not established by the source package. The supplied outline is not permission for independent flights.\n\nFor a local field-test project, ask MAAP how the proposed aircraft and experiment could use the nearby KEAS runway, hangar, and mobile support. The farm, laboratory, CTRC equipment, and flight-area boundary are distinct resources and require separate project coordination.",
+        "test_aircraft": "Aircraft up to 1,320 lb under MAAP's described test-site approval; aircraft and mission eligibility require confirmation",
+        "test_dimensions": "Approximately 2.5 sq mi flight area; 1,800-acre research farm (different measures). 300-ft runway and hangar at Kentland Experimental Aerial Systems Laboratory. Up to 700 ft AGL, as stated in the supplied MAAP briefing."
+      },
+      "after": {
+        "overview": "MAAP materials identify a research flight-area reference for Kentland Farm. This listing is for project discovery only. The material does not establish current operating approval, current boundaries, aircraft eligibility or access for independent flight. Contact MAAP for project planning and current documentation.",
+        "test_aircraft": "Current aircraft eligibility depends on the operator and project; not established by this listing.",
+        "test_dimensions": "The listed reference is not a current authorization boundary or an operating limit."
+      },
+      "reason": "Keep the attributed research reference while removing potentially stale published limits that do not establish current permission."
+    },
+    {
+      "name": "Marine Sonic Technology",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_url": "https://www.marinesonic.com/about-us",
+        "short_description": "Yorktown sonar company supplying embedded side-scan and synthetic-aperture systems for autonomous underwater vehicles, remotely operated vehicles, and towed platforms."
+      },
+      "after": {
+        "contact_url": "https://www.marinesonic.com/contact-us",
+        "short_description": "Yorktown sonar supplier operating as TKMS Marine Sonic, with products for autonomous underwater, remotely operated and towed systems."
+      },
+      "add_sources": [
+        {
+          "title": "TKMS Marine Sonic: Yorktown sales contact",
+          "url": "https://www.marinesonic.com/contact-us"
+        }
+      ],
+      "reason": "Use the operator's dedicated public contact route and current branding."
+    },
+    {
+      "name": "MARS Unmanned Aircraft Systems Airfield",
+      "provenance": "curated-public-source",
+      "before": {
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "reason": "Operator evidence documents an uncrewed-aircraft airfield; keep the UAS tag without claiming a cross-domain operation."
+    },
+    {
+      "name": "Micron Manassas Semiconductor Fabrication Plant",
+      "provenance": "curated-public-source",
+      "before": {
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Ground vehicles and robotics",
+          "Unmanned aircraft systems"
+        ],
+        "capabilities": [
+          "Data engineering, analytics, and edge computing",
+          "Manufacturing, materials, and prototyping"
+        ],
+        "missions": [
+          "Logistics and contested logistics"
+        ]
+      },
+      "after": {
+        "platform_domains": [],
+        "capabilities": [
+          "Manufacturing, materials, and prototyping"
+        ],
+        "missions": []
+      },
+      "reason": "A memory fabrication plant is a supporting supply-chain asset, not a provider of unmanned platforms, analytics or logistics missions. Retain manufacturing relevance."
+    }
+  ]
+}

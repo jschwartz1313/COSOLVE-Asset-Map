@@ -28,6 +28,7 @@ ALLOWED_FIELDS = {
     *IDENTITY_FIELDS,
     *LOCATION_EVIDENCE_FIELDS,
     *TEST_SPEC_FIELDS,
+    "record_type",
     "address_line",
     "city",
     "postal_code",
