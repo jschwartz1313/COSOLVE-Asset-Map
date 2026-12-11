@@ -20,8 +20,9 @@ if not ALLOWED_HOSTS or set(ALLOWED_HOSTS) <= {"localhost", "127.0.0.1"}:  # noq
 
 DEBUG = False
 REQUIRE_RELEASE_REVISION = True
-if DATABASES["default"]["ENGINE"] == "django.db.backends.postgresql":  # noqa: F405
-    DATABASES["default"].setdefault("OPTIONS", {}).setdefault("connect_timeout", 5)  # noqa: F405
+if DATABASES["default"]["ENGINE"] != "django.db.backends.postgresql":  # noqa: F405
+    raise ImproperlyConfigured("Production requires PostgreSQL, even for a private deployment.")
+DATABASES["default"].setdefault("OPTIONS", {}).setdefault("connect_timeout", 5)  # noqa: F405
 # Missing configuration must not silently publish a private working inventory.
 REQUIRE_SITE_LOGIN = os.getenv("REQUIRE_SITE_LOGIN", "true").lower() != "false"
 ENABLE_REQUEST_BUDGETS = True
@@ -32,7 +33,6 @@ if not REQUIRE_SITE_LOGIN:
         os.getenv("PUBLIC_LAUNCH_APPROVED", "").lower() != "true"
         or not CACHE_URL  # noqa: F405
         or not ALLAUTH_TRUSTED_PROXY_COUNT  # noqa: F405
-        or DATABASES["default"]["ENGINE"] != "django.db.backends.postgresql"  # noqa: F405
         or len(SECRET_KEY) < 50  # noqa: F405
     ):
         raise ImproperlyConfigured(

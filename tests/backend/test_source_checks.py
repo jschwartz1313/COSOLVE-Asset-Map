@@ -1,12 +1,11 @@
 from unittest.mock import MagicMock, patch
-from urllib.error import HTTPError
 
 from django.core.management import call_command
 from django.test import TestCase
 from django.utils import timezone
 
 from apps.assets.models import Asset
-from apps.sources.management.commands.check_source_links import check_url
+from apps.sources.management.commands.check_source_links import check_url, store_observation
 from apps.sources.models import Source
 
 
@@ -66,26 +65,58 @@ class SourceLinkCheckTests(TestCase):
         self.assertIn("blocked", error)
 
     def test_head_error_is_retried_with_a_small_get_request(self):
-        opener = MagicMock()
-        response = MagicMock()
-        response.__enter__.return_value.status = 200
-        opener.open.side_effect = [
-            HTTPError("https://example.test/source", 404, "Not Found", {}, None),
-            response,
-        ]
-
+        pool = MagicMock()
+        def response(status, redirect=False):
+            item = MagicMock()
+            item.__enter__.return_value.status = status
+            item.__enter__.return_value.get_redirect_location.return_value = redirect
+            return item
+        pool.urlopen.side_effect = [response(405), response(302, "/current"), response(200)]
         with (
-            patch("apps.sources.management.commands.check_source_links.validate_public_url"),
-            patch(
-                "apps.sources.management.commands.check_source_links.build_opener",
-                return_value=opener,
-            ),
+            patch("socket.getaddrinfo", return_value=[(None, None, None, "", ("8.8.8.8", 443))])
+            as dns,
+            patch("urllib3.HTTPSConnectionPool", return_value=pool) as connect,
         ):
             status, error = check_url("https://example.test/source")
+        self.assertEqual((status, error), (200, ""))
+        self.assertEqual(dns.call_count, 3)
+        for args, kwargs in connect.call_args_list:
+            self.assertEqual(args, ("8.8.8.8", 443))
+            self.assertEqual(kwargs["server_hostname"], "example.test")
+            self.assertEqual(kwargs["assert_hostname"], "example.test")
+            self.assertEqual(kwargs["cert_reqs"], "CERT_REQUIRED")
+        call = pool.urlopen.call_args
+        self.assertEqual(call.args, ("GET", "/current"))
+        self.assertEqual(call.kwargs["headers"]["Host"], "example.test")
+        self.assertEqual(call.kwargs["headers"]["Range"], "bytes=0-0")
+        self.assertFalse(call.kwargs["preload_content"])
+        self.assertFalse(call.kwargs["redirect"])
 
-        self.assertEqual(status, 200)
-        self.assertEqual(error, "")
-        self.assertEqual(opener.open.call_count, 2)
+    def test_in_flight_result_cannot_replace_a_changed_source_or_newer_check(self):
+        asset = Asset.objects.create(
+            name="Observation test",
+            record_type="facility",
+            short_description="Fixture",
+            unmanned_systems_relevance="Testing",
+        )
+        source = Source.objects.create(asset=asset, title="Evidence", url="https://example.org/new")
+        started = timezone.now()
+        self.assertIsNone(
+            store_observation(source.pk, "https://example.org/old", started, (404, ""))
+        )
+        source.is_public = False
+        source.save()
+        self.assertIsNone(store_observation(source.pk, source.url, started, (404, "")))
+        source.is_public = True
+        source.last_checked_at = timezone.now()
+        source.http_status = 200
+        source.save()
+        self.assertIsNone(store_observation(source.pk, source.url, started, (404, "")))
+        source.refresh_from_db()
+        self.assertEqual(source.http_status, 200)
+        pk, url = source.pk, source.url
+        source.delete()
+        self.assertIsNone(store_observation(pk, url, started, (404, "")))
 
     def test_command_records_latest_link_status(self):
         asset = Asset.objects.create(

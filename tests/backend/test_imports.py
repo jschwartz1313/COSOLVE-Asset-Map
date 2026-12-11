@@ -1,3 +1,6 @@
+import csv
+import io
+
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Permission
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -195,6 +198,10 @@ class ImportWorkflowTests(TestCase):
 
     def test_malformed_csv_blocks_commit(self):
         for content in (
+            "name,record_type,short_description,unmanned_systems_relevance,city\n"
+            "Short row,facility,Fixture,Testing\n",
+            "name,record_type,short_description,unmanned_systems_relevance\n"
+            "Bad text,facility,Fixture,Test\x00ing\n",
             "name,record_type,short_description,unmanned_systems_relevance\n"
             "Unquoted,facility,Fixture,Testing,Extra\n",
             "name,name,record_type,short_description,unmanned_systems_relevance\n"
@@ -206,6 +213,85 @@ class ImportWorkflowTests(TestCase):
                 self.assertFalse(response.context.get("can_commit", False))
                 self.client.post(reverse("imports:commit"))
                 self.assertFalse(Asset.objects.exists())
+
+    def test_working_export_literal_values_survive_reimport(self):
+        asset = Asset.objects.create(
+            name="Literal values", record_type="facility", short_description="'Quoted name",
+            unmanned_systems_relevance="Testing", contact_phone="+1 555 0100",
+        )
+        exported = self.client.get(reverse("imports:export"), {"scope": "all"}).content.decode()
+        row = next(csv.DictReader(io.StringIO(exported)))
+        self.assertEqual(row["contact_phone"], "'+1 555 0100")
+        self.assertEqual(row["short_description"], "''Quoted name")
+        self.assertTrue(self.upload(exported).context["can_commit"])
+        self.client.post(reverse("imports:commit"), {"update_existing": "1"})
+        asset.refresh_from_db()
+        self.assertEqual(asset.contact_phone, "+1 555 0100")
+        self.assertEqual(asset.short_description, "'Quoted name")
+
+    def test_stale_preview_rolls_back_earlier_rows_and_keeps_newer_edit(self):
+        existing = Asset.objects.create(
+            name="Edited asset",
+            record_type="facility",
+            short_description="Before",
+            unmanned_systems_relevance="Testing",
+        )
+        response = self.upload(
+            "name,record_type,short_description,unmanned_systems_relevance\n"
+            "First draft,facility,New,Testing\nEdited asset,facility,CSV,Testing\n"
+        )
+        self.assertTrue(response.context["can_commit"])
+        existing.short_description = "Newer staff edit"
+        existing.save()
+        response = self.client.post(
+            reverse("imports:commit"), {"update_existing": "1"}, follow=True
+        )
+        self.assertContains(response, "changed since preview")
+        existing.refresh_from_db()
+        self.assertEqual(existing.short_description, "Newer staff edit")
+        self.assertFalse(Asset.objects.filter(name="First draft").exists())
+
+    def test_classification_change_after_preview_is_preserved(self):
+        asset = Asset.objects.create(
+            name="Retagged", record_type="facility", short_description="Before",
+            unmanned_systems_relevance="Testing",
+        )
+        response = self.upload(
+            "name,record_type,short_description,unmanned_systems_relevance,strategic_categories\n"
+            "Retagged,facility,CSV,Testing,\n"
+        )
+        self.assertTrue(response.context["can_commit"])
+        asset.strategic_categories.add(self.category)
+        self.client.post(reverse("imports:commit"), {"update_existing": "1"})
+        asset.refresh_from_db()
+        self.assertEqual(asset.short_description, "Before")
+        self.assertEqual(list(asset.strategic_categories.all()), [self.category])
+
+    def test_mistyped_slug_cannot_update_by_name(self):
+        Asset.objects.create(name="Name match", record_type="facility", short_description="Before",
+                             unmanned_systems_relevance="Testing")
+        response = self.upload(
+            "slug,name,record_type,short_description,unmanned_systems_relevance\n"
+            "different-record,Name match,facility,Changed,Testing\n"
+        )
+        self.assertContains(response, "exact slug")
+        self.assertNotIn("asset_import_rows", self.client.session)
+
+    def test_import_adds_distinct_evidence_without_replacing_private_source(self):
+        existing = Asset.objects.create(
+            name="Evidence asset",
+            record_type="facility",
+            short_description="Before",
+            unmanned_systems_relevance="Testing",
+        )
+        original = Source.objects.create(asset=existing, title="Operator", url="https://example.org/1",
+                                         is_public=False)
+        self.upload("name,record_type,short_description,unmanned_systems_relevance,source_title,source_url\n"
+                    "Evidence asset,facility,CSV,Testing,Operator,https://example.org/2\n")
+        self.client.post(reverse("imports:commit"), {"update_existing": "1"})
+        original.refresh_from_db()
+        self.assertEqual(original.url, "https://example.org/1")
+        self.assertFalse(existing.sources.get(url="https://example.org/2").is_public)
 
     def test_changed_database_constraint_cancels_entire_import(self):
         self.upload(

@@ -40,7 +40,7 @@ class ReleaseScriptTests(SimpleTestCase):
                 environment = {
                     "DJANGO_SECRET_KEY": "test-production-secret-not-used-on-any-real-server!123",
                     "DJANGO_ALLOWED_HOSTS": ".onrender.com,example.com",
-                    "DATABASE_URL": "sqlite:///:memory:",
+                    "DATABASE_URL": "postgresql://db.example.com/cosolve",
                 }
                 if value is not None:
                     environment["REQUIRE_SITE_LOGIN"] = value
@@ -68,7 +68,18 @@ class ReleaseScriptTests(SimpleTestCase):
                     self.assertEqual(result.returncode, 0, result.stderr)
                     self.assertEqual(result.stdout.strip(), expected)
 
-    def run_script(self, name, *, failure=""):
+    def test_private_deployment_also_requires_postgres(self):
+        result = subprocess.run(
+            [sys.executable, "-c", "from unittest.mock import patch\n"
+             "with patch('dotenv.load_dotenv'):\n from config.settings import production"],
+            cwd=settings.BASE_DIR, capture_output=True, text=True, check=False,
+            env={"DJANGO_SECRET_KEY": "test-only-not-used-on-a-server",
+                 "DJANGO_ALLOWED_HOSTS": "map.example.test", "DATABASE_URL": "sqlite:///:memory:"},
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Production requires PostgreSQL", result.stderr)
+
+    def run_script(self, name, *args, failure=""):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             log = root / "commands.log"
@@ -82,7 +93,7 @@ class ReleaseScriptTests(SimpleTestCase):
                 path.write_text(stub)
                 path.chmod(0o700)
             result = subprocess.run(
-                ["bash", name], cwd=settings.BASE_DIR, capture_output=True, text=True,
+                ["bash", name, *args], cwd=settings.BASE_DIR, capture_output=True, text=True,
                 env={**os.environ, "PATH": f"{root}:{os.environ['PATH']}",
                      "COMMAND_LOG": str(log), "FAIL_COMMAND": failure, "PORT": "8123"},
                 check=False,
@@ -121,6 +132,15 @@ class ReleaseScriptTests(SimpleTestCase):
         code, commands = self.run_script("start.sh", failure="release_database")
         self.assertEqual(code, 23)
         self.assertEqual(commands, ["python manage.py release_database"])
+
+    def test_separate_release_host_checks_before_listening(self):
+        for template in ("Procfile", "render.production.yaml"):
+            self.assertIn("bash start.sh --check-only", (settings.BASE_DIR / template).read_text())
+        check = "python manage.py release_database --check-only"
+        self.assertEqual(self.run_script("start.sh", "--check-only"),
+                         (0, [check, "gunicorn config.wsgi:application --bind 0.0.0.0:8123"]))
+        self.assertEqual(self.run_script("start.sh", "--check-only", failure="--check-only"),
+                         (23, [check]))
 
     def test_failed_migration_stops_catalog_updates(self):
         code, commands = self.run_script("release.sh", failure="migrate")

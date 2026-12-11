@@ -12,7 +12,7 @@ from simple_history.admin import SimpleHistoryAdmin
 
 from apps.api.search import PUBLIC_NAME_ORDER
 from apps.core.forms import SiteResetPasswordForm
-from apps.imports.services import CSV_COLUMNS, asset_csv_row
+from apps.imports.services import WORKING_CSV_COLUMNS, working_csv_row
 from apps.sources.models import Source
 
 from .admin_access import InventoryAdminAccessMixin, InventoryHistoryAdminMixin
@@ -232,7 +232,7 @@ def archive_records(modeladmin, request, queryset):
 def export_selected(modeladmin, request, queryset):
     response = HttpResponse(content_type="text/csv")
     response["Content-Disposition"] = 'attachment; filename="cosolve-selected-assets.csv"'
-    writer = csv.DictWriter(response, fieldnames=CSV_COLUMNS)
+    writer = csv.DictWriter(response, fieldnames=WORKING_CSV_COLUMNS)
     writer.writeheader()
     assets = queryset.select_related("region").prefetch_related(
         "strategic_categories",
@@ -242,7 +242,7 @@ def export_selected(modeladmin, request, queryset):
         "sources",
     )
     for asset in assets.order_by("name"):
-        writer.writerow(asset_csv_row(asset, include_internal=True))
+        writer.writerow(working_csv_row(asset, include_internal=True))
     return response
 
 

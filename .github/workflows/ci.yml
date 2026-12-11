@@ -101,17 +101,75 @@ jobs:
       - name: Run frontend tests
         run: node --test tests/frontend/*.test.mjs
 
-      - name: Prepare browser test database
+      - name: Build the browser test database using the deployment pipeline
+        env:
+          APP_RELEASE_SHA: ${{ github.sha }}
+          DJANGO_SUPERUSER_USERNAME: ci-bootstrap
         run: |
-          python manage.py migrate
-          python manage.py seed_real_data --replace-demo --prune
-          python manage.py seed_manufacturing_fit --apply --add-missing-sources
-          python manage.py classify_companies --apply
-          python manage.py apply_catalog_corrections --corrections data/education_program_corrections_2026_12_01.json
-          python manage.py consolidate_catalog_profiles
-          python manage.py seed_profile_photos --apply
+          export DJANGO_SUPERUSER_PASSWORD="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+          python manage.py release_database
+
+      - name: Add disposable accounts to the CI backup
+        run: |
+          export TRANSFER_QA_PASSWORD="$(python -c 'import secrets; print(secrets.token_urlsafe(36))')"
+          echo "::add-mask::$TRANSFER_QA_PASSWORD"
+          echo "TRANSFER_QA_PASSWORD=$TRANSFER_QA_PASSWORD" >> "$GITHUB_ENV"
+          python manage.py shell -c '
+          import os
+          from django.contrib.auth import get_user_model
+          from django.contrib.auth.models import Permission
+          for name in ("ui-owner", "ui-denied", "ui-guest"):
+              user = get_user_model().objects.create_user(name, password=os.environ["TRANSFER_QA_PASSWORD"], is_staff=name != "ui-guest")
+              if user.is_staff:
+                  user.user_permissions.add(Permission.objects.get(content_type__app_label="assets", codename="view_asset"))
+          '
+
+      - name: Rehearse database transfer and compare contents
+        shell: bash
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          docker exec "$PG_CONTAINER" createdb -U postgres transfer_ci
+          docker exec "$PG_CONTAINER" pg_dump -Fc -U postgres cosolve_ci |
+            docker exec -i "$PG_CONTAINER" pg_restore --exit-on-error --single-transaction --no-owner --no-acl -U postgres -d transfer_ci
+          for db in cosolve_ci transfer_ci; do
+            docker exec -i "$PG_CONTAINER" psql -XqAt -U postgres -d "$db" < scripts/transfer_manifest.sql > "$RUNNER_TEMP/$db.manifest"
+            grep -q '^table:assets_asset|' "$RUNNER_TEMP/$db.manifest"
+          done
+          cmp "$RUNNER_TEMP/cosolve_ci.manifest" "$RUNNER_TEMP/transfer_ci.manifest"
+
+          # A changed value with identical row counts must not pass the handoff.
+          # Leave the restored database used by the browser tests untouched.
+          docker exec "$PG_CONTAINER" createdb -U postgres -T transfer_ci transfer_negative
+          docker exec "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d transfer_negative \
+            -c "UPDATE auth_group SET name='CI transfer negative control' WHERE id=(SELECT min(id) FROM auth_group)"
+          docker exec -i "$PG_CONTAINER" psql -XqAt -U postgres -d transfer_negative < scripts/transfer_manifest.sql > "$RUNNER_TEMP/negative.manifest"
+          before=$(grep '^table:auth_group|' "$RUNNER_TEMP/transfer_ci.manifest")
+          after=$(grep '^table:auth_group|' "$RUNNER_TEMP/negative.manifest")
+          test "${before%|*}" = "${after%|*}"
+          test "$before" != "$after"
+
+      - name: Verify web startup against the restored release without writes
+        env:
+          APP_RELEASE_SHA: ${{ github.sha }}
+          DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/transfer_ci
+          PGOPTIONS: "-c default_transaction_read_only=on"
+        run: python manage.py release_database --check-only
+
+      - name: Confirm restored accounts keep their private inventory access
+        env:
+          DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/transfer_ci
+          REQUIRE_SITE_LOGIN: "true"
+          MULTISTATE_PREVIEW_USERS: ui-owner
+          COSOLVE_MULTISTATE_QA_USERNAME: ui-owner
+        run: |
+          export COSOLVE_MULTISTATE_QA_PASSWORD="$TRANSFER_QA_PASSWORD"
+          npx playwright test tests/browser/state-access.spec.mjs --grep "restored owner|other staff and guests" --workers=1
 
       - name: Run browser tests
+        env:
+          DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/transfer_ci
         run: npx playwright test
 
       - name: Lint Python

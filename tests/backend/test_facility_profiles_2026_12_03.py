@@ -8,7 +8,6 @@ from django.test import TestCase
 
 from apps.assets.models import Asset
 
-
 MANIFEST = settings.BASE_DIR / "data" / "facility_profiles_2026_12_03.json"
 
 

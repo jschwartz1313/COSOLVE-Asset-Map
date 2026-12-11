@@ -3,7 +3,10 @@ import { publicAssetCount } from "./helpers.mjs";
 
 async function expectLightDesign(page) {
   await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
-  await expect(page.locator(".site-header")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(page.locator("body")).toHaveClass(/\bis-v2\b/);
+  await expect(page.locator(".site-header")).toHaveCSS("background-color", "rgb(24, 42, 39)");
+  await expect(page.locator("body")).toHaveCSS("background-color",
+    new URL(page.url()).pathname.startsWith("/assets/") ? "rgb(255, 255, 255)" : "rgb(238, 243, 241)");
   await expect(page.locator(".appearance-menu, [data-theme-choice], [data-showcase-cover], .theme-page-visual"))
     .toHaveCount(0);
 }

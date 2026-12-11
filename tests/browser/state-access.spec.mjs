@@ -16,6 +16,15 @@ async function openFilters(page) {
   if (await page.locator(".filter-open").isVisible()) await page.locator(".filter-open").click();
 }
 
+test("restored owner can sign in and read the private peer inventory", async ({ page }) => {
+  await login(page, process.env.COSOLVE_MULTISTATE_QA_USERNAME);
+  const response = await page.request.get("/states/ohio/api/assets.geojson");
+  expect(response.status()).toBe(200);
+  const { features } = await response.json();
+  expect(features.length).toBeGreaterThan(0);
+  expect(features.every(feature => feature.properties.location.state === "OH")).toBe(true);
+});
+
 test("approved selector sits above filters and starts new states on Street", async ({ page }, info) => {
   await login(page, process.env.COSOLVE_MULTISTATE_QA_USERNAME);
   await openFilters(page);

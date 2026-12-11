@@ -6,7 +6,7 @@ from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth.decorators import permission_required
 from django.core.exceptions import PermissionDenied, ValidationError
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.db.models import Case, Count, IntegerField, Max, Q, When
 from django.http import FileResponse, Http404, HttpResponse
 from django.shortcuts import redirect, render
@@ -15,7 +15,10 @@ from django.views.decorators.http import require_http_methods, require_POST
 
 from apps.api.query import filter_public_assets
 from apps.assets.access import (
-    can_access_all_states, can_view_asset_verification, inventory_object_allowed, restrict_peer_assets,
+    can_access_all_states,
+    can_view_asset_verification,
+    inventory_object_allowed,
+    restrict_peer_assets,
 )
 from apps.assets.geography import current_state
 from apps.assets.models import Asset, AssetReviewComment, DuplicateCandidate
@@ -24,20 +27,37 @@ from apps.catalog.models import Region
 from apps.sources.models import Source
 
 from .services import (
-    CSV_COLUMNS,
     TAXONOMY_COLUMNS,
-    asset_csv_row,
+    WORKING_CSV_COLUMNS,
     parse_csv,
     prepare_import_asset,
+    preview_revision,
     save_import_source,
     split_values,
+    working_csv_row,
 )
 
 STAFF_DOCUMENTS = (
-    ("staff_orientation.md", "Staff orientation", "Roles and a practice review and publication workflow."),
-    ("data_dictionary.md", "Data dictionary", "Field definitions, accepted values, and review boundaries."),
-    ("import_guide.md", "CSV import guide", "Required columns, import decisions, and safe update procedure."),
-    ("virginia_aims_launch_checklist.md", "Asset Map checklist", "Deliverables, coverage, and acceptance checks."),
+    (
+        "staff_orientation.md",
+        "Staff orientation",
+        "Roles and a practice review and publication workflow.",
+    ),
+    (
+        "data_dictionary.md",
+        "Data dictionary",
+        "Field definitions, accepted values, and review boundaries.",
+    ),
+    (
+        "import_guide.md",
+        "CSV import guide",
+        "Required columns, import decisions, and safe update procedure.",
+    ),
+    (
+        "virginia_aims_launch_checklist.md",
+        "Asset Map checklist",
+        "Deliverables, coverage, and acceptance checks.",
+    ),
 )
 
 
@@ -82,8 +102,9 @@ def preview(request):
                 rows, file_errors = [], ["The file contains malformed CSV data."]
             context.update({"rows": rows, "file_errors": file_errors})
             if not file_errors:
+                context["can_commit"] = bool(rows) and not any(row["errors"] for row in rows)
+            if context.get("can_commit"):
                 request.session["asset_import_rows"] = rows
-                context["can_commit"] = rows and not any(row["errors"] for row in rows)
     return render(request, "imports/preview.html", context)
 
 
@@ -102,12 +123,16 @@ def commit(request):
     created = 0
     updated = 0
     skipped = 0
+    existing = restrict_peer_assets(Asset.objects.all(), request.user).filter(
+        pk__in=[row["asset_id"] for row in rows if row["asset_id"]]
+    ).order_by("pk")
+    # Consistent lock order also permits two staff batches with overlapping rows.
+    if update_existing:
+        existing = existing.select_for_update()
+    matched = {str(asset.pk): asset for asset in existing}
     for row in rows:
         data = row["data"]
-        asset = (
-            restrict_peer_assets(Asset.objects.all(), request.user)
-            .filter(pk=row["asset_id"]).first()
-        ) if row["asset_id"] else None
+        asset = matched.get(row["asset_id"])
         if row["asset_id"] and asset is None:
             raise PermissionDenied("This import record is not available.")
         was_created = asset is None
@@ -115,24 +140,34 @@ def commit(request):
             skipped += 1
             continue
         try:
+            if asset and row.get("revision") != preview_revision(asset, data):
+                raise ValidationError("The record changed since preview. Review a fresh CSV.")
             asset = prepare_import_asset(data, asset)
+            if data.get("region") and asset.region_id is None:
+                raise ValidationError("The region changed since preview.")
             if (not inventory_object_allowed(asset, request.user)
                     or not inventory_object_allowed(asset.region, request.user)):
                 raise PermissionDenied("This import is outside your inventory access.")
             asset.save()
-        except ValidationError as error:
+            for column, model in TAXONOMY_COLUMNS.items():
+                if column in data:
+                    requested = set(split_values(data[column]))
+                    values = list(model.objects.filter(slug__in=requested))
+                    if len(values) != len(requested):
+                        raise ValidationError("A classification changed since preview.")
+                    getattr(asset, column).set(values)
+            for source_data in row["sources"]:
+                save_import_source(asset, source_data)
+        except (ValidationError, IntegrityError) as error:
             transaction.set_rollback(True)
+            reason = (
+                "; ".join(error.messages) if isinstance(error, ValidationError)
+                else "A database constraint changed. Review a fresh CSV."
+            )
             messages.error(
-                request, f"Import cancelled at row {row['number']}: {'; '.join(error.messages)}"
+                request, f"Import cancelled at row {row['number']}: {reason}"
             )
             return redirect("imports:preview")
-        for column, model in TAXONOMY_COLUMNS.items():
-            if column in data:
-                getattr(asset, column).set(
-                    model.objects.filter(slug__in=split_values(data[column]))
-                )
-        for source_data in row["sources"]:
-            save_import_source(asset, source_data)
         created += int(was_created)
         updated += int(not was_created)
     messages.success(
@@ -147,7 +182,7 @@ def commit(request):
 def export_assets(request):
     response = HttpResponse(content_type="text/csv")
     response["Content-Disposition"] = 'attachment; filename="cosolve-assets.csv"'
-    writer = csv.DictWriter(response, fieldnames=CSV_COLUMNS)
+    writer = csv.DictWriter(response, fieldnames=WORKING_CSV_COLUMNS)
     writer.writeheader()
     include_internal = request.GET.get("scope") == "all"
     if include_internal:
@@ -171,35 +206,44 @@ def export_assets(request):
     if include_internal and state and state.code != "VA":
         queryset = queryset.filter(state=state.code)
     for asset in queryset:
-        writer.writerow(asset_csv_row(asset, include_internal=include_internal))
+        writer.writerow(working_csv_row(asset, include_internal=include_internal))
     return response
 
 
 def coverage_rows(assets, group_field):
-    rows = assets.values(group_field).annotate(
-        total=Count("id", distinct=True),
-        reviewed=Count(
-            "id", filter=Q(reviewed_at__isnull=False, last_verified_at__isnull=False), distinct=True,
-        ),
-        verified_source=Count(
-            "id",
-            filter=Q(
-                sources__is_public=True,
-                sources__verification_status="verified",
-                sources__last_verified_at__isnull=False,
+    rows = (
+        assets.values(group_field)
+        .annotate(
+            total=Count("id", distinct=True),
+            reviewed=Count(
+                "id",
+                filter=Q(reviewed_at__isnull=False, last_verified_at__isnull=False),
+                distinct=True,
             ),
-            distinct=True,
-        ),
-        located=Count(
-            "id",
-            filter=Q(
-                latitude__isnull=False,
-                longitude__isnull=False,
-                location_precision__in=[Asset.LocationPrecision.EXACT, Asset.LocationPrecision.SITE],
+            verified_source=Count(
+                "id",
+                filter=Q(
+                    sources__is_public=True,
+                    sources__verification_status="verified",
+                    sources__last_verified_at__isnull=False,
+                ),
+                distinct=True,
             ),
-            distinct=True,
-        ),
-    ).order_by(group_field)
+            located=Count(
+                "id",
+                filter=Q(
+                    latitude__isnull=False,
+                    longitude__isnull=False,
+                    location_precision__in=[
+                        Asset.LocationPrecision.EXACT,
+                        Asset.LocationPrecision.SITE,
+                    ],
+                ),
+                distinct=True,
+            ),
+        )
+        .order_by(group_field)
+    )
     for row in rows:
         total = row["total"]
         row["review_rate"] = round(row["reviewed"] * 100 / total)
@@ -221,7 +265,11 @@ def coverage_csv(assets):
         for field, kind in (("region__name", "Region"), ("record_type", "Asset type"),
                             ("city", "Locality")):
             for row in coverage_rows(state_assets, field):
-                label = record_types.get(row[field], row[field]) if field == "record_type" else row[field]
+                label = (
+                    record_types.get(row[field], row[field])
+                    if field == "record_type"
+                    else row[field]
+                )
                 label = label or "Unassigned"
                 if label.lstrip().startswith(("=", "+", "-", "@")):
                     label = "'" + label

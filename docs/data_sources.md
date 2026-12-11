@@ -243,7 +243,7 @@ python manage.py apply_catalog_reviews --reviews data/asset_editorial_reviews_20
 python manage.py test tests.backend.test_real_catalog
 ```
 
-Review generated changes before seeding. The `--prune` option removes only catalog-managed records absent from the new snapshot; it does not remove manually curated records without the catalog provenance marker.
+Use the rebuild/prune example only on a disposable local database: even other checked-in expansion batches may be absent from that snapshot. Production settings refuse this mode. Partial catalogs cannot be used with pruning.
 
 Production deployments use `python manage.py seed_real_data --add-missing`, followed by `python manage.py enrich_asset_profiles` and the checked-in `apply_catalog_reviews` batches. The first command creates newly cataloged records and migrates explicitly mapped legacy catalog names without overwriting staff edits. The second fills blank profile and contact fields, adds missing public sources, and replaces only known obsolete catalog-generated website or contact links. The review commands apply each checked-in editorial decision once while preserving later staff review decisions. Other staff-maintained values remain authoritative.
 

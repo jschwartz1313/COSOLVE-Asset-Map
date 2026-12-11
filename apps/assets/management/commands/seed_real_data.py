@@ -89,6 +89,16 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options):
+        if not getattr(settings, "ALLOW_LOCAL_CATALOG_REBUILD", False) and (
+            options["prune"] or options["replace_demo"]
+            or not (options["add_missing"] or options["only_if_empty"])
+        ):
+            raise CommandError("Full catalog rebuild and deletion are disabled outside local "
+                               "development. Use --add-missing or an approved correction batch.")
+        if options["prune"] and options["catalog"].resolve() != (
+            settings.BASE_DIR / "data" / "virginia_real_assets.json"
+        ).resolve():
+            raise CommandError("A partial catalog cannot be used with --prune.")
         if options["add_missing"] and options["prune"]:
             raise CommandError("--add-missing cannot be combined with --prune.")
 

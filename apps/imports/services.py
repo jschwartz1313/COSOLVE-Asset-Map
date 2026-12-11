@@ -1,8 +1,10 @@
 import csv
+import hashlib
 import io
 import json
 from datetime import date
 from decimal import Decimal, InvalidOperation
+from itertools import islice
 
 from django.core.exceptions import ValidationError
 from django.core.validators import EmailValidator, URLValidator
@@ -14,6 +16,7 @@ from apps.catalog.models import Capability, MissionArea, PlatformDomain, Region,
 from apps.sources.models import Source
 
 REQUIRED_COLUMNS = {"name", "record_type", "short_description", "unmanned_systems_relevance"}
+MAX_IMPORT_ROWS = 1000
 TAXONOMY_COLUMNS = {
     "strategic_categories": StrategicCategory,
     "platform_domains": PlatformDomain,
@@ -68,6 +71,7 @@ CSV_COLUMNS = [
     "internal_notes",
     "vipc_portfolio_sector",
 ]
+WORKING_CSV_COLUMNS = (*CSV_COLUMNS, "text_format")
 IMPORT_FIELDS = set(CSV_COLUMNS) - {
     "slug",
     "region",
@@ -79,6 +83,16 @@ IMPORT_FIELDS = set(CSV_COLUMNS) - {
     "source_dates",
     *TAXONOMY_COLUMNS,
 }
+
+
+def preview_revision(asset, data):
+    # Some editorial writes and many-to-many edits do not advance updated_at.
+    snapshot = {
+        field.attname: getattr(asset, field.attname) for field in Asset._meta.concrete_fields
+    }
+    for facet in TAXONOMY_COLUMNS.keys() & data.keys():
+        snapshot[facet] = list(getattr(asset, facet).order_by("pk").values_list("pk", flat=True))
+    return hashlib.sha256(json.dumps(snapshot, sort_keys=True, default=str).encode()).hexdigest()
 
 
 def prepare_import_asset(data, asset=None):
@@ -199,6 +213,21 @@ def asset_csv_row(asset, include_internal=False):
     }
 
 
+def needs_text_prefix(value):
+    return value.startswith(("'", "\t", "\r", "\n")) or value.lstrip().startswith(
+        ("=", "+", "-", "@", "\uff1d", "\uff0b", "\uff0d", "\uff20")
+    )
+
+
+def working_csv_row(asset, include_internal=False):
+    row = asset_csv_row(asset, include_internal)
+    return {
+        **{k: "'" + v if isinstance(v, str) and needs_text_prefix(v) else v
+           for k, v in row.items()},
+        "text_format": "literal-v1",
+    }
+
+
 def validate_url(value, label, errors):
     if not value:
         return
@@ -262,22 +291,21 @@ def source_values(row, errors):
 
 
 def save_import_source(asset, data):
-    sources = asset.sources.filter(title=data["title"])
-    source = sources.filter(url=data["url"]).first()
-    if source is None:
-        source = (
-            sources.first() if sources.count() == 1 else Source(asset=asset, title=data["title"])
-        )
-    source.url = data["url"]
-    source.source_date = date.fromisoformat(data["source_date"]) if data["source_date"] else None
-    source.verification_status = "unreviewed"
-    source.last_verified_at = None
-    # Existing source visibility and manual decisions stay intact for the same URL.
-    source.save()
+    # CSV adds evidence. Only the source editor changes existing reviews or visibility.
+    if asset.sources.filter(url=data["url"]).exists():
+        return
+    asset.sources.create(
+        title=data["title"], url=data["url"],
+        source_date=date.fromisoformat(data["source_date"]) if data["source_date"] else None,
+        verification_status="unreviewed",
+        is_public=not asset.sources.filter(title=data["title"], is_public=False).exists(),
+    )
 
 
 def parse_csv(upload, *, allowed_states=None):
     text = upload.read().decode("utf-8-sig")
+    if "\x00" in text:
+        return [], ["The CSV must not contain null characters."]
     reader = csv.DictReader(io.StringIO(text), strict=True)
     missing = REQUIRED_COLUMNS - set(reader.fieldnames or [])
     if missing:
@@ -292,8 +320,19 @@ def parse_csv(upload, *, allowed_states=None):
     valid_location_precisions = {value for value, _label in Asset.LocationPrecision.choices}
     valid_activity_statuses = {value for value, _label in Asset.ActivityStatus.choices}
     valid_development_statuses = {value for value, _label in Asset.DevelopmentStatus.choices}
-    for number, raw in enumerate(reader, start=2):
-        row = {key: (value or "").strip() for key, value in raw.items() if key is not None}
+    batch = list(islice(reader, MAX_IMPORT_ROWS + 1))
+    if len(batch) > MAX_IMPORT_ROWS:
+        return [], [f"Split the CSV into batches of at most {MAX_IMPORT_ROWS} records."]
+    for number, raw in enumerate(batch, start=2):
+        encoded = raw.get("text_format") == "literal-v1"
+        row = {}
+        for key, value in raw.items():
+            if key is None:
+                continue
+            value = value or ""
+            if encoded and value.startswith("'") and needs_text_prefix(value[1:]):
+                value = value[1:]
+            row[key] = value.strip()
         if row.get("state"):
             row["state"] = row["state"].upper()
         if allowed_states is not None and (row.get("state") or "VA") not in allowed_states:
@@ -303,6 +342,8 @@ def parse_csv(upload, *, allowed_states=None):
             })
             continue
         errors = []
+        if any(value is None for value in raw.values()):
+            errors.append("This row has fewer values than the CSV header.")
         if None in raw:
             errors.append(
                 "This row has more values than the CSV header; quote values containing commas."
@@ -378,10 +419,14 @@ def parse_csv(upload, *, allowed_states=None):
         if row.get("slug"):
             asset = candidates.filter(slug=row["slug"]).first()
         if asset is None:
-            asset = candidates.filter(
+            matches = list(candidates.filter(
                 name__iexact=row["name"], city__iexact=row.get("city", ""),
                 state__iexact=row.get("state") or "VA",
-            ).first()
+            )[:2])
+            if len(matches) > 1 or (matches and row.get("slug")):
+                errors.append("Asset identity is ambiguous. Use the existing asset's exact slug.")
+            elif matches:
+                asset = matches[0]
         asset_id = str(asset.pk) if asset else ""
         identity = asset_id or (
             row["name"].casefold(), row.get("city", "").casefold(), row.get("state") or "VA",
@@ -389,6 +434,7 @@ def parse_csv(upload, *, allowed_states=None):
         if identity in seen_assets:
             errors.append("This asset occurs more than once in the CSV.")
         seen_assets.add(identity)
+        revision = preview_revision(asset, row) if asset else ""
         try:
             prepare_import_asset(row, asset)
         except ValidationError as error:
@@ -401,6 +447,7 @@ def parse_csv(upload, *, allowed_states=None):
                 "errors": errors,
                 "duplicate": asset is not None,
                 "asset_id": str(asset.pk) if asset else "",
+                "revision": revision,
             }
         )
     if not rows:
