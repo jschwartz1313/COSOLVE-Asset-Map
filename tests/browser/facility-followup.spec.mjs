@@ -3,7 +3,8 @@ import {readFileSync} from 'node:fs';
 import {currentProfiles, expectContactRoute} from './helpers.mjs';
 
 const changes=currentProfiles('facility_profiles_2026_11_10_followup.json');
-const merged=JSON.parse(readFileSync(new URL('../../data/catalog_consolidations_2026_12_01.json',import.meta.url)));
+const merged=['2026_12_01', '2026_12_11'].flatMap(date =>
+  JSON.parse(readFileSync(new URL(`../../data/catalog_consolidations_${date}.json`,import.meta.url))));
 const slug=name=>name.toLowerCase().replace(/[^\w\s-]/g,'').trim().replace(/[-\s]+/g,'-');
 
 test('30 remaining facility profiles render practical detail and fit desktop and phone',async({page},testInfo)=>{

@@ -1,0 +1,792 @@
+{
+  "reviewed_at": "2026-12-11",
+  "scope": "Virginia acceptance batches 05-07. Correct first-party links, organization versus facility classifications, and dated research or manufacturing claims. Preserve staff decisions.",
+  "corrections": [
+    {
+      "name": "Mid-Atlantic Aviation Partnership",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth",
+          "Test and operational environments"
+        ],
+        "platform_domains": [
+          "Counter-UAS",
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ],
+        "test_access": "Contact MAAP to agree on a project, site and aircraft envelope. Flight cards, risk assessment, safety review and an operations release precede testing. FAA/FCC approvals, ATC/NOTAM coordination, observers and chase-aircraft provisions depend on the specific mission and current approval."
+      },
+      "after": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ],
+        "platform_domains": [
+          "Counter-UAS",
+          "Unmanned aircraft systems"
+        ],
+        "test_access": "Use the public MAAP research intake to discuss a project. Partner facilities are separate records; this office is not a bookable flight location."
+      },
+      "reason": "The record represents the Virginia Tech organization, not a single physical test environment, while retaining its documented UAS research and service role."
+    },
+    {
+      "name": "Mid-Atlantic Regional Spaceport",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Virginia Spaceport Authority facility for civil space missions, payload processing and integration at Wallops Island.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth",
+          "Test and operational environments"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ],
+        "unmanned_systems_relevance": "Aerospace integration and mission-support infrastructure connected to a dedicated UAS airfield; space-launch capabilities are not interchangeable with drone flight permission."
+      },
+      "after": {
+        "short_description": "Virginia Spaceport Authority launch and payload-integration facilities at NASA Wallops. The operator's separate UAS airfield has its own record.",
+        "strategic_categories": [
+          "Research and technical depth",
+          "Physical infrastructure and logistics",
+          "Supporting ecosystem asset"
+        ],
+        "platform_domains": [
+          "Space-enabled services"
+        ],
+        "unmanned_systems_relevance": "Supporting space and payload infrastructure, including civil remote-sensing missions. The separate MARS UAS Airfield listing describes the operator's aircraft research site."
+      },
+      "reason": "Virginia Spaceport Authority differentiates its space-launch campus and aircraft airfield. Do not count the same operator's adjacent aviation site twice as a core UAS test asset."
+    },
+    {
+      "name": "MITRE National Range",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_url": "https://www.mitre.org/resources/edge-lab",
+        "contact_text": "Craig Ulsh, published MITRE Range contact; preliminary discussions for a partner test or evaluation project."
+      },
+      "after": {
+        "contact_url": "https://www.mitre.org/news-insights/fact-sheet/mitre-national-range",
+        "contact_text": "Use the published MITRE National Range inquiry route for research and evaluation partnerships. The EDGE Lab is related but not the contact page for this range."
+      },
+      "reason": "The range fact sheet is the operator's direct institutional route; retain locality precision and do not imply unrestricted access or a public test reservation."
+    },
+    {
+      "name": "NASA Autonomy Lab for Intelligent Flight Systems",
+      "provenance": "curated-public-source",
+      "before": {
+        "activity_source_url": "https://researchdirectorate.larc.nasa.gov/a-lift/",
+        "activity_last_verified_at": "2026-08-25",
+        "short_description": "NASA Langley experimental facility for civil aeronautics and space-robotics research using contained flight environments."
+      },
+      "after": {
+        "activity_source_url": "https://assets.science.nasa.gov/content/dam/science/missions/isam/ISAM_State_of_Play_2026.pdf#page=398",
+        "activity_last_verified_at": "2026-12-11",
+        "short_description": "NASA Langley laboratory listed in the 2026 NASA facilities inventory for research in aeronautics, autonomy, and space robotics."
+      },
+      "reason": "The lab microsite did not resolve. NASA's current facilities inventory independently names the lab and documents its purpose; current scope for outside projects must still be confirmed."
+    },
+    {
+      "name": "NASA Flight Dynamics Research Facility",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_url": "https://www.nasa.gov/directorates/armd/flight-dynamics-research-facility/",
+        "contact_text": "Tom Ivanco, facility manager listed on NASA's current FDRF page. Discuss model/test requirements and the appropriate project agreement."
+      },
+      "after": {
+        "contact_url": "https://www.nasa.gov/langley/frontdoor/partnership-interest-form/",
+        "contact_text": "Use NASA Langley Partnerships for proposed work. The dedicated FDRF facility page also lists the facility manager for technical inquiries."
+      },
+      "add_sources": [
+        {
+          "title": "NASA Langley: Partnership interest form",
+          "url": "https://www.nasa.gov/langley/frontdoor/partnership-interest-form/"
+        }
+      ],
+      "reason": "Separate the operator's facility information page from its partnership intake."
+    },
+    {
+      "name": "NASA Langley CERTAIN",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://csaob.larc.nasa.gov/roam/",
+        "short_description": "City Environment for Range Testing of Autonomous Integrated Navigation at NASA Langley.",
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ],
+        "contact_url": "https://www.nasa.gov/langley/frontdoor/",
+        "contact_text": "NASA Langley Front Door: facility, research collaboration and partnership enquiries. This is an intake route, not confirmation of a range booking."
+      },
+      "after": {
+        "website_url": "https://www.nasa.gov/centers-and-facilities/langley/nasa-langley-drone-flying-site-open-for-testing/",
+        "short_description": "NASA Langley's small uncrewed-aircraft research range, known as CERTAIN; the ROAM operations lab is a separate facility.",
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "contact_url": "https://www.nasa.gov/langley/frontdoor/partnership-interest-form/",
+        "contact_text": "Use NASA Langley Partnerships for a CERTAIN research project inquiry. Access is decided by NASA; this is not a booking link."
+      },
+      "add_sources": [
+        {
+          "title": "NASA Langley partnership interest form",
+          "url": "https://www.nasa.gov/langley/frontdoor/partnership-interest-form/"
+        },
+        {
+          "title": "NASA technical reports: CERTAIN research overview",
+          "url": "https://ntrs.nasa.gov/citations/20240005785"
+        }
+      ],
+      "reason": "The agency's own article describes the small UAS range that became part of CERTAIN; point to it as the place-specific reference, not the ROAM operations laboratory."
+    },
+    {
+      "name": "NASA Langley Landing and Impact Research Facility",
+      "provenance": "curated-public-source",
+      "before": {
+        "platform_domains": [
+          "Advanced Air Mobility",
+          "Unmanned aircraft systems"
+        ],
+        "unmanned_systems_relevance": "Enables crashworthiness and structural-model validation relevant to advanced-air-mobility vehicles; a separate capability from Langley's UAS flight range."
+      },
+      "after": {
+        "platform_domains": [
+          "Advanced Air Mobility"
+        ],
+        "unmanned_systems_relevance": "Supports advanced air mobility research through documented landing and crashworthiness experiments, including NASA's experimental eVTOL cabin. This is not an aircraft flight range."
+      },
+      "reason": "Published structural testing justifies the AAM tag; it does not imply operation of a separate platform domain for drone flight."
+    },
+    {
+      "name": "NASA Langley Research Center",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth",
+          "Test and operational environments"
+        ],
+        "contact_text": "Organization public information and inquiries"
+      },
+      "after": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ],
+        "contact_text": "NASA Langley Front Door routes proposed research partnerships to the appropriate staff and facility. The center profile is not itself a test or scheduling site."
+      },
+      "reason": "The parent organization should not be counted again as a separate test location alongside its named facilities."
+    },
+    {
+      "name": "NASA Langley ROAM UAS Operations Center",
+      "provenance": "curated-public-source",
+      "before": {
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ],
+        "contact_text": "NASA Langley Crew Systems and Aviation Operations Branch"
+      },
+      "after": {
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "contact_text": "NASA Langley Partnerships routes ROAM inquiries. Its operator page distinguishes the operations and simulation facility from the separate CERTAIN flight range."
+      },
+      "reason": "Research in air-ground system integration does not establish a second vehicle domain. Keep the lab distinct from outdoors flight operations."
+    },
+    {
+      "name": "NASA Wallops Flight Facility",
+      "provenance": "curated-public-source",
+      "before": {
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ],
+        "contact_text": "NASA Wallops Spaceport Development Office, via the partnership intake linked on Doing Business with Wallops. Ask for a project feasibility review."
+      },
+      "after": {
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "contact_text": "Use NASA Wallops partnership intake for multi-facility research and aviation support; current availability and project acceptance are confirmed by NASA."
+      },
+      "reason": "Published aerospace research and aviation demonstrations support the UAS association, not a standalone cross-domain autonomy classification."
+    },
+    {
+      "name": "NASA Wallops UAS Test and Integration Facility",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://www.nasa.gov/wallopsrange/",
+        "short_description": "Wallops hangar and electrostatic-discharge-protected laboratory infrastructure for UAS preparation and integration.",
+        "test_access": "Scope the mission with the Wallops Spaceport Development Office, including the required project agreement, integration needs, safety/range coordination, access controls and institutional support."
+      },
+      "after": {
+        "website_url": "https://www.nasa.gov/goddard/frontdoor/wallops/",
+        "short_description": "NASA Wallops aircraft integration and bench-checkout resource described in the agency's 2024 handbook.",
+        "test_access": "Contact NASA Wallops for currently available integration resources. Handbook descriptions alone do not establish current room, equipment or project availability."
+      },
+      "add_sources": [
+        {
+          "title": "NASA Goddard: Wallops capabilities and partnerships",
+          "url": "https://www.nasa.gov/goddard/frontdoor/wallops/"
+        }
+      ],
+      "reason": "Use the operator's partnership capability page, and attribute the dedicated facility to its dated publication without claiming current availability."
+    },
+    {
+      "name": "NATO Allied Command Transformation Task Force X",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Federal and defense customer access",
+          "Multi-domain missions",
+          "Programs and initiatives",
+          "Test and operational environments"
+        ],
+        "address_line": "7857 Blandy Road, Suite 100",
+        "postal_code": "23551",
+        "latitude": "36.924200",
+        "longitude": "-76.305120",
+        "location_precision": "site",
+        "location_method": "",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "short_description": "NATO rapid-adoption program linking military users and industry to test and move multi-domain uncrewed systems toward operational use.",
+        "contact_url": "https://www.act.nato.int/contact-us/"
+      },
+      "after": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Federal and defense customer access",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "address_line": "",
+        "postal_code": "",
+        "latitude": null,
+        "longitude": null,
+        "location_precision": "regional",
+        "location_method": "unmapped",
+        "location_role": "service-area",
+        "location_notes": "Norfolk is the location of NATO Allied Command Transformation headquarters. The program is not itself a Virginia test site.",
+        "location_source_url": "https://www.act.nato.int/article/tfx-from-technology-to-operations/",
+        "location_last_verified_at": "2026-12-11",
+        "short_description": "NATO Allied Command Transformation initiative focused on evaluation and adoption of emerging uncrewed systems.",
+        "contact_url": "https://www.act.nato.int/opportunities/visits-contacts/"
+      },
+      "reason": "Distinguish the Norfolk sponsor headquarters from where the initiative's projects are actually conducted; no program-specific location is claimed.",
+      "add_sources": [
+        {
+          "title": "NATO ACT: organizational and visitor contacts",
+          "url": "https://www.act.nato.int/opportunities/visits-contacts/"
+        }
+      ]
+    },
+    {
+      "name": "Naval Surface Warfare Center Dahlgren Division",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Federal and defense customer access",
+          "Research and technical depth",
+          "Test and operational environments"
+        ]
+      },
+      "after": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Federal and defense customer access",
+          "Research and technical depth"
+        ]
+      },
+      "reason": "The division is an organization with research programs. Its separately documented test facilities must not be counted again as a standalone range at the organization's directory address."
+    },
+    {
+      "name": "Navy Robotic and Autonomous Systems Warfighting Development Center",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Federal and defense customer access",
+          "Test and operational environments"
+        ],
+        "short_description": "Navy command at Little Creek integrating autonomous air, surface and undersea systems through operational testing, doctrine and training; full capability is still developing."
+      },
+      "after": {
+        "website_url": "https://www.dvidshub.net/news/575564/us-navy-establishes-robotic-and-autonomous-systems-warfighting-development-center",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Federal and defense customer access"
+        ],
+        "short_description": "U.S. Fleet Forces Command organization for integration and evaluation of uncrewed systems. Established in 2026; capability development is ongoing."
+      },
+      "reason": "The public establishment announcement is more specific than a fleet media contact, and documents a developing command rather than an available test environment."
+    },
+    {
+      "name": "Newport News Shipbuilding",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_url": "https://www.hii.com/suppliers/newport-news-suppliers/nns-existing-suppliers-resources",
+        "short_description": "Major Virginia shipyard providing naval engineering, digital shipbuilding, manufacturing, and integration capacity.",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing and supply chain",
+          "Manufacturing facilities"
+        ],
+        "platform_domains": [
+          "Maritime surface systems",
+          "Undersea systems"
+        ],
+        "unmanned_systems_relevance": "Provides maritime engineering, shipbuilding, integration, or robotic-system capacity."
+      },
+      "after": {
+        "contact_url": "https://www.hii.com/suppliers/newport-news-suppliers",
+        "short_description": "HII shipyard providing naval manufacturing, engineering and supplier-network context.",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Manufacturing and supply chain",
+          "Manufacturing facilities",
+          "Supporting ecosystem asset"
+        ],
+        "platform_domains": [],
+        "unmanned_systems_relevance": "Supporting naval industrial-base context. The shipyard's public profile identifies ship and submarine construction, not a distinct uncrewed-platform line at this site."
+      },
+      "add_sources": [
+        {
+          "title": "HII: Newport News supplier hub",
+          "url": "https://www.hii.com/suppliers/newport-news-suppliers"
+        }
+      ],
+      "reason": "Separate conventional shipbuilding from independently documented unmanned manufacturing, and provide a route for prospective as well as existing suppliers."
+    },
+    {
+      "name": "NSWC Carderock Combatant Craft Division",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Federal and defense customer access",
+          "Research and technical depth",
+          "Test and operational environments"
+        ],
+        "platform_domains": [
+          "Ground vehicles and robotics",
+          "Maritime surface systems",
+          "Undersea systems",
+          "Unmanned aircraft systems"
+        ],
+        "test_access": "Coordinate through the Navy for a government or sponsored project. Confirm the appropriate Little Creek versus Norfolk waterfront work location, agreements, security/access, craft acceptance and test support; no public booking is established."
+      },
+      "after": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Federal and defense customer access",
+          "Research and technical depth"
+        ],
+        "platform_domains": [
+          "Maritime surface systems"
+        ],
+        "test_access": "Government organizational contact only; no public testing or facility access established."
+      },
+      "reason": "Narrow the organizational role to the surface-craft program documented by the operator and remove unsupported domains and test venue tags."
+    },
+    {
+      "name": "NSWC Dahlgren Outdoor Autonomy Laboratory",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "",
+        "short_description": "Outdoor laboratory for ground, surface, undersea, radio-frequency, and cross-domain autonomy experimentation."
+      },
+      "after": {
+        "website_url": "https://www.navsea.navy.mil/Media/News/Article-View/Article/3886620/maximizing-resources-building-a-competitive-outdoor-autonomy-lab-environment/",
+        "short_description": "Outdoor autonomy research laboratory described in a 2024 Navy publication. Current facility availability is not confirmed."
+      },
+      "reason": "Use primary operator documentation and distinguish the dated account from present publicly available laboratory access."
+    },
+    {
+      "name": "NSWC Dahlgren UAV Test Runway",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Dedicated Navy runway identified for in-house research, development, and testing of UAV sensors, payloads, and weapons.",
+        "overview": "Dahlgren's UAV runway is a naval research and test resource associated with aircraft, sensor and combat-system integration work. A Navy account of a June 2014 fixed-wing flight describes months of coordination among Dahlgren commands, NAVAIR, the aircraft test organization and the FAA. It is a documented example of using an aircraft within a wider evaluation, not a current blanket authorization or proof of unrestricted aircraft acceptance.\n\nA government-linked test team can ask about a defined aircraft, sensor/payload integration, data interface or operational evaluation and identify the responsible program and range organization. Confirm current runway condition, usable dimensions, aircraft acceptance, airspace, approvals, instrumentation and site access directly. The public business-engagement route can help identify the appropriate team; it cannot reserve flight operations. Neither the runway marker nor the historical example permits an unrelated operator to launch an aircraft.",
+        "platform_domains": [
+          "Ground vehicles and robotics",
+          "Maritime surface systems",
+          "Undersea systems",
+          "Unmanned aircraft systems"
+        ],
+        "missions": [
+          "Force protection and installation security",
+          "Training and experimentation"
+        ],
+        "test_aircraft": "Navy in-house UAV research, development, and testing of sensors, payloads, weapons, and engagement systems; current aircraft eligibility is not published here.",
+        "test_access": "Military-sponsored project coordination is required. Confirm the actual runway, flight clearances, range scheduling, and current aircraft limits with the Navy."
+      },
+      "after": {
+        "short_description": "Navy aircraft research runway described in a dated first-party report. Not a public test or booking venue.",
+        "overview": "The Navy publicly described using a Dahlgren research runway in earlier uncrewed-aircraft research. That historical example does not establish a current test offering, external access or authority to operate aircraft there.",
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ],
+        "test_aircraft": "Current aircraft acceptance is not established by the historical source.",
+        "test_access": "Research facility described by the Navy; no public reservation or operating permission."
+      },
+      "reason": "Retain the documented research identity without implying current mission-specific capability, non-aircraft platforms, or outside availability."
+    },
+    {
+      "name": "NSWCDD Dam Neck Activity",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Federal and defense customer access",
+          "Research and technical depth",
+          "Test and operational environments"
+        ],
+        "platform_domains": [
+          "Ground vehicles and robotics",
+          "Maritime surface systems",
+          "Undersea systems",
+          "Unmanned aircraft systems"
+        ],
+        "short_description": "Dahlgren Division activity developing warfare-system capabilities that include intelligent automation, autonomy, AI, and unmanned systems.",
+        "unmanned_systems_relevance": "Provides publicly documented federal research, experimentation, engineering, or test capacity for autonomous and uncrewed systems."
+      },
+      "after": {
+        "strategic_categories": [
+          "Federal and defense customer access",
+          "Research and technical depth",
+          "Supporting ecosystem asset"
+        ],
+        "platform_domains": [],
+        "short_description": "Navy engineering and training organization with publicly documented digital engineering and automation work.",
+        "unmanned_systems_relevance": "Supporting defense research and engineering context. Reviewed first-party Dam Neck material does not establish a site-specific uncrewed platform program or public test environment."
+      },
+      "reason": "The division-wide technology portfolio is not itself evidence of platform operations at this subsite."
+    },
+    {
+      "name": "ODU Institute for Autonomous and Connected Systems",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_url": "https://www.odu.edu/iacs",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth",
+          "Test and operational environments"
+        ]
+      },
+      "after": {
+        "contact_url": "https://www.odu.edu/iacs/directory",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ]
+      },
+      "add_sources": [
+        {
+          "title": "ODU IACS directory",
+          "url": "https://www.odu.edu/iacs/directory"
+        }
+      ],
+      "reason": "University documentation supports an institute that coordinates multiple laboratories, not a separate test location. Route visitors to its research directory."
+    },
+    {
+      "name": "ODU Maritime Autonomous Systems Test Site",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://www.odu.edu/national-security/facilities-test-environments",
+        "contact_url": "https://www.odu.edu/national-security/facilities-test-environments"
+      },
+      "after": {
+        "website_url": "https://www.odu.edu/article/beyond-boats-and-submarines-odu-city-of-norfolk-celebrate-the-opening-of-the-maritime",
+        "contact_url": "https://www.odu.edu/directory/yiannis-papelis"
+      },
+      "reason": "Use the dedicated ODU site announcement as the facility reference and its published research lead's directory entry for contact; this does not establish unrestricted access."
+    },
+    {
+      "name": "ODU Unmanned and Autonomous Vehicle Laboratory",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_url": "https://www.odu.edu/mechanical-aerospace-engineering/instructional-laboratories/uav-lab",
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "contact_url": "https://www.odu.edu/directory/drew-landman",
+        "platform_domains": [
+          "Unmanned aircraft systems",
+          "Maritime surface systems"
+        ]
+      },
+      "add_sources": [
+        {
+          "title": "ODU laboratory director",
+          "url": "https://www.odu.edu/directory/drew-landman"
+        }
+      ],
+      "reason": "ODU directly identifies the lab lead and documents air and surface research. Replace the imprecise cross-domain label with those specific domains."
+    },
+    {
+      "name": "P1 Technologies Keltech Division",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://www.p1tec.com/keltech",
+        "platform_domains": [
+          "Cross-domain autonomy"
+        ]
+      },
+      "after": {
+        "website_url": "https://www.p1tec.com/capabilities/pcba-box-builds-electronics-integration",
+        "platform_domains": []
+      },
+      "reason": "Directly link P1's electronics assembly services. Electronics manufacturing supports UxS supply chains but is not a cross-domain vehicle capability."
+    },
+    {
+      "name": "Radian Forge Portsmouth Manufacturing Facility",
+      "provenance": "curated-public-source",
+      "before": {
+        "platform_domains": [
+          "Maritime surface systems",
+          "Undersea systems"
+        ],
+        "unmanned_systems_relevance": "Provides advanced metal-component production that can support Virginia maritime and undersea system integrators, including uncrewed-platform supply chains. Reviewed sources do not document a dedicated UxS production line, so this is a supporting ecosystem asset rather than a core uncrewed-systems manufacturer."
+      },
+      "after": {
+        "platform_domains": [],
+        "unmanned_systems_relevance": "Supporting metal manufacturing and repair resource. Company and state sources document maritime parts manufacturing, not an uncrewed-vessel or underwater-platform product line."
+      },
+      "reason": "Treat manufacturing inputs as supply-chain support, not as operation of named vehicle domains."
+    },
+    {
+      "name": "RapidFlight UAS Manufacturing Headquarters",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing facilities"
+        ]
+      },
+      "after": {
+        "website_url": "https://aevex.com/aevex-launches-drone-factory-of-the-future-and-expands-its-robust-uas-portfolio-through-the-acquisition-of-select-assets-from-rapidflight/",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset"
+        ]
+      },
+      "reason": "Use the successor's acquisition statement as the record's direct dated reference. Archive the fact of the former factory without counting it as current manufacturing."
+    },
+    {
+      "name": "SimIS Autonomous Solutions",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Research and technical depth",
+          "Test and operational environments"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Maritime surface systems"
+        ]
+      },
+      "after": {
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ],
+        "platform_domains": [
+          "Maritime surface systems"
+        ]
+      },
+      "reason": "The Suffolk corporate record is not a separately documented research range. Keep the documented surface-autonomy role."
+    },
+    {
+      "name": "Textron Systems Aerosonde UAS Center of Excellence",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://www.textronsystems.com/products/aerosonde-uas",
+        "short_description": "Blackstone center for Aerosonde UAS production, assembly, testing, training, operations, logistics, and sustainment."
+      },
+      "after": {
+        "website_url": "https://www.textronsystems.com/our-company/news-events/articles/inside-ts/aerosonde-uas-center-excellence",
+        "short_description": "Textron Systems facility in Blackstone for its own uncrewed-aircraft program. Current customer access and service scope require operator confirmation."
+      },
+      "reason": "Use the facility-specific operator page rather than the generic product page. Do not infer current availability or outside operating permissions."
+    },
+    {
+      "name": "Trident Systems Chantilly Production Facility",
+      "provenance": "curated-public-source",
+      "before": {
+        "platform_domains": [
+          "Counter-UAS"
+        ],
+        "missions": [
+          "Counter-UAS",
+          "Force protection and installation security"
+        ],
+        "unmanned_systems_relevance": "Represents documented Virginia production capacity within a company that supplies counter-UAS and C4ISR products; it is classified as supporting because the public record does not tie a specific UxS production line to this site."
+      },
+      "after": {
+        "platform_domains": [],
+        "missions": [
+          "Force protection and installation security"
+        ],
+        "unmanned_systems_relevance": "Supporting electronics manufacturing. The operator identifies a Chantilly production location and publishes an organization-wide surveillance portfolio, but does not establish that the Chantilly plant manufactures counter-drone equipment."
+      },
+      "reason": "Keep the clearly documented manufacturing site and avoid attributing portfolio capabilities to a specific factory without primary evidence."
+    },
+    {
+      "name": "University of Virginia Morven Sustainability Lab",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://morven.virginia.edu/",
+        "short_description": "UVA field research property where a university and NASA team flew drones to evaluate crop-stress sensing.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Test and operational environments"
+        ],
+        "test_activities": [
+          "flight",
+          "autonomy"
+        ],
+        "test_suitability_source_url": "https://news.virginia.edu/content/drones-take-farming-new-heights",
+        "test_suitability_reviewed_at": "2026-12-06"
+      },
+      "after": {
+        "website_url": "https://morven.virginia.edu/",
+        "short_description": "UVA field research property with a documented 2026 drone study on crop stress and aerial sensing.",
+        "strategic_categories": [
+          "Core unmanned-systems asset"
+        ],
+        "test_activities": [],
+        "test_suitability_source_url": "",
+        "test_suitability_reviewed_at": null
+      },
+      "reason": "UVA's published study is a concrete use case, not an ongoing or generally accessible drone-test service."
+    },
+    {
+      "name": "UVA Bio-Inspired Engineering Research Laboratory",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://engineering.virginia.edu/department/mechanical-and-aerospace-engineering/research/robotics-dynamics-and-autonomous-systems",
+        "platform_domains": [
+          "Maritime surface systems",
+          "Undersea systems"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth",
+          "Test and operational environments"
+        ]
+      },
+      "after": {
+        "website_url": "https://engineering.virginia.edu/research/centers-labs-groups",
+        "platform_domains": [
+          "Undersea systems"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ]
+      },
+      "add_sources": [
+        {
+          "title": "UVA Engineering: BIER Lab directory listing",
+          "url": "https://engineering.virginia.edu/research/centers-labs-groups"
+        }
+      ],
+      "reason": "The university directory names BIER Lab and describes aquatic robotics. Its standalone external homepage has a certificate error; do not send users there. Laboratory research is not a maritime operating environment."
+    },
+    {
+      "name": "UVA Coastal Research Center UAS Operations",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_url": "https://abcrc.virginia.edu/people",
+        "contact_text": "Tom Burkett is the center's published drone-research contact. Ask about equipment eligibility, field logistics and compliance paperwork before scheduling."
+      },
+      "after": {
+        "contact_url": "https://abcrc.virginia.edu/contact-us",
+        "contact_text": "Use the Coastal Research Center directly for project, station-use and drone research inquiries. Its permits page explains how to coordinate eligible projects."
+      },
+      "add_sources": [
+        {
+          "title": "University of Virginia Coastal Research Center: contacts",
+          "url": "https://abcrc.virginia.edu/contact-us"
+        }
+      ],
+      "reason": "Use the research station's current contact page rather than a general list of people."
+    },
+    {
+      "name": "UVision USA Stafford Production and Training Center",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Stafford production, assembly, training, and U.S. headquarters facility for UVision HERO loitering unmanned aircraft systems.",
+        "overview": "UVision's Stafford operation is a U.S. production, integration, training, and sustainment resource for its loitering-munition systems. The company's facility announcement identifies a 25,000-square-foot centre at Quantico Corporate Center, while its current U.S. website lists the Stafford headquarters and a broader two-facility U.S. manufacturing footprint. That wider portfolio should not be assumed to be produced entirely at one Virginia address.\n\nEligible government customers and industry partners can discuss programme support, platform integration, training, sustainment, or supply-chain opportunities through the U.S. office. Confirm which work is performed in Stafford, applicable procurement/export eligibility, approved information-sharing arrangements, and current availability. This entry does not imply public range access, permission to conduct live operations, or a general consumer-drone manufacturing service.",
+        "unmanned_systems_relevance": "Provides documented Virginia production, assembly, training, navigation, and payload-integration capacity for the HERO family of unmanned aircraft.",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Federal and defense customer access",
+          "Manufacturing and supply chain",
+          "Manufacturing facilities"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "capabilities": [
+          "Manufacturing, materials, and prototyping",
+          "Navigation and positioning",
+          "Payloads and mission systems",
+          "Systems engineering and integration"
+        ],
+        "missions": [
+          "Force protection and installation security",
+          "ISR",
+          "Training and experimentation"
+        ],
+        "contact_text": "Current published U.S. Stafford office number for programme, integration, training, and sustainment enquiries. An older named contact has not been carried forward as a current technical contact."
+      },
+      "after": {
+        "short_description": "Stafford location documented by the operator and VEDP as a defense supplier facility. This is not a civil test or training listing.",
+        "overview": "Public state and operator sources identify a Stafford facility for UVision USA. This record shows industrial presence only. It does not describe training access, operating methods, or an available civilian service.",
+        "unmanned_systems_relevance": "Supporting defense-industry context for the catalog. No civil drone test or training service is established by the sources.",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Federal and defense customer access",
+          "Manufacturing and supply chain",
+          "Manufacturing facilities",
+          "Supporting ecosystem asset"
+        ],
+        "platform_domains": [],
+        "capabilities": [
+          "Manufacturing, materials, and prototyping",
+          "Navigation and positioning",
+          "Payloads and mission systems",
+          "Systems engineering and integration"
+        ],
+        "missions": [],
+        "contact_text": "General company information only; no public visits, testing or training availability is asserted."
+      },
+      "reason": "Keep high-level documented industrial context and remove the implication that the defense location is a usable civil service or operating site."
+    }
+  ]
+}
