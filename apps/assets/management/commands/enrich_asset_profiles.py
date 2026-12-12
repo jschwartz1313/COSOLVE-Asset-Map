@@ -6,6 +6,7 @@ from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.management.base import BaseCommand
 from django.db import transaction
+from django.db.models import Q
 
 from apps.assets.discovery import TEST_SPEC_FIELDS
 from apps.assets.models import Asset
@@ -15,6 +16,8 @@ from apps.sources.models import Source
 
 from .apply_catalog_corrections import (
     CONFLICT_PREFIX,
+    PREFIX,
+    correction_key,
     protected_asset,
     protected_source_history,
 )
@@ -267,6 +270,16 @@ LEGACY_FIELD_VALUES_BY_ASSET = {
 }
 
 
+def acceptance_markers():
+    # Once reviewed, even an empty field can be an intentional editorial choice.
+    # Only an applied correction, not membership in a batch, supersedes the seed.
+    markers = {}
+    for path in (settings.BASE_DIR / "data").glob("virginia_acceptance_batch*.json"):
+        for item in json.loads(path.read_text())["corrections"]:
+            markers.setdefault(item["name"], []).append(f"{PREFIX} {correction_key(item)}\n")
+    return markers
+
+
 def matches_legacy_value(value, candidates):
     if value in candidates:
         return True
@@ -300,6 +313,7 @@ class Command(BaseCommand):
     @transaction.atomic
     def handle(self, *args, **options):
         records = json.loads(options["catalog"].read_text())["records"]
+        accepted = acceptance_markers()
         guarded_provenance = {}
         if options["guarded_corrections"]:
             guarded_provenance = {
@@ -326,7 +340,10 @@ class Command(BaseCommand):
                 )
             ):
                 continue
-            if asset.review_comments.filter(body__startswith=CONFLICT_PREFIX).exists():
+            preserve = Q(body__startswith=CONFLICT_PREFIX)
+            for marker in accepted.get(asset.name, ()):
+                preserve |= Q(body__startswith=marker, author_id__isnull=True)
+            if asset.review_comments.filter(preserve).exists():
                 continue
 
             try:

@@ -102,6 +102,12 @@ def history_reason(instance, reason):
     return reason[:maximum] if maximum else reason
 
 
+def correction_key(item):
+    # Recognizing an older baseline must not replay a previously approved change.
+    identity = {name: value for name, value in item.items() if name != "accepted_baselines"}
+    return hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()[:20]
+
+
 def review_required_names():
     path = settings.BASE_DIR / "data" / "asset_corrections_2026_09_04.json"
     if not path.exists():
@@ -157,8 +163,7 @@ class Command(BaseCommand):
             ):
                 skipped += 1
                 continue
-            identity = {name: value for name, value in item.items() if name != "accepted_baselines"}
-            key = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()[:20]
+            key = correction_key(item)
             marker = f"{PREFIX} {key}"
             if asset.review_comments.filter(body__startswith=marker).exists():
                 continue

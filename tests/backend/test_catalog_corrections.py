@@ -12,6 +12,7 @@ from django.test import TestCase
 from django.utils import timezone
 
 from apps.assets.models import Asset, AssetReviewComment
+from apps.catalog.models import StrategicCategory
 from apps.sources.models import Source
 
 
@@ -168,6 +169,30 @@ class CatalogCorrectionTests(TestCase):
         self.assertEqual(self.asset.location_precision, "site")
         self.assertEqual(self.asset.latitude, Decimal("37.538119"))
         self.asset.full_clean()
+
+    def test_repeat_enrichment_respects_completed_acceptance_only(self):
+        core = "Core unmanned-systems asset"
+        support = "Supporting ecosystem asset"
+        StrategicCategory.objects.get_or_create(name=support)
+        item = {
+            **self.item,
+            "before": {"contact_phone": "555-0101", "strategic_categories": [core]},
+            "after": {"contact_phone": "", "strategic_categories": [support]},
+        }
+        seed = {"contact_phone": "555-0101", "strategic_categories": [core]}
+        with TemporaryDirectory() as directory, self.settings(BASE_DIR=Path(directory)):
+            data = Path(directory) / "data"
+            data.mkdir()
+            manifest = data / "virginia_acceptance_batch_01.json"
+            manifest.write_text(json.dumps({"corrections": [item]}))
+            self.enrich(**seed)
+            self.assertEqual(self.asset.contact_phone, seed["contact_phone"])
+            self.apply([item])
+            self.enrich(**seed)
+        self.assertEqual(self.asset.contact_phone, "")
+        self.assertEqual(
+            list(self.asset.strategic_categories.values_list("name", flat=True)), [support]
+        )
 
     def test_enrichment_does_not_undo_a_conflicted_location_correction(self):
         self.asset.longitude = -78

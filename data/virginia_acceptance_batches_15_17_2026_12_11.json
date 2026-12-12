@@ -2422,6 +2422,78 @@
           "title": "Eastern Shore Community College Workforce Development"
         }
       ]
+    },
+    {
+      "name": "D-Fend Solutions North American Headquarters",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_text": "D-Fend corporate inquiry form. Ask for the North American office.",
+        "contact_url": "https://d-fendsolutions.com/about-us/contact-us/",
+        "contact_phone": "240-786-8513"
+      },
+      "after": {
+        "contact_text": "D-Fend corporate inquiry form. Ask for the North American office.",
+        "contact_url": "https://d-fendsolutions.com/about-us/contact-us/",
+        "contact_phone": ""
+      },
+      "reason": "Clear the superseded phone restored by a repeat import only when the reviewed inquiry route still matches."
+    },
+    {
+      "name": "DCS Corporation",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_text": "DCS corporate inquiries",
+        "contact_url": "https://www.dcscorp.com/contact-us/",
+        "contact_phone": "571-227-6000"
+      },
+      "after": {
+        "contact_text": "DCS corporate inquiries",
+        "contact_url": "https://www.dcscorp.com/contact-us/",
+        "contact_phone": ""
+      },
+      "reason": "Clear the superseded phone restored by a repeat import only when the reviewed inquiry route still matches."
+    },
+    {
+      "name": "Dynamic Aviation",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Supporting ecosystem asset"
+        ],
+        "unmanned_systems_relevance": "Supporting airborne sensing and integration expertise; the available evidence does not establish a dedicated uncrewed flight service."
+      },
+      "after": {
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Supporting ecosystem asset"
+        ],
+        "unmanned_systems_relevance": "Supporting airborne sensing and integration expertise; the available evidence does not establish a dedicated uncrewed flight service."
+      },
+      "reason": "Remove the legacy core tag restored by a repeat import only from the reviewed supporting profile."
+    },
+    {
+      "name": "GO TEC Automation and Robotics Talent Pathway",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives",
+          "Supporting ecosystem asset",
+          "Workforce and talent"
+        ],
+        "unmanned_systems_relevance": "Middle-school robotics and automation exposure supports a future technical workforce. It is not a UAS pilot qualification or an aircraft operations program."
+      },
+      "after": {
+        "strategic_categories": [
+          "Programs and initiatives",
+          "Supporting ecosystem asset",
+          "Workforce and talent"
+        ],
+        "unmanned_systems_relevance": "Middle-school robotics and automation exposure supports a future technical workforce. It is not a UAS pilot qualification or an aircraft operations program."
+      },
+      "reason": "Remove the legacy core tag restored by a repeat import only from the reviewed supporting profile."
     }
   ]
 }
