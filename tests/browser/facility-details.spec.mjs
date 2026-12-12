@@ -24,7 +24,7 @@ test('36 practical facility profiles show uses, contact routes and fitting text'
 
 test('practical equipment and access terms find the corresponding resources',async({page})=>{
   for(const [query,name] of [
-    ['electrode','Phoenix International Chesapeake Operations'],
+    ['welding training','Phoenix International Chesapeake Operations'],
     ['Canvas','NOVA Fab Lab Manassas'],
     ['Vicon','Virginia Tech Advanced Control Systems Lab'],
   ]){

@@ -54,5 +54,6 @@ test("island runway and office points are distinct from operating permissions", 
   await expect(page.locator(".focus-section")).toContainText("Group 3");
   await expect(page.locator(".focus-section")).toContainText("Confirm usable hangar dimensions");
   await page.goto("/assets/systems-planning-analysis/");
-  await expect(page.locator(".overview-section")).toContainText("not a counter-UAS flight-test area");
+  await expect(page.locator(".overview-section")).toContainText("evaluation and analysis");
+  await expect(page.locator(".overview-section")).toContainText("headquarters is not a separately advertised test range");
 });
