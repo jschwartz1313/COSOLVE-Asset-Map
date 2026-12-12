@@ -54,7 +54,15 @@
           "url": "https://www.nasa.gov/langley/frontdoor/partnership-interest-form/"
         }
       ],
-      "reason": "Add the NASA technical publication and replace the generic branch-homepage contact with NASA's current partnership intake."
+      "reason": "Add the NASA technical publication and replace the generic branch-homepage contact with NASA's current partnership intake.",
+      "accepted_baselines": [
+        {
+          "short_description": "Building 1268 operations center for BVLOS research, live-virtual-constructive flight operations, and human-autonomy teaming with multiple vehicles.",
+          "overview": "ROAM is NASA Langley's remote UAS operations center in Building Complex 1268. It combines live aircraft, virtual vehicles, and simulated traffic to examine air-ground integration and human-autonomy teaming. Researchers study prospective multi-aircraft supervision, operator workload, and shared situational awareness; preliminary studies are not proof of unrestricted operational readiness. Delivery, emergency surveillance, and urban-air-mobility concepts are published examples. ROAM is a coordination and research environment, not a separate launch field or a transferable BVLOS authorization.",
+          "contact_url": "https://www.nasa.gov/contact/",
+          "test_access": "Research is governed by NASA project requirements, policies, and flight-safety procedures. Use the published technical contact to discuss a project."
+        }
+      ]
     },
     {
       "name": "NASA Flight Dynamics Research Facility",
@@ -141,7 +149,18 @@
           "url": "https://virnow.com/track/rentals/"
         }
       ],
-      "reason": "Separate a VTTI research inquiry from booking the circuit and avoid implying tests can go directly into open traffic."
+      "reason": "Separate a VTTI research inquiry from booking the circuit and avoid implying tests can go directly into open traffic.",
+      "accepted_baselines": [
+        {
+          "short_description": "Road-course test environment identified by VEDP as part of Virginia's automated-vehicle ecosystem.",
+          "overview": "VTTI's collaboration with Virginia International Raceway provides a configurable road-course environment for vehicle research in closed-course and open-traffic conditions. The operator describes five course configurations ranging from 1.1 to 4.2 miles, including hairpin curves and blind passes. Such controlled routes support vehicle evaluations before live-road deployment. The adjacent GCAPS center provides separate tire-modeling and simulation resources; the two are not the same facility. Testing requires an agreed project and schedule with the operators.",
+          "website_url": "https://www.vtti.vt.edu/facilities/vir.html",
+          "contact_url": "https://www.vedp.org/industry/unmanned-systems",
+          "contact_email": "",
+          "contact_phone": "",
+          "test_access": "Discuss the project, operating conditions, and track availability with VTTI and VIR; ordinary visitor or driving-event access is not research authorization."
+        }
+      ]
     },
     {
       "name": "Micron Manassas Semiconductor Fabrication Plant",

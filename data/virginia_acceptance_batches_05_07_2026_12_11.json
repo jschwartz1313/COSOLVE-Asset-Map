@@ -196,7 +196,16 @@
         ],
         "contact_text": "NASA Langley Partnerships routes ROAM inquiries. Its operator page distinguishes the operations and simulation facility from the separate CERTAIN flight range."
       },
-      "reason": "Research in air-ground system integration does not establish a second vehicle domain. Keep the lab distinct from outdoors flight operations."
+      "reason": "Research in air-ground system integration does not establish a second vehicle domain. Keep the lab distinct from outdoors flight operations.",
+      "accepted_baselines": [
+        {
+          "platform_domains": [
+            "Cross-domain autonomy",
+            "Unmanned aircraft systems"
+          ],
+          "contact_text": "Facility or operator public information"
+        }
+      ]
     },
     {
       "name": "NASA Wallops Flight Facility",

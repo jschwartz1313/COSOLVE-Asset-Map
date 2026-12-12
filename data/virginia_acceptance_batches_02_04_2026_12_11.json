@@ -605,7 +605,18 @@
           "Supporting ecosystem asset"
         ]
       },
-      "reason": "A headquarters/research office is not a production-facility record even when the operator manufactures products elsewhere."
+      "reason": "A headquarters/research office is not a production-facility record even when the operator manufactures products elsewhere.",
+      "accepted_baselines": [
+        {
+          "short_description": "Virginia headquarters and R&D operation developing inertial navigation, positioning, and sensor-fusion systems for UAV, UGV, and marine platforms.",
+          "strategic_categories": [
+            "Manufacturing and supply chain",
+            "Manufacturing facilities",
+            "Research and technical depth",
+            "Supporting ecosystem asset"
+          ]
+        }
+      ]
     },
     {
       "name": "JMU X-Labs",

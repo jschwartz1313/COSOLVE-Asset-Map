@@ -182,7 +182,14 @@
           "url": "https://www.volvoautonomoussolutions.com/en-en/faq.html"
         }
       ],
-      "reason": "The operator confirms the site-specific tie to autonomous ground vehicles, so retain the core classification. Link to Volvo's published autonomous truck inquiry route."
+      "reason": "The operator confirms the site-specific tie to autonomous ground vehicles, so retain the core classification. Link to Volvo's published autonomous truck inquiry route.",
+      "accepted_baselines": [
+        {
+          "short_description": "Truck manufacturing facility connected to Volvo autonomous-truck development documented by VEDP.",
+          "unmanned_systems_relevance": "Develops or integrates documented autonomous-ground-vehicle technology.",
+          "contact_url": "https://www.vedp.org/industry/unmanned-systems"
+        }
+      ]
     },
     {
       "name": "Micron Manassas Semiconductor Fabrication Plant",
