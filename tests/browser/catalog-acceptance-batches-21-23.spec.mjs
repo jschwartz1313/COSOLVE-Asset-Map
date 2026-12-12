@@ -8,7 +8,7 @@ test("courses, policies and related services resolve to a single searchable pare
   expect(points.get("pittsylvania-county-first-responder-uas-capability")).toBeNull();
   expect(points.get("prince-william-county-police-suas-team").coordinates).toEqual([-77.359324, 38.685819]);
   for (const [slug, parent, detail] of [
-    ["mountain-gateway-community-college-unmanned-systems-courses", "mountain-gateway-community-college", "Public safety training example"],
+    ["mountain-gateway-community-college-unmanned-systems-courses", "mountain-gateway-community-college", "two-day remote pilot exam preparation course for first responders"],
     ["nasa-langley-autonomy-incubator", "nasa-langley-research-center", "Autonomy Incubator"],
     ["newport-news-drones-as-first-responders-program", "newport-news-police-and-fire-drone-unit", "Drones as First Responders"],
     ["norfolk-harbor-patrol-drone-capability", "norfolk-police-uas-team", "Harbor Patrol uses aerial drones"],
