@@ -42,3 +42,17 @@ test("published administrative routes replace generic reports and dispatch numbe
   await expect(contact.locator('a[href="mailto:police@radford.edu"]')).toBeVisible();
   await expect(page.locator(".overview-section")).toContainText("does not name the operating unit");
 });
+
+test("older reports are not used as profile contact destinations", async ({ page }) => {
+  const routes = [
+    ["richmond-police-suav-program", "https://rva.gov/police/police-faqs"],
+    ["roanoke-county-fire-and-rescue-drone-program", "https://www.roanokecountyva.gov/Directory.aspx?DID=21"],
+    ["southwest-virginia-drone-soccer-program", "https://www.swcenter.edu/contact/"],
+    ["torc-robotics", "https://torc.ai/about-us/blacksburg/"],
+  ];
+  for (const [slug, url] of routes) {
+    await page.goto(`/assets/${slug}/`);
+    await expect(page.locator(".contact-section").getByRole("link", { name: "Open contact information" }))
+      .toHaveAttribute("href", url);
+  }
+});
