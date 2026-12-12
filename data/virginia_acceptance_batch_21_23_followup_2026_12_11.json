@@ -91,6 +91,32 @@
             "Surveying and mapping"
           ],
           "partnership_opportunities": "Mutual-aid and program questions can be directed to the Newport News Police Drone Unit."
+        },
+        {
+          "short_description": "Joint public-safety drone unit supporting police, fire, search, assessment, and emergency operations.",
+          "overview": "Joint public-safety drone unit supporting police, fire, search, assessment, and emergency operations. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.\n\nDrones as First Responders (DFR) is the city's incident-response initiative connecting police, fire and EMS. The city describes incident-specific use and public reporting. See its DFR page for policies and activity information.",
+          "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+          "contact_text": "Program or parent-organization inquiries",
+          "location_notes": "",
+          "location_source_url": "",
+          "location_role": "",
+          "location_last_verified_at": null,
+          "location_method": "",
+          "latitude": "37.029425",
+          "longitude": "-76.450613",
+          "current_activity": "The joint Police and Fire Drone Unit supports fire management, search and rescue, disaster and hazmat response, tactical deployments, major events, and scene documentation.",
+          "activity_last_verified_at": "2026-08-11",
+          "strategic_categories": [
+            "Core unmanned-systems asset",
+            "Multi-domain missions",
+            "Programs and initiatives"
+          ],
+          "missions": [
+            "Public safety and emergency response",
+            "Search and rescue",
+            "Surveying and mapping"
+          ],
+          "partnership_opportunities": "Mutual-aid and program questions can be directed to the Newport News Police Drone Unit."
         }
       ]
     },
@@ -137,6 +163,49 @@
         "contact_url": "https://www.chesterfield.gov/FireAndEMS"
       },
       "reason": "Use the published inquiry channel instead of a legacy program or report link."
+    },
+    {
+      "name": "Newport News Police and Fire Drone Unit",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_url": "https://www.nnva.gov/directory.aspx"
+      },
+      "after": {
+        "contact_url": "https://www.nnva.gov/2394/Drone-Unit"
+      },
+      "reason": "Replace the legacy city directory with the joint unit's own contact page."
+    },
+    {
+      "name": "Virginia International Raceway Automated Vehicle Test Environment",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog"
+      },
+      "accepted_baselines": [
+        {
+          "contact_text": "Site operator or program information"
+        }
+      ],
+      "after": {
+        "contact_text": "VTTI research inquiries. For track availability, use Virginia International Raceway's rental page."
+      },
+      "reason": "Distinguish the institute's research contact from the operator's track rental desk."
+    },
+    {
+      "name": "Inertial Labs",
+      "provenance": "curated-public-source",
+      "before": {
+        "unmanned_systems_relevance": "Provides advanced manufacturing, modeling, sensing, communications, or prototyping capacity that enables unmanned-system development and scale-up."
+      },
+      "accepted_baselines": [
+        {
+          "unmanned_systems_relevance": "Produces documented navigation and positioning products for UAV, UGV, AUV, ROV, and other autonomous platforms. The mapped address is the company's public Virginia headquarters and a federally classified manufacturing establishment."
+        }
+      ],
+      "after": {
+        "unmanned_systems_relevance": "Inertial Labs documents navigation and flight stabilization applications for uncrewed aircraft. The headquarters listing does not establish where an individual product is manufactured."
+      },
+      "reason": "Use the company's documented aviation application rather than generic manufacturing language or a parcel-level production claim."
     }
   ]
 }
