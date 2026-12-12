@@ -1,5 +1,7 @@
+from django.db.models import Count, Q
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404
+from django.views.decorators.gzip import gzip_page
 from django.views.decorators.http import require_GET
 
 from apps.assets.access import can_view_asset_verification
@@ -38,6 +40,7 @@ def limited_assets(queryset, limit):
 
 
 @require_GET
+@gzip_page
 def asset_list(request):
     allowed = can_view_asset_verification(request.user)
     queryset = filter_public_assets(request.GET, allow_verification=allowed, include_sources=False)
@@ -56,6 +59,7 @@ def asset_list(request):
 
 
 @require_GET
+@gzip_page
 def asset_geojson(request):
     allowed = can_view_asset_verification(request.user)
     queryset = filter_public_assets(request.GET, allow_verification=allowed, include_sources=False)
@@ -118,19 +122,21 @@ def region_summary(request, slug):
     params = request.GET.copy()
     params.pop("region", None)
     allowed = can_view_asset_verification(request.user)
-    queryset = filter_public_assets(params, allow_verification=allowed).filter(region=region)
-    by_type = {
-        value: queryset.filter(record_type=value).count()
-        for value, _label in Asset.RecordType.choices
-    }
-    by_category = {
-        category.slug: queryset.filter(strategic_categories=category).count()
-        for category in StrategicCategory.objects.filter(is_active=True)
-    }
+    queryset = filter_public_assets(
+        params, include_related=False, allow_verification=allowed,
+    ).filter(region=region).order_by()
+    counts = dict(queryset.values("record_type").annotate(
+        matches=Count("pk", distinct=True),
+    ).values_list("record_type", "matches"))
+    by_type = {value: counts.get(value, 0) for value, _label in Asset.RecordType.choices}
+    # Count all memberships of matching assets, even when a category filter is active.
+    by_category = dict(StrategicCategory.objects.filter(is_active=True).annotate(
+        matches=Count("assets", filter=Q(assets__in=queryset.values("pk")), distinct=True),
+    ).values_list("slug", "matches"))
     return JsonResponse(
         {
             "region": {"name": region.name, "slug": region.slug},
-            "total": queryset.count(),
+            "total": sum(counts.values()),
             "by_type": by_type,
             "by_category": by_category,
             "active_filters": active_filters(params, allow_verification=allowed),

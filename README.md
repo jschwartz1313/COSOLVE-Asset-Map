@@ -29,7 +29,7 @@ The checked-in catalog contains source-backed, publicly documented Virginia reco
 - Optional planning layer for potential Maritime Prosperity Zone census tracts, explicitly
   distinguished from any future federal designations
 - Optional FAA-recorded private-use heliport reference layer with access and authorization warnings
-- Password recovery, login throttling, optional TOTP MFA, and optional OIDC organization sign-in
+- Password recovery, login throttling, required authenticator verification for production admin tools, and optional OIDC organization sign-in
 - Public correction and addition submissions routed to an editor-only review queue
 - 543 publicly listed Virginia records spanning public-use airports, relevant higher education, research, workforce, companies, infrastructure, programs, and generalized defense assets; pending listings and editorially reviewed records remain distinct
 - A dedicated `Manufacturing facilities` strategic category covering 26 documented Virginia production, assembly, fabrication, and component-manufacturing sites

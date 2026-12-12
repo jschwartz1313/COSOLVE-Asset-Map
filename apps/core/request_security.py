@@ -198,6 +198,13 @@ class RequestBudgetMiddleware:
         return self.get_response(request)
 
 
+def staff_mfa_ready(request):
+    return not settings.REQUIRE_STAFF_MFA or (
+        request.session.get(STAFF_MFA_SESSION_KEY) == str(request.user.pk)
+        and is_mfa_enabled(request.user, types=["totp"])
+    )
+
+
 class StaffMFAMiddleware:
     def __init__(self, get_response):
         self.get_response = get_response
@@ -205,11 +212,8 @@ class StaffMFAMiddleware:
     def __call__(self, request):
         path = app_path(request)
         if (
-            settings.REQUIRE_STAFF_MFA and path.startswith("/admin/")
-            and request.user.is_staff and (
-                request.session.get(STAFF_MFA_SESSION_KEY) != str(request.user.pk)
-                or not is_mfa_enabled(request.user, types=["totp"])
-            )
+            path.startswith("/admin/") and request.user.is_staff
+            and not staff_mfa_ready(request)
         ):
             return render(request, "staff_mfa_required.html", status=403)
         return self.get_response(request)

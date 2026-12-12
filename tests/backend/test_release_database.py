@@ -38,7 +38,7 @@ class ReleaseDatabaseTests(TestCase):
         run.assert_called_once()
 
     def run_release(self, version="a" * 40, *, force=False):
-        with patch.dict("os.environ", {"RENDER_GIT_COMMIT": version}):
+        with patch.dict("os.environ", {"RENDER_GIT_COMMIT": version, "APP_RELEASE_SHA": ""}):
             call_command("release_database", force=force, stdout=StringIO())
 
     @patch("apps.assets.management.commands.release_database.call_command")

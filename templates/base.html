@@ -10,20 +10,21 @@
   <link rel="icon" type="image/png" href="{% static 'img/cosolve-logo-black.png' %}">
   <link rel="apple-touch-icon" href="{% static 'img/cosolve-logo-black.png' %}">
   <link rel="stylesheet" href="{% static 'css/tokens.css' %}?v=20261201-1">
-  <link rel="stylesheet" href="{% static 'css/base.css' %}?v=20261210-1">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}?v=20261211-1">
   {% block extra_css %}{% endblock %}
-  {% if design_v2 %}<link rel="stylesheet" href="{% static 'css/experience-v2.css' %}?v=20261210-2">{% endif %}
+  {% if design_v2 %}<link rel="stylesheet" href="{% static 'css/experience-v2.css' %}?v=20261211-1">{% endif %}
   {% if design_v3 %}<link rel="stylesheet" href="{% static 'css/experience-v3.css' %}?v=20261202-2">{% endif %}
   <script type="module" src="{% static 'js/site-header.js' %}?v=20261130-6"></script>
 </head>
 <body class="{% if design_v2 %}is-v2 {% elif design_v3 %}is-v3 {% endif %}{% block body_class %}{% endblock %}" data-inventory-state="{{ inventory_state.code }}" data-site-prefix="{{ inventory_prefix }}">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="{% url 'core:map' %}" aria-label="COSOLVE asset map home">
-      <span class="brand-logo" aria-hidden="true">
-        <img src="{% static 'img/cosolve-logo-black.png' %}" alt="">
+    <a class="brand" href="{% url 'core:map' %}">
+      <span class="brand-logo">
+        <img src="{% static 'img/cosolve-logo-black.png' %}" alt="COSOLVE">
       </span>
       <small>{{ public_scope_name }}{% if design_v2 %}<span>Autonomy asset intelligence</span>{% else %} Asset Map{% endif %}</small>
+      <span class="visually-hidden">Home</span>
     </a>
     {% if design_v2 %}<div class="v2-workspace-heading"><span>Workspace</span><strong>{% if request.resolver_match.url_name == 'map' or request.resolver_match.url_name == 'home' %}Ecosystem explorer{% elif request.resolver_match.url_name == 'directory' %}Asset directory{% elif request.resolver_match.url_name == 'asset-detail' %}Asset profile{% elif request.resolver_match.url_name == 'test-sites' %}Test-site search{% elif request.resolver_match.url_name == 'manufacturing-search' %}Manufacturing search{% elif request.resolver_match.url_name == 'asset-compare' %}Asset comparison{% else %}{{ public_scope_name }} ecosystem{% endif %}</strong></div>{% endif %}
     <nav class="primary-nav" aria-label="Primary navigation">

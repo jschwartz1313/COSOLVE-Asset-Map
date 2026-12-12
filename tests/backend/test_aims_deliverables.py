@@ -86,6 +86,20 @@ class LocalityDeliverablesTests(TestCase):
         )
         view.full_clean()
 
+    def test_full_export_links_follow_staff_permissions_and_mfa(self):
+        for user in (self.viewer, self.readonly, self.staff):
+            self.client.force_login(user)
+            for path in ("/map/", "/directory/"):
+                with self.subTest(path=path, user=user):
+                    response = self.client.get(path)
+                    self.assertEqual(b"Export CSV" in response.content, user == self.staff)
+            if user == self.readonly:
+                self.assertEqual(self.client.get(reverse("imports:export")).status_code, 403)
+        with override_settings(REQUIRE_STAFF_MFA=True):
+            for path in ("/map/", "/directory/"):
+                self.assertNotContains(self.client.get(path), "Export CSV")
+            self.assertEqual(self.client.get(reverse("imports:export")).status_code, 403)
+
     def test_coverage_download_keeps_staff_and_peer_boundaries(self):
         path = reverse("imports:data-quality") + "?download=coverage"
         self.assertEqual(self.client.get(path).status_code, 302)

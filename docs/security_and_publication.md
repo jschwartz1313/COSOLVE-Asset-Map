@@ -16,7 +16,7 @@ Assets, sources, relationships, saved views, and update submissions retain field
 
 Source monitoring rejects local, private, reserved, credential-bearing, non-HTTP, and nonstandard-port URLs before making a request. Redirect destinations are validated again. Automated failures can be marked accepted only with a staff explanation, or marked as requiring a replacement.
 
-Direct login is rate-limited. Password recovery uses email, TOTP supplies a second factor and recovery codes, and optional OpenID Connect can connect an organization identity only to an active account that an administrator created in advance. Public account signup remains closed. Staff admin access requires an enrolled authenticator and a sign-in that completed MFA in public launch mode, or when `REQUIRE_STAFF_MFA=true` on a private deployment.
+Direct login is rate-limited. Password recovery uses email, TOTP supplies a second factor and recovery codes, and optional OpenID Connect can connect an organization identity only to an active account that an administrator created in advance. Public account signup remains closed. All production deployments, including private previews, require an enrolled authenticator and a sign-in that completed MFA for admin tools and full CSV exports. The export permission is still required. Set `REQUIRE_STAFF_MFA=true` to exercise the same checks in development.
 
 The configured sign-in allowance is 40 attempts per five minutes per detected client IP.
 Failed-password protection is five failed attempts per five minutes per IP and account key. Password reset is limited by IP and destination. Multiple people

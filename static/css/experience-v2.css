@@ -278,7 +278,9 @@ body.is-v2 {
   .is-v2 #map { top: 92px; height: calc(100% - 92px); }
   .is-v2 .map-toolbar { height: 92px; align-items: flex-start; }
   .is-v2 .map-legend { top: 104px; }
-  .is-v2 .map-legend[open] { max-height: calc(var(--v2-map-stage-height) - 282px); }
+  .is-v2 .map-legend[open] { width: min(300px, calc(100% - 16px)); max-height: 130px; }
+  .is-v2 .legend-content { grid-template-columns: 1.2fr 1fr; gap: 4px 8px; padding-inline: 9px; }
+  .is-v2 .legend-content > :not(span) { grid-column: 1 / -1; }
   .is-v2 .map-stage:has(.leaflet-popup) .map-legend[open] { max-height: 122px; }
 }
 .is-v2.presentation-mode { padding: 0; }

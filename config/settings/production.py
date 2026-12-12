@@ -27,7 +27,8 @@ DATABASES["default"].setdefault("OPTIONS", {}).setdefault("connect_timeout", 5) 
 REQUIRE_SITE_LOGIN = os.getenv("REQUIRE_SITE_LOGIN", "true").lower() != "false"
 ENABLE_REQUEST_BUDGETS = True
 PROTECT_BROWSER_RESPONSES = True
-REQUIRE_STAFF_MFA = not REQUIRE_SITE_LOGIN or REQUIRE_STAFF_MFA  # noqa: F405
+# Administrative access needs a verified second factor even on the private preview.
+REQUIRE_STAFF_MFA = True
 if not REQUIRE_SITE_LOGIN:
     if (
         os.getenv("PUBLIC_LAUNCH_APPROVED", "").lower() != "true"

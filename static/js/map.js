@@ -814,6 +814,20 @@ export function createMap(root) {
     if (layer.refreshClusters) layer.refreshClusters();
   }
 
+  function fitPadding() {
+    const legend = root.querySelector(".map-legend[open]");
+    const frame = map.getContainer().getBoundingClientRect();
+    if (!legend || frame.height >= 500) return { padding: [35, 35] };
+    const box = legend.getBoundingClientRect();
+    const below = box.bottom - frame.top;
+    if (below < frame.height / 2 - 48) return { padding: [35, 35] };
+    // Fit beside the legend in landscape, or below it in a narrow split pane.
+    const right = frame.right - box.left + 20;
+    return frame.width - right >= 195
+      ? { paddingTopLeft: [24, 35], paddingBottomRight: [right, 45] }
+      : { paddingTopLeft: [35, Math.min(below + 8, frame.height - 118)], paddingBottomRight: [65, 38] };
+  }
+
   function draw(features, onSelect, { showLabels = false, fit = true } = {}) {
     // Fit the view before reattaching clusters so off-screen mobile pins are not discarded.
     layer.removeFrom(map);
@@ -859,10 +873,8 @@ export function createMap(root) {
       markers.set(feature.id, marker);
       bounds.push([latitude, longitude]);
     }
-    if (fit && bounds.length > 1) {
-      map.fitBounds(bounds, { animate: false, padding: [35, 35], maxZoom: 11 });
-    } else if (fit && bounds.length === 1) {
-      map.setView(bounds[0], 10, { animate: false });
+    if (fit && bounds.length) {
+      map.fitBounds(bounds, { animate: false, ...fitPadding(), maxZoom: bounds.length === 1 ? 10 : 11 });
     }
     if (assetLayerVisible) layer.addTo(map);
   }

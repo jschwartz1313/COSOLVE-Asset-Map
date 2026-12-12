@@ -6,10 +6,27 @@ from django.http import HttpResponse, JsonResponse
 from django.shortcuts import redirect
 from django.template.loader import render_to_string
 
+API_PATH = re.compile(r"^/(?:states/[^/]+/)?api(?:/|$)")
+
+
+def unavailable_response(request, *, planned=False):
+    # No request context: availability pages must not depend on sessions or the database.
+    seconds = 300 if planned else 30
+    if API_PATH.match(request.path_info):
+        response = JsonResponse(
+            {"code": "maintenance" if planned else "temporarily_unavailable",
+             "retry_after_seconds": seconds},
+            status=503,
+        )
+    else:
+        template = "maintenance.html" if planned else "unavailable.html"
+        response = HttpResponse(render_to_string(template), status=503)
+    response["Retry-After"] = str(seconds)
+    response["Cache-Control"] = "no-store"
+    return response
+
 
 class PlannedMaintenanceMiddleware:
-    api_path = re.compile(r"^/(?:states/[^/]+/)?api(?:/|$)")
-    retry_seconds = 300
 
     def __init__(self, get_response):
         self.get_response = get_response
@@ -19,17 +36,7 @@ class PlannedMaintenanceMiddleware:
             return self.get_response(request)
 
         request.get_host()  # Preserve host validation before bypassing CommonMiddleware.
-        if self.api_path.match(request.path_info):
-            response = JsonResponse(
-                {"code": "maintenance", "retry_after_seconds": self.retry_seconds},
-                status=503,
-            )
-        else:
-            # No request context: this page must not depend on sessions or the database.
-            response = HttpResponse(render_to_string("maintenance.html"), status=503)
-        response["Retry-After"] = str(self.retry_seconds)
-        response["Cache-Control"] = "no-store"
-        return response
+        return unavailable_response(request, planned=True)
 
 
 class OptionalSiteLoginMiddleware:

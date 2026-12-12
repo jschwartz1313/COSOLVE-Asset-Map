@@ -57,6 +57,7 @@ class ReleaseScriptTests(SimpleTestCase):
                      "with patch('dotenv.load_dotenv'):\n"
                      " from config.settings import production\n"
                      " assert production.ALLOWED_HOSTS == ['example.com']\n"
+                     " assert production.REQUIRE_STAFF_MFA\n"
                      " print(production.REQUIRE_SITE_LOGIN)"],
                     cwd=settings.BASE_DIR, env=environment, capture_output=True,
                     text=True, check=False,

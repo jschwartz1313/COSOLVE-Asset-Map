@@ -1,5 +1,26 @@
 import { expect, test } from "@playwright/test";
 
+test("initial map markers are reachable with the legend open", async ({ page, isMobile }) => {
+  const sizes = isMobile
+    ? [[320, 640], [375, 812], [390, 844], [393, 852], [667, 375], [736, 414], [844, 390]]
+    : [[900, 600], [1024, 768], [1280, 720], [1440, 900]];
+  for (const [width, height] of sizes) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/map/");
+    await expect(page.locator("[data-map-app]")).toHaveAttribute("aria-busy", "false");
+    await expect(page.locator(".map-legend")).toHaveJSProperty("open", true);
+    const markers = page.locator(".leaflet-marker-icon:visible");
+    await expect(markers.first()).toBeVisible();
+    await expect.poll(() => markers.evaluateAll(nodes => nodes.filter(marker => {
+      const r = marker.getBoundingClientRect();
+      const target = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return !marker.contains(target);
+    }).map(marker => marker.title || marker.textContent)), {
+      message: `Covered marker at ${width}x${height}`,
+    }).toEqual([]);
+  }
+});
+
 test("directory titles have room at tablet widths", async ({ page }) => {
   for (const width of [768, 820, 880]) {
     await page.setViewportSize({ width, height: 900 });

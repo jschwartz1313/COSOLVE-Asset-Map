@@ -310,6 +310,7 @@ summary { margin-bottom: 8px; cursor: pointer; font: var(--font-text-action); co
 .guide-sections p:last-child { margin-bottom: 0; }
 .guide-sections :is(a, strong) { color: var(--ink); }
 .guide-sections a { text-underline-offset: 3px; }
+.guide-sections li > a { display: inline-block; padding-block: 7px; line-height: 1.4; }
 .compare-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto; gap: 12px; align-items: end; padding: 20px 0 28px; border-top: 1px solid var(--line); }
 .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
 .region-column { min-width: 0; padding-top: 24px; border-top: 4px solid var(--brand); }

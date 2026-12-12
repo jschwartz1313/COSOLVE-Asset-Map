@@ -52,6 +52,25 @@ class MaintenanceResponseTests(SimpleTestCase):
 
 
 class MaintenanceHealthTests(TestCase):
+    @override_settings(DEBUG=False, REQUIRE_SITE_LOGIN=True)
+    def test_database_failure_during_session_lookup_returns_standalone_responses(self):
+        client = Client(raise_request_exception=False)
+        client.cookies["sessionid"] = "a" * 32
+        for path in ("/map/", "/login/", "/api/assets.geojson", "/states/ohio/api/assets/"):
+            with self.subTest(path=path), patch(
+                "django.contrib.sessions.backends.db.SessionStore.load",
+                side_effect=OperationalError("private connection details"),
+            ):
+                response = client.get(path)
+                self.assertEqual(response.status_code, 503)
+                self.assertEqual(response["Retry-After"], "30")
+                self.assertIn("no-store", response["Cache-Control"])
+                self.assertNotIn(b"private connection details", response.content)
+                if "/api/" in path:
+                    self.assertEqual(response.json()["code"], "temporarily_unavailable")
+                else:
+                    self.assertContains(response, "temporarily unavailable", status_code=503)
+
     @override_settings(REQUIRE_SITE_LOGIN=True)
     def test_outage_probe_is_generic_and_not_cached(self):
         with patch("apps.core.views.connection.cursor", side_effect=OperationalError("private")):

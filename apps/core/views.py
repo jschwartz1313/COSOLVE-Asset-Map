@@ -1,12 +1,13 @@
 import csv
 import json
+import sys
 from urllib.parse import urlencode
 
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
-from django.db import OperationalError, connection
+from django.db import InterfaceError, OperationalError, connection
 from django.db.models import Count, Q
 from django.http import Http404, HttpResponse, HttpResponseBadRequest, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -45,6 +46,7 @@ from apps.sources.models import Source
 
 from .forms import SavedViewForm, TestSiteSearchForm, UpdateSubmissionForm
 from .map_layers import layer_freshness
+from .middleware import unavailable_response
 
 DIRECTORY_SORTS = (
     ("relevance", "Best match"),
@@ -498,6 +500,9 @@ def page_not_found(request, exception):
 
 
 def server_error(request):
+    # Django invokes handler500 from its exception handler, including middleware failures.
+    if isinstance(sys.exception(), (OperationalError, InterfaceError)):
+        return unavailable_response(request)
     # Rendering the normal site navigation can require the session and database.
     response = HttpResponse(render_to_string("500.html"), status=500)
     response["Cache-Control"] = "no-store"
@@ -510,7 +515,7 @@ def health(request):
         with connection.cursor() as cursor:
             cursor.execute("SELECT 1")
             cursor.fetchone()
-    except OperationalError:
+    except (OperationalError, InterfaceError):
         response = JsonResponse({"status": "unavailable"}, status=503)
         response["Retry-After"] = "30"
     else:

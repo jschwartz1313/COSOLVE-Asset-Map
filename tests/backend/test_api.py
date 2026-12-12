@@ -1,3 +1,5 @@
+import gzip
+import json
 from datetime import date
 
 from django.contrib.auth import get_user_model
@@ -89,6 +91,19 @@ class PublicApiTests(TestCase):
             to_asset=cls.public,
             relationship_type=Relationship.RelationshipType.SUPPORTS,
         )
+
+    @override_settings(REQUIRE_SITE_LOGIN=True)
+    def test_private_listings_negotiate_compression_without_allowing_cache_reuse(self):
+        self.client.force_login(get_user_model().objects.create_user("viewer"))
+        for endpoint in ("api:asset-geojson", "api:asset-list"):
+            with self.subTest(endpoint=endpoint):
+                plain = self.client.get(reverse(endpoint))
+                zipped = self.client.get(reverse(endpoint), HTTP_ACCEPT_ENCODING="gzip")
+                self.assertNotIn("Content-Encoding", plain)
+                self.assertEqual(zipped["Content-Encoding"], "gzip")
+                self.assertIn("Accept-Encoding", zipped["Vary"])
+                self.assertIn("no-store", zipped["Cache-Control"])
+                self.assertEqual(json.loads(gzip.decompress(zipped.content)), plain.json())
 
     def test_geojson_returns_only_public_records(self):
         response = self.client.get(reverse("api:asset-geojson"))
@@ -301,6 +316,21 @@ class PublicApiTests(TestCase):
             {"q": "Partner Organization"},
         ).json()
         self.assertEqual([item["name"] for item in response["results"]], [self.partner.name])
+
+    def test_region_summary_groups_memberships_without_multiplying_asset_counts(self):
+        self.public.strategic_categories.add(self.research_category)
+        other = StrategicCategory.objects.create(name="Unused")
+        path = reverse("api:region-summary", args=[self.region.slug])
+        # Region lookup and two grouped queries, independent of the number of categories.
+        with self.assertNumQueries(3):
+            body = self.client.get(path, {"category": "research-depth,test-environments"}).json()
+        self.assertEqual(body["total"], 1)
+        self.assertEqual(body["by_type"]["operating-environment"], 1)
+        self.assertEqual(body["by_type"]["organization"], 0)
+        self.assertEqual(body["by_category"][other.slug], 0)
+        body = self.client.get(path, {"category": self.test_category.slug}).json()
+        self.assertEqual(body["by_category"][self.research_category.slug], 1)
+        self.assertEqual(body["by_category"][self.test_category.slug], 1)
 
     def test_region_summary_honors_active_filters(self):
         response = self.client.get(

@@ -4,6 +4,8 @@ from apps.assets.access import can_browse_peer_states, can_preview_peer_states
 from apps.assets.geography import BY_CODE, STATES, scoped_regions
 from apps.assets.scoping import public_region_slug
 
+from .request_security import staff_mfa_ready
+
 
 def map_settings(request):
     state = getattr(request, "inventory_state", BY_CODE["VA"])
@@ -15,6 +17,10 @@ def map_settings(request):
     design_v3 = can_preview_design and request.session.get("design_preview") == "beta"
     page_name = request.resolver_match.url_name if request.resolver_match else ""
     context = {
+        "can_export_assets": (
+            page_name in {"home", "map", "directory"} and request.user.is_staff
+            and request.user.has_perm("assets.can_export_asset") and staff_mfa_ready(request)
+        ),
         "state_switch_view": (
             request.resolver_match.url_name
             if request.resolver_match and request.resolver_match.url_name in {

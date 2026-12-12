@@ -244,7 +244,7 @@
         {% if design_v2 %}<span class="v2-results-kicker">Inventory results</span>{% elif design_v3 %}<span class="v3-results-kicker">Catalog results</span>{% endif %}
         <h2 id="asset-results-title" tabindex="-1" aria-live="polite" aria-atomic="true"><span data-result-count-summary><strong id="result-count">{{ total_assets }}</strong> <span data-result-count-label>asset{{ total_assets|pluralize }}</span></span><span class="assets-loading-label" data-assets-loading hidden></span></h2>
         <div class="results-actions">
-          {% if user.is_staff %}<a class="text-link compact-link" id="export-link" href="{% url 'imports:export' %}">Export CSV</a>{% endif %}
+          {% if can_export_assets %}<a class="text-link compact-link" id="export-link" href="{% url 'imports:export' %}">Export CSV</a>{% endif %}
           <a class="text-link compact-link" data-map-comparison-link href="{% url 'core:asset-compare' %}" hidden>Compare</a>
         </div>
       </div>
@@ -275,6 +275,6 @@
 </main>
 <script src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
 <script src="{% static 'vendor/leaflet-markercluster/leaflet.markercluster.js' %}"></script>
-<script type="module" src="{% static 'js/map-viewer.js' %}?v=20261209-2"></script>
+<script type="module" src="{% static 'js/map-viewer.js' %}?v=20261211-1"></script>
 {% endblock %}
 {% block site_footer %}{% endblock %}

@@ -15,7 +15,7 @@ import {
   featuresWithinRadius,
   summarizeRegion,
 } from "./map-analysis.js?v=20261124-4";
-import { createMap } from "./map.js?v=20261207-1";
+import { createMap } from "./map.js?v=20261211-1";
 import {
   analysisStateFromParams,
   filterParamsFromMapUrl,
