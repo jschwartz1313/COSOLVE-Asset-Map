@@ -1,0 +1,2297 @@
+{
+  "reviewed_at": "2026-12-11",
+  "description": "Guarded Virginia catalog acceptance corrections for batches 15 through 17.",
+  "corrections": [
+    {
+      "name": "D-Fend Solutions North American Headquarters",
+      "provenance": "curated-public-source",
+      "before": {
+        "display_name": "",
+        "address_line": "1640 Boro Place, 4th Floor",
+        "latitude": "38.924472",
+        "longitude": "-77.233497",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "location_precision": "exact",
+        "location_method": "",
+        "contact_url": "https://www.navair.navy.mil/osbp/node/10916",
+        "contact_text": "D-Fend North American office listing",
+        "contact_phone": "240-786-8513",
+        "activity_last_verified_at": "2026-08-24",
+        "current_activity": "D-Fend continues to market and support EnforceAir after Motorola Solutions completed its acquisition of D-Fend Solutions in August 2026.",
+        "short_description": "McLean North American headquarters for EnforceAir cyber and RF-based counter-drone detection, identification, and controlled-takeover technology.",
+        "overview": "D-Fend Solutions operates its North American headquarters in McLean. Its EnforceAir system detects, identifies, and mitigates unauthorized drones through RF cyber takeover intended to support a controlled landing rather than jamming or kinetic defeat.",
+        "unmanned_systems_relevance": "Provides direct counter-UAS detection and mitigation technology and North American sales, demonstrations, delivery, support, and maintenance from Virginia.",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Federal and defense customer access"
+        ],
+        "capabilities": [
+          "Command, control, and communications",
+          "Perception, sensing, and sensor fusion",
+          "Systems engineering and integration"
+        ],
+        "missions": [
+          "Counter-UAS",
+          "Force protection and installation security"
+        ]
+      },
+      "after": {
+        "display_name": "D-Fend Solutions North American Office",
+        "address_line": "8255 Greensboro Drive, Suite 110",
+        "latitude": "38.922094",
+        "longitude": "-77.230389",
+        "location_source_url": "https://d-fendsolutions.com/about-us/locations/",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "location_notes": "North American office. The pin approximates the street address, not a demonstration or test location.",
+        "location_precision": "site",
+        "location_method": "published",
+        "contact_url": "https://d-fendsolutions.com/about-us/contact-us/",
+        "contact_text": "D-Fend corporate inquiry form. Ask for the North American office.",
+        "contact_phone": "",
+        "activity_last_verified_at": "2026-12-11",
+        "current_activity": "D-Fend reports that Motorola Solutions completed its acquisition in August 2026.",
+        "short_description": "McLean office of a counter-drone technology company.",
+        "overview": "D-Fend lists McLean as its North American office. Use the company's contact form for business inquiries or to confirm an appointment. The office is not listed as a public test facility.",
+        "unmanned_systems_relevance": "Virginia business contact for counter-UAS technology.",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset"
+        ],
+        "capabilities": [],
+        "missions": [
+          "Counter-UAS"
+        ]
+      },
+      "reason": "Supersede the older NAVAIR address and individual phone with the current company office and inquiry page.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.navair.navy.mil/osbp/node/10916",
+          "source": {
+            "url": "https://d-fendsolutions.com/about-us/locations/",
+            "title": "D-Fend North American office address"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "url": "https://d-fendsolutions.com/about-us/contact-us/",
+          "title": "D-Fend company inquiries"
+        }
+      ]
+    },
+    {
+      "name": "Danville Community College Unmanned Systems Courses",
+      "provenance": "curated-public-source",
+      "before": {
+        "display_name": "",
+        "website_url": "https://courses.vccs.edu/colleges/dcc/courses/UMS-UnmannedSystems",
+        "short_description": "Community-college UMS coursework covering small-UAS platforms, operations, and mission support.",
+        "overview": "Community-college UMS coursework covering small-UAS platforms, operations, and mission support. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Systems engineering and integration. Relevant mission areas include Training and experimentation.",
+        "unmanned_systems_relevance": "Builds a documented education or credential pathway for unmanned-systems operators, maintainers, engineers, or technicians.",
+        "contact_url": "https://courses.vccs.edu/colleges/dcc/courses/UMS-UnmannedSystems",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "contact_phone": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Workforce and talent"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Systems engineering and integration"
+        ]
+      },
+      "after": {
+        "display_name": "Danville Community College Small Unmanned Aircraft Systems Certificate",
+        "website_url": "https://danville.edu/computer-information-technology",
+        "short_description": "Danville's career studies certificate in small unmanned aircraft systems.",
+        "overview": "The college lists a Small Unmanned Aircraft Systems career studies certificate. Its course catalog includes remote pilot ground school, flight topics, and aircraft components and maintenance. Ask the college which classes run this term and which count toward the certificate.",
+        "unmanned_systems_relevance": "A college pathway into drone operation and maintenance. Course listings do not establish pilot certification or a current class schedule.",
+        "contact_url": "https://danville.edu/mission-vision",
+        "contact_text": "Danville Community College main office. Ask for certificate advising.",
+        "contact_phone": "434-797-2222",
+        "location_source_url": "https://danville.edu/mission-vision",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "campus",
+        "location_notes": "College campus reference, not a confirmed class meeting or flight location.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Workforce and talent",
+          "Programs and initiatives"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ]
+      },
+      "reason": "Use the college certificate list and actual campus contact rather than a general federal download page.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://danville.edu/computer-information-technology",
+            "title": "Danville Community College career studies certificates"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Danville Life Saving Crew Drone Team",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ],
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "latitude": "36.585261",
+        "longitude": "-79.409408",
+        "location_method": ""
+      },
+      "after": {
+        "location_source_url": "https://www.dlsc.org/directory",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "location_notes": "Crew administrative address, not a drone deployment area.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping",
+          "Training and experimentation"
+        ],
+        "unmanned_systems_relevance": "Nonprofit EMS crews use aerial imagery for searches, incident assessment, disaster mapping and training.",
+        "latitude": "36.584870",
+        "longitude": "-79.409718",
+        "location_method": "published"
+      },
+      "reason": "The operator's own drone page and directory support EMS use and its office phone, not a multi-domain government program."
+    },
+    {
+      "name": "DCS Corporation",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Alexandria-headquartered engineering company supporting unmanned air, ground, and undersea command and control, autonomous sensing, prototyping, simulation, and test.",
+        "overview": "DCS Corporation is headquartered in Alexandria. Its public capability materials describe command and control for unmanned air, ground, and undersea systems, collaborative autonomous sensing, manned-unmanned teaming, rapid prototyping, modeling and simulation, and test and evaluation.",
+        "unmanned_systems_relevance": "Provides direct engineering and integration capabilities for multi-domain unmanned systems, autonomy, sensing, mission planning, and C5ISR.",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "location_precision": "exact",
+        "location_method": "",
+        "activity_source_url": "https://www.dcscorp.com/home/what-we-do/c5isr/",
+        "activity_last_verified_at": "2026-08-24",
+        "current_activity": "DCS currently lists unmanned systems and manned-unmanned teaming among its mission capabilities and documents active command-and-control and autonomous-sensing work.",
+        "contact_url": "https://dcscorp.com/",
+        "contact_text": "DCS Corporation headquarters inquiries",
+        "contact_email": "info@dcscorp.com",
+        "contact_phone": "571-227-6000",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Federal and defense customer access",
+          "Research and technical depth"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Ground vehicles and robotics",
+          "Undersea systems",
+          "Unmanned aircraft systems"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Command, control, and communications",
+          "Perception, sensing, and sensor fusion",
+          "Simulation, digital twins, and synthetic environments",
+          "Testing, evaluation, verification, and validation"
+        ],
+        "missions": [
+          "ISR",
+          "Training and experimentation"
+        ],
+        "latitude": "38.769243",
+        "longitude": "-77.156538"
+      },
+      "after": {
+        "short_description": "Alexandria headquarters of an engineering company working on autonomy and robotics.",
+        "overview": "DCS describes engineering for ground and airborne systems, including robotic software, sensing, simulation and evaluation. Its Alexandria headquarters is a starting point for a project inquiry. Ask which team can support the work and where testing would occur.",
+        "unmanned_systems_relevance": "DCS develops and tests autonomy for robotic ground and aerial platforms.",
+        "location_source_url": "https://www.dcscorp.com/location/alexandria/",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "headquarters",
+        "location_notes": "DCS corporate office, not a public test site.",
+        "location_precision": "site",
+        "location_method": "published",
+        "activity_source_url": "https://www.dcscorp.com/capabilities/autonomous-robotic-systems/",
+        "activity_last_verified_at": "2026-12-11",
+        "current_activity": "DCS lists autonomous and robotic systems engineering among its capabilities.",
+        "contact_url": "https://www.dcscorp.com/contact-us/",
+        "contact_text": "DCS corporate inquiries",
+        "contact_email": "inquiries@dcscorp.com",
+        "contact_phone": "",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Companies and solution providers",
+          "Research and technical depth",
+          "Federal and defense customer access"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems",
+          "Ground vehicles and robotics",
+          "Cross-domain autonomy"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Perception, sensing, and sensor fusion",
+          "Simulation, digital twins, and synthetic environments",
+          "Testing, evaluation, verification, and validation",
+          "Systems engineering and integration"
+        ],
+        "missions": [],
+        "latitude": "38.768400",
+        "longitude": "-77.155831"
+      },
+      "reason": "Replace a redirected capability overview with the robotics page. The current contact page publishes inquiries@ rather than info@.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.dcscorp.com/home/what-we-do/c5isr/",
+          "source": {
+            "url": "https://www.dcscorp.com/capabilities/autonomous-robotic-systems/",
+            "title": "DCS autonomous and robotic systems"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "url": "https://www.dcscorp.com/contact-us/",
+          "title": "DCS contact information"
+        },
+        {
+          "url": "https://www.dcscorp.com/location/alexandria/",
+          "title": "DCS Alexandria headquarters"
+        }
+      ]
+    },
+    {
+      "name": "Devorto",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "location_precision": "exact",
+        "location_method": "",
+        "short_description": "Hampton developer of the TURN high-altitude, long-endurance uncrewed aircraft concept for communications, sensing, and persistent missions.",
+        "overview": "Devorto is a Hampton aerospace company developing the Tethered Uni-Rotor Network (TURN), a high-altitude, long-endurance aircraft concept intended for persistent communications, sensing, environmental monitoring, and defense missions. Public NASA and SBIR records document earlier technical research behind the concept.",
+        "unmanned_systems_relevance": "Develops a documented uncrewed high-altitude platform concept and associated propulsion, controls, navigation, communications, and payload architecture.",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ],
+        "platform_domains": [
+          "Space-enabled services",
+          "Unmanned aircraft systems"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Command, control, and communications",
+          "Navigation and positioning",
+          "Propulsion, batteries, fuels, and energy systems"
+        ],
+        "missions": [
+          "Communications relay",
+          "Environmental monitoring",
+          "ISR"
+        ],
+        "activity_last_verified_at": "2026-10-09",
+        "current_activity": "Devorto publicly describes ongoing development of TURN variants ranging from a solar high-altitude platform to smaller commercial and defense UAS concepts. On October 5, 2026, the FAA announced a research award to Devorto Corporation for extended-range cargo-drone service. This is funded research, not confirmation that a cargo route is operating or that a TURN product is certified.",
+        "latitude": "37.007896",
+        "longitude": "-76.311615"
+      },
+      "after": {
+        "location_source_url": "https://devorto.io/",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "location_notes": "Devorto's published contact address. The portfolio locality is not used as a flight or production site.",
+        "location_precision": "site",
+        "location_method": "published",
+        "short_description": "Hampton company developing a long-endurance uncrewed aircraft concept.",
+        "overview": "Devorto describes its Tethered Uni-Rotor Network (TURN) concept as a potential airborne communications platform. The FAA separately announced a research award for long-range cargo drone service. Neither listing establishes a working cargo route or a certified product.",
+        "unmanned_systems_relevance": "Research into long-endurance aircraft for communications and potential drone cargo service.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Companies and solution providers",
+          "Research and technical depth"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "capabilities": [
+          "Command, control, and communications"
+        ],
+        "missions": [
+          "Communications relay"
+        ],
+        "activity_last_verified_at": "2026-12-11",
+        "current_activity": "The FAA named Devorto in its October 2026 drone research awards. Contact the company about development status.",
+        "latitude": "37.006537",
+        "longitude": "-76.310074"
+      },
+      "reason": "Prefer company contact address over VIPC portfolio geography. Separate the FAA research award from the proposed product and older NASA concept study.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.nasa.gov/wp-content/uploads/2019/10/moore_2013_phi_eternalflight_-_tagged.pdf",
+          "source": {
+            "url": "https://devorto.io/",
+            "title": "Devorto company profile"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dewberry Gainesville sUAS Acquisition Team",
+      "provenance": "curated-public-source",
+      "before": {
+        "display_name": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "location_method": "",
+        "contact_text": "Public organization or facility contact; mapped address is a contact site, not an operating area.",
+        "overview": "Dewberry documents using small uncrewed aircraft for mapping, imagery, three-dimensional models and inspection. Its company lidar brief places its Mid-Atlantic drone acquisition operations in Northern Virginia. The Gainesville pin identifies the published office contact site, not a specific launch site or service boundary.",
+        "latitude": "38.803009",
+        "longitude": "-77.599735"
+      },
+      "after": {
+        "display_name": "Dewberry Drone Surveying Services - Gainesville Office",
+        "location_source_url": "https://www.dewberry.com/contact/",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "location_notes": "Gainesville office contact; drone projects and launch sites are arranged separately.",
+        "location_method": "published",
+        "contact_text": "Dewberry Gainesville office. Ask for the geospatial team.",
+        "overview": "Dewberry offers drone imagery, surveying and 3D modeling for mapping and inspection. Ask the Gainesville office about coverage, deliverables and availability for a specific project. The company's service page does not assign a permanent flight team to this office.",
+        "latitude": "38.802256",
+        "longitude": "-77.598838"
+      },
+      "reason": "Use branch contact and drone services, not an unsupported dedicated team location. Both contact URL variants lead to the office directory.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.dewberry.com/contact",
+          "source": {
+            "url": "https://www.dewberry.com/services/geospatial-mapping-and-survey/unmanned-aerial-vehicles-drones/",
+            "title": "Dewberry drone services and project examples"
+          }
+        },
+        {
+          "old_url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=13575+Heathcote+Boulevard%2C+Gainesville%2C+VA+20155&benchmark=Public_AR_Current&format=json",
+          "source": {
+            "url": "https://www.dewberry.com/contact/",
+            "title": "Branch location"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dominion Energy UAS Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_url": "https://www.vedp.org/industry/unmanned-systems",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "location_method": "",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset"
+        ],
+        "unmanned_systems_relevance": "Provides documented UAS technology, aircraft, services, integration, or operations.",
+        "activity_last_verified_at": "2026-08-21",
+        "current_activity": "Dominion Energy currently describes drone inspections as part of its work to inspect transmission lines, towers, and distribution equipment more safely and quickly.",
+        "latitude": "37.538119",
+        "longitude": "-77.440536"
+      },
+      "after": {
+        "contact_url": "https://www.dominionenergy.com/virginia/customer-support",
+        "contact_text": "Dominion Energy Virginia general support. A direct UAS program contact is not listed.",
+        "location_source_url": "https://www.sec.gov/Archives/edgar/data/715957/000119312526440697/d-20260930.htm",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "location_notes": "Corporate address for correspondence. Inspection activity takes place across the service territory.",
+        "location_method": "published",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "unmanned_systems_relevance": "Utility drone operations for inspecting electric infrastructure. The FAA also describes earlier Dominion inspection work under BEYOND.",
+        "activity_last_verified_at": "2026-12-11",
+        "current_activity": "The utility describes inspections of lines, towers and distribution equipment. A Virginia project page documents a March 2024 aerial tree survey.",
+        "latitude": "37.538142",
+        "longitude": "-77.440357"
+      },
+      "reason": "Replace the economic-development contact with the utility's own support route, a Virginia project example and the corporate filing.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.vedp.org/industry/unmanned-systems",
+          "source": {
+            "url": "https://www.dominionenergy.com/bristersminnieville",
+            "title": "Dominion Virginia aerial survey example"
+          }
+        },
+        {
+          "old_url": "https://www.sec.gov/Archives/edgar/data/715957/000119312526364045/0001193125-26-364045-index.htm",
+          "source": {
+            "url": "https://www.sec.gov/Archives/edgar/data/715957/000119312526440697/d-20260930.htm",
+            "title": "Dominion Energy principal office in September 2026 quarterly filing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DroneShield U.S. Headquarters",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://www.droneshield.com/connect-with-us",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "location_precision": "exact",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing and supply chain"
+        ],
+        "platform_domains": [
+          "Counter-UAS",
+          "Cross-domain autonomy",
+          "Ground vehicles and robotics"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Manufacturing, materials, and prototyping",
+          "Perception, sensing, and sensor fusion",
+          "Systems engineering and integration"
+        ],
+        "missions": [
+          "Counter-UAS",
+          "Force protection and installation security"
+        ],
+        "short_description": "Warrenton U.S. headquarters for a counter-UAS company specializing in RF sensing, AI, sensor fusion, electronic warfare, and system integration.",
+        "overview": "DroneShield's Warrenton office is the company's United States headquarters. The company develops counter-UAS detection, identification, tracking, and response solutions for terrestrial, maritime, and airborne platforms.",
+        "unmanned_systems_relevance": "Develops documented counter-UAS products and integration capabilities using RF sensing, artificial intelligence, sensor fusion, edge computing, and electronic warfare.",
+        "activity_last_verified_at": "2026-08-24",
+        "current_activity": "DroneShield announced a 2026 integration of its DroneSentry-X Mk2 counter-UAS system with Overland AI's autonomous ground vehicle and identified Warrenton as the release location.",
+        "latitude": "38.744348",
+        "longitude": "-77.676112",
+        "location_method": ""
+      },
+      "after": {
+        "website_url": "https://www.droneshield.com/",
+        "location_source_url": "https://www.droneshield.com/connect-with-us",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "headquarters",
+        "location_notes": "U.S. headquarters in Warrenton. This office listing does not establish a manufacturing or test site.",
+        "location_precision": "site",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset"
+        ],
+        "platform_domains": [
+          "Counter-UAS"
+        ],
+        "capabilities": [],
+        "missions": [
+          "Counter-UAS"
+        ],
+        "short_description": "U.S. headquarters of a counter-drone technology company in Warrenton.",
+        "overview": "DroneShield lists Warrenton as its U.S. office for business inquiries. The company's April 2026 partnership announcement is not evidence of a production line or an accessible test facility at that address.",
+        "unmanned_systems_relevance": "U.S. industry contact for counter-UAS technology.",
+        "activity_last_verified_at": "2026-12-11",
+        "current_activity": "DroneShield announced a technology partnership with Overland AI in April 2026.",
+        "latitude": "38.744340",
+        "longitude": "-77.676110",
+        "location_method": "published"
+      },
+      "reason": "Use the operator homepage and direct U.S. contact. Remove manufacturing and ground-vehicle claims from the office classification.",
+      "add_sources": [
+        {
+          "url": "https://www.droneshield.com/",
+          "title": "DroneShield corporate website"
+        }
+      ]
+    },
+    {
+      "name": "DroneTrace",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Charlottesville-area company providing AI-assisted field exploitation of captured air, land, and maritime unmanned systems.",
+        "overview": "DroneTrace is a service-disabled veteran-owned small business located near Charlottesville. Its web-based platform and services are designed to extract flight paths, telemetry, command-and-control configurations, payload activity, media, mission logs, and network information from captured unmanned systems.",
+        "unmanned_systems_relevance": "Provides direct UxS exploitation, reverse engineering, signature analysis, training, and intelligence-workflow support across aerial, ground, and maritime platforms.",
+        "activity_last_verified_at": "2026-08-24",
+        "current_activity": "DroneTrace currently offers platform demonstrations, user certification, field deployment support, custom exploitation modules, and UxS exploitation training.",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Federal and defense customer access"
+        ],
+        "platform_domains": [
+          "Ground vehicles and robotics",
+          "Maritime surface systems",
+          "Undersea systems",
+          "Unmanned aircraft systems"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Data engineering, analytics, and edge computing",
+          "Payloads and mission systems",
+          "Testing, evaluation, verification, and validation"
+        ],
+        "missions": [
+          "Counter-UAS",
+          "ISR",
+          "Training and experimentation"
+        ],
+        "location_last_verified_at": "2026-09-16",
+        "location_notes": "Official material supports the listed locality, but a current public operating street address was not corroborated. The marker is a locality reference, not a building, test site or visitor entrance."
+      },
+      "after": {
+        "short_description": "Charlottesville-area company providing uncrewed-systems data analysis and training.",
+        "overview": "DroneTrace offers data analysis software, demonstrations, training and consulting for organizations working with unmanned systems. Contact the company to discuss eligibility and the scope of a demonstration.",
+        "unmanned_systems_relevance": "Software and training span air, land and maritime systems. No local testing facilities are advertised.",
+        "activity_last_verified_at": "2026-12-11",
+        "current_activity": "DroneTrace advertises software demonstrations, training and consulting.",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems",
+          "Maritime surface systems",
+          "Ground vehicles and robotics"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Data engineering, analytics, and edge computing"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ],
+        "location_last_verified_at": "2026-12-11",
+        "location_notes": "Company identifies the Charlottesville area only. The marker represents the locality, not a visitor entrance."
+      },
+      "reason": "The operator's site confirms a regional contact and several domains; it does not establish a separate undersea facility, federal customer access or testing services."
+    },
+    {
+      "name": "DroneUp",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_url": "https://www.droneup.com/",
+        "contact_text": "DroneUp technology demonstrations and partnerships",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "location_precision": "exact",
+        "activity_last_verified_at": "2026-10-09",
+        "current_activity": "DroneUp currently promotes ATOMx and Uncrew and offers a demo/partnership contact route; individual deployments and permissions require confirmation. On October 5, 2026, the FAA announced a research award to DroneUp for securely establishing drone identity and flight authorization. An award does not certify a deployed system or confer operating permission.",
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Command, control, and communications",
+          "Safety, policy, regulatory, and airspace integration",
+          "Systems engineering and integration"
+        ],
+        "missions": [
+          "Infrastructure inspection",
+          "Logistics and contested logistics"
+        ],
+        "latitude": "36.842642",
+        "longitude": "-76.186071",
+        "location_method": ""
+      },
+      "after": {
+        "contact_url": "https://www.droneup.com/contact",
+        "contact_text": "DroneUp demo and partnership inquiries",
+        "location_source_url": "https://www.droneup.com/privacy-policy",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "location_notes": "Company correspondence address in Virginia Beach, not a delivery hub or visitor location.",
+        "location_precision": "site",
+        "activity_last_verified_at": "2026-12-11",
+        "current_activity": "DroneUp markets ATOMx and Uncrew. The FAA announced a research award for identity and authorization in October 2026, not approval for a particular flight.",
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Safety, policy, regulatory, and airspace integration",
+          "Systems engineering and integration"
+        ],
+        "missions": [],
+        "latitude": "36.843314",
+        "longitude": "-76.191305",
+        "location_method": "published"
+      },
+      "reason": "Direct demo inquiries to the contact form. Use the company correspondence address over the VIPC locality and remove an unrelated VEDP landing page.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.vedp.org/news/home-business-more-400-years",
+          "source": {
+            "url": "https://www.faa.gov/newsroom/faa-funds-drone-research-support-safe-integration",
+            "title": "FAA drone research awards"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Duncan-Parnell Ashland Unmanned Solutions",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "location_method": "",
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Perception, sensing, and sensor fusion",
+          "Systems engineering and integration"
+        ],
+        "overview": "Ashland branch offering drone hardware, maintenance, software, operator training, and hydrospatial equipment. The branch-specific official page explicitly lists unmanned-solutions sales, service, parts, and UAS operator training at this Ashland location.",
+        "unmanned_systems_relevance": "The branch-specific official page explicitly lists unmanned-solutions sales, service, parts, and UAS operator training at this Ashland location.",
+        "contact_text": "Public organization or facility contact; mapped address is a contact site, not an operating area.",
+        "latitude": "37.744906",
+        "longitude": "-77.469209"
+      },
+      "after": {
+        "location_source_url": "https://www.duncan-parnell.com/locations/ashland-va",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "location_notes": "Ashland sales and service branch. Ask the branch where training sessions take place.",
+        "location_method": "published",
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ],
+        "overview": "The Ashland branch lists UAV sales, software, parts, service and operator training. Survey teams can contact the branch about equipment, support and course dates. Confirm the location of any hands-on training before traveling.",
+        "unmanned_systems_relevance": "A local source of commercial UAV equipment, support and operator instruction for mapping teams.",
+        "contact_text": "Duncan-Parnell Ashland branch for equipment, service and training inquiries.",
+        "latitude": "37.743653",
+        "longitude": "-77.468771"
+      },
+      "reason": "Verify Ashland-specific services rather than infer engineering or test capability from equipment sales.",
+      "replace_sources": [
+        {
+          "old_url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=305+Ashcake+Road%2C+Ashland%2C+VA+23005&benchmark=Public_AR_Current&format=json",
+          "source": {
+            "url": "https://www.duncan-parnell.com/locations/ashland-va",
+            "title": "Branch location"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dynamic Aviation",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "location_precision": "exact",
+        "location_method": "",
+        "short_description": "Virginia aviation operator and integrator with aircraft modification, mission, and fleet capabilities.",
+        "overview": "Virginia aviation operator and integrator with aircraft modification, mission, and fleet capabilities. Public sources support its classification as a Virginia organization. Documented capabilities include Systems engineering and integration, Operations, maintenance, and sustainment, and Manufacturing, materials, and prototyping. Relevant mission areas include Infrastructure inspection and Logistics and contested logistics.",
+        "unmanned_systems_relevance": "Provides documented UAS technology, aircraft, services, integration, or operations.",
+        "contact_text": "Organization public information and inquiries",
+        "contact_email": "",
+        "contact_phone": "",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "capabilities": [
+          "Manufacturing, materials, and prototyping",
+          "Operations, maintenance, and sustainment",
+          "Systems engineering and integration"
+        ],
+        "missions": [
+          "Infrastructure inspection",
+          "Logistics and contested logistics"
+        ],
+        "latitude": "38.363337",
+        "longitude": "-78.961347"
+      },
+      "after": {
+        "location_source_url": "https://www.dynamicaviation.com/contact-us/",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "location_notes": "Bridgewater corporate and project contact site, not an open UAS range.",
+        "location_precision": "site",
+        "location_method": "published",
+        "short_description": "Bridgewater aviation company offering aircraft modification and sensor integration.",
+        "overview": "Dynamic Aviation works with customers to integrate sensors and run airborne research campaigns. Its sensor materials discuss UAS applications, but the aircraft operations page describes modified aircraft, not a Virginia drone fleet. Contact the company with the proposed instrument and data collection needs to confirm platform compatibility.",
+        "unmanned_systems_relevance": "Supporting airborne sensing and integration expertise; the available evidence does not establish a dedicated uncrewed flight service.",
+        "contact_text": "Dynamic Aviation project inquiries and visits by arrangement.",
+        "contact_email": "info@dynamicaviation.com",
+        "contact_phone": "540-828-6070",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Supporting ecosystem asset"
+        ],
+        "platform_domains": [],
+        "capabilities": [
+          "Systems engineering and integration",
+          "Perception, sensing, and sensor fusion",
+          "Operations, maintenance, and sustainment"
+        ],
+        "missions": [],
+        "latitude": "38.364331",
+        "longitude": "-78.959770"
+      },
+      "reason": "Replace redirected VEDP page with the operator's sensor and modified-aircraft services. Downgrade to supporting aviation, not a drone operator.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.vedp.org/industry/unmanned-systems",
+          "source": {
+            "url": "https://www.dynamicaviation.com/sensors",
+            "title": "Dynamic Aviation sensors and platform applications"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "url": "https://www.dynamicaviation.com/modified-aircraft-operations",
+          "title": "Dynamic Aviation modified aircraft operations"
+        }
+      ]
+    },
+    {
+      "name": "DZYNE Technologies",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://dzyne.com/contact-us/",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "location_precision": "exact",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing and supply chain"
+        ],
+        "platform_domains": [
+          "Counter-UAS",
+          "Unmanned aircraft systems"
+        ],
+        "capabilities": [
+          "Manufacturing, materials, and prototyping",
+          "Systems engineering and integration"
+        ],
+        "missions": [
+          "Counter-UAS",
+          "Force protection and installation security"
+        ],
+        "overview": "DZYNE lists Fairfax among its company locations and describes a portfolio spanning long-endurance uncrewed aircraft and counter-UAS systems. Public product families include ULTRA and LEAP aircraft, Dronebuster, and detection/tracking/identification systems. These portfolio capabilities are not assigned to a specific Fairfax production line in the published material. The Virginia entry therefore identifies a company presence, not a verified local manufacturing plant or available test range.",
+        "unmanned_systems_relevance": "Potential product and integration partner for uncrewed aircraft and counter-UAS sensing; Virginia-specific workshare requires company confirmation.",
+        "latitude": "38.863831",
+        "longitude": "-77.230173",
+        "location_method": ""
+      },
+      "after": {
+        "website_url": "https://dzyne.com/",
+        "location_source_url": "https://www.sbir.gov/portfolio/406214",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "location_notes": "Fairfax business address in the federal company directory. Contact DZYNE before visiting; local production is not confirmed.",
+        "location_precision": "site",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems",
+          "Counter-UAS"
+        ],
+        "capabilities": [
+          "Systems engineering and integration"
+        ],
+        "missions": [],
+        "overview": "DZYNE lists Fairfax among its offices and identifies itself as part of Ondas Sentinel. The company develops uncrewed aircraft and counter-UAS products. Its corporate materials do not specify which engineering or production work takes place at the Virginia office.",
+        "unmanned_systems_relevance": "Corporate point of contact for uncrewed aircraft inquiries; the Fairfax location is not listed here as a manufacturing or test facility.",
+        "latitude": "38.863749",
+        "longitude": "-77.229185",
+        "location_method": "published"
+      },
+      "reason": "Use the company homepage, corporate contact page and federal address record. A supplier document does not establish a local plant."
+    },
+    {
+      "name": "Eastern Shore Community College Unmanned Systems Courses",
+      "provenance": "curated-public-source",
+      "before": {
+        "display_name": "",
+        "website_url": "https://courses.vccs.edu/colleges/escc/courses/UMS-UnmannedSystems",
+        "short_description": "Community-college UMS coursework supporting small-UAS operations and applied technical skills.",
+        "overview": "Community-college UMS coursework supporting small-UAS operations and applied technical skills. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Systems engineering and integration. Relevant mission areas include Training and experimentation.",
+        "unmanned_systems_relevance": "Builds a documented education or credential pathway for unmanned-systems operators, maintainers, engineers, or technicians.",
+        "activity_status": "",
+        "activity_source_url": "https://www.governor.virginia.gov/newsroom/news-releases/2026/april-releases/name-1116537-en.html",
+        "activity_last_verified_at": "2026-10-06",
+        "current_activity": "The VCCS catalog lists existing ESCC unmanned-systems coursework. On April 17, 2026, Virginia announced a $788,700 GO Virginia implementation grant for ESCC's FAA Uncrewed Aerial Systems College Initiative in Accomack and Northampton counties. The funded plan calls for expanded UAS workforce training, credentialing opportunities, engineering and electronics curricula, and hands-on applications. The announcement describes future program development; implementation, enrollment availability and expanded operating capabilities were not confirmed in this review.",
+        "contact_url": "https://courses.vccs.edu/colleges/escc/courses/UMS-UnmannedSystems",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "contact_phone": "",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Workforce and talent"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Systems engineering and integration"
+        ],
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": ""
+      },
+      "after": {
+        "display_name": "Eastern Shore Community College UAS Workforce Program",
+        "website_url": "https://es.vccs.edu/escc-awarded-grant-to-fund-uas-program/",
+        "short_description": "Melfa-based drone workforce training with a grant-funded expansion.",
+        "overview": "Eastern Shore Community College reports that it has prepared students for commercial drone pilot testing with Sentinel Robotic Solutions. The April 2026 GO Virginia award supports an expanded program in Accomack and Northampton counties. Ask the college about current courses, registration and partner opportunities; the proposed living laboratory is not listed as an available test site.",
+        "unmanned_systems_relevance": "Workforce training and industry partnerships for small uncrewed aircraft on the Eastern Shore.",
+        "activity_status": "active",
+        "activity_source_url": "https://es.vccs.edu/escc-awarded-grant-to-fund-uas-program/",
+        "activity_last_verified_at": "2026-12-11",
+        "current_activity": "The college reports prior student training and a $788,700 GO Virginia grant for expansion. Confirm the schedule for new offerings with ESCC.",
+        "contact_url": "https://es.vccs.edu/about/",
+        "contact_text": "ESCC main office. Ask for workforce training in uncrewed aircraft.",
+        "contact_phone": "757-789-1720",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Workforce and talent",
+          "Programs and initiatives"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ],
+        "location_source_url": "https://es.vccs.edu/about/",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "campus",
+        "location_notes": "Melfa campus, not a designated flight area."
+      },
+      "reason": "Although VCCS lists one UMS class, the college documents a broader workforce program and prior cohorts. Distinguish established instruction from planned facilities.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://es.vccs.edu/escc-awarded-grant-to-fund-uas-program/",
+            "title": "ESCC UAS training history and expansion grant"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Elevation Aerial Application",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_text": "",
+        "activity_status": "",
+        "activity_source_url": "",
+        "activity_last_verified_at": null,
+        "current_activity": ""
+      },
+      "after": {
+        "contact_text": "Elevation Aerial Application project inquiries. Include the crop, acreage, locality and requested service.",
+        "activity_status": "active",
+        "activity_source_url": "https://www.elevationaerialapplication.com/",
+        "activity_last_verified_at": "2026-12-11",
+        "current_activity": "The company offers agricultural drone application services. Request availability for the specific property and season."
+      },
+      "reason": "The company confirms Galax and a project intake form. No street location is offered; leave the service area unmapped."
+    },
+    {
+      "name": "ENSCO",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://www.ensco.com/capabilities",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "location_precision": "exact",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing and supply chain"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Ground vehicles and robotics",
+          "Unmanned aircraft systems"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Manufacturing, materials, and prototyping",
+          "Systems engineering and integration"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ],
+        "short_description": "Virginia-headquartered engineering company providing autonomous-system, machine-vision, vehicle-monitoring, and resilient positioning capabilities.",
+        "overview": "Virginia-headquartered engineering company providing autonomous-system, machine-vision, vehicle-monitoring, and resilient positioning capabilities. Public sources support its classification as a Virginia organization. Documented capabilities include Autonomy and artificial intelligence, Systems engineering and integration, and Manufacturing, materials, and prototyping. Relevant mission areas include Training and experimentation.",
+        "unmanned_systems_relevance": "Develops, integrates, manufactures, or supports documented autonomous and uncrewed systems across one or more operating domains.",
+        "activity_status": "",
+        "activity_source_url": "",
+        "activity_last_verified_at": null,
+        "current_activity": "",
+        "contact_text": "Organization public information and inquiries",
+        "contact_phone": "",
+        "latitude": "38.882696",
+        "longitude": "-77.225255",
+        "location_method": ""
+      },
+      "after": {
+        "website_url": "https://www.ensco.com/",
+        "location_source_url": "https://www.ensco.com/contact/locations",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "headquarters",
+        "location_notes": "Corporate headquarters. Inspection projects operate on customer infrastructure, not at the Vienna office.",
+        "location_precision": "site",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Companies and solution providers",
+          "Research and technical depth"
+        ],
+        "platform_domains": [
+          "Ground vehicles and robotics"
+        ],
+        "capabilities": [
+          "Perception, sensing, and sensor fusion",
+          "Data engineering, analytics, and edge computing",
+          "Systems engineering and integration"
+        ],
+        "missions": [
+          "Infrastructure inspection"
+        ],
+        "short_description": "Vienna-headquartered engineering company developing unattended rail inspection systems.",
+        "overview": "ENSCO offers sensor systems that collect and analyze track condition data on rail vehicles without a dedicated inspection crew. A rail operator can ask about platform integration, data outputs and inspection coverage. This is automated inspection, not a claim that the host train drives itself.",
+        "unmanned_systems_relevance": "Autonomous sensing and analysis for ground transportation infrastructure.",
+        "activity_status": "active",
+        "activity_source_url": "https://www.ensco.com/capabilities/infrastructure-condition-assessment/inspection-monitoring/autonomous-manned-inspection",
+        "activity_last_verified_at": "2026-12-11",
+        "current_activity": "ENSCO offers both autonomous and crewed rail inspection products.",
+        "contact_text": "ENSCO headquarters. Ask for the rail inspection team.",
+        "contact_phone": "703-321-9000",
+        "latitude": "38.882957",
+        "longitude": "-77.225909",
+        "location_method": "published"
+      },
+      "reason": "Use ENSCO's rail inspection example and headquarters contact instead of inferring uncrewed aircraft manufacturing or general experimentation.",
+      "add_sources": [
+        {
+          "url": "https://www.ensco.com/capabilities/infrastructure-condition-assessment/inspection-monitoring/autonomous-manned-inspection",
+          "title": "ENSCO autonomous and crewed rail inspection"
+        }
+      ]
+    },
+    {
+      "name": "FAA BEYOND Virginia Team",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://www.faa.gov/uas/programs_partnerships/beyond",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "short_description": "Virginia team advancing scalable beyond-visual-line-of-sight UAS operations and safety cases.",
+        "overview": "Virginia team advancing scalable beyond-visual-line-of-sight UAS operations and safety cases. Public sources support its classification as a Virginia program. Documented capabilities include Safety, policy, regulatory, and airspace integration. Relevant mission areas include Training and experimentation. The marker identifies MAAP's publicly documented administering office; BEYOND activities take place at multiple partner sites.",
+        "unmanned_systems_relevance": "Coordinates, funds, regulates, or accelerates Virginia's unmanned-systems ecosystem.",
+        "contact_text": "MAAP public program and partnership inquiries",
+        "contact_email": "",
+        "contact_phone": "",
+        "platform_domains": [
+          "Cross-domain autonomy"
+        ],
+        "capabilities": [
+          "Safety, policy, regulatory, and airspace integration"
+        ],
+        "activity_source_url": "",
+        "activity_last_verified_at": null,
+        "current_activity": "",
+        "latitude": "37.202048",
+        "longitude": "-80.409798",
+        "location_method": ""
+      },
+      "after": {
+        "website_url": "https://maap.ictas.vt.edu/BEYOND/aboutBEYOND.html",
+        "location_source_url": "https://ictas.vt.edu/Facilities/ictascrc.html",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "location_notes": "MAAP's administering office at Virginia Tech. Activities involve multiple partner locations.",
+        "short_description": "Virginia partnership for the FAA's BEYOND drone integration program.",
+        "overview": "Virginia Tech describes a Virginia team led by the Virginia Innovation Partnership Corporation, with flight operations directed by the Mid-Atlantic Aviation Partnership (MAAP). Work includes safety evidence and community feedback on drone integration. Ask MAAP about current projects and participation; this program listing is not a flight authorization or a bookable range.",
+        "unmanned_systems_relevance": "Connects UAS research and operations with work on airspace integration and community acceptance.",
+        "contact_text": "Virginia Tech Mid-Atlantic Aviation Partnership program inquiries",
+        "contact_email": "maapinfo@vt.edu",
+        "contact_phone": "540-231-9416",
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "capabilities": [
+          "Safety, policy, regulatory, and airspace integration",
+          "Testing, evaluation, verification, and validation"
+        ],
+        "activity_source_url": "https://www.faa.gov/uas/programs_partnerships/beyond",
+        "activity_last_verified_at": "2026-12-11",
+        "current_activity": "The FAA documents Virginia's first-phase work and the national start of Phase 2 in 2025. Confirm current Virginia partner roles and project availability with MAAP.",
+        "latitude": "37.202322",
+        "longitude": "-80.406550",
+        "location_method": "published"
+      },
+      "reason": "Prefer Virginia Tech's Virginia team page to a generic aviation link. The FAA lead-participant description uses the earlier organization name.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.vedp.org/industry/unmanned-systems",
+          "source": {
+            "url": "https://www.faa.gov/uas/programs_partnerships/beyond/lead_participants",
+            "title": "FAA historical lead participant descriptions"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fairfax County Police Drone as First Responder Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Operational DFR program using remotely piloted docking-station aircraft and Real Time Crime Center staff for rapid incident awareness.",
+        "overview": "Operational DFR program using remotely piloted docking-station aircraft and Real Time Crime Center staff for rapid incident awareness. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "contact_url": "https://www.fairfaxcounty.gov/topics/contact-us",
+        "contact_text": "Program or parent-organization inquiries",
+        "contact_email": "",
+        "contact_phone": "703-324-7329",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ],
+        "latitude": "38.857284",
+        "longitude": "-77.360811",
+        "location_method": ""
+      },
+      "after": {
+        "short_description": "Fairfax County Police program providing aerial information for selected emergency calls.",
+        "overview": "Fairfax County Police describes Drone as First Responder through its Real Time Crime Center transparency page. The program focuses on early incident assessment. For policy and oversight questions, contact the department. The county also maintains a separate multiagency UAS program.",
+        "unmanned_systems_relevance": "A police use of drones for public safety response, separate from the broader county mission roster.",
+        "location_source_url": "https://www.fairfaxcounty.gov/police/real-time-crime-center-transparency",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "location_notes": "Police administrative headquarters, not an aircraft location.",
+        "contact_url": "https://www.fairfaxcounty.gov/police/real-time-crime-center-transparency",
+        "contact_text": "Fairfax County Police administrative inquiries. Phone is the non-emergency line.",
+        "contact_email": "FCPDChiefsOffice@fairfaxcounty.gov",
+        "contact_phone": "703-691-2131",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response"
+        ],
+        "latitude": "38.857618",
+        "longitude": "-77.362665",
+        "location_method": "published"
+      },
+      "reason": "Direct users to the police transparency page instead of the generic county switchboard. Remove unsupported mapping and search assignments.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.fairfaxcounty.gov/topics/contact-us",
+          "source": {
+            "url": "https://www.fairfaxcounty.gov/police/",
+            "title": "Fairfax County Police headquarters"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fairfax County Unmanned Aircraft Systems Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "County program supporting public-safety missions including search and rescue, fire, hazmat, and damage assessment.",
+        "overview": "County program supporting public-safety missions including search and rescue, fire, hazmat, and damage assessment. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ],
+        "contact_url": "https://www.fairfaxcounty.gov/topics/contact-us",
+        "contact_text": "Program or parent-organization inquiries",
+        "contact_email": "",
+        "contact_phone": "703-324-7329",
+        "latitude": "38.847229",
+        "longitude": "-77.374952",
+        "location_method": ""
+      },
+      "after": {
+        "short_description": "Fairfax County's multiagency drone program supports searches, emergency response and damage assessment.",
+        "overview": "The county coordinates drone work across public agencies and publishes mission records. Examples include storm damage assessment and search support. Contact the UAS program manager for a presentation or general program questions. The police Drone as First Responder service has its own reporting page.",
+        "unmanned_systems_relevance": "Public safety drone operations coordinated across county departments.",
+        "location_source_url": "https://www.fairfaxcounty.gov/uas/about-uas-program",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "location_notes": "County UAS coordination office; mission locations vary.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue"
+        ],
+        "contact_url": "https://www.fairfaxcounty.gov/uas/about-uas-program",
+        "contact_text": "Fairfax County UAS program manager and presentation requests",
+        "contact_email": "UAS@fairfaxcounty.gov",
+        "contact_phone": "571-350-1000",
+        "latitude": "38.847184",
+        "longitude": "-77.374913",
+        "location_method": "published"
+      },
+      "reason": "Replace the county switchboard with the UAS manager and mission log. Multiagency here does not mean multiple vehicle domains.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.fairfaxcounty.gov/topics/contact-us",
+          "source": {
+            "url": "https://www.fairfaxcounty.gov/uas/missions",
+            "title": "Fairfax County UAS program mission records"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Flying Ship Company",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://www.flyingship.co/contact",
+        "short_description": "Virginia developer of autonomous wing-in-ground-effect maritime cargo vehicles.",
+        "overview": "Virginia developer of autonomous wing-in-ground-effect maritime cargo vehicles. Public sources support its classification as a Virginia organization. Documented capabilities include Systems engineering and integration and Manufacturing, materials, and prototyping. Relevant mission areas include Maritime domain awareness.",
+        "unmanned_systems_relevance": "Provides maritime engineering, shipbuilding, integration, or robotic-system capacity.",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "location_precision": "exact",
+        "activity_status": "",
+        "activity_source_url": "",
+        "activity_last_verified_at": null,
+        "current_activity": "",
+        "contact_text": "Organization public information and inquiries",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing and supply chain"
+        ],
+        "platform_domains": [
+          "Maritime surface systems",
+          "Undersea systems"
+        ],
+        "missions": [
+          "Maritime domain awareness"
+        ],
+        "latitude": "39.115250",
+        "longitude": "-77.564039",
+        "location_method": ""
+      },
+      "after": {
+        "website_url": "https://www.flyingship.co/",
+        "short_description": "Leesburg developer of uncrewed maritime vehicles for transport over water.",
+        "overview": "Flying Ship describes prototype vessels that travel just above the water using wing-in-ground effect. The company is developing them for logistics applications. Contact the company about development partnerships and pilot projects; the Leesburg address does not establish a port, production plant or scheduled freight service.",
+        "unmanned_systems_relevance": "Uncrewed maritime logistics development rather than undersea robotics or surveillance.",
+        "location_source_url": "https://www.flyingship.co/",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "location_notes": "Published business contact in Leesburg, not a waterfront operating site.",
+        "location_precision": "site",
+        "activity_status": "developing",
+        "activity_source_url": "https://www.flyingship.co/job-careers",
+        "activity_last_verified_at": "2026-12-11",
+        "current_activity": "The company describes development and testing of maritime transport platforms.",
+        "contact_text": "Flying Ship company and partnership inquiries",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Companies and solution providers",
+          "Research and technical depth"
+        ],
+        "platform_domains": [
+          "Maritime surface systems"
+        ],
+        "missions": [
+          "Logistics and contested logistics"
+        ],
+        "latitude": "39.114960",
+        "longitude": "-77.563604",
+        "location_method": "published"
+      },
+      "reason": "Use the homepage for the business, the contact page for inquiries and the company's description of logistics development. No evidence of underwater vehicles.",
+      "add_sources": [
+        {
+          "url": "https://www.flyingship.co/job-careers",
+          "title": "Flying Ship development and logistics applications"
+        }
+      ]
+    },
+    {
+      "name": "Former Dedrone Washington-Area Headquarters",
+      "provenance": "curated-public-source",
+      "before": {
+        "display_name": "",
+        "website_url": "https://www.axon.com/blog/axon-completes-acquisition-of-dedrone",
+        "short_description": "Former Sterling headquarters of Dedrone, retained as a historical Virginia ecosystem record after Axon acquired the company in 2024.",
+        "overview": "Former Sterling headquarters of Dedrone, retained as a historical Virginia ecosystem record after Axon acquired the company in 2024. Public sources support its classification as a Virginia organization. Documented capabilities include Autonomy and artificial intelligence, Systems engineering and integration, and Manufacturing, materials, and prototyping. Relevant mission areas include Training and experimentation.",
+        "unmanned_systems_relevance": "Develops, integrates, manufactures, or supports documented autonomous and uncrewed systems across one or more operating domains.",
+        "activity_last_verified_at": "2026-08-21",
+        "current_activity": "Dedrone previously maintained its Washington-area headquarters in Sterling. Axon completed its acquisition of Dedrone in October 2024, and current Axon materials do not establish the former Sterling headquarters as a current standalone operation.",
+        "location_source_url": "https://www.axon.com/landing-pages/dedrone-sem-landing-page",
+        "location_last_verified_at": "2026-09-16",
+        "location_notes": "Historical Sterling record retained after the Axon acquisition; a former office address is not evidence of current occupancy. Locality reference only, not a current operating facility.",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing and supply chain"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Ground vehicles and robotics",
+          "Unmanned aircraft systems"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Manufacturing, materials, and prototyping",
+          "Systems engineering and integration"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ],
+        "partnership_opportunities": "Current Dedrone product and partnership inquiries should be directed to Axon."
+      },
+      "after": {
+        "display_name": "Dedrone - Former Sterling Office",
+        "website_url": "https://www.axon.com/landing-pages/dedrone-sem-landing-page",
+        "short_description": "Historical Virginia office of Dedrone, acquired by Axon in 2024.",
+        "overview": "Dedrone identified a Sterling office before Axon's acquisition. Axon now handles Dedrone inquiries. The historical address is not evidence of a current standalone Virginia business, factory or training venue.",
+        "unmanned_systems_relevance": "Historical Virginia industry presence in the counter-UAS sector.",
+        "activity_last_verified_at": "2026-12-11",
+        "current_activity": "Axon announced the completed acquisition on October 2, 2024. Current Sterling occupancy is unconfirmed.",
+        "location_source_url": "https://www.dedrone.com/press/dedrone-welcomes-rob-campbell-as-vice-president-north-america-public-sector",
+        "location_last_verified_at": "2026-12-11",
+        "location_notes": "Sterling locality reference only, representing a former office.",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset"
+        ],
+        "platform_domains": [
+          "Counter-UAS"
+        ],
+        "capabilities": [],
+        "missions": [
+          "Counter-UAS"
+        ],
+        "partnership_opportunities": "Direct current business inquiries to Axon."
+      },
+      "reason": "Use the company's historical Sterling record for the former location and Axon's page for current contact. Remove unsupported ground, manufacturing and training tags.",
+      "add_sources": [
+        {
+          "url": "https://www.dedrone.com/press/dedrone-welcomes-rob-campbell-as-vice-president-north-america-public-sector",
+          "title": "Dedrone historical Sterling office announcement"
+        }
+      ]
+    },
+    {
+      "name": "Frederick County Sheriff's Office sUAS Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "address_line": "107 North Kent Street",
+        "postal_code": "22601",
+        "latitude": "39.184242",
+        "longitude": "-78.162454",
+        "short_description": "Special Operations small-UAS program supporting search and rescue, crash and crime-scene documentation, and public safety.",
+        "overview": "Special Operations small-UAS program supporting search and rescue, crash and crime-scene documentation, and public safety. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "location_method": "",
+        "contact_url": "https://www.fcva.us/departments/sheriff-s-office/divisions/special-operations",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "contact_phone": "",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Perception, sensing, and sensor fusion"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ]
+      },
+      "after": {
+        "address_line": "1080 Coverstone Drive",
+        "postal_code": "22602",
+        "latitude": "39.150659",
+        "longitude": "-78.149233",
+        "short_description": "Frederick County Sheriff's Office small-drone program within Special Operations.",
+        "overview": "The Sheriff's Office lists a small unmanned aircraft program within Special Operations. Contact the office with non-emergency program questions. The division lists several teams; its other duties are not automatically services of the drone program.",
+        "unmanned_systems_relevance": "A county public safety UAS program, not a commercial surveying or training provider.",
+        "location_source_url": "https://www.fcva.us/home/showpublisheddocument/28232/638827387335500000",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "location_notes": "Sheriff's Office administrative address in Winchester, not the general county government office or an operating area.",
+        "location_method": "published",
+        "contact_url": "https://www.fcva.us/departments/sheriff-s-office",
+        "contact_text": "Sheriff's Office general inquiries. Ask for Special Operations.",
+        "contact_phone": "540-662-6162",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ],
+        "missions": [
+          "Public safety and emergency response"
+        ]
+      },
+      "reason": "The sheriff's published annual report gives Coverstone Drive, not the county's North Kent Street address. The division confirms a drone program but not each assigned mission.",
+      "add_sources": [
+        {
+          "url": "https://www.fcva.us/home/showpublisheddocument/28232/638827387335500000",
+          "title": "Frederick County Sheriff's Office annual report and address"
+        }
+      ]
+    },
+    {
+      "name": "Fredericksburg Drone as First Responder Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "contact_url": "https://www.fredericksburgva.gov/Directory.aspx",
+        "contact_text": "Program or parent-organization inquiries",
+        "contact_phone": "",
+        "short_description": "Documented drone-as-first-responder program providing remote aerial awareness for selected calls.",
+        "overview": "Documented drone-as-first-responder program providing remote aerial awareness for selected calls. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ],
+        "location_method": ""
+      },
+      "after": {
+        "location_source_url": "https://www.fredericksburgva.gov/Directory.aspx?did=12",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "location_notes": "Police headquarters for correspondence. Shared office with the department's other UAS work.",
+        "contact_url": "https://www.fredericksburgva.gov/2066/Drone-as-First-Responder-DFR-Program",
+        "contact_text": "Published DFR program contact for non-emergency inquiries.",
+        "contact_phone": "540-654-5916",
+        "short_description": "Fredericksburg Police service providing early aerial information for selected incidents.",
+        "overview": "The city describes a Drone as First Responder service that helps responding personnel assess an incident and document conditions. Its dedicated public page includes a program contact. This is a service within the police department, not a second police agency or a public flight site.",
+        "unmanned_systems_relevance": "A distinct response use of police drones, with personnel shared with the wider UAS team.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response"
+        ],
+        "location_method": "published"
+      },
+      "reason": "City DFR page lists its own contact. Keep the police directory as address evidence, not the main city directory.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.fredericksburgva.gov/Directory.aspx",
+          "source": {
+            "url": "https://www.fredericksburgva.gov/1529/Unmanned-Aircraft-System-Team",
+            "title": "Fredericksburg Police UAS team"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fredericksburg Police UAS Team",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "contact_url": "https://www.fredericksburgva.gov/Directory.aspx",
+        "contact_text": "Program or parent-organization inquiries",
+        "contact_phone": "",
+        "short_description": "Police UAS team supporting emergency response, searches, investigations, and public safety.",
+        "overview": "Police UAS team supporting emergency response, searches, investigations, and public safety. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ],
+        "location_method": ""
+      },
+      "after": {
+        "location_source_url": "https://www.fredericksburgva.gov/Directory.aspx?did=12",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "location_notes": "Police headquarters for correspondence. Shared office with the department's other UAS work.",
+        "contact_url": "https://www.fredericksburgva.gov/1529/Unmanned-Aircraft-System-Team",
+        "contact_text": "UAS team supervisory contact for non-emergency inquiries.",
+        "contact_phone": "540-654-5791",
+        "short_description": "Fredericksburg Police drone team supporting searches, incident response and assistance to other city departments.",
+        "overview": "The police UAS team describes missing-person searches, special events and hazardous-materials support. The city also publishes a separate Drone as First Responder page for early assessment of selected calls. Contact the team about its program, not to request commercial work.",
+        "unmanned_systems_relevance": "Broader police drone operations and assistance to municipal agencies.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue"
+        ],
+        "location_method": "published"
+      },
+      "reason": "The team page gives a separate supervisor contact and broader mission list. Omit unsupported mapping tags.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.fredericksburgva.gov/Directory.aspx",
+          "source": {
+            "url": "https://www.fredericksburgva.gov/2066/Drone-as-First-Responder-DFR-Program",
+            "title": "Fredericksburg Drone as First Responder"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fulcrum Concepts",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://fulcrumconceptsllc.com/contact/",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "capabilities": [
+          "Manufacturing, materials, and prototyping",
+          "Operations, maintenance, and sustainment",
+          "Systems engineering and integration"
+        ],
+        "missions": [
+          "Infrastructure inspection",
+          "Logistics and contested logistics"
+        ],
+        "unmanned_systems_relevance": "Engineering, fabrication, integration, and support resources for aircraft and uncrewed-system projects.",
+        "latitude": "37.523935",
+        "longitude": "-76.756529",
+        "location_method": ""
+      },
+      "after": {
+        "website_url": "https://fulcrumconceptsllc.com/about/",
+        "location_source_url": "https://fulcrumconceptsllc.com/contact/",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "headquarters",
+        "location_notes": "Mattaponi headquarters at Middle Peninsula Regional Airport. Production work is divided among separate Virginia facilities.",
+        "capabilities": [
+          "Manufacturing, materials, and prototyping",
+          "Systems engineering and integration",
+          "Operations, maintenance, and sustainment"
+        ],
+        "missions": [],
+        "unmanned_systems_relevance": "Fulcrum reports participation in uncrewed aviation projects. Its aircraft integration and fabrication services are company capabilities, not evidence of drone production at headquarters.",
+        "latitude": "37.524321",
+        "longitude": "-76.754420",
+        "location_method": "published"
+      },
+      "reason": "Separate headquarters from the Newport News machine shop and West Point operations; drop logistics and infrastructure inspection as unverified drone missions."
+    },
+    {
+      "name": "George Mason Autonomous Robotics Laboratory",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Research and technical depth"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Ground vehicles and robotics"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Perception, sensing, and sensor fusion"
+        ],
+        "unmanned_systems_relevance": "Develops robotics, perception, planning, control, or connected-vehicle capabilities that support autonomous ground and cross-domain systems."
+      },
+      "after": {
+        "location_source_url": "https://people.cs.gmu.edu/~robotics/pmwiki.php/Main/Contact",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "campus",
+        "location_notes": "Fairfax campus. The laboratory asks visitors to call or email ahead.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ],
+        "platform_domains": [
+          "Ground vehicles and robotics",
+          "Cross-domain autonomy"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Perception, sensing, and sensor fusion",
+          "Simulation, digital twins, and synthetic environments"
+        ],
+        "unmanned_systems_relevance": "Researchers study multi-robot learning, swarm simulation, computer vision and distributed sensing. Contact the lab about an investigator-led project."
+      },
+      "reason": "Use laboratory, faculty and campus sources in place of a generic education download and redirected VEDP page.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.gmu.edu/campus-maps",
+            "title": "George Mason campus maps"
+          }
+        },
+        {
+          "old_url": "https://www.vedp.org/industry/unmanned-systems",
+          "source": {
+            "url": "https://people.cs.gmu.edu/~robotics/pmwiki.php",
+            "title": "Autonomous Robotics Laboratory research areas"
+          }
+        }
+      ]
+    },
+    {
+      "name": "George Mason MICO Laboratory",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Research and technical depth"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Ground vehicles and robotics"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Perception, sensing, and sensor fusion"
+        ],
+        "unmanned_systems_relevance": "Develops robotics, perception, planning, control, or connected-vehicle capabilities that support autonomous ground and cross-domain systems."
+      },
+      "after": {
+        "location_source_url": "https://mason.gmu.edu/~xwang64/",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "campus",
+        "location_notes": "Fairfax campus reference for the MICO research group. Arrange visits directly with the lab.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ],
+        "platform_domains": [
+          "Ground vehicles and robotics",
+          "Cross-domain autonomy"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Navigation and positioning",
+          "Perception, sensing, and sensor fusion"
+        ],
+        "unmanned_systems_relevance": "Multi-robot planning, localization and learning research for mobile manipulators and human-robot teams."
+      },
+      "reason": "The lab page confirms the director, current research and Fairfax campus office. Use the university's campus maps rather than a national data download.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.gmu.edu/campus-maps",
+            "title": "George Mason campus maps"
+          }
+        }
+      ]
+    },
+    {
+      "name": "George Mason RobotiXX Laboratory",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Research and technical depth"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Ground vehicles and robotics"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Perception, sensing, and sensor fusion"
+        ],
+        "unmanned_systems_relevance": "Develops robotics, perception, planning, control, or connected-vehicle capabilities that support autonomous ground and cross-domain systems.",
+        "contact_phone": "",
+        "latitude": "38.884422",
+        "longitude": "-77.101047",
+        "location_method": ""
+      },
+      "after": {
+        "location_source_url": "https://people.cs.gmu.edu/~xiao/xuesu_website_files/CV_Xiao.pdf",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "campus",
+        "location_notes": "Arlington campus address published by the lab director. This is not a field-testing location.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ],
+        "platform_domains": [
+          "Ground vehicles and robotics"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Navigation and positioning",
+          "Perception, sensing, and sensor fusion",
+          "Testing, evaluation, verification, and validation"
+        ],
+        "unmanned_systems_relevance": "Research on navigation, perception and evaluation of mobile robots across different terrain and human environments.",
+        "contact_phone": "703-993-6938",
+        "latitude": "38.884835",
+        "longitude": "-77.101629",
+        "location_method": "published"
+      },
+      "reason": "Director's CV and faculty page establish the Arlington contact. The lab platform inventory supports research, not a multi-domain facility or rental offer."
+    },
+    {
+      "name": "George Mason SPARX",
+      "provenance": "curated-public-source",
+      "before": {
+        "display_name": "",
+        "short_description": "Swarming Platform for Autonomous Robots X research program developing and testing coordinated low-cost robot teams.",
+        "overview": "Swarming Platform for Autonomous Robots X research program developing and testing coordinated low-cost robot teams. Public sources support its classification as a Virginia program. Documented capabilities include Autonomy and artificial intelligence and Perception, sensing, and sensor fusion. Relevant mission areas include Training and experimentation.",
+        "unmanned_systems_relevance": "Develops robotics, perception, planning, control, or connected-vehicle capabilities that support autonomous ground and cross-domain systems.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Research and technical depth"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Ground vehicles and robotics"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Perception, sensing, and sensor fusion"
+        ],
+        "contact_text": "Program or parent-organization inquiries",
+        "contact_email": "",
+        "contact_phone": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": ""
+      },
+      "after": {
+        "display_name": "George Mason SPARX Robot Swarm Research Project",
+        "short_description": "George Mason research project studying coordination across groups of low-cost robots.",
+        "overview": "The electrical and computer engineering department describes SPARX as a research platform for studying collective behavior. It identifies Cameron Nowzari as principal investigator and describes an aerial robotics competition as an example. Ask the department about current research participation; the listing does not establish independent facility access.",
+        "unmanned_systems_relevance": "Research on multi-robot coordination and aerial robotics demonstrations.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth",
+          "Programs and initiatives"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems",
+          "Cross-domain autonomy"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence"
+        ],
+        "contact_text": "George Mason Electrical and Computer Engineering. Ask about the SPARX research project.",
+        "contact_email": "ece@gmu.edu",
+        "contact_phone": "703-993-1569",
+        "location_source_url": "https://electrical.gmu.edu/about/contact-us",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "campus",
+        "location_notes": "Department contact on the Fairfax campus, not a dedicated project facility."
+      },
+      "reason": "University describes a named research project, not a standalone lab, permanent program or current competition schedule.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.gmu.edu/campus-maps",
+            "title": "George Mason campus maps"
+          }
+        }
+      ]
+    },
+    {
+      "name": "George Mason Starship Autonomous Delivery Fleet",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://ao.gmu.edu/august-2026/",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Research and technical depth"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Ground vehicles and robotics"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Perception, sensing, and sensor fusion"
+        ],
+        "missions": [],
+        "contact_url": "https://abs.gmu.edu/about/",
+        "contact_text": "Program or parent-organization inquiries",
+        "contact_email": "",
+        "contact_phone": ""
+      },
+      "after": {
+        "website_url": "https://abs.gmu.edu/services/dining/",
+        "location_source_url": "https://www.gmu.edu/campus-maps",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "campus",
+        "location_notes": "Fairfax campus service reference, not a depot or a guaranteed delivery boundary.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "platform_domains": [
+          "Ground vehicles and robotics"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ],
+        "missions": [
+          "Logistics and contested logistics"
+        ],
+        "contact_url": "https://abs.gmu.edu/services/dining/",
+        "contact_text": "Mason Dining program inquiries. Check Grubhub for available delivery locations and hours.",
+        "contact_email": "dining@gmu.edu",
+        "contact_phone": "703-993-3313"
+      },
+      "reason": "Link to the current dining service, not just the announcement. Keep Starship history separate from Avride delivery; remove research and engineering claims.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.gmu.edu/campus-maps",
+            "title": "George Mason campus maps"
+          }
+        },
+        {
+          "old_url": "https://abs.gmu.edu/about/",
+          "source": {
+            "url": "https://abs.gmu.edu/whats-new-in-dining-at-george-mason-fall-2026/",
+            "title": "Mason Dining fall 2026 delivery partner announcement"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "url": "https://abs.gmu.edu/services/dining/",
+          "title": "Mason Dining and autonomous delivery service"
+        },
+        {
+          "url": "https://complaints.gmu.edu/informal-complaint-contacts",
+          "title": "George Mason directory: Mason Dining contact"
+        }
+      ]
+    },
+    {
+      "name": "George Mason University Police UAS Team",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "short_description": "University police UAS team with publicly posted operational flight logs.",
+        "overview": "University police UAS team with publicly posted operational flight logs. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Perception, sensing, and sensor fusion"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ],
+        "contact_text": "Program or parent-organization inquiries",
+        "contact_phone": ""
+      },
+      "after": {
+        "location_source_url": "https://police.gmu.edu/about-us/contact-us/",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "campus",
+        "location_notes": "Mason Police mailing address at the Fairfax campus. The point does not represent specific flights.",
+        "short_description": "George Mason University Police drone program with public flight reporting.",
+        "overview": "Mason Police describes drone use for public safety and publishes logs for operational flights. The 2025 log includes support for other agencies and large events. The logs are historical reports, not a real-time feed or a public flight service.",
+        "unmanned_systems_relevance": "Campus public safety UAS use and interagency assistance.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ],
+        "missions": [
+          "Public safety and emergency response"
+        ],
+        "contact_text": "Mason Police non-emergency inquiries about the program and its public records.",
+        "contact_phone": "703-993-2810"
+      },
+      "reason": "Use the flight reporting page and actual log rather than assuming a standard county set of mapping and rescue missions.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://police.gmu.edu/wp-content/uploads/2025/05/DRONE-LOG-1.pdf",
+            "title": "Mason Police 2025 operational UAS flight log"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Global Planning Initiatives Autonomous Systems Division",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Virginia Beach defense-planning company integrating robotic autonomous systems, maritime experimentation, training, and operational concepts.",
+        "overview": "Global Planning Initiatives provides Joint and Navy planning, exercise support, synthetic training, and new technical solutions. Its Autonomous Systems Division focuses on maritime robotic systems, operational integration, experimentation, and transitioning autonomous capabilities into fleet concepts.",
+        "unmanned_systems_relevance": "Directly supports robotic autonomous systems, maritime autonomy experimentation, operational planning, and training for defense users.",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "location_method": "",
+        "address_line": "One Columbus Center, Suite 615",
+        "postal_code": "23464",
+        "contact_url": "https://www.gpi-llc.com/",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Federal and defense customer access",
+          "Multi-domain missions"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Maritime surface systems",
+          "Undersea systems"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Simulation, digital twins, and synthetic environments",
+          "Systems engineering and integration",
+          "Testing, evaluation, verification, and validation"
+        ],
+        "missions": [
+          "Maritime domain awareness",
+          "Training and experimentation"
+        ]
+      },
+      "after": {
+        "short_description": "Virginia Beach consulting team supporting maritime robotics and systems integration.",
+        "overview": "Global Planning Initiatives lists an Autonomous Systems Division that advises on maritime robotics projects. Organizations can ask the team about planning and integration support. The office is not a waterfront range or a vehicle manufacturing facility.",
+        "unmanned_systems_relevance": "Advisory and integration support for maritime autonomy programs.",
+        "location_source_url": "https://www.gpi-llc.com/",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "location_notes": "Virginia Beach business office at One Columbus Center. Confirm appointments with GPI.",
+        "location_method": "geocoded",
+        "address_line": "283 Constitution Drive, Suite 615",
+        "postal_code": "23462",
+        "contact_url": "https://www.gpi-llc.com/contactus",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Companies and solution providers",
+          "Federal and defense customer access"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy"
+        ],
+        "capabilities": [
+          "Systems engineering and integration"
+        ],
+        "missions": []
+      },
+      "reason": "The company footer publishes the street address for One Columbus Center. Correct the ZIP to the one shown there and in the Census match. Do not infer specific undersea, simulation or testing services.",
+      "add_sources": [
+        {
+          "url": "https://www.gpi-llc.com/contactus",
+          "title": "GPI company inquiry form"
+        },
+        {
+          "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=283+Constitution+Drive%2C+Virginia+Beach%2C+VA+23462&benchmark=Public_AR_Current&format=json",
+          "title": "Census match for 283 Constitution Drive"
+        }
+      ]
+    },
+    {
+      "name": "Gloucester County Sheriff's Office UAS Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "display_name": "",
+        "short_description": "Sheriff's Office UAS capability documented by a CY 2026 replacement award naming the project director at the Sheriff's Office.",
+        "overview": "Sheriff's Office UAS capability documented by a CY 2026 replacement award naming the project director at the Sheriff's Office. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Perception, sensing, and sensor fusion"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ],
+        "activity_source_url": "",
+        "activity_last_verified_at": null,
+        "current_activity": "",
+        "website_url": "https://pub-gloucesterva.escribemeetings.com/filestream.ashx?DocumentId=24451",
+        "contact_url": "https://pub-gloucesterva.escribemeetings.com/filestream.ashx?DocumentId=24451",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "contact_phone": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "latitude": "37.417783",
+        "longitude": "-76.528513",
+        "location_method": ""
+      },
+      "after": {
+        "display_name": "Gloucester County Sheriff's Office UAS Replacement Initiative",
+        "short_description": "Gloucester County Sheriff's Office drone equipment replacement funded for 2026.",
+        "overview": "County grant documents identify the Sheriff's Office as the recipient of funding for drone replacement. The award does not establish delivery, current availability, a separate operating team or specific flight assignments. For program status, contact the Sheriff's Office.",
+        "unmanned_systems_relevance": "Public funding for small unmanned aircraft replacement in a county public safety agency.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "capabilities": [],
+        "missions": [
+          "Public safety and emergency response"
+        ],
+        "activity_source_url": "https://pub-gloucesterva.escribemeetings.com/filestream.ashx?DocumentId=24451",
+        "activity_last_verified_at": "2026-12-11",
+        "current_activity": "The county documents a 2026 replacement grant. Equipment delivery and current operations are unconfirmed.",
+        "website_url": "https://gloucesterva.gov/sheriff",
+        "contact_url": "https://gloucesterva.gov/sheriff",
+        "contact_text": "Gloucester County Sheriff's Office general inquiries, not an emergency line.",
+        "contact_phone": "804-693-3890",
+        "location_source_url": "https://gloucesterva.gov/sheriff",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "location_notes": "Public administrative office for the grant recipient. No drone operating location is implied.",
+        "latitude": "37.418018",
+        "longitude": "-76.528809",
+        "location_method": "published"
+      },
+      "reason": "Use the sheriff's official page for inquiries and retain the award as evidence of funding, not a program service menu.",
+      "add_sources": [
+        {
+          "url": "https://pub-gloucesterva.escribemeetings.com/filestream.ashx?DocumentId=24450",
+          "title": "County board memorandum identifying the Sheriff's Office grant"
+        }
+      ]
+    },
+    {
+      "name": "GO TEC Automation and Robotics Talent Pathway",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "location_notes": "",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Workforce and talent"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Systems engineering and integration"
+        ],
+        "unmanned_systems_relevance": "Builds a documented education or credential pathway for unmanned-systems operators, maintainers, engineers, or technicians.",
+        "latitude": "36.579466",
+        "longitude": "-79.356172",
+        "location_method": ""
+      },
+      "after": {
+        "location_source_url": "https://www.ialr.org/contact/",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "location_notes": "Institute for Advanced Learning and Research administrative campus. The program is delivered in multiple school divisions.",
+        "strategic_categories": [
+          "Supporting ecosystem asset",
+          "Workforce and talent",
+          "Programs and initiatives"
+        ],
+        "platform_domains": [
+          "Ground vehicles and robotics"
+        ],
+        "capabilities": [],
+        "unmanned_systems_relevance": "Middle-school robotics and automation exposure supports a future technical workforce. It is not a UAS pilot qualification or an aircraft operations program.",
+        "latitude": "36.578743",
+        "longitude": "-79.357551",
+        "location_method": "published"
+      },
+      "reason": "The program's module list supports robotics career exploration, not a core aircraft operator, engineering provider or pilot credential.",
+      "add_sources": [
+        {
+          "url": "https://www.ialr.org/go-tec/modules/",
+          "title": "GO TEC career exploration modules"
+        }
+      ]
+    },
+    {
+      "name": "GoTAK",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Virginia Beach tactical-communications integrator supporting UAS tracking, counter-UAS sensors, RF payloads, TAK software, provisioning, and sustainment.",
+        "overview": "GoTAK is a Virginia Beach engineering and systems-integration company built around the Team Awareness Kit ecosystem. Its public profile documents RF, counter-UAS, tracking, and RIDAR drone-detection payloads, mission software, plugins, equipment provisioning, deployment, and sustainment.",
+        "unmanned_systems_relevance": "Integrates UAS tracking and counter-UAS sensor data into tactical command-and-control workflows and supports field deployment from Virginia Beach.",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Federal and defense customer access"
+        ],
+        "platform_domains": [
+          "Counter-UAS",
+          "Unmanned aircraft systems"
+        ],
+        "capabilities": [
+          "Command, control, and communications",
+          "Operations, maintenance, and sustainment",
+          "Payloads and mission systems",
+          "Systems engineering and integration"
+        ],
+        "missions": [
+          "Counter-UAS",
+          "ISR",
+          "Public safety and emergency response"
+        ],
+        "activity_last_verified_at": "2026-08-24",
+        "current_activity": "GoTAK currently engineers and supports UAS trackers, drone-detection integrations, RF tools, TAK software, and deployment packages from Virginia Beach.",
+        "contact_url": "https://getgotak.com/pages/about-us",
+        "contact_text": "GoTAK sales and integration inquiries",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_notes": "",
+        "location_precision": "exact",
+        "location_method": "",
+        "latitude": "36.815503",
+        "longitude": "-76.066770",
+        "address_line": "780 Lynnhaven Parkway, Suite 400",
+        "postal_code": "23452"
+      },
+      "after": {
+        "short_description": "Hampton Roads software and systems integration company working with drone-related data.",
+        "overview": "GoTAK develops software integrations and support services for organizations that use the Team Awareness Kit. The company lists drone-related projects as part of its portfolio. Its pages give different contact addresses in Virginia Beach and Norfolk. Confirm the correct location before arranging a visit.",
+        "unmanned_systems_relevance": "Software integration for unmanned aircraft applications, not a confirmed local manufacturing or testing facility.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Companies and solution providers"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems",
+          "Counter-UAS"
+        ],
+        "capabilities": [
+          "Systems engineering and integration"
+        ],
+        "missions": [],
+        "activity_last_verified_at": "2026-12-11",
+        "current_activity": "GoTAK advertises software integration and development services.",
+        "contact_url": "https://getgotak.com/pages/contact",
+        "contact_text": "Company project inquiries. Confirm the correct office before traveling.",
+        "location_source_url": "https://getgotak.com/pages/about-us",
+        "location_last_verified_at": "2026-12-11",
+        "location_notes": "The company identifies Virginia Beach as its base but also publishes a Norfolk contact address. No visitor location has been selected.",
+        "location_precision": "regional",
+        "location_method": "unmapped",
+        "latitude": null,
+        "longitude": null,
+        "address_line": "",
+        "postal_code": ""
+      },
+      "reason": "Company and sales pages disagree on office addresses. Retain the documented Virginia Beach association without a precise pin.",
+      "add_sources": [
+        {
+          "url": "https://getgotak.com/pages/contact",
+          "title": "GoTAK sales and project contact"
+        }
+      ]
+    },
+    {
+      "name": "H2P Solution",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_last_verified_at": "2026-09-16",
+        "location_role": "office",
+        "location_notes": "The company publishes Fairfax as its location, but a specific operating address was not confirmed. The pin is a locality reference, not a training site.",
+        "short_description": "Fairfax counter-UAS training and readiness company serving defense, intelligence, public-safety, and allied organizations.",
+        "overview": "H2P Solution is a Fairfax-based, service-disabled veteran-owned small business focused on counter-UAS readiness. Its services cover threat and capability assessment, planning, leadership education, operator training, tabletop and field exercises, program development, and periodic reassessment.",
+        "unmanned_systems_relevance": "Provides direct counter-UAS workforce, planning, exercise, assessment, and operational-readiness support.",
+        "activity_last_verified_at": "2026-08-24",
+        "current_activity": "H2P currently offers counter-UAS training, readiness assessments, exercises, and program-development support from Fairfax.",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Federal and defense customer access",
+          "Workforce and talent"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Safety, policy, regulatory, and airspace integration",
+          "Testing, evaluation, verification, and validation"
+        ],
+        "missions": [
+          "Counter-UAS",
+          "Force protection and installation security",
+          "Training and experimentation"
+        ]
+      },
+      "after": {
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "",
+        "location_notes": "Company identifies Fairfax only. The map represents the locality, not a training venue.",
+        "short_description": "Fairfax company providing counter-UAS education and program consulting.",
+        "overview": "H2P lists training, assessments and organizational planning services. Use the company inquiry form to ask about audience eligibility, scheduling and course location. No public training facility or open enrollment is established by the Fairfax listing.",
+        "unmanned_systems_relevance": "Workforce education and program support for organizations concerned with counter-UAS readiness.",
+        "activity_last_verified_at": "2026-12-11",
+        "current_activity": "H2P lists consulting and training services. Contact the company to confirm availability.",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Workforce and talent"
+        ],
+        "capabilities": [],
+        "missions": [
+          "Counter-UAS",
+          "Training and experimentation"
+        ]
+      },
+      "reason": "Separate the locality from a confirmed office or test venue. The operator supports an education and consulting classification."
+    }
+  ]
+}
