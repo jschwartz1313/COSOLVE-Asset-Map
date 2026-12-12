@@ -86,4 +86,5 @@ python manage.py apply_catalog_corrections --corrections data/virginia_acceptanc
 python manage.py apply_catalog_corrections --corrections data/virginia_acceptance_batches_24_26_2026_12_11.json
 python manage.py apply_catalog_corrections --corrections data/virginia_acceptance_batches_27_29_2026_12_11.json
 python manage.py apply_catalog_corrections --corrections data/virginia_acceptance_batches_30_32_2026_12_12.json
+python manage.py apply_catalog_corrections --corrections data/virginia_acceptance_batches_33_35_2026_12_12.json
 python manage.py ensure_admin_user --skip-recovery
