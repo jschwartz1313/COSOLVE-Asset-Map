@@ -72,10 +72,18 @@ for (const height of [900, 621, 540, 400]) {
     await page.goto("/map/");
     const active = page.locator('.primary-nav > a[aria-current="page"]');
     const workspace = page.locator(".map-workspace");
+    const header = page.locator(".site-header");
+    const rail = page.locator(".primary-nav");
+    const bounds = await header.boundingBox();
+    expect((await rail.boundingBox()).y).toBe(bounds.y + bounds.height);
+    expect(await header.evaluate(el => getComputedStyle(el).position)).toBe("fixed");
+    await expect(page.locator("html")).toHaveCSS("overscroll-behavior-y", "none");
+    await expect(page.locator(".filter-fields-scroll")).toHaveCSS("overscroll-behavior-y", "contain");
     expect(Math.abs((await active.boundingBox()).y - (await workspace.boundingBox()).y)).toBeLessThanOrEqual(1);
     const more = page.locator(".navigation-menu > summary");
     if (height > 460) await expect(more).toBeInViewport({ ratio: 1 });
     await more.click();
+    expect((await rail.locator(".header-menu-panel").boundingBox()).y).toBeGreaterThanOrEqual(bounds.height);
     const about = page.locator('.header-menu-panel a[href$="/about-data/"]');
     await expect(about).toBeInViewport({ ratio: 1 });
     await about.click();
