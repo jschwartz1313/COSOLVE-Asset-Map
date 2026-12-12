@@ -1103,7 +1103,34 @@
         "location_source_url": "https://www.accomack.gov/292/Public-Safety",
         "location_last_verified_at": "2026-12-11"
       },
-      "reason": "Use the county's current public-safety page, and scope the listing to the emergency response team."
+      "reason": "Use the county's current public-safety page, and scope the listing to the emergency response team.",
+      "accepted_baselines": [
+        {
+          "display_name": "",
+          "website_url": "",
+          "contact_url": "https://www.co.accomack.va.us/departments/public-safety",
+          "short_description": "County emergency-management drone program publicly presented through the Department of Public Safety.",
+          "overview": "County emergency-management drone program publicly presented through the Department of Public Safety. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+          "current_activity": "The Eastern Shore 911 Communications Manual identifies the Accomack County Drone Team as a Department of Public Safety resource available for operational needs across the Eastern Shore and beyond when requested.",
+          "strategic_categories": [
+            "Core unmanned-systems asset",
+            "Multi-domain missions",
+            "Programs and initiatives"
+          ],
+          "missions": [
+            "Public safety and emergency response",
+            "Search and rescue",
+            "Surveying and mapping"
+          ],
+          "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+          "location_role": "",
+          "location_notes": "",
+          "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "activity_status": "active",
+          "location_source_url": "",
+          "location_last_verified_at": null
+        }
+      ]
     },
     {
       "name": "Adaptive Aerospace Group",
@@ -1268,6 +1295,30 @@
         {
           "url": "https://www.albemarle.org/government/fire-rescue/community-risk-reduction-resiliency",
           "title": "County Fire Marshal's Office program and public contact"
+        }
+      ],
+      "accepted_baselines": [
+        {
+          "display_name": "",
+          "website_url": "https://www.albemarle.org/home/showpublisheddocument/27911/638961259487630000",
+          "contact_url": "https://www.albemarle.org/home/showpublisheddocument/27911/638961259487630000",
+          "overview": "County fire-rescue UAS capability documented for fire investigation and emergency operations. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+          "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+          "missions": [
+            "Public safety and emergency response",
+            "Search and rescue",
+            "Surveying and mapping"
+          ],
+          "strategic_categories": [
+            "Core unmanned-systems asset",
+            "Multi-domain missions",
+            "Programs and initiatives"
+          ],
+          "location_role": "",
+          "location_notes": "",
+          "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "location_source_url": "",
+          "location_last_verified_at": null
         }
       ]
     },

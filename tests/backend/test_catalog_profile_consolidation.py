@@ -87,6 +87,30 @@ class CatalogProfileConsolidationTests(TestCase):
 
 @override_settings(REQUIRE_SITE_LOGIN=False, PUBLIC_REGION_SLUG="")
 class PostCorrectionConsolidationTests(TestCase):
+    def test_equipment_legacy_permalink_still_requires_one_matching_child(self):
+        entry = catalog_consolidations()["vcu-arvl-robotic-drone-system"]
+        shared = {
+            "record_type": "facility",
+            "short_description": "University laboratory fixture.",
+            "unmanned_systems_relevance": "Indoor robotics research.",
+            "status": Asset.Status.SOURCE_BACKED,
+            "visibility": Asset.Visibility.PUBLIC,
+            "internal_notes": "Catalog provenance: curated-public-source.",
+        }
+        parent = Asset.objects.create(slug=entry["parent"], name="VCU ARVL", **shared)
+        child = Asset.objects.create(slug=entry["legacy_slug"], name=entry["name"], **shared)
+        other = Asset.objects.create(slug=entry["slug"], name="Different asset", **shared)
+        call_command("consolidate_catalog_profiles", stdout=StringIO(), stderr=StringIO())
+        self.assertEqual(Asset.public.count(), 3)
+        other.slug = "separate-facility"
+        other.save()
+        for _ in range(2):
+            call_command("consolidate_catalog_profiles", stdout=StringIO())
+        parent.refresh_from_db()
+        self.assertEqual(parent.overview.count(entry["summary"]), 1)
+        self.assertRedirects(self.client.get(child.get_absolute_url()), parent.get_absolute_url())
+        self.assertTrue(Asset.public.filter(pk=other.pk).exists())
+
     def test_historical_lab_is_archived_only_after_catalog_corrections(self):
         entry = catalog_consolidations()["virginia-tech-autonomous-systems-and-control-laboratory"]
         shared = {

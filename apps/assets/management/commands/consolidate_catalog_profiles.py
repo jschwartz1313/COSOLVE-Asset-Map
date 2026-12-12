@@ -35,15 +35,25 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         merged = kept = 0
         for slug, entry in catalog_consolidations().items():
-            if entry.get("after_corrections", False) != options["after_corrections"]:
+            if slug != entry["slug"] or (
+                entry.get("after_corrections", False) != options["after_corrections"]
+            ):
                 continue
+            child_slugs = (slug, entry["legacy_slug"]) if entry.get("legacy_slug") else (slug,)
             candidates = Asset.objects.select_for_update().filter(
-                state="VA", slug__in=(slug, entry["parent"])
+                state="VA", slug__in=(*child_slugs, entry["parent"])
             ).order_by("slug")
             by_slug = {asset.slug: asset for asset in candidates}
-            child, parent = by_slug.get(slug), by_slug.get(entry["parent"])
+            children = [by_slug[key] for key in child_slugs if key in by_slug]
+            if len(children) > 1:
+                kept += len(children)
+                self.stderr.write(f"Preserved {slug}: multiple matching listings.")
+                continue
+            if not children:
+                continue
+            child, parent = children[0], by_slug.get(entry["parent"])
             marker = consolidation_marker(entry)
-            if child is None or child.review_comments.filter(body=marker).exists():
+            if child.review_comments.filter(body=marker).exists():
                 continue
             if (
                 child.name != entry["name"]

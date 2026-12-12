@@ -31,8 +31,12 @@ def catalog_consolidations():
     ] + [dict(item, batch=PROJECT_BATCH) for item in projects] + [
         dict(item, batch=ACCEPTANCE_BATCH) for item in acceptance
     ]
-    by_slug = {item["slug"]: item for item in entries}
-    if len(by_slug) != len(entries) or any(item["parent"] in by_slug for item in entries):
+    slugs = [
+        (slug, item) for item in entries
+        for slug in (item["slug"], item.get("legacy_slug")) if slug
+    ]
+    by_slug = dict(slugs)
+    if len(by_slug) != len(slugs) or any(item["parent"] in by_slug for item in entries):
         raise ValueError("Consolidations must have distinct source slugs and retained parents.")
     return by_slug
 
