@@ -95,7 +95,8 @@
         "platform_domains": [
           "Cross-domain autonomy",
           "Unmanned aircraft systems"
-        ]
+        ],
+        "contact_url": "https://home.hamptonu.edu/engineering/uas/"
       },
       "after": {
         "location_source_url": "https://home.hamptonu.edu/about/contact-hu/",
@@ -117,9 +118,60 @@
         ],
         "platform_domains": [
           "Unmanned aircraft systems"
-        ]
+        ],
+        "contact_url": "https://home.hamptonu.edu/engineering/uas/"
       },
-      "reason": "Correct the degree level from a concentration to a B.S. and remove the unrelated cross-domain label."
+      "reason": "Correct the degree level from a concentration to a B.S. and remove the unrelated cross-domain label.",
+      "accepted_baselines": [
+        {
+          "location_source_url": "",
+          "location_method": "",
+          "location_notes": "",
+          "location_last_verified_at": null,
+          "location_role": "",
+          "latitude": "37.023632",
+          "longitude": "-76.338129",
+          "short_description": "Degree concentration, remote-pilot preparation, flight training, data services, and applied UAS research.",
+          "overview": "Degree concentration, remote-pilot preparation, flight training, data services, and applied UAS research. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Systems engineering and integration. Relevant mission areas include Training and experimentation.",
+          "unmanned_systems_relevance": "Builds a documented education or credential pathway for unmanned-systems operators, maintainers, engineers, or technicians.",
+          "contact_text": "Program or parent-organization inquiries",
+          "activity_last_verified_at": "2026-08-21",
+          "current_activity": "Hampton offers an active bachelor-level uncrewed-aircraft-systems curriculum with FAA-aligned remote-pilot preparation, autonomous-flight coursework, applied research, and industry and public-safety partnerships.",
+          "capabilities": [
+            "Operations, maintenance, and sustainment",
+            "Systems engineering and integration"
+          ],
+          "platform_domains": [
+            "Cross-domain autonomy",
+            "Unmanned aircraft systems"
+          ],
+          "contact_url": "https://home.hamptonu.edu/engineering/contact/"
+        },
+        {
+          "location_source_url": "",
+          "location_method": "",
+          "location_notes": "",
+          "location_last_verified_at": null,
+          "location_role": "",
+          "latitude": "37.023632",
+          "longitude": "-76.338129",
+          "short_description": "Degree concentration, remote-pilot preparation, flight training, data services, and applied UAS research.",
+          "overview": "Degree concentration, remote-pilot preparation, flight training, data services, and applied UAS research. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Systems engineering and integration. Relevant mission areas include Training and experimentation.",
+          "unmanned_systems_relevance": "Builds a documented education or credential pathway for unmanned-systems operators, maintainers, engineers, or technicians.",
+          "contact_text": "Program or parent-organization inquiries",
+          "activity_last_verified_at": "2026-08-11",
+          "current_activity": "Hampton offers an active bachelor-level uncrewed-aircraft-systems curriculum with FAA-aligned remote-pilot preparation, autonomous-flight coursework, applied research, and industry and public-safety partnerships.",
+          "capabilities": [
+            "Operations, maintenance, and sustainment",
+            "Systems engineering and integration"
+          ],
+          "platform_domains": [
+            "Cross-domain autonomy",
+            "Unmanned aircraft systems"
+          ],
+          "contact_url": "https://home.hamptonu.edu/engineering/contact/"
+        }
+      ]
     },
     {
       "name": "Hanover County Sheriff's Office sUAS Team",
@@ -440,7 +492,8 @@
         "capabilities": [
           "Operations, maintenance, and sustainment",
           "Perception, sensing, and sensor fusion"
-        ]
+        ],
+        "contact_url": "https://www.henrycountyva.gov/m/directory/department?did=32"
       },
       "after": {
         "location_source_url": "https://www.henrycountyva.gov/m/directory/department?did=32",
@@ -464,9 +517,41 @@
         ],
         "capabilities": [
           "Operations, maintenance, and sustainment"
-        ]
+        ],
+        "contact_url": "https://www.henrycountyva.gov/m/directory/department?did=32"
       },
-      "reason": "Separate existing use from the replacement award; remove unsubstantiated sensing, search and mapping tags."
+      "reason": "Separate existing use from the replacement award; remove unsubstantiated sensing, search and mapping tags.",
+      "accepted_baselines": [
+        {
+          "location_source_url": "",
+          "location_method": "",
+          "location_notes": "",
+          "location_last_verified_at": null,
+          "location_role": "",
+          "latitude": "36.741092",
+          "longitude": "-79.891957",
+          "short_description": "Sheriff's Office drone program documented through the county's CY 2026 replacement-grant authorization.",
+          "overview": "Sheriff's Office drone program documented through the county's CY 2026 replacement-grant authorization. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+          "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+          "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "contact_phone": "",
+          "strategic_categories": [
+            "Core unmanned-systems asset",
+            "Multi-domain missions",
+            "Programs and initiatives"
+          ],
+          "missions": [
+            "Public safety and emergency response",
+            "Search and rescue",
+            "Surveying and mapping"
+          ],
+          "capabilities": [
+            "Operations, maintenance, and sustainment",
+            "Perception, sensing, and sensor fusion"
+          ],
+          "contact_url": "https://www.henrycountyva.gov/AgendaCenter/ViewFile/Agenda/_01272026-344"
+        }
+      ]
     },
     {
       "name": "Heven AeroTech Headquarters",
@@ -517,7 +602,33 @@
           "Propulsion, batteries, fuels, and energy systems"
         ]
       },
-      "reason": "Distinguish headquarters from manufacturing, reflect hydrogen propulsion, and remove unconfirmed mission claims."
+      "reason": "Distinguish headquarters from manufacturing, reflect hydrogen propulsion, and remove unconfirmed mission claims.",
+      "accepted_baselines": [
+        {
+          "location_source_url": "",
+          "location_method": "",
+          "location_notes": "",
+          "location_last_verified_at": null,
+          "location_role": "",
+          "latitude": "38.980842",
+          "longitude": "-77.436011",
+          "location_precision": "exact",
+          "short_description": "Virginia headquarters for a developer of hydrogen-powered and other unmanned aerial systems.",
+          "overview": "Heven develops hydrogen-powered UAS and related propulsion/refuelling products for defense, national security, public safety, and commercial operators. Its published range includes Z1, H2D55, Raider and ATLAS aircraft, plus hydrogen refuellers. The Dulles address is its listed East Coast headquarters, not a public flight range or proof that every product is manufactured there.\n\nFor a mission-fit discussion, request a platform-specific datasheet and demonstration through the solutions team. Key questions are payload and power needs, endurance at that payload, fuel supply and refuelling logistics, training, support, and the intended operating environment. Do not substitute a portfolio-wide performance claim for a quoted aircraft configuration.",
+          "unmanned_systems_relevance": "Provides documented UAS technology, aircraft, services, integration, or operations.",
+          "contact_text": "Heven solutions team: platform specifications, mission-fit discussion and demonstration requests.",
+          "activity_last_verified_at": "2026-11-05",
+          "partnership_opportunities": "Request a platform-specific specification sheet and discuss a demonstration, payload integration or operating concept with the solutions team.",
+          "missions": [
+            "Infrastructure inspection",
+            "Logistics and contested logistics"
+          ],
+          "capabilities": [
+            "Operations, maintenance, and sustainment",
+            "Systems engineering and integration"
+          ]
+        }
+      ]
     },
     {
       "name": "Hopewell Fire and EMS Drone Program",
@@ -851,6 +962,98 @@
             "title": "James City County Police address and administrative telephone"
           }
         }
+      ],
+      "accepted_baselines": [
+        {
+          "location_source_url": "",
+          "location_method": "",
+          "location_notes": "",
+          "location_last_verified_at": null,
+          "location_role": "",
+          "latitude": "37.337991",
+          "longitude": "-76.757712",
+          "short_description": "Police DFR test and operations program providing incident-based aerial awareness and supporting research into drone-delivered AEDs.",
+          "overview": "Police DFR test and operations program providing incident-based aerial awareness and supporting research into drone-delivered AEDs. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+          "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+          "website_url": "",
+          "contact_url": "https://www.jamescitycountyva.gov/m/newsflash/Home/Detail/6334",
+          "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "contact_email": "tayleb.brooks@jamescitycountyva.gov",
+          "contact_phone": "757-592-5618",
+          "activity_last_verified_at": "2026-10-20",
+          "current_activity": "The county reports that testing was completed and live drone-delivered AED operations began August 1, 2026, within its joint Police and Fire DFR response. The program provides incident-based aerial awareness and AED delivery under county procedures. The Law Enforcement Center reference point is not every launch or deployment site, and this record does not authorize independent public flight operations.",
+          "partnership_opportunities": "Public and research inquiries can be directed to the Police Department public information office.",
+          "strategic_categories": [
+            "Core unmanned-systems asset",
+            "Multi-domain missions",
+            "Programs and initiatives"
+          ],
+          "missions": [
+            "Public safety and emergency response",
+            "Search and rescue",
+            "Surveying and mapping"
+          ]
+        },
+        {
+          "location_source_url": "",
+          "location_method": "",
+          "location_notes": "",
+          "location_last_verified_at": null,
+          "location_role": "",
+          "latitude": "37.337991",
+          "longitude": "-76.757712",
+          "short_description": "Police DFR test and operations program providing incident-based aerial awareness and supporting research into drone-delivered AEDs.",
+          "overview": "Police DFR test and operations program providing incident-based aerial awareness and supporting research into drone-delivered AEDs. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+          "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+          "website_url": "",
+          "contact_url": "https://www.jamescitycountyva.gov/m/newsflash/Home/Detail/6334",
+          "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "contact_email": "tayleb.brooks@jamescitycountyva.gov",
+          "contact_phone": "757-592-5618",
+          "activity_last_verified_at": "2026-08-11",
+          "current_activity": "The county reports that testing was completed and live drone-delivered AED operations began August 1, 2026, within its joint Police and Fire DFR response. The program provides incident-based aerial awareness and AED delivery under county procedures. The Law Enforcement Center reference point is not every launch or deployment site, and this record does not authorize independent public flight operations.",
+          "partnership_opportunities": "Public and research inquiries can be directed to the Police Department public information office.",
+          "strategic_categories": [
+            "Core unmanned-systems asset",
+            "Multi-domain missions",
+            "Programs and initiatives"
+          ],
+          "missions": [
+            "Public safety and emergency response",
+            "Search and rescue",
+            "Surveying and mapping"
+          ]
+        },
+        {
+          "location_source_url": "",
+          "location_method": "",
+          "location_notes": "",
+          "location_last_verified_at": null,
+          "location_role": "",
+          "latitude": "37.337991",
+          "longitude": "-76.757712",
+          "short_description": "Police DFR test and operations program providing incident-based aerial awareness and supporting research into drone-delivered AEDs.",
+          "overview": "Police DFR test and operations program providing incident-based aerial awareness and supporting research into drone-delivered AEDs. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+          "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+          "website_url": "",
+          "contact_url": "https://www.jamescitycountyva.gov/m/newsflash/Home/Detail/6334",
+          "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "contact_email": "tayleb.brooks@jamescitycountyva.gov",
+          "contact_phone": "757-592-5618",
+          "activity_last_verified_at": "2026-08-21",
+          "current_activity": "The county reports that testing was completed and live drone-delivered AED operations began August 1, 2026, within its joint Police and Fire DFR response. The program provides incident-based aerial awareness and AED delivery under county procedures. The Law Enforcement Center reference point is not every launch or deployment site, and this record does not authorize independent public flight operations.",
+          "partnership_opportunities": "Public and research inquiries can be directed to the Police Department public information office.",
+          "strategic_categories": [
+            "Core unmanned-systems asset",
+            "Multi-domain missions",
+            "Programs and initiatives"
+          ],
+          "missions": [
+            "Public safety and emergency response",
+            "Search and rescue",
+            "Surveying and mapping"
+          ]
+        }
       ]
     },
     {
@@ -1052,6 +1255,36 @@
             "title": "Laurel Ridge Small Unmanned Aircraft Systems Flight Operator career studies certificate"
           }
         }
+      ],
+      "accepted_baselines": [
+        {
+          "location_source_url": "",
+          "location_method": "",
+          "location_notes": "",
+          "location_last_verified_at": null,
+          "location_role": "",
+          "latitude": "39.036001",
+          "longitude": "-78.267336",
+          "short_description": "Community-college UMS coursework including remote-pilot ground school and small-UAS operations.",
+          "overview": "Community-college UMS coursework including remote-pilot ground school and small-UAS operations. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Systems engineering and integration. Relevant mission areas include Training and experimentation.",
+          "unmanned_systems_relevance": "Builds a documented education or credential pathway for unmanned-systems operators, maintainers, engineers, or technicians.",
+          "website_url": "https://courses.vccs.edu/colleges/laurelridge/courses/UMS-UnmannedSystems",
+          "contact_url": "https://courses.vccs.edu/colleges/lfcc/courses/UMS-UnmannedSystems",
+          "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "contact_phone": "",
+          "display_name": "",
+          "missions": [
+            "Training and experimentation"
+          ],
+          "capabilities": [
+            "Operations, maintenance, and sustainment",
+            "Systems engineering and integration"
+          ],
+          "platform_domains": [
+            "Cross-domain autonomy",
+            "Unmanned aircraft systems"
+          ]
+        }
       ]
     },
     {
@@ -1122,6 +1355,34 @@
             "url": "https://www.leesburgva.gov/departments/police/about-the-lpd/general-orders",
             "title": "General orders including 233"
           }
+        }
+      ],
+      "accepted_baselines": [
+        {
+          "location_source_url": "",
+          "location_method": "",
+          "location_notes": "",
+          "location_last_verified_at": null,
+          "location_role": "",
+          "latitude": "39.112434",
+          "longitude": "-77.547039",
+          "short_description": "Police UAS team supporting searches, tactical response, crash documentation, and incident awareness.",
+          "overview": "Police UAS team supporting searches, tactical response, crash documentation, and incident awareness. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+          "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+          "website_url": "https://www.leesburgva.gov/departments/police/about-the-lpd/investigations-operational-support-bureau/specialty-units/unmaned-aircraft-systems-uas-team",
+          "contact_url": "https://www.leesburgva.gov/departments/police/about-the-lpd/investigations-operational-support-bureau/specialty-units/unmaned-aircraft-systems-uas-team",
+          "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "contact_phone": "",
+          "strategic_categories": [
+            "Core unmanned-systems asset",
+            "Multi-domain missions",
+            "Programs and initiatives"
+          ],
+          "missions": [
+            "Public safety and emergency response",
+            "Search and rescue",
+            "Surveying and mapping"
+          ]
         }
       ]
     },
@@ -1872,7 +2133,8 @@
           "Public safety and emergency response",
           "Search and rescue",
           "Surveying and mapping"
-        ]
+        ],
+        "contact_url": "https://www.lynchburgva.gov/m/directory/department?did=33"
       },
       "after": {
         "location_source_url": "https://www.lynchburgva.gov/m/directory/department?did=33",
@@ -1895,9 +2157,38 @@
         "missions": [
           "Public safety and emergency response",
           "Search and rescue"
-        ]
+        ],
+        "contact_url": "https://www.lynchburgva.gov/m/directory/department?did=33"
       },
-      "reason": "Date historical capabilities, restore the administration phone, and mark the Census street match approximate."
+      "reason": "Date historical capabilities, restore the administration phone, and mark the Census street match approximate.",
+      "accepted_baselines": [
+        {
+          "location_source_url": "",
+          "location_method": "",
+          "location_notes": "",
+          "location_last_verified_at": null,
+          "location_role": "",
+          "short_description": "Fire department UAV team with thermal imaging for fire, hazmat, search, and technical-rescue calls.",
+          "overview": "Fire department UAV team with thermal imaging for fire, hazmat, search, and technical-rescue calls. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+          "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+          "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "contact_phone": "",
+          "latitude": "37.413626",
+          "longitude": "-79.146594",
+          "location_precision": "site",
+          "strategic_categories": [
+            "Core unmanned-systems asset",
+            "Multi-domain missions",
+            "Programs and initiatives"
+          ],
+          "missions": [
+            "Public safety and emergency response",
+            "Search and rescue",
+            "Surveying and mapping"
+          ],
+          "contact_url": "https://www.lynchburgva.gov/ArchiveCenter/ViewFile/Item/64"
+        }
+      ]
     },
     {
       "name": "Lynchburg Police Drone Unit",
@@ -1976,6 +2267,39 @@
             "title": "Lynchburg Police information desk and headquarters address"
           }
         }
+      ],
+      "accepted_baselines": [
+        {
+          "location_source_url": "",
+          "location_method": "",
+          "location_notes": "",
+          "location_last_verified_at": null,
+          "location_role": "",
+          "latitude": "37.383136",
+          "longitude": "-79.162529",
+          "short_description": "Drone unit listed by the City of Lynchburg as part of the Police Department.",
+          "overview": "Police drone unit documented for municipal law-enforcement and incident-response operations. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+          "unmanned_systems_relevance": "Lynchburg documents a Drone Unit within its police department. The cited city material identifies the unit but does not establish a drone-as-first-responder service or publish its current operating scope.",
+          "website_url": "https://www.lynchburgva.gov/m/directory/department?did=64",
+          "contact_url": "https://lynchburgva.gov/DocumentCenter/View/4331",
+          "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "contact_phone": "",
+          "address_line": "3405 Odd Fellows Road",
+          "strategic_categories": [
+            "Core unmanned-systems asset",
+            "Multi-domain missions",
+            "Programs and initiatives"
+          ],
+          "missions": [
+            "Public safety and emergency response",
+            "Search and rescue",
+            "Surveying and mapping"
+          ],
+          "capabilities": [
+            "Operations, maintenance, and sustainment",
+            "Perception, sensing, and sensor fusion"
+          ]
+        }
       ]
     },
     {
@@ -2045,6 +2369,39 @@
             "url": "https://www.madisonco.virginia.gov/268/Sheriff",
             "title": "Madison Sheriff administrative contact"
           }
+        }
+      ],
+      "accepted_baselines": [
+        {
+          "location_source_url": "",
+          "location_method": "",
+          "location_notes": "",
+          "location_last_verified_at": null,
+          "location_role": "",
+          "latitude": "38.380193",
+          "longitude": "-78.257441",
+          "short_description": "Sheriff's Office unmanned-aircraft capability supported by a CY 2026 DCJS replacement grant.",
+          "overview": "Sheriff's Office unmanned-aircraft capability supported by a CY 2026 DCJS replacement grant. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+          "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+          "website_url": "https://www.madisonco.virginia.gov/AgendaCenter/ViewFile/Agenda/_02102026-398",
+          "contact_text": "Madison County Sheriff's Office",
+          "activity_last_verified_at": "2026-08-11",
+          "current_activity": "Madison County appropriated its CY 2026 unmanned-aircraft replacement grant directly to the Sheriff's Office, confirming the operating agency.",
+          "activity_status": "active",
+          "strategic_categories": [
+            "Core unmanned-systems asset",
+            "Multi-domain missions",
+            "Programs and initiatives"
+          ],
+          "missions": [
+            "Public safety and emergency response",
+            "Search and rescue",
+            "Surveying and mapping"
+          ],
+          "capabilities": [
+            "Operations, maintenance, and sustainment",
+            "Perception, sensing, and sensor fusion"
+          ]
         }
       ]
     },

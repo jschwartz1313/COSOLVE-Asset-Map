@@ -40,6 +40,7 @@ class CatalogCorrectionTests(TestCase):
         }
 
     def apply(self, items=None):
+        out = StringIO()
         with TemporaryDirectory() as directory:
             path = Path(directory) / "corrections.json"
             path.write_text(
@@ -50,8 +51,20 @@ class CatalogCorrectionTests(TestCase):
                     }
                 )
             )
-            call_command("apply_catalog_corrections", corrections=path, stdout=StringIO())
+            call_command("apply_catalog_corrections", corrections=path, stdout=out)
         self.asset.refresh_from_db()
+        return out.getvalue()
+
+    def test_conflict_reports_closest_field_names_without_edit_values(self):
+        self.item["accepted_baselines"] = [{**self.item["before"], "longitude": -78}]
+        self.asset.city = "Unpublished change"
+        self.asset.longitude = -78
+        self.asset.save()
+        log = self.apply()
+        self.assertIn("closest baseline differs on: city\n", log)
+        self.assertNotIn(self.asset.city, log)
+        self.assertNotIn(self.asset.name, log)
+        self.assertEqual(self.asset.longitude, Decimal("-78"))
 
     def test_matching_coordinates_update_once_without_publishing(self):
         self.apply()

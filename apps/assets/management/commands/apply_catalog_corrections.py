@@ -168,18 +168,28 @@ class Command(BaseCommand):
             if asset.review_comments.filter(body__startswith=marker).exists():
                 continue
             # Treat location/text groups atomically: never combine staff and catalog coordinates.
-            baseline_matches = any(
-                all(
-                    same_value(current_value(asset, field), value)
-                    for field, value in baseline.items()
-                )
-                for baseline in [before, *accepted_baselines]
+            current = {field: current_value(asset, field) for field in before}
+            differences = min(
+                (
+                    [
+                        field for field, value in baseline.items()
+                        if not same_value(current[field], value)
+                    ]
+                    for baseline in [before, *accepted_baselines]
+                ),
+                key=len,
             )
             already_current = all(
-                same_value(current_value(asset, field), final_values[item["name"]][field])
+                same_value(current[field], final_values[item["name"]][field])
                 for field in after
             )
+            baseline_matches = not differences
             if not baseline_matches and (archive or not already_current):
+                # Only log the manifest key and field names, never staff-entered values.
+                self.stdout.write(
+                    f"Preserved correction {key}; closest baseline differs on: "
+                    + ", ".join(sorted(differences))
+                )
                 conflict_marker = f"{CONFLICT_PREFIX} {key}"
                 if not asset.review_comments.filter(body__startswith=conflict_marker).exists():
                     AssetReviewComment.objects.create(
@@ -243,6 +253,7 @@ class Command(BaseCommand):
                 ):
                     source_conflict = True
             if source_conflict:
+                self.stdout.write(f"Preserved correction {key}; source guard did not match.")
                 conflict_marker = f"{CONFLICT_PREFIX} {key}"
                 if not asset.review_comments.filter(body__startswith=conflict_marker).exists():
                     AssetReviewComment.objects.create(
