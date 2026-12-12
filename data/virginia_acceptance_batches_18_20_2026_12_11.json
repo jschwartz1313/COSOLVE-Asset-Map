@@ -1,0 +1,2279 @@
+{
+  "reviewed_at": "2026-12-11",
+  "description": "Guarded Virginia catalog acceptance corrections for batches 18 through 20.",
+  "corrections": [
+    {
+      "name": "Hampton Joint Police and Fire UAS Unit",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "37.028113",
+        "longitude": "-76.343479",
+        "short_description": "Joint city UAS capability governed for police, fire, rescue, emergency-management, and public-safety missions.",
+        "overview": "Joint city UAS capability governed for police, fire, rescue, emergency-management, and public-safety missions. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "contact_url": "https://www.hampton.gov/directory",
+        "contact_text": "Program or parent-organization inquiries",
+        "contact_phone": "",
+        "address_line": "22 Lincoln Street",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://www.hampton.gov/m/directory/department?did=32",
+        "location_method": "published",
+        "location_notes": "Hampton Police public office. The pin does not identify a flight area.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "latitude": "37.028465",
+        "longitude": "-76.344286",
+        "short_description": "Joint Hampton police and fire team providing aerial support for city emergency response.",
+        "overview": "Hampton's organizational plan describes a shared police and fire unit. The police policy explains how the department oversees aircraft use and assigns responsibility. Municipal teams can use the policy as a reference for structuring their own programs.",
+        "unmanned_systems_relevance": "City drone operations support incident assessment across two public-safety departments.",
+        "contact_url": "https://www.hampton.gov/m/directory/department?did=32",
+        "contact_text": "Hampton Police non-emergency line. Ask for the UAS program for policy or coordination questions.",
+        "contact_phone": "757-727-6111",
+        "address_line": "40 Lincoln Street",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response"
+        ]
+      },
+      "reason": "Use the Police address rather than City Hall and keep only documented public-safety functions.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.hampton.gov/directory",
+          "source": {
+            "url": "https://www.hampton.gov/m/directory/department?did=32",
+            "title": "Hampton Police address and non-emergency telephone"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "url": "https://www.hampton.gov/DocumentCenter/View/31909/Hampton-Police---Organizational-Plan",
+          "title": "Hampton Police organizational plan: joint UAV unit"
+        }
+      ]
+    },
+    {
+      "name": "Hampton University Uncrewed Aircraft Systems Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "37.023632",
+        "longitude": "-76.338129",
+        "short_description": "Degree concentration, remote-pilot preparation, flight training, data services, and applied UAS research.",
+        "overview": "Degree concentration, remote-pilot preparation, flight training, data services, and applied UAS research. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Systems engineering and integration. Relevant mission areas include Training and experimentation.",
+        "unmanned_systems_relevance": "Builds a documented education or credential pathway for unmanned-systems operators, maintainers, engineers, or technicians.",
+        "contact_text": "Hampton University Department of Aviation",
+        "activity_last_verified_at": "2026-08-21",
+        "current_activity": "Hampton offers an active bachelor-level uncrewed-aircraft-systems curriculum with FAA-aligned remote-pilot preparation, autonomous-flight coursework, applied research, and industry and public-safety partnerships.",
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Systems engineering and integration"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://home.hamptonu.edu/about/contact-hu/",
+        "location_method": "published",
+        "location_notes": "University main campus address, not a designated flight training area.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "campus",
+        "latitude": "37.021998",
+        "longitude": "-76.337643",
+        "short_description": "Hampton University offers a B.S. in Uncrewed Aircraft Systems with remote pilot preparation and autonomous flight coursework.",
+        "overview": "Students study how to plan and carry out drone flights and work with autonomous systems. The Department of Aviation describes FAA remote pilot certification as part of the degree. Ask the department about the course sequence, flight training and opportunities for applied research.",
+        "unmanned_systems_relevance": "A dedicated aviation degree prepares students to operate uncrewed aircraft and work with automated flight systems.",
+        "contact_text": "Department of Aviation for admissions, course requirements and collaboration inquiries.",
+        "activity_last_verified_at": "2026-12-11",
+        "current_activity": "The university lists a bachelor’s degree in Uncrewed Aircraft Systems through the Department of Aviation.",
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Autonomy and artificial intelligence"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "reason": "Correct the degree level from a concentration to a B.S. and remove the unrelated cross-domain label."
+    },
+    {
+      "name": "Hanover County Sheriff's Office sUAS Team",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "37.764637",
+        "longitude": "-77.366613",
+        "short_description": "Sheriff's Office team supporting missing-person searches, crash documentation, situational awareness, and high-risk missions.",
+        "overview": "Sheriff's Office team supporting missing-person searches, crash documentation, situational awareness, and high-risk missions. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "contact_url": "https://www.hanoversheriff.com/directory.aspx",
+        "contact_text": "Program or parent-organization inquiries",
+        "contact_phone": "",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://www.hanoversheriff.com/412/sUAS-Team",
+        "location_method": "published",
+        "location_notes": "Public Sheriff’s Office address. Aircraft operations take place across the county.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "latitude": "37.764954",
+        "longitude": "-77.366556",
+        "short_description": "Hanover County deputies use small drones to help locate missing people and document crashes.",
+        "overview": "The small unmanned aircraft team works with other Sheriff’s Office teams to search for missing or endangered people. It also provides aerial views for traffic crash documentation. Contact the office to discuss interagency coordination or the use of aerial imagery in crash reports.",
+        "unmanned_systems_relevance": "This county program combines airborne observation with search and incident documentation.",
+        "contact_url": "https://www.hanoversheriff.com/412/sUAS-Team",
+        "contact_text": "Hanover County Sheriff’s Office general inquiries. Ask for the sUAS team.",
+        "contact_phone": "804-365-6110",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ]
+      },
+      "reason": "Use the team page for program inquiries and distinguish the office from a flight site."
+    },
+    {
+      "name": "Harrisonburg Police and Fire Drone and Robot Unit",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "38.450481",
+        "longitude": "-78.868385",
+        "short_description": "Joint police and fire unit operating drones and robots for law enforcement, fire, rescue, hazmat, and regional support.",
+        "overview": "Joint police and fire unit operating drones and robots for law enforcement, fire, rescue, hazmat, and regional support. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "contact_text": "Program or parent-organization inquiries",
+        "contact_phone": "540-434-4436",
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://www.harrisonburgva.gov/contact-hpd",
+        "location_method": "published",
+        "location_notes": "Police headquarters is the public coordination address for the joint unit.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "latitude": "38.450665",
+        "longitude": "-78.868543",
+        "short_description": "Joint Harrisonburg police and fire unit using drones and robots to assess critical incidents.",
+        "overview": "Harrisonburg police and fire personnel share a Drone and Robot Unit. Its role is to give incident commanders information during emergency response. The city describes the unit within its specialty teams, not as a facility for outside testing.",
+        "unmanned_systems_relevance": "The unit combines aircraft and ground robotics for public-safety incident assessment.",
+        "contact_text": "Harrisonburg Police Administration for program questions. Ask for the joint Drone and Robot Unit.",
+        "contact_phone": "540-437-2600",
+        "missions": [
+          "Public safety and emergency response"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems",
+          "Ground vehicles and robotics"
+        ]
+      },
+      "reason": "Add ground robotics, remove unconfirmed mapping and search tags and route inquiries to administration."
+    },
+    {
+      "name": "Haymarket Police Department Drone Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "38.812184",
+        "longitude": "-77.636347",
+        "short_description": "Haymarket police drone program retained from prior documentation; the town is also listed in the CY 2026 aircraft-replacement awards.",
+        "overview": "Haymarket's police drone program is retained from prior public documentation. The current DCJS schedule and board minutes support a CY 2026 replacement award to the town. The older local packet is unavailable, so the earlier fully-implemented claim has not been freshly reconfirmed. The map point is the public Town Hall / police contact site, not drone storage or a launch location.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "contact_url": "https://www.townofhaymarket.org/1293/Police-Department",
+        "contact_text": "Haymarket Police Department",
+        "activity_last_verified_at": "2026-09-04",
+        "activity_source_url": "https://www.dcjs.virginia.gov/sites/dcjs.virginia.gov/files/meetingminutes/criminal-justice-services-board/2025-12-08.pdf",
+        "current_activity": "The DCJS award schedule and board minutes support a CY 2026 unmanned-aircraft replacement award for Haymarket. A fresh working copy of the older police report and current operating details still need confirmation.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Perception, sensing, and sensor fusion"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://www.townofhaymarket.org/1293/Police-Department",
+        "location_method": "published",
+        "location_notes": "Public town contact address. Contact the department before visiting.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "latitude": "38.812497",
+        "longitude": "-77.636315",
+        "short_description": "Haymarket Police reported implementing a drone program in 2022. The town received a 2026 aircraft replacement award.",
+        "overview": "The department identified drone program implementation among its 2022 accomplishments. The state award schedule later listed the town for replacement funding. Contact Haymarket Police to confirm the current scope of the program and any opportunities for agency coordination.",
+        "unmanned_systems_relevance": "Local public-safety drone program with documented equipment replacement funding. The award does not establish which missions are currently flown.",
+        "contact_url": "https://www.townofhaymarket.org/1455/Frequently-Asked-Questions",
+        "contact_text": "Haymarket Police station for non-emergency program questions, distinct from the Town Hall switchboard.",
+        "activity_last_verified_at": "2026-12-11",
+        "activity_source_url": "https://www.vaco.org/wp-content/uploads/2025/12/DCJS-Meeting-UAB-Chart.pdf",
+        "current_activity": "The 2026 award schedule lists $20,231 for Haymarket. It does not confirm delivery or flight activity.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ]
+      },
+      "reason": "Separate historical implementation from later funding, remove inferred missions and verify the station number.",
+      "add_sources": [
+        {
+          "url": "https://www.townofhaymarket.org/1455/Frequently-Asked-Questions",
+          "title": "Haymarket Police station telephone and FAQs"
+        }
+      ]
+    },
+    {
+      "name": "HDT Robotics BLADE Fredericksburg Facility",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "38.265887",
+        "longitude": "-77.463924",
+        "short_description": "Fredericksburg HDT Robotics facility producing robotic arms and Hunter WOLF unmanned ground vehicles under the BLADE brand.",
+        "overview": "HDT Robotics, operating as BLADE, develops robotic manipulators and unmanned ground vehicles from its Fredericksburg operation. Published Hunter WOLF applications include equipment and supply transport, communications support, casualty evacuation, sensing and exported electrical power. Its modular interfaces allow different autonomy and mission-payload configurations; the appropriate capability depends on the vehicle version and integration package rather than a single company-wide performance figure.\n\nA platform customer or technology partner can request a demonstration, evaluation or custom solution and discuss payload interfaces, control modes, terrain, power needs and maintenance support. Agree the exact configuration, acceptance evidence, delivery, training and test location with the team. The operator lists a direct Fredericksburg facility number; a manufacturing address and company demonstrations do not establish a public off-road proving ground.",
+        "unmanned_systems_relevance": "The operator publishes its Fredericksburg address and current ground-robot products. HDT announced its BLADE branding in March 2026; the legal operating entity remains HDT Robotics, LLC.",
+        "contact_text": "Published Fredericksburg Battle Lab and Advanced Development Engineering Center number. The robotics website also accepts demo, evaluation and custom-solution requests.",
+        "activity_last_verified_at": "2026-09-04",
+        "current_activity": "Fredericksburg HDT Robotics facility producing robotic arms and Hunter WOLF unmanned ground vehicles under the BLADE brand.",
+        "record_type": "organization",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing and supply chain"
+        ],
+        "missions": [
+          "Logistics and contested logistics",
+          "Training and experimentation"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Manufacturing, materials, and prototyping",
+          "Systems engineering and integration"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://www.hdtglobal.com/about/office-locations/",
+        "location_method": "published",
+        "location_notes": "The company identifies this building as its Fredericksburg development center.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "research",
+        "latitude": "38.264462",
+        "longitude": "-77.461360",
+        "short_description": "Fredericksburg engineering center for HDT Robotics, operating as BLADE, working on robotic arms and uncrewed ground vehicles.",
+        "overview": "HDT lists this site as its Battle Lab and Advanced Development Engineering Center. Its robotics team develops ground vehicles and manipulators. Organizations can contact the company to discuss a demonstration, an evaluation or a custom engineering project.",
+        "unmanned_systems_relevance": "Ground robotics and integration engineering are documented. The address alone does not establish a production line or public test range.",
+        "contact_text": "Fredericksburg engineering center by phone. The email is for general corporate inquiries. Arrange visits with the company.",
+        "activity_last_verified_at": "2026-12-11",
+        "current_activity": "HDT continues to describe robotics engineering under the BLADE brand.",
+        "record_type": "facility",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ],
+        "missions": [],
+        "capabilities": [
+          "Systems engineering and integration",
+          "Autonomy and artificial intelligence"
+        ]
+      },
+      "reason": "Classify the named engineering center as a facility, not a general organization or an assumed production plant."
+    },
+    {
+      "name": "Henrico Fire Robotics Response Team",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "37.630251",
+        "longitude": "-77.527333",
+        "short_description": "Fire specialty team using aerial and ground robotic systems for hazardous and complex incidents.",
+        "overview": "Fire specialty team using aerial and ground robotic systems for hazardous and complex incidents. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "contact_url": "https://henrico.gov/contact-us",
+        "contact_text": "Program or parent-organization inquiries",
+        "contact_phone": "",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://henrico.gov/services/fireems-reports/",
+        "location_method": "published",
+        "location_notes": "Public Safety Building, used for administrative inquiries. Not a flight or training site.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "latitude": "37.630092",
+        "longitude": "-77.528645",
+        "short_description": "Henrico firefighters use small aircraft and thermal imaging for wildfire assessment, searches and incident response.",
+        "overview": "The Division of Fire describes a team of certified remote pilots who provide aerial views to incident commanders. Thermal imagery helps crews assess fire spread and search for missing people. Other agencies can ask Fire Administration about training and coordination.",
+        "unmanned_systems_relevance": "A small aircraft program for fire service imaging and search. The specialty team description does not establish a ground robotics service.",
+        "contact_url": "https://henrico.gov/fire/",
+        "contact_text": "Division of Fire administration. Ask about the Robotics Response Team for non-emergency inquiries.",
+        "contact_phone": "804-501-4900",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue"
+        ]
+      },
+      "reason": "Replace the generic county contact and remove unsupported ground robotics and mapping claims.",
+      "replace_sources": [
+        {
+          "old_url": "https://henrico.gov/services/fireems-reports/1000",
+          "source": {
+            "url": "https://henrico.gov/services/fireems-reports/",
+            "title": "Division of Fire public office and telephone"
+          }
+        },
+        {
+          "old_url": "https://henrico.gov/contact-us",
+          "source": {
+            "url": "https://henrico.gov/fire/",
+            "title": "Henrico Division of Fire"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Henry County Sheriff's Office Drone Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "36.741092",
+        "longitude": "-79.891957",
+        "short_description": "Sheriff's Office drone program documented through the county's CY 2026 replacement-grant authorization.",
+        "overview": "Sheriff's Office drone program documented through the county's CY 2026 replacement-grant authorization. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "contact_text": "Program or parent-organization inquiries",
+        "contact_phone": "",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Perception, sensing, and sensor fusion"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://www.henrycountyva.gov/m/directory/department?did=32",
+        "location_method": "published",
+        "location_notes": "Sheriff’s Office public address for correspondence, not a launch site.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "latitude": "36.742497",
+        "longitude": "-79.892127",
+        "short_description": "Henry County Sheriff’s Office reported using a drone and received state funding for its replacement.",
+        "overview": "In a January 2026 county board packet, the Sheriff’s Office describes a $15,971 grant to replace a drone already used by the department. The packet documents the operator and purpose of the purchase, but not the replacement aircraft’s delivery or its assigned missions.",
+        "unmanned_systems_relevance": "Documented county law enforcement drone use and procurement, rather than a public flight facility.",
+        "contact_text": "Henry County Sheriff’s Office for administrative and equipment program questions.",
+        "contact_phone": "276-656-4200",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ]
+      },
+      "reason": "Separate existing use from the replacement award; remove unsubstantiated sensing, search and mapping tags."
+    },
+    {
+      "name": "Heven AeroTech Headquarters",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "38.980842",
+        "longitude": "-77.436011",
+        "location_precision": "exact",
+        "short_description": "Virginia headquarters for a developer of hydrogen-powered and other unmanned aerial systems.",
+        "overview": "Heven develops hydrogen-powered UAS and related propulsion/refuelling products for defense, national security, public safety, and commercial operators. Its published range includes Z1, H2D55, Raider and ATLAS aircraft, plus hydrogen refuellers. The Dulles address is its listed East Coast headquarters, not a public flight range or proof that every product is manufactured there.\n\nFor a mission-fit discussion, request a platform-specific datasheet and demonstration through the solutions team. Key questions are payload and power needs, endurance at that payload, fuel supply and refuelling logistics, training, support, and the intended operating environment. Do not substitute a portfolio-wide performance claim for a quoted aircraft configuration.",
+        "unmanned_systems_relevance": "Provides documented UAS technology, aircraft, services, integration, or operations.",
+        "contact_text": "Heven solutions team: platform specifications, mission-fit discussion and demonstration requests.",
+        "activity_last_verified_at": "2026-11-05",
+        "partnership_opportunities": "Request a platform-specific specification sheet and discuss a demonstration, payload integration or operating concept with the solutions team.",
+        "missions": [
+          "Infrastructure inspection",
+          "Logistics and contested logistics"
+        ],
+        "capabilities": [
+          "Manufacturing, materials, and prototyping",
+          "Operations, maintenance, and sustainment",
+          "Systems engineering and integration"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://hevenaerotech.com/contact-us/",
+        "location_method": "published",
+        "location_notes": "East Coast headquarters at the published Dulles address. The pin represents the building, not a specific suite or flight facility.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "headquarters",
+        "latitude": "38.981542",
+        "longitude": "-77.436095",
+        "location_precision": "site",
+        "short_description": "Dulles office of Heven AeroTech, a developer of hydrogen-powered uncrewed aircraft and refueling equipment.",
+        "overview": "Heven lists uncrewed aircraft and hydrogen refueling equipment. Prospective users can request product information or a demonstration and ask about support, training and fuel availability. Confirm the specific offering with the company before planning a project.",
+        "unmanned_systems_relevance": "The company develops propulsion and aircraft systems for UAS. Its Virginia headquarters is a contact point, not evidence of local manufacturing.",
+        "contact_text": "Heven AeroTech solutions team for product questions and demonstration requests.",
+        "activity_last_verified_at": "2026-12-11",
+        "partnership_opportunities": "Contact the solutions team about product availability and demonstrations.",
+        "missions": [],
+        "capabilities": [
+          "Systems engineering and integration",
+          "Propulsion, batteries, fuels, and energy systems"
+        ]
+      },
+      "reason": "Distinguish headquarters from manufacturing, reflect hydrogen propulsion, and remove unconfirmed mission claims."
+    },
+    {
+      "name": "Hopewell Fire and EMS Drone Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "37.304522",
+        "longitude": "-77.283966",
+        "overview": "The city assigns its drone capability to the Fire & EMS Emergency Management team. The department reports that the team brought the program into service and that a 2025 donation funded replacement equipment. The program is a reference for municipalities seeking to understand how a fire department organizes and sustains a drone capability. The city does not advertise a separately bookable drone field or a flight service for outside users.\n\nUse the Fire & EMS office for non-emergency program questions. Ask to be connected with Emergency Management if discussing an exercise or interagency coordination.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "website_url": "https://hopewellva.gov/510/Operations",
+        "contact_text": "Fire & EMS administrative office; ask for Emergency Management for non-emergency drone program inquiries.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://www.hopewellva.gov/192/Fire-EMS",
+        "location_method": "published",
+        "location_notes": "Fire and EMS office for coordination, not the location of aircraft or operations.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "latitude": "37.303595",
+        "longitude": "-77.281506",
+        "overview": "Hopewell assigns drone operations to its Emergency Management team. The department describes aerial video for incident commanders and the emergency operations center. A December 2025 city release documents a donation for replacement equipment.",
+        "unmanned_systems_relevance": "A fire department example of incorporating aerial video into emergency response and incident management.",
+        "website_url": "https://www.hopewellva.gov/510/Operations",
+        "contact_text": "Fire and EMS administration by phone. Ask for Emergency Management. The email is the general city inbox.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue"
+        ]
+      },
+      "reason": "Use the city’s canonical operations page and distinguish the department phone from the citywide email."
+    },
+    {
+      "name": "I Fly Drones Richmond Services and Training",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "overview": "Richmond-area drone-services business offering imagery, mapping, inspection, equipment support, and pilot training. The operator publishes aerial mapping, thermal imaging, drone repair, and instructional services. The marker denotes its publicly listed business contact address, not a flight-training field or public drop-in facility.",
+        "unmanned_systems_relevance": "The operator publishes aerial mapping, thermal imaging, drone repair, and instructional services. The marker denotes its publicly listed business contact address, not a flight-training field or public drop-in facility.",
+        "contact_text": "Public organization or facility contact; mapped address is a contact site, not an operating area.",
+        "activity_last_verified_at": "2026-09-04",
+        "location_precision": "site",
+        "latitude": "37.615098",
+        "longitude": "-77.574380",
+        "address_line": "9507 Lyndonway Drive",
+        "postal_code": "23229"
+      },
+      "after": {
+        "location_source_url": "https://iflydrones.com/contact/",
+        "location_method": "unmapped",
+        "location_notes": "Richmond-area service provider. Confirm the meeting or training location directly with the operator.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "service-area",
+        "overview": "Customers can request aerial photography, mapping, thermal imagery and drone repair. The business also lists pilot instruction and group learning activities. Ask about the deliverables, training location and scheduling for a particular project.",
+        "unmanned_systems_relevance": "Commercial UAS imagery and operator training are separate offerings. The service listing is not a public flight field.",
+        "contact_text": "Use the company phone, email or inquiry form to request a quote or arrange training.",
+        "activity_last_verified_at": "2026-12-11",
+        "location_precision": "regional",
+        "latitude": null,
+        "longitude": null,
+        "address_line": "",
+        "postal_code": ""
+      },
+      "reason": "Use a service area rather than implying the business contact address is a public drone facility.",
+      "replace_sources": [
+        {
+          "old_url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=9507+Lyndonway+Drive%2C+Richmond%2C+VA+23229&benchmark=Public_AR_Current&format=json",
+          "source": {
+            "url": "https://iflydrones.com/contact/",
+            "title": "I Fly Drones inquiries and scheduling"
+          }
+        }
+      ]
+    },
+    {
+      "name": "IALR AgBOT Precision Agriculture Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "36.579466",
+        "longitude": "-79.356172",
+        "short_description": "Autonomous thermal and multispectral drone program supporting precision-agriculture field analysis.",
+        "overview": "Autonomous thermal and multispectral drone program supporting precision-agriculture field analysis. Public sources support its classification as a Virginia program. Documented capabilities include Perception, sensing, and sensor fusion and Data engineering, analytics, and edge computing. Relevant mission areas include Agriculture and natural resources and Environmental monitoring.",
+        "unmanned_systems_relevance": "Conducts documented drone-based sensing, imaging, analysis, or field research for agriculture, natural resources, or environmental monitoring.",
+        "contact_text": "Program or parent-organization inquiries"
+      },
+      "after": {
+        "location_source_url": "https://www.ialr.org/contact/",
+        "location_method": "published",
+        "location_notes": "Institute for Advanced Learning and Research campus, not the location of individual agricultural trials.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "campus",
+        "latitude": "36.578743",
+        "longitude": "-79.357551",
+        "short_description": "IALR uses thermal and multispectral drone imagery to study plant performance in agricultural research plots.",
+        "overview": "The Institute for Advanced Learning and Research describes the AgBot drone as a way to measure how plants perform in the field. Its researchers use aerial imagery to compare plant growth and responses to treatments. Contact the institute to discuss a crop study or research collaboration.",
+        "unmanned_systems_relevance": "The precision agriculture program pairs autonomous aircraft with imaging and plant analysis. Access to particular field trials is arranged with the institute.",
+        "contact_text": "IALR main office. Ask for the team working on precision agriculture and plant endophyte research."
+      },
+      "reason": "Identify the plant research use and institute routing instead of a generic agriculture description."
+    },
+    {
+      "name": "ICI Services",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "36.829671",
+        "longitude": "-76.067127",
+        "short_description": "Virginia Beach engineering company supporting Navy unmanned-surface-vehicle development and integration.",
+        "overview": "Virginia Beach engineering company supporting Navy unmanned-surface-vehicle development and integration. Public sources support its classification as a Virginia organization. Documented capabilities include Systems engineering and integration and Manufacturing, materials, and prototyping. Relevant mission areas include Maritime domain awareness.",
+        "unmanned_systems_relevance": "Provides maritime engineering, shipbuilding, integration, or robotic-system capacity.",
+        "contact_text": "Organization public information and inquiries",
+        "contact_phone": "",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing and supply chain"
+        ],
+        "missions": [
+          "Maritime domain awareness"
+        ],
+        "capabilities": [
+          "Manufacturing, materials, and prototyping",
+          "Systems engineering and integration"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://icisrvcs.com/contact-us/",
+        "location_method": "published",
+        "location_notes": "Virginia Beach headquarters. Contract work may take place elsewhere.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "headquarters",
+        "latitude": "36.829845",
+        "longitude": "-76.065445",
+        "short_description": "Virginia Beach engineering services company with experience supporting uncrewed surface vessel programs.",
+        "overview": "ICI Services documents its selection in 2020 for a multi-award contract supporting uncrewed surface vessel development. The company describes systems engineering, acquisition and integration work. Contact the office to discuss a maritime engineering project and relevant experience.",
+        "unmanned_systems_relevance": "The documented contribution is engineering support for maritime autonomy, not vessel production at the Virginia Beach office.",
+        "contact_text": "Virginia Beach headquarters for business and partnership inquiries.",
+        "contact_phone": "757-340-6970",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset"
+        ],
+        "missions": [],
+        "capabilities": [
+          "Systems engineering and integration",
+          "Autonomy and artificial intelligence"
+        ]
+      },
+      "reason": "Remove implied production and use the company headquarters contact rather than a generic referral.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.icisrvcs.com/",
+          "source": {
+            "url": "https://icisrvcs.com/",
+            "title": "ICI Services corporate site"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Iridium Communications Headquarters",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "38.924600",
+        "longitude": "-77.227956",
+        "short_description": "McLean satellite-network headquarters supporting communications for BVLOS unmanned aircraft and autonomous systems.",
+        "overview": "McLean satellite-network headquarters supporting communications for BVLOS unmanned aircraft and autonomous systems. Iridium reports a flight trial using its satellite avionics for remotely piloted BVLOS aircraft. The trial occurred in California; this record maps its current Virginia corporate office.",
+        "unmanned_systems_relevance": "Iridium reports a flight trial using its satellite avionics for remotely piloted BVLOS aircraft. The trial occurred in California; this record maps its current Virginia corporate office.",
+        "website_url": "https://investor.iridium.com/2023-06-20-Iridium-Proposes-a-New-Model-for-Monitored-BVLOS-UAS-Integration-in-the-National-Airspace-System",
+        "contact_text": "Public organization or facility contact; mapped address is a contact site, not an operating area.",
+        "activity_last_verified_at": "2026-09-04",
+        "current_activity": "McLean satellite-network headquarters supporting communications for BVLOS unmanned aircraft and autonomous systems.",
+        "activity_status": "active",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset"
+        ],
+        "capabilities": [
+          "Command, control, and communications",
+          "Safety, policy, regulatory, and airspace integration"
+        ],
+        "platform_domains": [
+          "Space-enabled services",
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://investor.iridium.com/sec-filings?action=view&filer=Ticker%3AIRDM&item=1008022&pagetemplate=basic",
+        "location_method": "published",
+        "location_notes": "McLean corporate office. The referenced flight trial took place in California.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "headquarters",
+        "latitude": "38.924123",
+        "longitude": "-77.228397",
+        "short_description": "McLean-based satellite communications provider with documented drone connectivity trials.",
+        "overview": "Iridium describes a trial near Bakersfield, California, in which a remote pilot monitored an uncrewed aircraft using satellite connectivity. Ask the company about connectivity products, compatible partners and service options. The trial did not establish a Virginia flight site.",
+        "unmanned_systems_relevance": "A supporting network provider for uncrewed aircraft communications. The test is an example of connectivity beyond visual line of sight, not an authorization to fly.",
+        "website_url": "https://www.iridium.com/",
+        "contact_text": "Corporate main number. Use the Iridium contact form for product or partner questions.",
+        "activity_last_verified_at": "2026-12-11",
+        "current_activity": "In June 2023, Iridium reported a California flight trial using satellite communications for remote monitoring.",
+        "activity_status": "",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Supporting ecosystem asset",
+          "Digital, data, energy, and communications infrastructure"
+        ],
+        "capabilities": [
+          "Command, control, and communications"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems",
+          "Space-enabled services"
+        ]
+      },
+      "reason": "Direct visitors to the company, separate communications from aircraft operations and correct the domain tags.",
+      "add_sources": [
+        {
+          "url": "https://investor.iridium.com/sec-filings?action=view&filer=Ticker%3AIRDM&item=1008022&pagetemplate=basic",
+          "title": "Iridium filing with headquarters and main telephone"
+        },
+        {
+          "url": "https://www.iridium.com/",
+          "title": "Iridium satellite communications"
+        }
+      ]
+    },
+    {
+      "name": "James City County Police Drone as First Responder Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "37.337991",
+        "longitude": "-76.757712",
+        "short_description": "Police DFR test and operations program providing incident-based aerial awareness and supporting research into drone-delivered AEDs.",
+        "overview": "Police DFR test and operations program providing incident-based aerial awareness and supporting research into drone-delivered AEDs. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "website_url": "",
+        "contact_url": "https://www.jamescitycountyva.gov/m/newsflash/Home/Detail/6334",
+        "contact_text": "James City County Police Public Information Office",
+        "contact_email": "tayleb.brooks@jamescitycountyva.gov",
+        "contact_phone": "757-592-5618",
+        "activity_last_verified_at": "2026-10-20",
+        "current_activity": "The county reports that testing was completed and live drone-delivered AED operations began August 1, 2026, within its joint Police and Fire DFR response. The program provides incident-based aerial awareness and AED delivery under county procedures. The Law Enforcement Center reference point is not every launch or deployment site, and this record does not authorize independent public flight operations.",
+        "partnership_opportunities": "Public and research inquiries can be directed to the Police Department public information office.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://www.jamescitycountyva.gov/m/directory/department?did=4",
+        "location_method": "published",
+        "location_notes": "Law Enforcement Center administrative address, not a dispatch or flight location.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "latitude": "37.335850",
+        "longitude": "-76.759328",
+        "short_description": "James City County uses drones for incident assessment and for a study of automated external defibrillator delivery.",
+        "overview": "The county started with test flights in 2025. It now describes a joint police and fire response that can send a drone carrying an automated external defibrillator (AED) to a suspected cardiac arrest. Researchers are evaluating delivery time alongside conventional emergency response.",
+        "unmanned_systems_relevance": "An emergency services example combining drone response with medical delivery research. The program is not a public drone dispatch or test service.",
+        "website_url": "https://www.jamescitycountyva.gov/m/newsflash/home/detail/6933",
+        "contact_url": "https://www.jamescitycountyva.gov/m/directory/department?did=4",
+        "contact_text": "James City County Police Administration for program inquiries. This is not an emergency contact.",
+        "contact_email": "",
+        "contact_phone": "757-253-1800",
+        "activity_last_verified_at": "2026-12-11",
+        "current_activity": "The county reports that live AED operations began August 1, 2026, after testing.",
+        "partnership_opportunities": "Contact Police Administration about research or interagency coordination with the Drone as First Responder program.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Logistics and contested logistics"
+        ]
+      },
+      "reason": "Replace misdirected park link and outdated media contact; distinguish live response from earlier testing.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.jamescitycountyva.gov/767/Police",
+          "source": {
+            "url": "https://www.jamescitycountyva.gov/m/directory/department?did=4",
+            "title": "James City County Police address and administrative telephone"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Just Aerial Application",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_notes": "Operator area and published business locality only. It provides services at customer sites; no public office or flight venue is shown.",
+        "location_last_verified_at": "2026-12-04",
+        "short_description": "Shenandoah Valley drone application and spreading contractor listed by the Virginia Department of Forestry.",
+        "overview": "The Virginia Department of Forestry lists this New Market service provider for drone application and describes cover crop seeding and fertilizer spreading among its services. A farm or land manager can ask about contracting for a specific site and season. The state listing is a point of reference, not a state endorsement or confirmation that any particular job can be accepted.\n\nUse the public business contact to confirm coverage, availability and relevant qualifications. The record describes a mobile service, not a customer-facing site or flight facility.",
+        "unmanned_systems_relevance": "Working agricultural and forestry drone application service in the Shenandoah Valley.",
+        "contact_text": "Business contact published in Virginia Department of Forestry's provider listing; no operator website verified."
+      },
+      "after": {
+        "location_notes": "New Market is the listed business locality. Work is arranged at customer sites across the Shenandoah Valley and surrounding counties.",
+        "location_last_verified_at": "2026-12-11",
+        "short_description": "Shenandoah Valley aerial contractor listed for drone herbicide application and agricultural spreading services.",
+        "overview": "Virginia’s forestry provider directory lists Just Aerial Application LLC for herbicide application by drone. It also lists spreading cover crop seed and fertilizer. Ask which jobs are performed by drone and confirm service area, availability and qualifications for the proposed work.",
+        "unmanned_systems_relevance": "The state lists drone application specifically. Other advertised services may use different equipment.",
+        "contact_text": "Business phone and email from the state provider directory. Contact the contractor directly about scheduling."
+      },
+      "reason": "Preserve regional coverage, limit the drone claim to the listed service and verify both business contacts."
+    },
+    {
+      "name": "King George County Public Safety Drone Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "38.276607",
+        "longitude": "-77.206153",
+        "short_description": "County public-safety drone capability documented for fire-scene work, thermal training, and missing-person response.",
+        "overview": "County public-safety drone capability documented for fire-scene work, thermal training, and missing-person response. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "contact_url": "https://www.kinggeorgecountyva.gov/AgendaCenter/ViewFile/Minutes/_02032026-1454",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "contact_phone": "",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://kinggeorgecountyva.gov/2856/Contact",
+        "location_method": "published",
+        "location_notes": "Fire and Rescue administration for county program inquiries, not a drone operating location.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "latitude": "38.276368",
+        "longitude": "-77.207044",
+        "short_description": "King George County uses drone imagery for fire assessment and trains for missing-person searches.",
+        "overview": "At a February 2026 board meeting, Fire and Rescue described how the county uses drones for fire response. Staff also described a training exercise in which thermal imagery helped locate people. The board materials document replacement funding, not a public flight program.",
+        "unmanned_systems_relevance": "The county’s examples distinguish actual fire response from search training using thermal imagery.",
+        "contact_url": "https://kinggeorgecountyva.gov/2856/Contact",
+        "contact_text": "King George Fire and Rescue administration. Ask about the county drone program.",
+        "contact_phone": "540-775-8900",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue"
+        ]
+      },
+      "reason": "Replace redirected emergency page with Fire and Rescue administration, remove speculative mapping and qualify training.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.kinggeorgecountyva.gov/337/Emergency-Management",
+          "source": {
+            "url": "https://kinggeorgecountyva.gov/2856/Contact",
+            "title": "King George Fire and Rescue administration and address"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Kollmorgen Radford Motion Systems",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "37.117739",
+        "longitude": "-80.555553",
+        "short_description": "Radford motion-systems supplier with motors and engineering support for unmanned and mobile robotics.",
+        "overview": "Kollmorgen identifies Radford as a motor design and manufacturing location, distinct from its California electronics/software operation. Its mobile-robot portfolio addresses ground, aerial, surface and undersea applications where motors must fit tight mechanical, power and environmental constraints. This is a motion-component and engineering resource for an actuator, propulsion subsystem or robotic mechanism, not evidence of a complete autonomous-vehicle assembly line.\n\nContact North American customer inquiries with torque/speed duty cycles, supply voltage, envelope, feedback, thermal conditions and life requirements. Ask which standard or modified motor, drive and qualification package fits the project, and confirm where the selected part is produced. The worldwide directory lists the Radford business and the customer telephone; AGV-controls sales is separately located in Sweden. Factory visits, samples, test services, pricing and lead times require direct agreement.",
+        "unmanned_systems_relevance": "Kollmorgen documents motors for ground, aerial, surface and undersea robots. Its worldwide location page identifies the Radford business; autonomous-vehicle fleet-control development is not assumed to be located there.",
+        "contact_text": "Published Kollmorgen North America customer-inquiry number and Radford location directory. Request motor/application engineering; this is not the separately listed Swedish AGV-controls sales office.",
+        "activity_last_verified_at": "2026-09-04",
+        "activity_source_url": "https://www.kollmorgen.com/en-us/solutions/robotics/mobile-robots",
+        "current_activity": "Radford motion-systems supplier with motors and engineering support for unmanned and mobile robotics.",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing and supply chain"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://www.kollmorgen.com/en-us/company/worldwide-locations",
+        "location_method": "published",
+        "location_notes": "Radford motor design and manufacturing site. Confirm the production location of a specific component with Kollmorgen.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "manufacturing",
+        "latitude": "37.117929",
+        "longitude": "-80.559177",
+        "short_description": "Kollmorgen designs and manufactures motors in Radford and supplies motion components for mobile robots.",
+        "overview": "Kollmorgen distinguishes motor design and manufacturing in Radford from its electronics and software work in California. Its mobile robotics portfolio covers ground vehicles, uncrewed aircraft and maritime robots. Product teams can ask North American customer service about motor selection, availability and engineering support.",
+        "unmanned_systems_relevance": "A physical production site supplying motion components relevant to robotics. The evidence does not establish final vehicle assembly in Radford.",
+        "contact_text": "North American customer inquiries for application engineering. Arrange visits directly with the company.",
+        "activity_last_verified_at": "2026-12-11",
+        "activity_source_url": "https://www.kollmorgen.com/en-us/company/careers/kollmorgen-north-america",
+        "current_activity": "Kollmorgen identifies Radford as a motor design and manufacturing location.",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Manufacturing and supply chain",
+          "Manufacturing facilities",
+          "Supporting ecosystem asset"
+        ]
+      },
+      "reason": "Make the documented Radford motor plant discoverable under manufacturing facilities without treating it as a vehicle factory."
+    },
+    {
+      "name": "Laurel Ridge Community College Unmanned Systems Courses",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "39.036001",
+        "longitude": "-78.267336",
+        "short_description": "Community-college UMS coursework including remote-pilot ground school and small-UAS operations.",
+        "overview": "Community-college UMS coursework including remote-pilot ground school and small-UAS operations. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Systems engineering and integration. Relevant mission areas include Training and experimentation.",
+        "unmanned_systems_relevance": "Builds a documented education or credential pathway for unmanned-systems operators, maintainers, engineers, or technicians.",
+        "website_url": "https://courses.vccs.edu/colleges/laurelridge/courses/UMS-UnmannedSystems",
+        "contact_url": "https://laurelridge.edu/about-us/",
+        "contact_text": "Program or parent-organization inquiries",
+        "contact_phone": "",
+        "display_name": "",
+        "missions": [
+          "Training and experimentation"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Systems engineering and integration"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://laurelridge.edu/degree/small-unmanned-aircraft-systems-flight-operator-drones/",
+        "location_method": "published",
+        "location_notes": "Middletown campus listed for the certificate. Check with the college for specific class locations.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "campus",
+        "latitude": "39.036093",
+        "longitude": "-78.267207",
+        "short_description": "Laurel Ridge career studies certificate in small drone operations, maintenance and aerial image processing.",
+        "overview": "The college’s career studies certificate covers basic drone operation, maintenance and repair, and processing aerial images and geospatial data. Coursework prepares students for the FAA Part 107 exam. Students should confirm the next class sequence and admission requirements with Laurel Ridge.",
+        "unmanned_systems_relevance": "A distinct workforce credential covering piloting and data collection, not an individual ground-school class or an FAA certificate.",
+        "website_url": "https://laurelridge.edu/degree/small-unmanned-aircraft-systems-flight-operator-drones/",
+        "contact_url": "https://laurelridge.edu/degree/small-unmanned-aircraft-systems-flight-operator-drones/",
+        "contact_text": "Middletown campus for program advising and current course availability.",
+        "contact_phone": "800-906-5322",
+        "display_name": "Laurel Ridge Community College Small Unmanned Aircraft Systems Flight Operator Certificate",
+        "missions": [
+          "Training and experimentation",
+          "Surveying and mapping"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Data engineering, analytics, and edge computing"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "reason": "Use the documented college certificate as the asset and keep course details subordinate to it.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://laurelridge.edu/degree/small-unmanned-aircraft-systems-flight-operator-drones/",
+            "title": "Laurel Ridge Small Unmanned Aircraft Systems Flight Operator career studies certificate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Leesburg Police UAS Team",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "39.112434",
+        "longitude": "-77.547039",
+        "short_description": "Police UAS team supporting searches, tactical response, crash documentation, and incident awareness.",
+        "overview": "Police UAS team supporting searches, tactical response, crash documentation, and incident awareness. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "website_url": "https://www.leesburgva.gov/departments/police/about-the-lpd/investigations-operational-support-bureau/specialty-units/unmaned-aircraft-systems-uas-team",
+        "contact_url": "https://www.leesburgva.gov/Home/Components/FacilityDirectory/FacilityDirectory/231/2311",
+        "contact_text": "Program or parent-organization inquiries",
+        "contact_phone": "",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://www.leesburgva.gov/departments/police/contact-leesburg-police",
+        "location_method": "published",
+        "location_notes": "Leesburg Police public office, not a flight or test area.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "latitude": "39.110927",
+        "longitude": "-77.548823",
+        "short_description": "Leesburg Police documents a small drone program and lists a general order governing aircraft use.",
+        "overview": "The department’s annual report describes the introduction of a camera-equipped drone and lists search and rescue among its applications. Its general orders index includes Order 233 on uncrewed aircraft. Ask the department to confirm current staffing and available support.",
+        "unmanned_systems_relevance": "Municipal use of aerial imagery for public safety. The historical report is not evidence of a currently staffed search service.",
+        "website_url": "https://www.leesburgva.gov/departments/police/about-the-lpd/general-orders",
+        "contact_url": "https://www.leesburgva.gov/departments/police/contact-leesburg-police",
+        "contact_text": "Police non-emergency number for referral to the UAS program.",
+        "contact_phone": "703-771-4500",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue"
+        ]
+      },
+      "reason": "Replace the unconfirmed legacy team link with the police policy index and distinguish historical use from current staffing.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.leesburgva.gov/Home/Components/FacilityDirectory/FacilityDirectory/231/2311",
+          "source": {
+            "url": "https://www.leesburgva.gov/departments/police/contact-leesburg-police",
+            "title": "Leesburg Police address and non-emergency phone"
+          }
+        },
+        {
+          "old_url": "https://www.leesburgva.gov/departments/police/about-the-lpd/investigations-operational-support-bureau/specialty-units/unmaned-aircraft-systems-uas-team",
+          "source": {
+            "url": "https://www.leesburgva.gov/departments/police/about-the-lpd/general-orders",
+            "title": "General orders including 233"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Leidos",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "38.958937",
+        "longitude": "-77.355528",
+        "location_precision": "exact",
+        "short_description": "Reston-headquartered technology company with documented multi-domain autonomy, autonomous aerial logistics, maritime autonomy, and uncrewed-systems work.",
+        "overview": "Reston-headquartered technology company with documented multi-domain autonomy, autonomous aerial logistics, maritime autonomy, and uncrewed-systems work. Public sources support its classification as a Virginia organization. Documented capabilities include Autonomy and artificial intelligence, Systems engineering and integration, and Manufacturing, materials, and prototyping. Relevant mission areas include Training and experimentation.",
+        "unmanned_systems_relevance": "Develops, integrates, manufactures, or supports documented autonomous and uncrewed systems across one or more operating domains.",
+        "website_url": "https://investors.leidos.com/node/35791/pdf",
+        "contact_url": "https://investors.leidos.com/node/35791/pdf",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "contact_phone": "",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing and supply chain"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Manufacturing, materials, and prototyping",
+          "Systems engineering and integration"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Ground vehicles and robotics",
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://investors.leidos.com/stockholder-resources/investor-faqs",
+        "location_method": "published",
+        "location_notes": "Corporate headquarters. The company’s project locations vary.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "headquarters",
+        "latitude": "38.959033",
+        "longitude": "-77.355698",
+        "location_precision": "site",
+        "short_description": "Reston-headquartered engineering company working on autonomous vessels and aerial resupply projects.",
+        "overview": "Leidos describes work on maritime robotics and autonomous vessel software. A separate announcement with Elroy Air describes an aerial logistics demonstration project. Ask the company about engineering partnerships, project status and which teams carry out work in Virginia.",
+        "unmanned_systems_relevance": "Company-level work spans aircraft and marine autonomy. The Reston office is not presented as a production line or test range.",
+        "website_url": "https://www.leidos.com/",
+        "contact_url": "https://www.leidos.com/contact",
+        "contact_text": "Leidos corporate switchboard and general contact form for business inquiries.",
+        "contact_phone": "571-526-6000",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Companies and solution providers",
+          "Multi-domain missions"
+        ],
+        "missions": [
+          "Logistics and contested logistics"
+        ],
+        "capabilities": [
+          "Systems engineering and integration",
+          "Autonomy and artificial intelligence"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems",
+          "Maritime surface systems"
+        ]
+      },
+      "reason": "Replace an investor PDF as the main site, add evidence for both domains and remove an unsubstantiated factory designation.",
+      "add_sources": [
+        {
+          "url": "https://www.leidos.com/contact",
+          "title": "Leidos contact form"
+        },
+        {
+          "url": "https://www.leidos.com/markets/maritime",
+          "title": "Leidos maritime autonomy"
+        },
+        {
+          "url": "https://www.leidos.com/insights/leidos-and-elroy-air-demonstrate-autonomous-aerial-resupply-drone-us-marine-corps",
+          "title": "Leidos and Elroy Air aerial logistics project"
+        }
+      ]
+    },
+    {
+      "name": "Liberty University Aeronautics: Unmanned Aerial Systems BS",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "37.350232",
+        "longitude": "-79.182220",
+        "short_description": "Bachelor's degree pathway preparing students for UAS operations and aviation careers.",
+        "overview": "Bachelor's degree pathway preparing students for UAS operations and aviation careers. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Systems engineering and integration. Relevant mission areas include Training and experimentation.",
+        "unmanned_systems_relevance": "Builds a documented education or credential pathway for unmanned-systems operators, maintainers, engineers, or technicians.",
+        "contact_url": "https://www.vedp.org/industry/unmanned-systems",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "contact_email": "",
+        "contact_phone": "",
+        "display_name": "",
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Systems engineering and integration"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://www.liberty.edu/about/contact-liberty-university/",
+        "location_method": "published",
+        "location_notes": "Main campus reference. The School of Aeronautics lists its office at 204 Arthur S. DeMoss Drive, Lynchburg. This is not a flight location.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "campus",
+        "latitude": "37.350344",
+        "longitude": "-79.179010",
+        "short_description": "Liberty University’s residential B.S. in Unmanned Aircraft Operations combines classroom study with flight instruction.",
+        "overview": "The operations degree focuses on piloting and managing uncrewed flights. Students receive remote pilot preparation and training on small and medium aircraft. Ask the school about current certification options, eligibility restrictions and additional costs before enrolling.",
+        "unmanned_systems_relevance": "A degree for aircraft operators, distinct from Liberty’s aviation maintenance track and its shorter medium UAS certificate.",
+        "contact_url": "https://www.liberty.edu/aeronautics/bachelors/unmanned-aircraft-operations/",
+        "contact_text": "School of Aeronautics residential programs office for advising and admission requirements.",
+        "contact_email": "aeronautics@liberty.edu",
+        "contact_phone": "434-582-2183",
+        "display_name": "Liberty University B.S. in Unmanned Aircraft Operations",
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "reason": "Use the current degree title and school contact in place of a statewide economic development link.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.liberty.edu/about/contact-liberty-university/",
+            "title": "Liberty University main campus address"
+          }
+        },
+        {
+          "old_url": "https://www.vedp.org/industry/unmanned-systems",
+          "source": {
+            "url": "https://www.liberty.edu/aeronautics/unmanned-aerial-systems/",
+            "title": "Liberty School of Aeronautics UAS programs and contacts"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Liberty University Aviation Maintenance: Unmanned Aerial Systems BS",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "37.350232",
+        "longitude": "-79.182220",
+        "short_description": "Bachelor's degree pathway focused on maintenance of unmanned aircraft systems.",
+        "overview": "Bachelor's degree pathway focused on maintenance of unmanned aircraft systems. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Systems engineering and integration. Relevant mission areas include Training and experimentation.",
+        "unmanned_systems_relevance": "Builds a documented education or credential pathway for unmanned-systems operators, maintainers, engineers, or technicians.",
+        "contact_url": "https://www.vedp.org/industry/unmanned-systems",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "contact_email": "",
+        "contact_phone": "",
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Systems engineering and integration"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://www.liberty.edu/about/contact-liberty-university/",
+        "location_method": "published",
+        "location_notes": "Main campus reference. The School of Aeronautics lists its office at 204 Arthur S. DeMoss Drive, Lynchburg. This is not a flight location.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "campus",
+        "latitude": "37.350344",
+        "longitude": "-79.179010",
+        "short_description": "Residential aviation maintenance B.S. with an uncrewed aircraft specialization at Liberty University.",
+        "overview": "The 2026-27 degree plan includes UAS avionics, powerplants, maintenance and ground and flight coursework. Prospective students should compare the maintenance requirements with the separate operations degree and ask an advisor which catalog year applies.",
+        "unmanned_systems_relevance": "This maintenance pathway develops skills for servicing uncrewed aircraft. It is not a commercial repair shop.",
+        "contact_url": "https://www.liberty.edu/aeronautics/unmanned-aerial-systems/",
+        "contact_text": "School of Aeronautics residential programs office for advising and admission requirements.",
+        "contact_email": "aeronautics@liberty.edu",
+        "contact_phone": "434-582-2183",
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "reason": "Identify the maintenance curriculum and route prospective students to the school rather than an unrelated state site.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.liberty.edu/about/contact-liberty-university/",
+            "title": "Liberty University main campus address"
+          }
+        },
+        {
+          "old_url": "https://www.vedp.org/industry/unmanned-systems",
+          "source": {
+            "url": "https://www.liberty.edu/aeronautics/unmanned-aerial-systems/",
+            "title": "Liberty School of Aeronautics UAS programs and contacts"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Liberty University Medium Unmanned Aerial Systems Certificate",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "37.350232",
+        "longitude": "-79.182220",
+        "short_description": "Professional certificate pathway for medium UAS ground and flight operations.",
+        "overview": "Professional certificate pathway for medium UAS ground and flight operations. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Systems engineering and integration. Relevant mission areas include Training and experimentation.",
+        "unmanned_systems_relevance": "Builds a documented education or credential pathway for unmanned-systems operators, maintainers, engineers, or technicians.",
+        "contact_url": "https://www.liberty.edu/about/contact-liberty-university/",
+        "contact_text": "Program or parent-organization inquiries",
+        "contact_email": "",
+        "contact_phone": "",
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Systems engineering and integration"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://www.liberty.edu/about/contact-liberty-university/",
+        "location_method": "published",
+        "location_notes": "Main campus reference. The School of Aeronautics lists its office at 204 Arthur S. DeMoss Drive, Lynchburg. This is not a flight location.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "campus",
+        "latitude": "37.350344",
+        "longitude": "-79.179010",
+        "short_description": "Liberty’s residential Medium Unmanned Aerial Systems Certificate combines ground, flight and maintenance study.",
+        "overview": "This certificate covers avionics, powerplants, maintenance and flight instruction for medium uncrewed aircraft. The school identifies lab fees for several courses. Ask the program director about prerequisites, equipment access and the current fee schedule.",
+        "unmanned_systems_relevance": "A separate university certificate for medium UAS training, not a bachelor’s degree or a standalone flight authorization.",
+        "contact_url": "https://www.liberty.edu/aeronautics/certificates/medium-unmanned-aerial-systems/",
+        "contact_text": "School of Aeronautics residential programs office for advising and admission requirements.",
+        "contact_email": "aeronautics@liberty.edu",
+        "contact_phone": "434-582-2183",
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "reason": "Clarify the certificate and costs and replace the federal download page with academic sources.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.liberty.edu/aeronautics/unmanned-aerial-systems/",
+            "title": "Liberty School of Aeronautics UAS programs and contacts"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Liberty University School of Aeronautics",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "37.350232",
+        "longitude": "-79.182220",
+        "short_description": "Aeronautics school offering unmanned-aircraft education, operations, and maintenance pathways.",
+        "overview": "Aeronautics school offering unmanned-aircraft education, operations, and maintenance pathways. Public sources support its classification as a Virginia organization. Documented capabilities include Operations, maintenance, and sustainment and Systems engineering and integration. Relevant mission areas include Training and experimentation.",
+        "unmanned_systems_relevance": "Builds a documented education or credential pathway for unmanned-systems operators, maintainers, engineers, or technicians.",
+        "website_url": "https://www.liberty.edu/aeronautics/unmanned-aerial-systems/",
+        "contact_url": "https://www.vedp.org/industry/unmanned-systems",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "contact_email": "",
+        "contact_phone": "",
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Systems engineering and integration"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://www.liberty.edu/about/contact-liberty-university/",
+        "location_method": "published",
+        "location_notes": "Main campus reference. The School of Aeronautics lists its office at 204 Arthur S. DeMoss Drive, Lynchburg. This is not a flight location.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "campus",
+        "latitude": "37.350344",
+        "longitude": "-79.179010",
+        "short_description": "Liberty University’s School of Aeronautics oversees uncrewed aircraft education and student field experience.",
+        "overview": "The school is the starting point for comparing operations and maintenance degrees, a medium UAS certificate and a volunteer initiative. Ask residential advising about program fit, entry requirements and the difference between academic study and practical experience.",
+        "unmanned_systems_relevance": "Academic department coordinating aviation workforce training. Its separate degree and certificate profiles explain what each credential covers.",
+        "website_url": "https://www.liberty.edu/aeronautics/",
+        "contact_url": "https://www.liberty.edu/aeronautics/",
+        "contact_text": "School of Aeronautics residential programs office for advising and admission requirements.",
+        "contact_email": "aeronautics@liberty.edu",
+        "contact_phone": "434-582-2183",
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "reason": "Give the parent school a direct website and contact, with aircraft-only domain and no unsupported engineering classification.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.liberty.edu/about/contact-liberty-university/",
+            "title": "Liberty University campus address"
+          }
+        },
+        {
+          "old_url": "https://www.vedp.org/industry/unmanned-systems",
+          "source": {
+            "url": "https://www.liberty.edu/aeronautics/",
+            "title": "Liberty University School of Aeronautics"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Liberty University UAS Operational Experience",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "37.350232",
+        "longitude": "-79.182220",
+        "short_description": "Applied flight and mission experience for students in Liberty's unmanned-aircraft programs.",
+        "overview": "Applied flight and mission experience for students in Liberty's unmanned-aircraft programs. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Systems engineering and integration. Relevant mission areas include Training and experimentation.",
+        "unmanned_systems_relevance": "Builds a documented education or credential pathway for unmanned-systems operators, maintainers, engineers, or technicians.",
+        "contact_url": "https://www.liberty.edu/about/contact-liberty-university/",
+        "contact_text": "Program or parent-organization inquiries",
+        "contact_email": "",
+        "display_name": "",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Workforce and talent"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Systems engineering and integration"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://www.liberty.edu/about/contact-liberty-university/",
+        "location_method": "published",
+        "location_notes": "Main campus reference. The School of Aeronautics lists its office at 204 Arthur S. DeMoss Drive, Lynchburg. This is not a flight location.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "campus",
+        "latitude": "37.350344",
+        "longitude": "-79.179010",
+        "short_description": "Liberty students and employees volunteer with campus and public agencies to provide aerial views at events and emergencies.",
+        "overview": "The School of Aeronautics runs a volunteer initiative with an application and defined crew roles. It offers training for observers without prior experience and requires a remote pilot certificate for operators. Contact UAS Operations about eligibility, training and the next application opportunity.",
+        "unmanned_systems_relevance": "Agency-supported field experience outside the degree curriculum. This is neither another academic credential nor an open public flight club.",
+        "contact_url": "https://www.liberty.edu/aeronautics/uas-operational-experience/",
+        "contact_text": "Liberty UAS Operations for volunteer eligibility and applications. The school limits participation to its students and employees.",
+        "contact_email": "uasoperations@liberty.edu",
+        "display_name": "Liberty University UAS Operational Experience Volunteer Initiative",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives",
+          "Workforce and talent"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Training and experimentation"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "reason": "Identify this as a distinct multi-agency volunteer initiative rather than an individual class.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.liberty.edu/aeronautics/unmanned-aerial-systems/",
+            "title": "School of Aeronautics UAS education"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Linebird",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "37.532252",
+        "longitude": "-77.428859",
+        "location_precision": "exact",
+        "short_description": "Richmond company developing nonconductive UAS payloads and robotic tools for inspection, measurement, and maintenance of energized electric infrastructure.",
+        "overview": "Linebird's Osprey Nonconductive Payload System lets compatible drones carry sensors and tools for contact work on electric infrastructure. Its published aerial-ohmmeter application assesses splice and dead-end connector health on transmission lines, extending inspection beyond imagery alone. The Richmond company also discusses restoration, wildlife mitigation and supply-transport concepts; these should be evaluated as specific product applications rather than assumed services available with every aircraft.\n\nUse the published company contact or demonstration request to discuss the inspection problem, aircraft/payload compatibility, measurements and reporting needed. Confirm the exact configuration, training, operating procedures, utility permissions, electrical safety responsibilities and commercial support before considering energized-line work. A product demonstration or nonconductive payload does not independently authorize a flight or qualify a crew for live-line operations, and the Richmond address is not a public test range.",
+        "unmanned_systems_relevance": "Develops direct UAS payloads, end effectors, measurement tools, and integration methods for infrastructure inspection and physical work on power lines.",
+        "contact_text": "Published Richmond company email and telephone; the website accepts demonstration requests for utility inspection and aerial-tool applications.",
+        "activity_last_verified_at": "2026-08-24",
+        "current_activity": "Linebird currently markets the Osprey platform and joined the Strategic Ventures portfolio in July 2026 to support continued utility-market growth.",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing and supply chain"
+        ],
+        "capabilities": [
+          "Manufacturing, materials, and prototyping",
+          "Payloads and mission systems",
+          "Systems engineering and integration"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://linebird.net/about/",
+        "location_method": "published",
+        "location_notes": "Published Richmond business address. Utility work is coordinated at customer sites.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "latitude": "37.532147",
+        "longitude": "-77.428730",
+        "location_precision": "site",
+        "short_description": "Richmond developer of drone-carried tools for inspecting and measuring electric transmission and distribution equipment.",
+        "overview": "Linebird’s Osprey platform lets utilities collect measurements in addition to aerial images. One documented application assesses power line connectors. Contact Linebird about equipment compatibility, demonstration options and the data available from a survey. Any field work requires coordination with the utility.",
+        "unmanned_systems_relevance": "A drone payload developer for utility inspection, not a public flight site or a confirmed production plant at this address.",
+        "contact_text": "Linebird business inquiries for product information, demonstrations and utility partnerships.",
+        "activity_last_verified_at": "2026-12-11",
+        "current_activity": "Strategic Ventures announced Linebird as a portfolio company in July 2026. VIPC also lists Linebird separately in its portfolio.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Companies and solution providers"
+        ],
+        "capabilities": [
+          "Systems engineering and integration",
+          "Payloads and mission systems"
+        ]
+      },
+      "reason": "Keep the VIPC designation, separate the two portfolio sources and avoid implying production at the office."
+    },
+    {
+      "name": "Lockheed Martin Rotary and Mission Systems - Manassas",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "38.747044",
+        "longitude": "-77.512928",
+        "location_precision": "exact",
+        "short_description": "Virginia engineering site supporting maritime, undersea, sensing, and mission-system technologies.",
+        "overview": "Virginia engineering site supporting maritime, undersea, sensing, and mission-system technologies. Public sources support its classification as a Virginia facility. Documented capabilities include Systems engineering and integration and Manufacturing, materials, and prototyping. Relevant mission areas include Maritime domain awareness.",
+        "unmanned_systems_relevance": "Provides maritime engineering, shipbuilding, integration, or robotic-system capacity.",
+        "contact_url": "https://www.vedp.org/industry/unmanned-systems",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "contact_phone": "",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing and supply chain"
+        ],
+        "missions": [
+          "Maritime domain awareness"
+        ],
+        "capabilities": [
+          "Manufacturing, materials, and prototyping",
+          "Systems engineering and integration"
+        ],
+        "platform_domains": [
+          "Maritime surface systems",
+          "Undersea systems"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://www.lockheedmartin.com/en-us/who-we-are/business-areas/rotary-and-mission-systems/manassas-va.html",
+        "location_method": "published",
+        "location_notes": "Manassas corporate campus. Confirm meeting arrangements with the host before visiting.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "latitude": "38.756104",
+        "longitude": "-77.503910",
+        "location_precision": "site",
+        "short_description": "Manassas engineering and integration facility supporting maritime and undersea systems.",
+        "overview": "Lockheed Martin documents maritime systems engineering and integration at its Manassas campus. The company also participates in uncrewed surface vessel projects. Contact the Manassas office to establish which capabilities are available locally and arrange any sponsored visit.",
+        "unmanned_systems_relevance": "Supporting maritime engineering expertise. The company’s broader uncrewed vessel work does not establish an uncrewed vehicle production line or test range at Manassas.",
+        "contact_url": "https://www.lockheedmartin.com/en-us/who-we-are/business-areas/rotary-and-mission-systems/contact-us.html",
+        "contact_text": "Manassas general information line. Visits require a company sponsor.",
+        "contact_phone": "703-367-2121",
+        "strategic_categories": [
+          "Manufacturing and supply chain",
+          "Supporting ecosystem asset"
+        ],
+        "missions": [],
+        "capabilities": [
+          "Systems engineering and integration"
+        ],
+        "platform_domains": [
+          "Undersea systems"
+        ]
+      },
+      "reason": "Use the local contact and classify as supporting integration rather than confirmed local uncrewed vehicle production.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.vedp.org/industry/unmanned-systems",
+          "source": {
+            "url": "https://www.lockheedmartin.com/en-us/who-we-are/business-areas/rotary-and-mission-systems/contact-us.html",
+            "title": "Rotary and Mission Systems office contacts: Manassas"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "url": "https://www.lockheedmartin.com/content/dam/lockheed-martin/aero/documents/scm/tandc/ES-H/ISOUpdate.pdf",
+          "title": "Corporate certificate: Manassas engineering scope"
+        },
+        {
+          "url": "https://news.lockheedmartin.com/2025-10-29-Lockheed-Martin-Invests-50M-in-Saildrone-to-Advance-Unmanned-Surface-Vehicle-Capabilities-for-US-Navy",
+          "title": "Corporate maritime autonomy partnership"
+        }
+      ]
+    },
+    {
+      "name": "Logos Technologies",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "38.881015",
+        "longitude": "-77.233580",
+        "location_precision": "exact",
+        "short_description": "Fairfax developer and producer of wide-area imagery sensors, edge processing, analytics, and payloads for unmanned aircraft.",
+        "overview": "Logos develops wide-area motion-imagery sensors and edge processing for persistent observation. Published products include MicroKestrel for tethered UAS, RedKite-I for small Group 3 aircraft, day/night sensor options and a multi-modal edge processor. These can support discussions about observing activity over a broad area, processing large sensor streams and retaining information for subsequent analysis. Product-family labels are not an aircraft acceptance specification or confirmation that every manufacturing step occurs in Fairfax.\n\nContact the Fairfax office with the platform, payload budget, power/interface constraints, coverage and data-retention needs. Request a suitable configuration, sample data, integration support and evaluation criteria, and agree information handling, permissions and commercial terms. The public contact page is a business inquiry route. Aircraft installation, demonstrations, operating sites and access to engineering or production areas must be arranged separately.",
+        "unmanned_systems_relevance": "Develops and produces documented UAS payloads, persistent-surveillance sensors, edge processing, and advanced analytics.",
+        "website_url": "https://www.logostech.net/about-us/",
+        "contact_url": "https://www.logostech.net/contact-us/",
+        "contact_text": "Published Logos Fairfax office telephone and business contact page; request the UAS payload, imagery-processing or integration team appropriate to the project.",
+        "contact_phone": "703-584-5725",
+        "activity_last_verified_at": "2026-08-24",
+        "activity_source_url": "https://www.logostech.net/products/",
+        "current_activity": "Logos currently markets multiple UAS-oriented sensor products, including BlackKite-I, RedKite-I, and MicroKestrel, from its Fairfax operation.",
+        "display_name": "",
+        "search_aliases": "",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing and supply chain"
+        ],
+        "missions": [
+          "Force protection and installation security",
+          "ISR",
+          "Infrastructure inspection"
+        ],
+        "capabilities": [
+          "Data engineering, analytics, and edge computing",
+          "Manufacturing, materials, and prototyping",
+          "Payloads and mission systems",
+          "Perception, sensing, and sensor fusion"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://www.26defensemaritime.com/contact",
+        "location_method": "published",
+        "location_notes": "Fairfax office published by Twenty-Six Defense Maritime. Local manufacturing is not established by the listing.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "latitude": "38.880079",
+        "longitude": "-77.235385",
+        "location_precision": "site",
+        "short_description": "The former Logos Technologies team develops airborne imagery sensors and data processing systems for platforms including uncrewed aircraft.",
+        "overview": "Twenty-Six Defense Maritime says the Logos Technologies team and its imagery products continue under the new name. The company describes camera systems for uncrewed aircraft and related image analysis. Direct product or integration inquiries to its current contact form.",
+        "unmanned_systems_relevance": "Airborne imaging and data processing for uncrewed platforms. The listed Fairfax office is a business contact point.",
+        "website_url": "https://www.26defensemaritime.com/logos-technologies",
+        "contact_url": "https://www.26defensemaritime.com/contact",
+        "contact_text": "Use the toll-free number listed for Fairfax or the company’s inquiry form.",
+        "contact_phone": "800-824-0682",
+        "activity_last_verified_at": "2026-12-11",
+        "activity_source_url": "https://www.26defensemaritime.com/logos-technologies",
+        "current_activity": "The company identifies Logos Technologies as part of Twenty-Six Defense Maritime and lists a Fairfax office.",
+        "display_name": "Twenty-Six Defense Maritime (formerly Logos Technologies)",
+        "search_aliases": "Logos Technologies",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset"
+        ],
+        "missions": [],
+        "capabilities": [
+          "Perception, sensing, and sensor fusion",
+          "Data engineering, analytics, and edge computing",
+          "Payloads and mission systems"
+        ]
+      },
+      "reason": "Reflect the new operating brand, retain legacy search, replace stale phone and three redundant redirects.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.logostech.net/products/",
+          "source": {
+            "url": "https://www.26defensemaritime.com/logos-technologies",
+            "title": "Twenty-Six Defense Maritime: Logos team and products"
+          }
+        },
+        {
+          "old_url": "https://www.logostech.net/contact-us/",
+          "source": {
+            "url": "https://www.26defensemaritime.com/contact",
+            "title": "Fairfax office and current phone number"
+          }
+        },
+        {
+          "old_url": "https://www.logostech.net/about-us/",
+          "source": {
+            "url": "https://www.26defensemaritime.com/",
+            "title": "Twenty-Six Defense Maritime"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Loudoun County Sheriff's Office Drone Unit",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "39.082373",
+        "longitude": "-77.552597",
+        "short_description": "Sheriff's Office drone unit supporting searches, Project Lifesaver, and public-safety response.",
+        "overview": "Sheriff's Office drone unit supporting searches, Project Lifesaver, and public-safety response. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "website_url": "",
+        "contact_text": "Program or parent-organization inquiries",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://sheriff.loudoun.gov/4572/Sheriffs-Administration-Building",
+        "location_method": "published",
+        "location_notes": "Sheriff’s administration building in Leesburg, not a flight location.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "latitude": "39.082404",
+        "longitude": "-77.553418",
+        "short_description": "Loudoun County Sheriff’s Office has documented drone-assisted searches and its work with Project Lifesaver.",
+        "overview": "A Sheriff’s Office report describes using a small drone to locate a missing person and discusses Project Lifesaver. The office’s 2025 plan separately identified drone first response as a goal. Contact the office to confirm which programs are currently available.",
+        "unmanned_systems_relevance": "The documented use is search and rescue. A planning objective alone does not establish a live Drone as First Responder service.",
+        "website_url": "https://sheriff.loudoun.gov/ArchiveCenter/ViewFile/Item/7682",
+        "contact_text": "Sheriff’s Office main line for administrative questions about search and rescue or Project Lifesaver.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue"
+        ]
+      },
+      "reason": "Add primary search evidence and separate a future program objective from demonstrated use.",
+      "add_sources": [
+        {
+          "url": "https://sheriff.loudoun.gov/ArchiveCenter/ViewFile/Item/7682",
+          "title": "Sheriff’s Office briefing: drone-assisted search and Project Lifesaver, p. 16"
+        }
+      ]
+    },
+    {
+      "name": "Lynchburg Fire Department UAV Team",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "short_description": "Fire department UAV team with thermal imaging for fire, hazmat, search, and technical-rescue calls.",
+        "overview": "Fire department UAV team with thermal imaging for fire, hazmat, search, and technical-rescue calls. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "contact_text": "Program or parent-organization inquiries",
+        "contact_phone": "",
+        "latitude": "37.413626",
+        "longitude": "-79.146594",
+        "location_precision": "site",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://www.lynchburgva.gov/m/directory/department?did=33",
+        "location_method": "geocoded",
+        "location_notes": "Approximate Fire Administration location from the published street address. The marker is not an aircraft location.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "short_description": "Lynchburg Fire documented a drone team using thermal imagery for fire assessment, hazardous incidents and searches.",
+        "overview": "The department’s 2022 annual report and newsletter describe how its team could support structure and wildland fire response, hazardous materials incidents and search and rescue. Ask Fire Administration about current staffing and training. The historical equipment list is not a current inventory.",
+        "unmanned_systems_relevance": "A municipal example of using drone imagery to assess emergency scenes. The publications do not establish current equipment availability.",
+        "contact_text": "Lynchburg Fire Administration for non-emergency questions about the drone team.",
+        "contact_phone": "434-455-6340",
+        "latitude": "37.413623",
+        "longitude": "-79.146595",
+        "location_precision": "approximate",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue"
+        ]
+      },
+      "reason": "Date historical capabilities, restore the administration phone, and mark the Census street match approximate."
+    },
+    {
+      "name": "Lynchburg Police Drone Unit",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "37.383136",
+        "longitude": "-79.162529",
+        "short_description": "Drone unit listed by the City of Lynchburg as part of the Police Department.",
+        "overview": "Police drone unit documented for municipal law-enforcement and incident-response operations. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "unmanned_systems_relevance": "Lynchburg documents a Drone Unit within its police department. The cited city material identifies the unit but does not establish a drone-as-first-responder service or publish its current operating scope.",
+        "website_url": "https://www.lynchburgva.gov/m/directory/department?did=64",
+        "contact_url": "https://www.lynchburgva.gov/m/directory/department?did=64",
+        "contact_text": "Program or parent-organization inquiries",
+        "contact_phone": "",
+        "address_line": "3405 Odd Fellows Road",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Perception, sensing, and sensor fusion"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://www.lynchburgvapolice.gov/contact/",
+        "location_method": "published",
+        "location_notes": "Police information desk address, not a drone flight area.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "latitude": "37.385064",
+        "longitude": "-79.163848",
+        "short_description": "Lynchburg Police lists a Drone Unit among its specialized teams.",
+        "overview": "The police department identifies a dedicated drone unit. In a separate city response to prospective consultants, the department distinguished that unit from a Drone as First Responder program. Contact the information desk to ask about the unit’s current role.",
+        "unmanned_systems_relevance": "A municipal police drone team. Neither the unit listing nor the city’s planning documents confirm a first-response service.",
+        "website_url": "https://www.lynchburgvapolice.gov/department-information/",
+        "contact_url": "https://www.lynchburgvapolice.gov/contact/",
+        "contact_text": "Police information desk for non-emergency program inquiries. Ask to be connected to the Drone Unit.",
+        "contact_phone": "434-455-6041",
+        "address_line": "3405 Odd Fellow Road",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ]
+      },
+      "reason": "Replace court and records request routing with the police information desk and remove unverified mission tags.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.lynchburgva.gov/m/directory/department?did=54",
+          "source": {
+            "url": "https://www.lynchburgvapolice.gov/department-information/",
+            "title": "Lynchburg Police Department: Drone Unit"
+          }
+        },
+        {
+          "old_url": "https://www.lynchburgva.gov/m/directory/department?did=64",
+          "source": {
+            "url": "https://www.lynchburgvapolice.gov/contact/",
+            "title": "Lynchburg Police information desk and headquarters address"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Madison County Sheriff's Office UAS Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "38.380193",
+        "longitude": "-78.257441",
+        "short_description": "Sheriff's Office unmanned-aircraft capability supported by a CY 2026 DCJS replacement grant.",
+        "overview": "Sheriff's Office unmanned-aircraft capability supported by a CY 2026 DCJS replacement grant. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "website_url": "https://www.madisonco.virginia.gov/AgendaCenter/ViewFile/Agenda/_02102026-398",
+        "contact_text": "Madison County Sheriff's Office",
+        "activity_last_verified_at": "2026-08-21",
+        "current_activity": "Madison County appropriated its CY 2026 unmanned-aircraft replacement grant directly to the Sheriff's Office, confirming the operating agency.",
+        "activity_status": "active",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Perception, sensing, and sensor fusion"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://www.madisonco.virginia.gov/268/Sheriff",
+        "location_method": "published",
+        "location_notes": "Sheriff’s public office. The grant does not identify a flight or test facility.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "latitude": "38.379998",
+        "longitude": "-78.257023",
+        "short_description": "Madison County’s 2026 drone replacement funding is assigned to the Sheriff’s Office.",
+        "overview": "A county budget document identifies the Sheriff’s Office as the recipient of $20,231 for replacing an uncrewed aircraft. This establishes the agency responsible for the grant. Ask the office about equipment delivery, current use and coordination with other agencies.",
+        "unmanned_systems_relevance": "Public-safety drone funding with a named agency. The budget record does not establish current flight activity or particular missions.",
+        "website_url": "https://www.madisonco.virginia.gov/268/Sheriff",
+        "contact_text": "Madison County Sheriff’s Office for non-emergency program and coordination inquiries.",
+        "activity_last_verified_at": "2026-12-11",
+        "current_activity": "The February 2026 board packet includes a drone replacement grant line for the Sheriff’s Office.",
+        "activity_status": "",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response"
+        ],
+        "capabilities": []
+      },
+      "reason": "Remove the unsupported active label and inferred capabilities; retain the correct funding recipient and amount.",
+      "replace_sources": [
+        {
+          "old_url": "https://madisonco.virginia.gov/268/Sheriff",
+          "source": {
+            "url": "https://www.madisonco.virginia.gov/268/Sheriff",
+            "title": "Madison Sheriff administrative contact"
+          }
+        }
+      ]
+    },
+    {
+      "name": "MAG Aerospace",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "latitude": "38.858248",
+        "longitude": "-77.385442",
+        "location_precision": "exact",
+        "short_description": "Virginia-headquartered aerospace company operating and integrating manned and unmanned aircraft, sensors, and mission systems worldwide.",
+        "overview": "Virginia-headquartered aerospace company operating and integrating manned and unmanned aircraft, sensors, and mission systems worldwide. Public sources support its classification as a Virginia organization. Documented capabilities include Autonomy and artificial intelligence, Systems engineering and integration, and Manufacturing, materials, and prototyping. Relevant mission areas include Training and experimentation.",
+        "unmanned_systems_relevance": "Develops, integrates, manufactures, or supports documented autonomous and uncrewed systems across one or more operating domains.",
+        "website_url": "https://www.magaero.com/connect/",
+        "contact_text": "Organization public information and inquiries",
+        "address_line": "12730 Fair Lakes Circle, Suite 600",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing and supply chain"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Manufacturing, materials, and prototyping",
+          "Systems engineering and integration"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Ground vehicles and robotics",
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://www.magaero.com/connect/",
+        "location_method": "published",
+        "location_notes": "Fairfax headquarters building. The company lists different suites on its contact page; confirm the suite before visiting.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "headquarters",
+        "latitude": "38.860240",
+        "longitude": "-77.383859",
+        "location_precision": "site",
+        "short_description": "Fairfax-based aerospace company integrating sensors and supporting crewed and uncrewed aviation projects.",
+        "overview": "MAG describes aircraft operations and engineering work that connects sensors, software and aircraft systems. Project teams can contact the company to discuss integration support, program experience and where the proposed work would be performed.",
+        "unmanned_systems_relevance": "The company documents uncrewed aviation and integration work. Its headquarters is not evidence of manufacturing or flight operations at this address.",
+        "website_url": "https://www.magaero.com/",
+        "contact_text": "MAG Aerospace main telephone and contact form for business inquiries. Confirm the meeting location directly.",
+        "address_line": "12730 Fair Lakes Circle",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Companies and solution providers"
+        ],
+        "missions": [],
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Perception, sensing, and sensor fusion",
+          "Systems engineering and integration"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "reason": "Keep the confirmed headquarters address, omit conflicting suites and remove unsupported local production tags."
+    },
+    {
+      "name": "Magothy River Technologies",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "https://www.magothyrt.com/contact",
+        "location_notes": "The Virginia record represents the published Herndon office locality, not a test range. The company's contact page places its water-testing facilities in Maryland; no Virginia street address was confirmed.",
+        "location_last_verified_at": "2026-09-16",
+        "short_description": "Herndon marine-autonomy company developing autopilots and control systems for unmanned surface, undersea, remotely operated, and hybrid vehicles.",
+        "overview": "Herndon-based marine-control and autonomy company working with surface, underwater, and remotely operated vehicles. Its Magothy Autopilot supports vehicle control, path planning, fault responses, and integration with higher-level autonomy. Customers can use a simulator, interface documentation, and a software development kit to connect vehicle hardware and mission software. The company lists its water-testing facilities in Maryland, so the Virginia office pin does not represent an in-water test site.",
+        "unmanned_systems_relevance": "Marine autopilot integration, vehicle-control engineering, simulation, and navigation support for USV, UUV, and ROV developers.",
+        "website_url": "https://www.magothyrt.com/",
+        "contact_url": "https://www.magothyrt.com/contact",
+        "contact_text": "Magothy marine-control integration and collaboration inquiries",
+        "activity_last_verified_at": "2026-09-07",
+        "activity_source_url": "https://www.magothyrt.com/autopilot",
+        "current_activity": "Magothy publishes its autopilot, simulator/interface resources, and development kit, with a Virginia office and separate Maryland testing locations.",
+        "partnership_opportunities": "The public contact route accepts service and collaboration inquiries. Confirm where integration and in-water testing would take place.",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ],
+        "missions": [
+          "ISR",
+          "Maritime domain awareness",
+          "Surveying and mapping"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://vipc.org/magothy-river-technologies/",
+        "location_notes": "VIPC lists Herndon. The pin indicates the locality, not a street address, water access point or test facility.",
+        "location_last_verified_at": "2026-12-11",
+        "short_description": "Northern Virginia marine autonomy company developing control software and autopilots for surface and underwater vehicles.",
+        "overview": "Magothy River Technologies offers marine autopilots and simulation resources for teams developing uncrewed surface vessels, underwater vehicles and remotely operated systems. The company reports testing in Virginia and Maryland but does not identify a public range at its Herndon location.",
+        "unmanned_systems_relevance": "Marine vehicle controls, autonomy integration and simulation. Contact the developer about product support or collaboration rather than assuming public access to a test site.",
+        "website_url": "https://magothyrt.com/",
+        "contact_url": "https://magothyrt.com/contact",
+        "contact_text": "Magothy River Technologies for business and engineering collaboration.",
+        "activity_last_verified_at": "2026-12-11",
+        "activity_source_url": "https://magothyrt.com/autopilot",
+        "current_activity": "Magothy lists autopilot engineering and simulation resources. VIPC identifies the company as a Herndon portfolio business.",
+        "partnership_opportunities": "Ask the company about integration support and where evaluation or testing would take place.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Companies and solution providers"
+        ],
+        "missions": []
+      },
+      "reason": "Correct the Maryland-only implication, remove unrelated missions and replace legacy web redirects.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.magothyrt.com/autopilot",
+          "source": {
+            "url": "https://magothyrt.com/autopilot",
+            "title": "Magothy autopilot and integration resources"
+          }
+        },
+        {
+          "old_url": "https://www.magothyrt.com/contact",
+          "source": {
+            "url": "https://magothyrt.com/contact",
+            "title": "Magothy team and testing regions"
+          }
+        },
+        {
+          "old_url": "https://www.magothyrt.com/",
+          "source": {
+            "url": "https://magothyrt.com/",
+            "title": "Magothy River Technologies"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mare Custos U.S. Presence at IDEA Lab",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_source_url": "",
+        "location_method": "",
+        "location_notes": "",
+        "location_last_verified_at": null,
+        "location_role": "",
+        "short_description": "Norfolk U.S. presence for a developer of underwater robotic inspection, sensing, sampling, and subsea maintenance systems.",
+        "overview": "Mare Custos develops remotely operated underwater robotic systems and modular payloads for offshore inspection, environmental sampling, and subsea maintenance. In June 2026 the company established its first U.S. presence through the Hampton Roads Alliance IDEA Lab in downtown Norfolk.",
+        "unmanned_systems_relevance": "Develops and deploys documented underwater robotic vehicles, inspection tools, sensors, and data-collection payloads.",
+        "website_url": "https://mare-custos.com/",
+        "contact_url": "https://mare-custos.com/contact/",
+        "contact_text": "Mare Custos company inquiries",
+        "activity_last_verified_at": "2026-08-24",
+        "activity_source_url": "https://norfolkdevelopment.com/mare-custos-establishes-u-s-presence-in-norfolk-through-idea-lab-to-advance-maritime-robotics-and-subsea-inspection-innovation/",
+        "current_activity": "Mare Custos established its first U.S. presence at the Hampton Roads Alliance IDEA Lab in Norfolk in June 2026 to develop U.S. maritime, energy, infrastructure, and defense partnerships.",
+        "missions": [
+          "Environmental monitoring",
+          "Infrastructure inspection",
+          "Maritime domain awareness"
+        ],
+        "capabilities": [
+          "Data engineering, analytics, and edge computing",
+          "Operations, maintenance, and sustainment",
+          "Perception, sensing, and sensor fusion",
+          "Systems engineering and integration"
+        ]
+      },
+      "after": {
+        "location_source_url": "https://hamptonroadsalliance.com/contact-us/",
+        "location_method": "published",
+        "location_notes": "The pin identifies the Hampton Roads Alliance host office in downtown Norfolk, not dedicated Mare Custos facilities or a launch point.",
+        "location_last_verified_at": "2026-12-11",
+        "location_role": "office",
+        "short_description": "Mare Custos has a Norfolk business development presence through the Hampton Roads Alliance IDEA Lab for underwater robotic inspection.",
+        "overview": "Mare Custos uses underwater robotics to inspect marine infrastructure. The Hampton Roads Alliance announced its Norfolk presence in June 2026 to explore U.S. partnerships. Asset owners can discuss inspection needs, data products and project availability with the company.",
+        "unmanned_systems_relevance": "Subsea inspection services for maritime infrastructure. The Norfolk presence supports business development, not a documented production plant or public test site.",
+        "website_url": "https://www.mare-custos.com/",
+        "contact_url": "https://www.mare-custos.com/contact",
+        "contact_text": "Mare Custos corporate contact and international telephone, not a dedicated Norfolk line.",
+        "activity_last_verified_at": "2026-12-11",
+        "activity_source_url": "https://hamptonroadsalliance.com/news/mare-custos-establishes-u-s-presence-in-norfolk-through-idea-lab-to-advance-maritime-robotics-and-subsea-inspection-innovation/",
+        "current_activity": "In June 2026 the Hampton Roads Alliance announced that Mare Custos had joined its IDEA Lab in Norfolk.",
+        "missions": [
+          "Infrastructure inspection"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Perception, sensing, and sensor fusion",
+          "Data engineering, analytics, and edge computing"
+        ]
+      },
+      "reason": "Cite the host directly, separate its address from the global contact, and limit capabilities to documented inspection work.",
+      "replace_sources": [
+        {
+          "old_url": "https://hamptonroadsalliance.com/wp-content/uploads/2025/01/Minutes_Board-Meeting_April-19-2024.pdf",
+          "source": {
+            "url": "https://hamptonroadsalliance.com/contact-us/",
+            "title": "Hampton Roads Alliance host office address"
+          }
+        },
+        {
+          "old_url": "https://www.linkedin.com/posts/hamptonroadsalliance_the-hampton-roads-alliance-is-proud-to-welcome-activity-7468316047843102720-aBpj",
+          "source": {
+            "url": "https://hamptonroadsalliance.com/news/mare-custos-establishes-u-s-presence-in-norfolk-through-idea-lab-to-advance-maritime-robotics-and-subsea-inspection-innovation/",
+            "title": "Hampton Roads Alliance announces Mare Custos at the IDEA Lab"
+          }
+        },
+        {
+          "old_url": "https://mare-custos.com/contact/",
+          "source": {
+            "url": "https://www.mare-custos.com/contact",
+            "title": "Mare Custos corporate contact"
+          }
+        },
+        {
+          "old_url": "https://mare-custos.com/",
+          "source": {
+            "url": "https://www.mare-custos.com/",
+            "title": "Mare Custos subsea inspection services"
+          }
+        }
+      ]
+    }
+  ]
+}
