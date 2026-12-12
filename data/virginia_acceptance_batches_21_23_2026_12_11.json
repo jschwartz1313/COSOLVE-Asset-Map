@@ -1077,98 +1077,41 @@
             "Systems engineering and integration"
           ],
           "partnership_opportunities": "Official inquiries can be directed through NAVAIR or the host installation's public contact channels."
-        }
-      ]
-    },
-    {
-      "name": "Newport News Police and Fire Drone Unit",
-      "provenance": "curated-public-source",
-      "before": {
-        "short_description": "Joint public-safety drone unit supporting police, fire, search, assessment, and emergency operations.",
-        "overview": "Joint public-safety drone unit supporting police, fire, search, assessment, and emergency operations. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
-        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
-        "contact_text": "Newport News Police Drone Unit",
-        "location_notes": "",
-        "location_source_url": "",
-        "location_role": "",
-        "location_last_verified_at": null,
-        "location_method": "",
-        "latitude": "37.029425",
-        "longitude": "-76.450613",
-        "current_activity": "The joint Police and Fire Drone Unit supports fire management, search and rescue, disaster and hazmat response, tactical deployments, major events, and scene documentation.",
-        "activity_last_verified_at": "2026-08-21",
-        "strategic_categories": [
-          "Core unmanned-systems asset",
-          "Multi-domain missions",
-          "Programs and initiatives"
-        ],
-        "missions": [
-          "Public safety and emergency response",
-          "Search and rescue",
-          "Surveying and mapping"
-        ],
-        "partnership_opportunities": "Mutual-aid and program questions can be directed to the Newport News Police Drone Unit."
-      },
-      "after": {
-        "short_description": "Newport News police and fire personnel use drones for search and rescue, fire assessment, disaster response and incident documentation.",
-        "overview": "The joint unit supplies aerial views to responders and helps document crashes and other scenes. Agencies can ask the unit about coordination between departments. Residents can use the city program information to distinguish routine unit work from the first-responder initiative.",
-        "unmanned_systems_relevance": "One joint municipal drone capability supports several public-safety uses.",
-        "contact_text": "Police and Fire Drone Unit contact for non-emergency program questions.",
-        "location_notes": "Police headquarters is the public office reference, not a drone base or flight area.",
-        "location_source_url": "https://www.nnva.gov/Directory/Home/DepartmentListing?DID=10",
-        "location_role": "office",
-        "location_last_verified_at": "2026-12-11",
-        "location_method": "published",
-        "latitude": "37.029731",
-        "longitude": "-76.449952",
-        "current_activity": "The department lists a joint police and fire team for emergency response and scene documentation.",
-        "activity_last_verified_at": "2026-12-11",
-        "strategic_categories": [
-          "Core unmanned-systems asset",
-          "Programs and initiatives"
-        ],
-        "missions": [
-          "Public safety and emergency response",
-          "Search and rescue"
-        ],
-        "partnership_opportunities": "Ask the joint unit about coordination with other public agencies."
-      },
-      "reason": "Retain the joint unit as the searchable city profile and replace the general directory with the police headquarters listing.",
-      "replace_sources": [
+        },
         {
-          "old_url": "https://www.nnva.gov/directory.aspx",
-          "source": {
-            "url": "https://www.nnva.gov/Directory/Home/DepartmentListing?DID=10",
-            "title": "Newport News police headquarters directory"
-          }
-        }
-      ],
-      "accepted_baselines": [
-        {
-          "short_description": "Joint public-safety drone unit supporting police, fire, search, assessment, and emergency operations.",
-          "overview": "Joint public-safety drone unit supporting police, fire, search, assessment, and emergency operations. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
-          "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
-          "contact_text": "Program or parent-organization inquiries",
+          "short_description": "Navy training and logistics facility providing entry-level small-UAS qualification, system storage, supply, and maintenance support.",
+          "overview": "TALSA East at Joint Expeditionary Base Little Creek-Fort Story is a Navy small-UAS training and logistics resource. NAVAIR's 2022 opening account identifies its operator-training role, while the current Family of Small UAS page describes initial qualification, operation/maintenance instruction, mission planning, instructor/evaluator currency and fleet assistance across TALSA activities. These resources support military units and their approved aircraft programs, not general public Part 107 instruction.\n\nA Navy or Marine Corps unit should coordinate through its responsible training/program channels to confirm eligibility, aircraft configuration, seats, prerequisites and logistics support. Industry proposals or component assessments follow the program office's own mechanisms; a product-family page is not permission to test at the Virginia installation. Confirm base access, sponsorship and current arrangements. The retained NAVAIR public-affairs number is an information/media contact, not the course scheduler or range-control authority.",
+          "unmanned_systems_relevance": "Provides documented federal training, qualification, logistics, or sustainment capacity for uncrewed-aircraft operators and systems.",
+          "contact_url": "https://www.navair.navy.mil/product/Family-Small-Unmanned-Aircraft-Systems",
+          "contact_text": "NAVAIR Family of Small UAS/TALSA program information. The published phone is public affairs, not training enrollment; units must use their responsible military training/program channels.",
+          "contact_phone": "240-925-5305",
           "location_notes": "",
           "location_source_url": "",
           "location_role": "",
           "location_last_verified_at": null,
+          "location_precision": "site",
           "location_method": "",
-          "latitude": "37.029425",
-          "longitude": "-76.450613",
-          "current_activity": "The joint Police and Fire Drone Unit supports fire management, search and rescue, disaster and hazmat response, tactical deployments, major events, and scene documentation.",
-          "activity_last_verified_at": "2026-08-21",
+          "latitude": "36.918239",
+          "longitude": "-76.156529",
+          "address_line": "Joint Expeditionary Base Little Creek-Fort Story, 1815 Seabee Road",
+          "postal_code": "23459",
+          "activity_status": "active",
+          "current_activity": "TALSA East is the Navy's dedicated entry-level small-UAS training and logistics facility, supporting operator qualification, system storage, supply, and maintenance at JEB Little Creek-Fort Story.",
+          "activity_last_verified_at": "2026-08-11",
           "strategic_categories": [
             "Core unmanned-systems asset",
-            "Multi-domain missions",
-            "Programs and initiatives"
+            "Federal and defense customer access",
+            "Workforce and talent"
           ],
           "missions": [
-            "Public safety and emergency response",
-            "Search and rescue",
-            "Surveying and mapping"
+            "Force protection and installation security",
+            "Training and experimentation"
           ],
-          "partnership_opportunities": "Mutual-aid and program questions can be directed to the Newport News Police Drone Unit."
+          "capabilities": [
+            "Operations, maintenance, and sustainment",
+            "Systems engineering and integration"
+          ],
+          "partnership_opportunities": "Official inquiries can be directed through NAVAIR or the host installation's public contact channels."
         }
       ]
     },
@@ -1357,7 +1300,41 @@
         ],
         "partnership_opportunities": ""
       },
-      "reason": "Distinguish the documented award and acceptance request from purchase, delivery and deployment."
+      "reason": "Distinguish the documented award and acceptance request from purchase, delivery and deployment.",
+      "accepted_baselines": [
+        {
+          "short_description": "Police-led public-safety drone capability supported by municipal purchases, training, and a CY 2026 replacement grant.",
+          "overview": "Police-led public-safety drone capability supported by municipal purchases, training, and a CY 2026 replacement grant. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+          "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+          "website_url": "",
+          "contact_text": "Occoquan Police Department",
+          "location_notes": "",
+          "location_source_url": "",
+          "location_role": "",
+          "location_last_verified_at": null,
+          "location_method": "",
+          "latitude": "38.682349",
+          "longitude": "-77.259804",
+          "activity_status": "active",
+          "current_activity": "Occoquan maintains a police-led public-safety drone capability and accepted a CY 2026 award to replace the existing aircraft with a compliant U.S.-manufactured system.",
+          "activity_last_verified_at": "2026-08-11",
+          "strategic_categories": [
+            "Core unmanned-systems asset",
+            "Multi-domain missions",
+            "Programs and initiatives"
+          ],
+          "missions": [
+            "Public safety and emergency response",
+            "Search and rescue",
+            "Surveying and mapping"
+          ],
+          "capabilities": [
+            "Operations, maintenance, and sustainment",
+            "Perception, sensing, and sensor fusion"
+          ],
+          "partnership_opportunities": "Public-safety and emergency-management questions can be directed to the Occoquan Police Department."
+        }
+      ]
     },
     {
       "name": "ODU Drone Certificate Program",
@@ -1619,6 +1596,34 @@
           "overview": "Sheriff's Office drone operations documented in 2026 public academy and youth-program materials. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
           "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
           "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "contact_phone": "",
+          "location_notes": "",
+          "location_source_url": "",
+          "location_role": "",
+          "location_last_verified_at": null,
+          "location_method": "",
+          "display_name": "",
+          "search_aliases": "",
+          "strategic_categories": [
+            "Core unmanned-systems asset",
+            "Multi-domain missions",
+            "Programs and initiatives"
+          ],
+          "missions": [
+            "Public safety and emergency response",
+            "Search and rescue",
+            "Surveying and mapping"
+          ],
+          "capabilities": [
+            "Operations, maintenance, and sustainment",
+            "Perception, sensing, and sensor fusion"
+          ]
+        },
+        {
+          "short_description": "Sheriff's Office drone team documented in a 2026 regional deployment supporting a search for fleeing armed subjects.",
+          "overview": "Sheriff's Office drone team documented in a 2026 regional deployment supporting a search for fleeing armed subjects. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+          "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+          "contact_text": "Program or parent-organization inquiries",
           "contact_phone": "",
           "location_notes": "",
           "location_source_url": "",

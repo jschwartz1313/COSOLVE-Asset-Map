@@ -37,3 +37,16 @@ test("retained credentials and programs use direct inquiry routes", async ({ pag
   await expect(page.locator(".contact-section")).toContainText("703-792-5123");
   await expect(page.locator("main")).not.toContainText("8900 Freedom Center");
 });
+
+test("legacy recruiting and report routes are not used as business contacts", async ({ page }) => {
+  await page.goto("/assets/autonomous-flight-technologies/");
+  const contact = page.locator(".contact-section");
+  await expect(page.locator(".location-section dd")).toContainText(["164 East Main Street"]);
+  await expect(contact).toContainText("540-647-0484");
+  await expect(contact.locator('a[href*="recruit"]')).toHaveCount(0);
+  await expect(contact.locator('a[href$="/careers"]')).toHaveCount(0);
+  await page.goto("/assets/ata-aviation/");
+  await expect(contact.locator('a[href="https://ata-llc.com/contact/"]')).toBeVisible();
+  await page.goto("/assets/campbell-county-sheriffs-office-drone-program/");
+  await expect(contact.locator('a[href*="/Annual-Reports"]')).toHaveCount(0);
+});

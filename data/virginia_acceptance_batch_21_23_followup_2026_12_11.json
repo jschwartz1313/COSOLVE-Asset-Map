@@ -1,0 +1,142 @@
+{
+  "reviewed_at": "2026-12-11",
+  "description": "Finish the Newport News profile after the DFR summary is attached and normalize legacy contact destinations on previous imports.",
+  "corrections": [
+    {
+      "name": "Newport News Police and Fire Drone Unit",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Joint public-safety drone unit supporting police, fire, search, assessment, and emergency operations.",
+        "overview": "Joint public-safety drone unit supporting police, fire, search, assessment, and emergency operations. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.\n\nDrones as First Responders (DFR) is the city's incident-response initiative connecting police, fire and EMS. The city describes incident-specific use and public reporting. See its DFR page for policies and activity information.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "contact_text": "Newport News Police Drone Unit",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_role": "",
+        "location_last_verified_at": null,
+        "location_method": "",
+        "latitude": "37.029425",
+        "longitude": "-76.450613",
+        "current_activity": "The joint Police and Fire Drone Unit supports fire management, search and rescue, disaster and hazmat response, tactical deployments, major events, and scene documentation.",
+        "activity_last_verified_at": "2026-08-21",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ],
+        "partnership_opportunities": "Mutual-aid and program questions can be directed to the Newport News Police Drone Unit."
+      },
+      "after": {
+        "short_description": "Newport News police and fire personnel use drones for search and rescue, fire assessment, disaster response and incident documentation.",
+        "overview": "The joint unit supplies aerial views to responders and helps document crashes and other scenes. Agencies can ask the unit about coordination between departments. Residents can use the city program information to distinguish routine unit work from the first-responder initiative.\n\nDrones as First Responders (DFR) is the city's incident-response initiative connecting police, fire and EMS. The city describes incident-specific use and public reporting. See its DFR page for policies and activity information.",
+        "unmanned_systems_relevance": "One joint municipal drone capability supports several public-safety uses.",
+        "contact_text": "Police and Fire Drone Unit contact for non-emergency program questions.",
+        "location_notes": "Police headquarters is the public office reference, not a drone base or flight area.",
+        "location_source_url": "https://www.nnva.gov/Directory/Home/DepartmentListing?DID=10",
+        "location_role": "office",
+        "location_last_verified_at": "2026-12-11",
+        "location_method": "published",
+        "latitude": "37.029731",
+        "longitude": "-76.449952",
+        "current_activity": "The department lists a joint police and fire team for emergency response and scene documentation.",
+        "activity_last_verified_at": "2026-12-11",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue"
+        ],
+        "partnership_opportunities": "Ask the joint unit about coordination with other public agencies."
+      },
+      "reason": "Retain the joint unit as the searchable city profile and replace the general directory with the police headquarters listing.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.nnva.gov/directory.aspx",
+          "source": {
+            "url": "https://www.nnva.gov/Directory/Home/DepartmentListing?DID=10",
+            "title": "Newport News police headquarters directory"
+          }
+        }
+      ],
+      "accepted_baselines": [
+        {
+          "short_description": "Joint public-safety drone unit supporting police, fire, search, assessment, and emergency operations.",
+          "overview": "Joint public-safety drone unit supporting police, fire, search, assessment, and emergency operations. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.\n\nDrones as First Responders (DFR) is the city's incident-response initiative connecting police, fire and EMS. The city describes incident-specific use and public reporting. See its DFR page for policies and activity information.",
+          "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+          "contact_text": "Newport News Police Drone Unit",
+          "location_notes": "",
+          "location_source_url": "",
+          "location_role": "",
+          "location_last_verified_at": null,
+          "location_method": "",
+          "latitude": "37.029425",
+          "longitude": "-76.450613",
+          "current_activity": "The joint Police and Fire Drone Unit supports fire management, search and rescue, disaster and hazmat response, tactical deployments, major events, and scene documentation.",
+          "activity_last_verified_at": "2026-08-11",
+          "strategic_categories": [
+            "Core unmanned-systems asset",
+            "Multi-domain missions",
+            "Programs and initiatives"
+          ],
+          "missions": [
+            "Public safety and emergency response",
+            "Search and rescue",
+            "Surveying and mapping"
+          ],
+          "partnership_opportunities": "Mutual-aid and program questions can be directed to the Newport News Police Drone Unit."
+        }
+      ]
+    },
+    {
+      "name": "Arlington Joint Public Safety UAS Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_url": "https://www.arlingtonva.us/Government/Departments/PSCEM/Unmanned-Aircraft-Systems"
+      },
+      "after": {
+        "contact_url": "https://www.arlingtonva.us/Government/Departments/PSCEM"
+      },
+      "reason": "Use the published inquiry channel instead of a legacy program or report link."
+    },
+    {
+      "name": "ATA Aviation",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_url": "https://vipc.org/virginia-launches-advanced-air-mobility-and-unmanned-systems-test-site-program/"
+      },
+      "after": {
+        "contact_url": "https://ata-llc.com/contact/"
+      },
+      "reason": "Use the published inquiry channel instead of a legacy program or report link."
+    },
+    {
+      "name": "Campbell County Sheriff's Office Drone Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_url": "https://www.campbellcountyva.gov/324/Annual-Reports"
+      },
+      "after": {
+        "contact_url": "https://www.campbellcountyva.gov/310/Sheriffs-Office"
+      },
+      "reason": "Use the published inquiry channel instead of a legacy program or report link."
+    },
+    {
+      "name": "Chesterfield Fire and EMS sUAS Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_url": "https://www.chesterfield.gov/DocumentCenter/View/46569/Chesterfield-Fire-and-EMS-Community-Risk-Assessment-and-Standards-of-Cover-PDF"
+      },
+      "after": {
+        "contact_url": "https://www.chesterfield.gov/FireAndEMS"
+      },
+      "reason": "Use the published inquiry channel instead of a legacy program or report link."
+    }
+  ]
+}

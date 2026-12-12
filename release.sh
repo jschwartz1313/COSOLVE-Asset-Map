@@ -82,4 +82,5 @@ python manage.py apply_catalog_corrections --corrections data/virginia_acceptanc
 python manage.py apply_catalog_corrections --corrections data/virginia_catalog_owner_decisions_2026_12_11.json
 python manage.py apply_catalog_reviews --reviews data/asset_editorial_reviews_2026_12_11_fredericksburg.json
 python manage.py consolidate_catalog_profiles --after-corrections
+python manage.py apply_catalog_corrections --corrections data/virginia_acceptance_batch_21_23_followup_2026_12_11.json
 python manage.py ensure_admin_user --skip-recovery

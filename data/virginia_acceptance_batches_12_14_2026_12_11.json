@@ -94,6 +94,31 @@
     },
     {
       "name": "Autonomous Flight Technologies",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://www.autonomousflight.us/careers",
+        "contact_url": "https://www.autonomousflight.us/careers",
+        "contact_email": "recruiting@autonomousflight.us",
+        "contact_text": "Autonomous Flight Technologies public inquiries",
+        "address_line": "172 East Main Street",
+        "latitude": "37.293087",
+        "longitude": "-80.055796",
+        "location_precision": "exact",
+        "location_role": "",
+        "location_method": "",
+        "location_source_url": "",
+        "location_notes": "",
+        "short_description": "Salem developer of unmanned aircraft, avionics, counter-UAS products, and autonomous-flight technologies.",
+        "overview": "Salem developer of unmanned aircraft, avionics, counter-UAS products, and autonomous-flight technologies. Public sources support its classification as a Virginia organization. Documented capabilities include Systems engineering and integration, Operations, maintenance, and sustainment, and Manufacturing, materials, and prototyping. Relevant mission areas include Infrastructure inspection and Logistics and contested logistics.",
+        "current_activity": "Autonomous Flight Technologies currently publishes small-UAS design, fabrication, flight-testing, counter-UAS products, and flight services from its Salem office.",
+        "missions": [
+          "Infrastructure inspection",
+          "Logistics and contested logistics"
+        ],
+        "location_last_verified_at": null,
+        "activity_last_verified_at": "2026-08-21",
+        "activity_source_url": "https://www.autonomousflight.us/careers"
+      },
       "accepted_baselines": [
         {
           "website_url": "https://www.autonomousflight.us/careers",
@@ -142,46 +167,42 @@
           "location_last_verified_at": null,
           "activity_last_verified_at": "2026-08-21",
           "activity_source_url": "https://www.autonomousflight.us/careers"
+        },
+        {
+          "website_url": "https://www.autonomousflight.us/",
+          "contact_url": "https://www.autonomousflight.us/contact-offices",
+          "contact_email": "",
+          "contact_text": "Use the company's public contact page for sales and engineering inquiries rather than its careers inbox.",
+          "address_line": "164 East Main Street",
+          "latitude": "37.293108",
+          "longitude": "-80.055817",
+          "location_precision": "site",
+          "location_role": "office",
+          "location_method": "geocoded",
+          "location_source_url": "https://www.autonomousflight.us/contact-offices",
+          "location_notes": "Company contact page lists 164 East Main Street. Pin is a Census address-range estimate, not an entrance or flight location. The careers page lists a different street number.",
+          "short_description": "Salem aviation engineering company offering uncrewed aircraft development and integration.",
+          "overview": "Autonomous Flight Technologies publishes UAS design and engineering work. Its current company contact page gives a Salem office. Confirm scope, availability and the actual test location with the operator; the office address is not a public flight or manufacturing site.",
+          "current_activity": "The operator publishes its aviation and uncrewed-aircraft engineering business and a company contact route.",
+          "missions": [],
+          "location_last_verified_at": "2026-12-11",
+          "activity_last_verified_at": "2026-12-11",
+          "activity_source_url": "https://www.autonomousflight.us/company"
         }
       ],
-      "provenance": "curated-public-source",
-      "before": {
-        "website_url": "https://www.autonomousflight.us/careers",
-        "contact_url": "https://www.autonomousflight.us/careers",
-        "contact_email": "recruiting@autonomousflight.us",
-        "contact_text": "Autonomous Flight Technologies public inquiries",
-        "address_line": "172 East Main Street",
-        "latitude": "37.293087",
-        "longitude": "-80.055796",
-        "location_precision": "exact",
-        "location_role": "",
-        "location_method": "",
-        "location_source_url": "",
-        "location_notes": "",
-        "short_description": "Salem developer of unmanned aircraft, avionics, counter-UAS products, and autonomous-flight technologies.",
-        "overview": "Salem developer of unmanned aircraft, avionics, counter-UAS products, and autonomous-flight technologies. Public sources support its classification as a Virginia organization. Documented capabilities include Systems engineering and integration, Operations, maintenance, and sustainment, and Manufacturing, materials, and prototyping. Relevant mission areas include Infrastructure inspection and Logistics and contested logistics.",
-        "current_activity": "Autonomous Flight Technologies currently publishes small-UAS design, fabrication, flight-testing, counter-UAS products, and flight services from its Salem office.",
-        "missions": [
-          "Infrastructure inspection",
-          "Logistics and contested logistics"
-        ],
-        "location_last_verified_at": null,
-        "activity_last_verified_at": "2026-08-21",
-        "activity_source_url": "https://www.autonomousflight.us/careers"
-      },
       "after": {
         "website_url": "https://www.autonomousflight.us/",
-        "contact_url": "https://www.autonomousflight.us/contact-offices",
+        "contact_url": "https://www.autonomousflight.us/company",
         "contact_email": "",
-        "contact_text": "Use the company's public contact page for sales and engineering inquiries rather than its careers inbox.",
+        "contact_text": "Use Contact & Offices on the company page for general inquiries. The careers inbox is for applications only.",
         "address_line": "164 East Main Street",
-        "latitude": "37.293108",
-        "longitude": "-80.055817",
+        "latitude": "37.292811",
+        "longitude": "-80.055737",
         "location_precision": "site",
         "location_role": "office",
-        "location_method": "geocoded",
-        "location_source_url": "https://www.autonomousflight.us/contact-offices",
-        "location_notes": "Company contact page lists 164 East Main Street. Pin is a Census address-range estimate, not an entrance or flight location. The careers page lists a different street number.",
+        "location_method": "published",
+        "location_source_url": "https://www.autonomousflight.us/company",
+        "location_notes": "The Contact & Offices page linked from the company profile gives 164 East Main Street. This is a building reference, not a flight site. Confirm before visiting because the careers page lists a different number.",
         "short_description": "Salem aviation engineering company offering uncrewed aircraft development and integration.",
         "overview": "Autonomous Flight Technologies publishes UAS design and engineering work. Its current company contact page gives a Salem office. Confirm scope, availability and the actual test location with the operator; the office address is not a public flight or manufacturing site.",
         "current_activity": "The operator publishes its aviation and uncrewed-aircraft engineering business and a company contact route.",
@@ -190,13 +211,7 @@
         "activity_last_verified_at": "2026-12-11",
         "activity_source_url": "https://www.autonomousflight.us/company"
       },
-      "reason": "Documented UAS development and integration, not inferred logistics or inspection.",
-      "add_sources": [
-        {
-          "url": "https://www.autonomousflight.us/contact-offices",
-          "title": "Autonomous Flight Technologies company contact and office address"
-        }
-      ]
+      "reason": "Route business inquiries through the company page and match the published Salem office to the Virginia address point. Do not restore a previously retired source or use recruiting as the business contact."
     },
     {
       "name": "AUVSI Hampton Roads Chapter",
