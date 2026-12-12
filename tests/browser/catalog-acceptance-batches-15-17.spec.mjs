@@ -13,7 +13,9 @@ test("office moves and conflicting locations reach the map", async ({ request })
 test("college programs retain existing links and distinguish training from planned expansion", async ({ page }) => {
   await page.goto("/assets/danville-community-college-unmanned-systems-courses/");
   await expect(page.locator("h1")).toContainText("Small Unmanned Aircraft Systems Certificate");
+  await expect(page.locator('a[href="mailto:advising@danville.edu"]')).toBeVisible();
   await page.goto("/assets/eastern-shore-community-college-unmanned-systems-courses/");
+  await expect(page.locator('a[href="mailto:workforce@es.vccs.edu"]')).toBeVisible();
   await expect(page.locator("main")).toContainText("proposed living laboratory");
   await expect(page.getByRole("link", { name: "Visit website" }))
     .toHaveAttribute("href", "https://es.vccs.edu/escc-awarded-grant-to-fund-uas-program/");

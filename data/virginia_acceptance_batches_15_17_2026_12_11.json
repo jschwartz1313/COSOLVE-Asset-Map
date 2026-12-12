@@ -2376,6 +2376,52 @@
         ]
       },
       "reason": "Separate the locality from a confirmed office or test venue. The operator supports an education and consulting classification."
+    },
+    {
+      "name": "Danville Community College Unmanned Systems Courses",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_url": "https://danville.edu/mission-vision",
+        "contact_phone": "434-797-2222",
+        "contact_email": "",
+        "contact_text": "Danville Community College main office. Ask for certificate advising."
+      },
+      "after": {
+        "contact_url": "https://danville.edu/advising-center",
+        "contact_phone": "434-797-8420",
+        "contact_email": "advising@danville.edu",
+        "contact_text": "Ask the Advising Center about certificate requirements and upcoming course sections."
+      },
+      "reason": "Route training questions to Danville Community College Advising Center rather than the college switchboard.",
+      "add_sources": [
+        {
+          "url": "https://danville.edu/advising-center",
+          "title": "Danville Community College Advising Center"
+        }
+      ]
+    },
+    {
+      "name": "Eastern Shore Community College Unmanned Systems Courses",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_url": "https://es.vccs.edu/about/",
+        "contact_phone": "757-789-1720",
+        "contact_email": "",
+        "contact_text": "ESCC main office. Ask for workforce training in uncrewed aircraft."
+      },
+      "after": {
+        "contact_url": "https://es.vccs.edu/workforce-development/workforce-registration/escc-workforce-development/",
+        "contact_phone": "757-789-7979",
+        "contact_email": "workforce@es.vccs.edu",
+        "contact_text": "Ask Workforce Development about drone training dates, registration and fees."
+      },
+      "reason": "Route training questions to Eastern Shore Community College Workforce Development rather than the college switchboard.",
+      "add_sources": [
+        {
+          "url": "https://es.vccs.edu/workforce-development/workforce-registration/escc-workforce-development/",
+          "title": "Eastern Shore Community College Workforce Development"
+        }
+      ]
     }
   ]
 }
