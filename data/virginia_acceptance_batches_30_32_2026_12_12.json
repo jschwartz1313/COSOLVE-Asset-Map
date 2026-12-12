@@ -2617,6 +2617,31 @@
         "short_description": "General aviation airport in Gladys with a terminal and published airport development process (0V4)."
       },
       "reason": "Use Gladys for the physical address published by Campbell County. Brookneal remains part of the airport name and is the community served."
+    },
+    {
+      "name": "Brookneal/Campbell County",
+      "provenance": "faa-public-airport",
+      "before": {
+        "address_line": "133 Runway Road",
+        "city": "Gladys",
+        "postal_code": "24554",
+        "contact_phone": "434-944-6223",
+        "website_url": "https://www.campbellcountyva.gov/1031/Brookneal-Campbell-County-Airport",
+        "location_source_url": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/US_Airport/FeatureServer/0/query?where=IDENT%3D%270V4%27&outFields=IDENT%2CNAME%2COPERSTATUS&returnGeometry=false&f=html",
+        "short_description": "General aviation airport in Gladys with a terminal and published airport development process (0V4).",
+        "region": "Southside Virginia"
+      },
+      "after": {
+        "address_line": "133 Runway Road",
+        "city": "Gladys",
+        "postal_code": "24554",
+        "contact_phone": "434-944-6223",
+        "website_url": "https://www.campbellcountyva.gov/1031/Brookneal-Campbell-County-Airport",
+        "location_source_url": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/US_Airport/FeatureServer/0/query?where=IDENT%3D%270V4%27&outFields=IDENT%2CNAME%2COPERSTATUS&returnGeometry=false&f=html",
+        "short_description": "General aviation airport in Gladys with a terminal and published airport development process (0V4).",
+        "region": "Lynchburg Region"
+      },
+      "reason": "Assign the airport to the Lynchburg Region. Its FAA reference point falls in Campbell County (51031) in the published Virginia county and ecosystem region layers."
     }
   ]
 }
