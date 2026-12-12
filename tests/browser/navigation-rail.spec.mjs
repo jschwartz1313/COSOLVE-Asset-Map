@@ -31,6 +31,41 @@ test("Test sites, Industry, and Compare stay in the primary navigation without d
   await expect(page).toHaveURL(/\/compare\/$/);
 });
 
+test("desktop pages keep the rail directly below the header in both scroll directions", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 700 });
+  for (const path of ["/regions/compare/", "/directory/", "/test-sites/", "/manufacturing/", "/compare/", "/about/"]) {
+    await page.goto(path);
+    for (const offset of [450, 25, 0]) {
+      const bounds = await page.evaluate(y => {
+        window.scrollTo(0, y);
+        const header = document.querySelector(".site-header").getBoundingClientRect();
+        const rail = document.querySelector(".primary-nav").getBoundingClientRect();
+        return { top: header.top, gap: rail.top - header.bottom, bottom: rail.bottom - innerHeight };
+      }, offset);
+      expect(bounds, path + " at " + offset).toEqual({ top: 0, gap: 0, bottom: 0 });
+    }
+  }
+});
+
+test("short desktop pages contain rail scrolling and More below the header", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 300 });
+  await page.goto("/regions/compare/");
+  await page.evaluate(() => window.scrollTo(0, 200));
+  const rail = page.locator(".primary-nav");
+  const header = await page.locator(".site-header").boundingBox();
+  await rail.locator(".navigation-menu > summary").click();
+  const panel = await rail.locator(".header-menu-panel").boundingBox();
+  expect(panel.y).toBeGreaterThanOrEqual(header.height);
+  expect(panel.y + panel.height).toBeLessThanOrEqual(300);
+  await page.keyboard.press("Escape");
+  await rail.hover();
+  await page.mouse.wheel(0, -900);
+  await expect.poll(() => rail.evaluate(el => el.scrollTop)).toBe(0);
+  expect((await rail.boundingBox()).y).toBe(header.height);
+  expect((await page.locator(".site-header").boundingBox()).y).toBe(0);
+  expect(await page.evaluate(() => scrollY)).toBe(200);
+});
+
 for (const height of [900, 621, 540, 400]) {
   test(`desktop map rail aligns and More is reachable at ${height}px high`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height });
