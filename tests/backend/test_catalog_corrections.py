@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.management import CommandError, call_command
 from django.test import TestCase
@@ -78,6 +79,30 @@ class CatalogCorrectionTests(TestCase):
         self.apply()
         self.assertEqual(self.asset.latitude, Decimal("37.500000"))
         self.assertEqual(self.asset.review_comments.count(), 1)
+
+    def test_batch_07_facility_link_survives_replay_and_repairs_old_cleanup(self):
+        name = "Textron Systems Aerosonde UAS Center of Excellence"
+        def corrections(filename):
+            manifest = json.loads((settings.BASE_DIR / "data" / filename).read_text())
+            return [row for row in manifest["corrections"] if row["name"] == name]
+
+        old = corrections("asset_website_corrections_2026_09_24.json")
+        current = corrections("virginia_acceptance_batches_05_07_2026_12_11.json")
+        self.asset.name = name
+        self.asset.website_url = current[0]["before"]["website_url"]
+        self.asset.short_description = current[0]["before"]["short_description"]
+        self.asset.save()
+        self.apply(items=current[:1])
+        expected = current[0]["after"]["website_url"]
+        self.assertTrue(expected)
+        self.assertEqual(self.asset.website_url, expected)
+        self.asset.website_url = ""
+        self.asset.save()
+        for _ in range(2):
+            if old:
+                self.apply(items=old)
+            self.apply(items=current)
+            self.assertEqual(self.asset.website_url, expected)
 
     def test_website_can_be_cleared_without_deleting_its_evidence(self):
         old_url = "https://example.org/press-release.pdf"
