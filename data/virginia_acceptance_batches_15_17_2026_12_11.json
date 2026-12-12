@@ -426,6 +426,44 @@
     {
       "name": "Dominion Energy UAS Program",
       "provenance": "curated-public-source",
+      "accepted_baselines": [
+        {
+          "contact_url": "https://www.vedp.org/industry/unmanned-systems",
+          "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "location_source_url": "",
+          "location_last_verified_at": null,
+          "location_role": "",
+          "location_notes": "",
+          "location_method": "",
+          "strategic_categories": [
+            "Companies and solution providers",
+            "Core unmanned-systems asset"
+          ],
+          "unmanned_systems_relevance": "Provides documented UAS technology, aircraft, services, integration, or operations.",
+          "activity_last_verified_at": "2026-08-07",
+          "current_activity": "Dominion Energy currently describes drone inspections as part of its work to inspect transmission lines, towers, and distribution equipment more safely and quickly.",
+          "latitude": "37.538119",
+          "longitude": "-77.440536"
+        },
+        {
+          "contact_url": "https://www.vedp.org/industry/unmanned-systems",
+          "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "location_source_url": "",
+          "location_last_verified_at": null,
+          "location_role": "",
+          "location_notes": "",
+          "location_method": "",
+          "strategic_categories": [
+            "Companies and solution providers",
+            "Core unmanned-systems asset"
+          ],
+          "unmanned_systems_relevance": "Provides documented UAS technology, aircraft, services, integration, or operations.",
+          "activity_last_verified_at": "2026-08-11",
+          "current_activity": "Dominion Energy currently describes drone inspections as part of its work to inspect transmission lines, towers, and distribution equipment more safely and quickly.",
+          "latitude": "37.538119",
+          "longitude": "-77.440536"
+        }
+      ],
       "before": {
         "contact_url": "https://www.vedp.org/industry/unmanned-systems",
         "contact_text": "Public information route; a direct asset contact is not published in the catalog",
@@ -722,6 +760,39 @@
     {
       "name": "Dynamic Aviation",
       "provenance": "curated-public-source",
+      "accepted_baselines": [
+        {
+          "location_source_url": "",
+          "location_last_verified_at": null,
+          "location_role": "",
+          "location_notes": "",
+          "location_precision": "exact",
+          "location_method": "",
+          "short_description": "Virginia aviation operator and integrator with aircraft modification, mission, and fleet capabilities.",
+          "overview": "Virginia aviation operator and integrator with aircraft modification, mission, and fleet capabilities. Public sources support its classification as a Virginia organization. Documented capabilities include Systems engineering and integration and Operations, maintenance, and sustainment. Relevant mission areas include Infrastructure inspection and Logistics and contested logistics.",
+          "unmanned_systems_relevance": "Provides documented UAS technology, aircraft, services, integration, or operations.",
+          "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "contact_email": "",
+          "contact_phone": "",
+          "strategic_categories": [
+            "Companies and solution providers",
+            "Core unmanned-systems asset"
+          ],
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ],
+          "capabilities": [
+            "Operations, maintenance, and sustainment",
+            "Systems engineering and integration"
+          ],
+          "missions": [
+            "Infrastructure inspection",
+            "Logistics and contested logistics"
+          ],
+          "latitude": "38.363337",
+          "longitude": "-78.961347"
+        }
+      ],
       "before": {
         "location_source_url": "",
         "location_last_verified_at": null,
@@ -797,6 +868,19 @@
           "title": "Dynamic Aviation modified aircraft operations"
         }
       ]
+    },
+    {
+      "name": "Dynamic Aviation",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_text": "Dynamic Aviation project inquiries and visits by arrangement.",
+        "contact_url": "https://www.vedp.org/industry/unmanned-systems"
+      },
+      "after": {
+        "contact_text": "Dynamic Aviation project inquiries and visits by arrangement.",
+        "contact_url": "https://www.dynamicaviation.com/contact-us/"
+      },
+      "reason": "Use Dynamic Aviation's direct inquiry page when the reviewed profile still links to the old industry directory."
     },
     {
       "name": "DZYNE Technologies",

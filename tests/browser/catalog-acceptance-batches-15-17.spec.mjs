@@ -19,6 +19,17 @@ test("college programs retain existing links and distinguish training from plann
     .toHaveAttribute("href", "https://es.vccs.edu/escc-awarded-grant-to-fund-uas-program/");
 });
 
+test("utility and aviation profiles link to their operators rather than the industry directory", async ({ page }) => {
+  for (const [slug, url] of [
+    ["dominion-energy-uas-program", "https://www.dominionenergy.com/virginia/customer-support"],
+    ["dynamic-aviation", "https://www.dynamicaviation.com/contact-us/"],
+  ]) {
+    await page.goto(`/assets/${slug}/`);
+    await expect(page.locator('main a[href="https://www.vedp.org/industry/unmanned-systems"]')).toHaveCount(0);
+    await expect(page.locator(`main [aria-labelledby="contact-location-heading"] a[href="${url}"]`).first()).toBeVisible();
+  }
+});
+
 test("county and police inquiries have different contacts", async ({ page }) => {
   await page.goto("/assets/fairfax-county-unmanned-aircraft-systems-program/");
   await expect(page.locator('a[href="mailto:UAS@fairfaxcounty.gov"]')).toBeVisible();
