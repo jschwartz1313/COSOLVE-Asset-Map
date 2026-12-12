@@ -31,12 +31,16 @@ test("result links open profiles for mapped and regional assets", async ({ page 
   for (const [name, slug] of [
     ["Accomack County Airport", "accomack-county"],
     ["757 Collab", "757-collab"],
+    ["Wing Christiansburg Drone Delivery Program", "wing-christiansburg-drone-delivery-program"],
   ]) {
     await page.goto(`/map/?${new URLSearchParams({ q: name })}`);
     const entry = page.locator(".result-entry").filter({ has: page.getByRole("heading", { name, exact: true }) });
     const link = entry.getByRole("link", { name: `View asset: ${name}` });
     await expect(link).toHaveAttribute("href", `/assets/${slug}/`);
-    if (slug === "757-collab") await expect(entry).toContainText("Regional; no single site");
+    if (slug === "757-collab") await expect(entry).toContainText("Site or campus");
+    if (slug === "wing-christiansburg-drone-delivery-program") {
+      await expect(entry).toContainText("Regional; no single site");
+    }
     const badge = await entry.locator(".type-pill").boundingBox();
     const action = await link.boundingBox();
     expect(action.x).toBeGreaterThanOrEqual(badge.x + badge.width);

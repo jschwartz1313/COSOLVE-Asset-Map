@@ -85,4 +85,5 @@ python manage.py consolidate_catalog_profiles --after-corrections
 python manage.py apply_catalog_corrections --corrections data/virginia_acceptance_batch_21_23_followup_2026_12_11.json
 python manage.py apply_catalog_corrections --corrections data/virginia_acceptance_batches_24_26_2026_12_11.json
 python manage.py apply_catalog_corrections --corrections data/virginia_acceptance_batches_27_29_2026_12_11.json
+python manage.py apply_catalog_corrections --corrections data/virginia_acceptance_batches_30_32_2026_12_12.json
 python manage.py ensure_admin_user --skip-recovery

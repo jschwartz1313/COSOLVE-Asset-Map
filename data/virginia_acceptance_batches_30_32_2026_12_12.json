@@ -1,0 +1,2426 @@
+{
+  "reviewed_at": "2026-12-12",
+  "description": "Virginia catalog review, batches 30-32. Distinguish public offices, grant records, historical deployments, airport reference points and campus training. Use specific institutional and operator evidence.",
+  "corrections": [
+    {
+      "name": "Virginia State Police UAS Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "State police drone program supporting crash and crime-scene mapping, searches, inspection, and specialized operations.",
+        "overview": "State police drone program supporting crash and crime-scene mapping, searches, inspection, and specialized operations. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "website_url": "https://vsp.virginia.gov/about-us/department-history/",
+        "contact_text": "Program or parent-organization inquiries",
+        "contact_phone": "",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "activity_source_url": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "latitude": "37.498983",
+        "longitude": "-77.539283",
+        "location_method": "",
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Perception, sensing, and sensor fusion"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ]
+      },
+      "after": {
+        "short_description": "Virginia State Police documents drone use in crash investigations.",
+        "overview": "The department's history describes using drones to document crash scenes. For questions about how the program developed or how to request public information, start with the department's contact page.",
+        "unmanned_systems_relevance": "An example of a state public-safety agency adopting unmanned aircraft for incident documentation.",
+        "website_url": "https://vsp.virginia.gov/",
+        "contact_text": "Use the department's main office for non-emergency questions about the program.",
+        "contact_phone": "804-674-2000",
+        "location_role": "headquarters",
+        "location_notes": "State Police headquarters is an administrative reference, not a flight site.",
+        "location_source_url": "https://vsp.virginia.gov/contact/",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://vsp.virginia.gov/about-us/department-history/",
+        "current_activity": "The department dates its first use of drones for crash investigations to 2021.",
+        "activity_last_verified_at": "2026-12-12",
+        "latitude": "37.500234",
+        "longitude": "-77.538633",
+        "location_method": "published",
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ],
+        "missions": [
+          "Public safety and emergency response"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ]
+      },
+      "reason": "Limit missions to the department's documented crash-scene work and distinguish headquarters from operations.",
+      "add_sources": [
+        {
+          "url": "https://vsp.virginia.gov/",
+          "title": "Virginia State Police"
+        }
+      ]
+    },
+    {
+      "name": "Virginia State University UAS Operations Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "University UAS oversight process for approved research, university-program, and campus flight activity.",
+        "overview": "University UAS oversight process for approved research, university-program, and campus flight activity. Public sources support its classification as a Virginia program. Documented capabilities include Safety, policy, regulatory, and airspace integration and Operations, maintenance, and sustainment. Relevant mission areas include Training and experimentation.",
+        "unmanned_systems_relevance": "Operates a documented institutional UAS program supporting research, instruction, and compliant flight operations.",
+        "website_url": "",
+        "contact_url": "https://www.vsu.edu/files/docs/policies/8000/use-unmanned-aerial-systems-drones.pdf",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "contact_phone": "",
+        "contact_email": "",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "activity_source_url": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "latitude": "37.234692",
+        "longitude": "-77.419026",
+        "location_method": "",
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Safety, policy, regulatory, and airspace integration"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives",
+          "Research and technical depth"
+        ]
+      },
+      "after": {
+        "short_description": "Virginia State University's process for reviewing proposed drone use on campus.",
+        "overview": "The university's published policy directs applicants to submit a request to Police and Public Safety at least two weeks in advance. Ask which documentation applies to the proposed activity and who must approve it.",
+        "unmanned_systems_relevance": "A campus approval process for research and university drone use, not a flight school or an open test range.",
+        "website_url": "https://www.vsu.edu/files/docs/policies/8000/use-unmanned-aerial-systems-drones.pdf",
+        "contact_url": "https://www.vsu.edu/police/",
+        "contact_text": "Contact Police and Public Safety about campus flight requests and current forms.",
+        "contact_phone": "804-524-5360",
+        "contact_email": "police@vsu.edu",
+        "location_role": "campus",
+        "location_notes": "The pin represents the main university campus, not an approved launch location.",
+        "location_source_url": "https://www.vsu.edu/about/contact-us.php",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.vsu.edu/files/docs/policies/8000/use-unmanned-aerial-systems-drones.pdf",
+        "current_activity": "University policy 8100 describes the request process. Confirm current requirements with the university before making plans.",
+        "activity_last_verified_at": "2026-12-12",
+        "latitude": "37.233812",
+        "longitude": "-77.419701",
+        "location_method": "published",
+        "capabilities": [
+          "Safety, policy, regulatory, and airspace integration"
+        ],
+        "missions": [],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ]
+      },
+      "reason": "Use the campus policy and responsible office instead of generic enrollment data.",
+      "add_sources": [
+        {
+          "url": "https://www.vsu.edu/police/",
+          "title": "Virginia State University: Police and Public Safety"
+        }
+      ],
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.vsu.edu/about/contact-us.php",
+            "title": "Virginia State University: general contacts and campus location"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Virginia Tech Autonomy and Robotics",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "University-wide network connecting autonomous-systems and robotics research groups. Public sources support its classification as a Virginia organization. Documented capabilities include Autonomy and artificial intelligence and Perception, sensing, and sensor fusion. Relevant mission areas include Training and experimentation.",
+        "unmanned_systems_relevance": "Develops robotics, perception, planning, control, or connected-vehicle capabilities that support autonomous ground and cross-domain systems.",
+        "contact_url": "https://www.vedp.org/industry/unmanned-systems",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "latitude": "37.229012",
+        "longitude": "-80.423675",
+        "location_method": "",
+        "address_line": "210 Burruss Hall, 800 Drillfield Dr.",
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Ground vehicles and robotics"
+        ]
+      },
+      "after": {
+        "overview": "A starting point for finding Virginia Tech collaborators working on perception, autonomous decision-making and robotic systems. Use the people directory to identify an appropriate research group, then ask about project fit and student involvement.",
+        "unmanned_systems_relevance": "Connects researchers across vehicle domains. A listing here does not imply access to a specific laboratory or test site.",
+        "contact_url": "https://autonomyandrobotics.centers.vt.edu/people.html",
+        "contact_text": "Use the faculty directory to identify researchers by technical interest and department.",
+        "location_role": "campus",
+        "location_notes": "Burruss Hall identifies the main campus. Participating researchers work in multiple departments.",
+        "location_source_url": "https://www.vt.edu/about/locations/buildings/burruss-hall.html",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://autonomyandrobotics.centers.vt.edu/",
+        "activity_status": "active",
+        "current_activity": "The university groups robotics and autonomy expertise across air, land, water and space applications.",
+        "activity_last_verified_at": "2026-12-12",
+        "latitude": "37.229003",
+        "longitude": "-80.423714",
+        "location_method": "published",
+        "address_line": "Burruss Hall, 800 Drillfield Drive",
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Ground vehicles and robotics",
+          "Maritime surface systems",
+          "Unmanned aircraft systems"
+        ]
+      },
+      "reason": "Replace the economic development redirect and general education file with faculty and campus sources.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.vedp.org/industry/unmanned-systems",
+          "source": {
+            "url": "https://autonomyandrobotics.centers.vt.edu/people.html",
+            "title": "Virginia Tech autonomy and robotics faculty directory"
+          }
+        },
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.vt.edu/about/locations/buildings/burruss-hall.html",
+            "title": "Virginia Tech: Burruss Hall, administrative campus reference"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Virginia Tech Eastern Shore AREC Drone Application Research",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "The Eastern Shore AREC precision weed-management team studies UAS, sensor-equipped ground vehicles and robots for weed identification, herbicide-resistance detection and spray applications. This is a research and extension resource for discussing agricultural sensing, targeted treatment and field-study collaboration. The research profile does not advertise a generally bookable flight range or publish a transferable aircraft authorization.",
+        "unmanned_systems_relevance": "Conducts documented drone-based sensing, imaging, analysis, or field research for agriculture, natural resources, or environmental monitoring.",
+        "contact_text": "Eastern Shore AREC precision weed-management research; Vijay Singh is the published program researcher.",
+        "contact_phone": "",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "latitude": "37.583499",
+        "longitude": "-75.820517",
+        "location_method": "",
+        "missions": [
+          "Agriculture and natural resources",
+          "Environmental monitoring"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "overview": "The Eastern Shore Agricultural Research and Extension Center studies how imagery and field observations can guide weed management. Growers and research partners can ask the weed science team about crop-specific findings, drone application studies and extension events.",
+        "unmanned_systems_relevance": "Agricultural sensing and application research links aerial imagery with field measurements and ground robotics.",
+        "contact_text": "Email Dr. Vijay Singh about weed science research. The phone number reaches the research center.",
+        "contact_phone": "757-807-6586",
+        "location_role": "research",
+        "location_notes": "The Painter address identifies the research center, not an individual field or a public launch site.",
+        "location_source_url": "https://www.arec.vaes.vt.edu/arec/eastern-shore/contact.html",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.arec.vaes.vt.edu/arec/eastern-shore/people/vijay-singh.html",
+        "activity_status": "active",
+        "current_activity": "The weed science program describes precision weed management using imaging, sensors and unmanned systems.",
+        "activity_last_verified_at": "2026-12-12",
+        "latitude": "37.583835",
+        "longitude": "-75.821181",
+        "location_method": "published",
+        "missions": [
+          "Agriculture and natural resources"
+        ],
+        "platform_domains": [
+          "Ground vehicles and robotics",
+          "Unmanned aircraft systems"
+        ]
+      },
+      "reason": "Point to the actual weed science team and distinguish research from public range access."
+    },
+    {
+      "name": "Virginia Tech Grain Crop Drone Research Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Research program applying UAV imagery and analytics to crop health, nutrient response, biomass, and yield estimation.",
+        "overview": "Virginia Tech's grain crop research and Extension program uses drone imagery to study nutrient response, crop growth and yield in crops such as wheat and corn. Its published Virginia examples compare aerial vegetation measures with ground measurements and use imagery to estimate wheat biomass. These studies can help growers assess whether aerial data could support a decision, but they do not guarantee the same accuracy for a different farm, crop or season.\n\nContact Virginia Tech grain crops Extension specialist Olga Walsh about a research partnership or a question about applying the published findings. Describe the crop, management question and any existing field measurements. This is a research and Extension resource, not an on-demand commercial drone service.",
+        "unmanned_systems_relevance": "Conducts documented drone-based sensing, imaging, analysis, or field research for agriculture, natural resources, or environmental monitoring.",
+        "contact_text": "Virginia Tech's published grain crops research and Extension contact for Olga Walsh.",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "activity_source_url": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "latitude": "37.229012",
+        "longitude": "-80.423675",
+        "location_method": "",
+        "address_line": "210 Burruss Hall, 800 Drillfield Dr.",
+        "postal_code": "24061-0131",
+        "missions": [
+          "Agriculture and natural resources",
+          "Environmental monitoring"
+        ],
+        "display_name": ""
+      },
+      "after": {
+        "short_description": "Virginia Tech grain crop research using drone imagery to study crop growth and nutrient response.",
+        "overview": "The grain crops team compares aerial measurements of crop condition with ground observations. Its published wheat research is a starting point for growers or agronomists considering whether imagery can support crop assessment.",
+        "unmanned_systems_relevance": "A research application of airborne sensing and image analysis in agronomy, not a drone service for hire.",
+        "contact_text": "Contact Dr. Olga Walsh about grain crop research and extension publications.",
+        "location_role": "office",
+        "location_notes": "The address is the grain crops specialist's campus office, not a trial field.",
+        "location_source_url": "https://www.soiltest.vt.edu/content/dam/soiltest_vt_edu/PDF/2025-Corn-Yields-Update.pdf",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/SPES/spes-747.html",
+        "current_activity": "Virginia Cooperative Extension describes the use of UAV imagery to evaluate wheat biomass and nutrient response.",
+        "activity_last_verified_at": "2026-12-12",
+        "latitude": "37.224923",
+        "longitude": "-80.424373",
+        "location_method": "published",
+        "address_line": "Saunders Hall, 490 West Campus Drive",
+        "postal_code": "24060",
+        "missions": [
+          "Agriculture and natural resources"
+        ],
+        "display_name": "Virginia Tech Grain Crops: Drone Imaging Research"
+      },
+      "reason": "Replace the general university pin with the published specialist office and identify the documented crop study.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.soiltest.vt.edu/content/dam/soiltest_vt_edu/PDF/2025-Corn-Yields-Update.pdf",
+            "title": "Virginia Tech: grain crops specialist and Saunders Hall address"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Virginia Tech RoboGrinder",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Student design team building terrestrial and aerial robots for tele-operated and fully autonomous RoboMaster competition missions.",
+        "overview": "Student design team building terrestrial and aerial robots for tele-operated and fully autonomous RoboMaster competition missions. Public sources support its classification as a Virginia program. Documented capabilities include Autonomy and artificial intelligence and Perception, sensing, and sensor fusion. Relevant mission areas include Training and experimentation.",
+        "unmanned_systems_relevance": "Develops robotics, perception, planning, control, or connected-vehicle capabilities that support autonomous ground and cross-domain systems.",
+        "website_url": "https://idpro.icat.vt.edu/projects.html",
+        "contact_url": "https://idpro.icat.vt.edu/projects.html",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "latitude": "37.229012",
+        "longitude": "-80.423675",
+        "location_method": "",
+        "address_line": "210 Burruss Hall, 800 Drillfield Dr.",
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Perception, sensing, and sensor fusion"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Ground vehicles and robotics"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Research and technical depth"
+        ]
+      },
+      "after": {
+        "short_description": "Virginia Tech student team designing and integrating robots for collegiate competition.",
+        "overview": "RoboGrinder gives students experience combining mechanical design, electronics, perception and control software in working robots. Prospective members can review the team's project areas and application process.",
+        "unmanned_systems_relevance": "A hands-on robotics design team, not an academic credential or a publicly available testing facility.",
+        "website_url": "https://robogrinder.org/",
+        "contact_url": "https://robogrinder.org/contact/",
+        "contact_text": "Check the team application page for recruiting periods and eligibility.",
+        "location_role": "campus",
+        "location_notes": "The university's main campus is shown for affiliation; this is not a workshop address.",
+        "location_source_url": "https://www.vt.edu/about/locations/buildings/burruss-hall.html",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://eng.vt.edu/magazine/stories/fall-2026/robogrinder-virginia-tech-robotics-team.html",
+        "activity_status": "active",
+        "current_activity": "Virginia Tech Engineering describes the team's participation in ARC Robotics competition.",
+        "activity_last_verified_at": "2026-12-12",
+        "latitude": "37.229003",
+        "longitude": "-80.423714",
+        "location_method": "published",
+        "address_line": "Burruss Hall, 800 Drillfield Drive",
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Perception, sensing, and sensor fusion",
+          "Systems engineering and integration"
+        ],
+        "platform_domains": [
+          "Ground vehicles and robotics",
+          "Unmanned aircraft systems"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Workforce and talent"
+        ]
+      },
+      "reason": "Distinguish the student design team from a degree program and add its recruitment route.",
+      "add_sources": [
+        {
+          "url": "https://robogrinder.org/",
+          "title": "RoboGrinder at Virginia Tech: team and projects"
+        },
+        {
+          "url": "https://robogrinder.org/join/",
+          "title": "RoboGrinder: join the student team"
+        },
+        {
+          "url": "https://eng.vt.edu/magazine/stories/fall-2026/robogrinder-virginia-tech-robotics-team.html",
+          "title": "Virginia Tech Engineering: RoboGrinder team profile"
+        },
+        {
+          "url": "https://robogrinder.org/contact/",
+          "title": "RoboGrinder: contact the team"
+        }
+      ],
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.vt.edu/about/locations/buildings/burruss-hall.html",
+            "title": "Virginia Tech: Burruss Hall, administrative campus reference"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Virginia Tech Transportation Institute",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Transportation research institute operating connected and automated vehicle research programs.",
+        "unmanned_systems_relevance": "Develops robotics, perception, planning, control, or connected-vehicle capabilities that support autonomous ground and cross-domain systems.",
+        "contact_text": "Published VTTI project-enquiry route. Identify Smart Roads, instrumentation, weather, simulation or another specific resource needed.",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": "2026-11-06",
+        "test_last_verified_at": "2026-11-06",
+        "latitude": "37.187786",
+        "longitude": "-80.397174",
+        "location_method": "",
+        "location_precision": "exact",
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Perception, sensing, and sensor fusion"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Ground vehicles and robotics"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Research and technical depth"
+        ]
+      },
+      "after": {
+        "short_description": "Virginia Tech institute offering instrumented roads, simulation and automated-vehicle research.",
+        "unmanned_systems_relevance": "A partner for evaluating automated vehicles, sensors and driver interaction under repeatable conditions. Discuss any aerial component separately with the institute.",
+        "contact_text": "Contact VTTI about project scope, test environments, instrumentation, scheduling and costs.",
+        "location_role": "office",
+        "location_notes": "The pin marks the institute's published address. Research roads and individual facilities have separate access arrangements.",
+        "location_source_url": "https://www.vtti.vt.edu/contact/index.html",
+        "location_last_verified_at": "2026-12-12",
+        "activity_status": "active",
+        "current_activity": "VTTI describes more than seven miles of Smart Roads with configurable conditions for transportation research.",
+        "activity_last_verified_at": "2026-12-12",
+        "test_last_verified_at": "2026-12-12",
+        "latitude": "37.188566",
+        "longitude": "-80.396645",
+        "location_method": "published",
+        "location_precision": "site",
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Perception, sensing, and sensor fusion",
+          "Simulation, digital twins, and synthetic environments",
+          "Testing, evaluation, verification, and validation"
+        ],
+        "platform_domains": [
+          "Ground vehicles and robotics",
+          "Unmanned aircraft systems"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Research and technical depth",
+          "Test and operational environments"
+        ]
+      },
+      "reason": "Use direct institute evidence for the Smart Roads and separate the contact address from available test environments.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.vedp.org/industry/unmanned-systems",
+          "source": {
+            "url": "https://www.vtti.vt.edu/facilities/index.html",
+            "title": "VTTI: research facilities and infrastructure"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Virginia UAS",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "Virginia small-UAS training, safety, operational integration, and consulting provider. Public sources support its classification as a Virginia organization. Documented capabilities include Systems engineering and integration, Operations, maintenance, and sustainment, and Manufacturing, materials, and prototyping. Relevant mission areas include Infrastructure inspection and Logistics and contested logistics.",
+        "unmanned_systems_relevance": "Provides documented UAS technology, aircraft, services, integration, or operations.",
+        "contact_url": "https://virginiauas.com/",
+        "contact_text": "Organization public information and inquiries",
+        "contact_phone": "",
+        "contact_email": "info@virginiauas.com",
+        "location_role": "",
+        "location_notes": "Official material supports the listed locality, but a current public operating street address was not corroborated. The marker is a locality reference, not a building, test site or visitor entrance.",
+        "location_last_verified_at": "2026-09-16",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "postal_code": "",
+        "capabilities": [
+          "Manufacturing, materials, and prototyping",
+          "Operations, maintenance, and sustainment",
+          "Systems engineering and integration"
+        ],
+        "missions": [
+          "Infrastructure inspection",
+          "Logistics and contested logistics"
+        ]
+      },
+      "after": {
+        "overview": "Virginia UAS helps individuals and organizations plan for small-drone operations. Ask about Part 107 preparation, safety practices and training tailored to an organization's needs. Confirm format, dates and location before registering.",
+        "unmanned_systems_relevance": "A commercial training and consulting resource for drone users. The company does not advertise an aircraft factory or an open range here.",
+        "contact_url": "https://virginiauas.com/home/#contact",
+        "contact_text": "Ask founder Scott Strimple about training, consulting and course scheduling.",
+        "contact_phone": "804-641-7278",
+        "contact_email": "scott@virginiauas.com",
+        "location_role": "service-area",
+        "location_notes": "The marker represents Glen Allen, the locality published by Virginia UAS. It is not a confirmed office address or flight location.",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://virginiauas.com/",
+        "activity_status": "active",
+        "current_activity": "Virginia UAS lists training and consulting for recreational, business and public-sector users.",
+        "activity_last_verified_at": "2026-12-12",
+        "postal_code": "23059",
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Safety, policy, regulatory, and airspace integration"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ]
+      },
+      "reason": "Use the provider's named contact and remove unrelated manufacturing and logistics classifications.",
+      "add_sources": [
+        {
+          "url": "https://virginiauas.com/home/#contact",
+          "title": "Virginia UAS: contact information"
+        }
+      ],
+      "accepted_baselines": [
+        {
+          "overview": "Virginia small-UAS training, safety, operational integration, and consulting provider. Public sources support its classification as a Virginia organization. Documented capabilities include Systems engineering and integration and Operations, maintenance, and sustainment. Relevant mission areas include Infrastructure inspection and Logistics and contested logistics.",
+          "unmanned_systems_relevance": "Provides documented UAS technology, aircraft, services, integration, or operations.",
+          "contact_url": "https://virginiauas.com/",
+          "contact_text": "Organization public information and inquiries",
+          "contact_phone": "",
+          "contact_email": "info@virginiauas.com",
+          "location_role": "",
+          "location_notes": "Official material supports the listed locality, but a current public operating street address was not corroborated. The marker is a locality reference, not a building, test site or visitor entrance.",
+          "location_last_verified_at": "2026-09-16",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "postal_code": "",
+          "capabilities": [
+            "Operations, maintenance, and sustainment",
+            "Systems engineering and integration"
+          ],
+          "missions": [
+            "Infrastructure inspection",
+            "Logistics and contested logistics"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Virginia Unmanned Systems Center",
+      "provenance": "curated-public-source",
+      "before": {
+        "unmanned_systems_relevance": "Coordinates, funds, regulates, or accelerates Virginia's unmanned-systems ecosystem.",
+        "contact_url": "https://vipc.org/initiatives/virginia-unmanned-systems-center/",
+        "contact_text": "VIPC's published Virginia Unmanned Systems Center contact for project referrals, partnership questions and funding inquiries.",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "current_activity": "VIPC operates the center as a statewide nexus for uncrewed systems across land, air, sea, and space, with public resources, studies, grants, partnerships, and advanced-air-mobility coordination.",
+        "activity_last_verified_at": "2026-08-21",
+        "latitude": "37.543832",
+        "longitude": "-77.439186",
+        "location_method": "",
+        "missions": [
+          "Training and experimentation"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy"
+        ]
+      },
+      "after": {
+        "unmanned_systems_relevance": "A statewide coordination resource for organizations looking for autonomy partners, industry information or funding pathways.",
+        "contact_url": "https://vipc.org/contact-us/",
+        "contact_text": "Use the center's published contact for unmanned systems inquiries or the VIPC contact page for routing.",
+        "location_role": "office",
+        "location_notes": "The Richmond pin identifies the VIPC office. The center supports projects across Virginia.",
+        "location_source_url": "https://vipc.org/contact-us/",
+        "location_last_verified_at": "2026-12-12",
+        "current_activity": "VIPC lists resources for advanced air mobility, unmanned systems and the Virginia Flight Information Exchange.",
+        "activity_last_verified_at": "2026-12-12",
+        "latitude": "37.543569",
+        "longitude": "-77.438881",
+        "location_method": "published",
+        "missions": [],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Ground vehicles and robotics",
+          "Maritime surface systems",
+          "Space-enabled services",
+          "Unmanned aircraft systems"
+        ]
+      },
+      "reason": "Use the VIPC office as a contact point and retain statewide coordination rather than implying physical test facilities."
+    },
+    {
+      "name": "Virginia Western Autonomous Vehicle Technology Certificate",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Career Studies Certificate combining mechatronics with autonomous-vehicle operation, troubleshooting, robotics, and industry credentials.",
+        "overview": "Career Studies Certificate combining mechatronics with autonomous-vehicle operation, troubleshooting, robotics, and industry credentials. Public sources support its classification as a Virginia program. Documented capabilities include Autonomy and artificial intelligence, Systems engineering and integration, and Manufacturing, materials, and prototyping. Relevant mission areas include Training and experimentation.",
+        "unmanned_systems_relevance": "Builds a documented education or experiential-learning pathway in autonomous vehicles, robotics, uncrewed aircraft, sensing, integration, or prototyping.",
+        "contact_text": "Use the enrollment contact published on the certificate page for program entry, course sequencing and enrollment questions.",
+        "contact_phone": "855-874-6690",
+        "contact_email": "enroll@virginiawestern.edu",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "latitude": "37.245029",
+        "longitude": "-79.973011",
+        "location_method": "",
+        "address_line": "3094 Colonial Avenue",
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Manufacturing, materials, and prototyping",
+          "Systems engineering and integration"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Ground vehicles and robotics",
+          "Unmanned aircraft systems"
+        ],
+        "display_name": ""
+      },
+      "after": {
+        "short_description": "Roanoke career studies certificate in mechatronics, robotics and autonomous vehicle troubleshooting.",
+        "overview": "Students work with automated systems and robotic vehicles. Employers can ask the program head about technical training in operating, integrating and troubleshooting these systems.",
+        "unmanned_systems_relevance": "A workforce pathway for ground robotics and autonomous vehicles, not a drone pilot credential.",
+        "contact_text": "Ask program head Dr. David Berry about prerequisites, enrollment and industry credentials.",
+        "contact_phone": "540-857-6240",
+        "contact_email": "dberry@virginiawestern.edu",
+        "location_role": "campus",
+        "location_notes": "Main Roanoke campus. Confirm class locations and lab schedules with the program.",
+        "location_source_url": "https://www.virginiawestern.edu/academics/mechatronics/autonomous-vehicle-technology/",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.virginiawestern.edu/academics/mechatronics/autonomous-vehicle-technology/",
+        "activity_status": "active",
+        "current_activity": "The college lists a Career Studies Certificate in Autonomous Vehicle Technology and related NC3 credentials.",
+        "activity_last_verified_at": "2026-12-12",
+        "latitude": "37.244962",
+        "longitude": "-79.973030",
+        "location_method": "published",
+        "address_line": "3094 Colonial Avenue SW",
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Operations, maintenance, and sustainment",
+          "Systems engineering and integration"
+        ],
+        "platform_domains": [
+          "Ground vehicles and robotics"
+        ],
+        "display_name": "Virginia Western Autonomous Vehicle Technology Career Studies Certificate"
+      },
+      "reason": "Replace general enrollment contacts with the program head and distinguish ground robotics from aviation.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.virginiawestern.edu/academics/mechatronics/autonomous-vehicle-technology/",
+            "title": "Virginia Western Autonomous Vehicle Technology"
+          }
+        }
+      ]
+    },
+    {
+      "name": "New College Institute",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "State-supported higher-education center with documented drone education and robotics workforce programs.",
+        "overview": "State-supported higher-education center with documented drone education and robotics workforce programs. Public sources support its classification as a Virginia organization. Documented capabilities include Operations, maintenance, and sustainment and Systems engineering and integration. Relevant mission areas include Training and experimentation.",
+        "unmanned_systems_relevance": "Builds a documented education or credential pathway for unmanned-systems operators, maintainers, engineers, or technicians.",
+        "contact_text": "The center's main office routes workforce training, employer and learner inquiries. Ask which programs are currently accepting participants.",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "latitude": "36.693039",
+        "longitude": "-79.876457",
+        "location_method": "",
+        "location_precision": "exact",
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Systems engineering and integration"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Unmanned aircraft systems"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Workforce and talent"
+        ]
+      },
+      "after": {
+        "short_description": "Martinsville education center supporting student robotics through FIRST Team 1262.",
+        "overview": "West Piedmont Higher Education Center, formerly New College Institute, connects students and mentors through a team that designs and builds competition robots. Contact the center for program dates and participation requirements.",
+        "unmanned_systems_relevance": "Robotics design and teamwork support the autonomy workforce. A current drone course or public flight facility is not established by the robotics listing.",
+        "contact_text": "Ask the center about student participation, mentoring or support for its robotics program.",
+        "location_role": "campus",
+        "location_notes": "The Baldwin Building is the main contact location. Ask the center where a particular team activity meets.",
+        "location_source_url": "https://wphed.org/contact/",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://wphed.org/education/k-12-programs/robotics/",
+        "activity_status": "active",
+        "current_activity": "The center lists FIRST Robotics Competition Team 1262, the STAGS, among its K-12 programs.",
+        "activity_last_verified_at": "2026-12-12",
+        "latitude": "36.692596",
+        "longitude": "-79.876286",
+        "location_method": "published",
+        "location_precision": "site",
+        "capabilities": [
+          "Systems engineering and integration"
+        ],
+        "platform_domains": [
+          "Ground vehicles and robotics"
+        ],
+        "strategic_categories": [
+          "Supporting ecosystem asset",
+          "Workforce and talent"
+        ]
+      },
+      "reason": "Use the current center and robotics pages; retire superseded links and unsupported current drone training claims.",
+      "replace_sources": [
+        {
+          "old_url": "https://newcollegeinstitute.org/",
+          "source": {
+            "url": "https://wphed.org/",
+            "title": "West Piedmont Higher Education Center"
+          }
+        },
+        {
+          "old_url": "https://newcollegeinstitute.org/wp-content/uploads/2024/07/2023-Annual-Report-1.pdf",
+          "source": {
+            "url": "https://wphed.org/education/k-12-programs/robotics/",
+            "title": "West Piedmont: robotics program and team"
+          }
+        },
+        {
+          "old_url": "https://newcollegeinstitute.org/about-new-college-institute/",
+          "source": {
+            "url": "https://wphed.org/about/building-facilities/",
+            "title": "West Piedmont: Martinsville facilities"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Williamsburg Police and Fire FotoKite Capability",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Documented tethered-drone capability acquired for Williamsburg Police and Fire situational awareness and public-safety response.",
+        "overview": "Williamsburg's adopted capital plan documents the purchase of a FotoKite tethered drone for Police and Fire use. The system was intended to provide sustained aerial situational awareness during incidents without representing a general public drone service.",
+        "unmanned_systems_relevance": "Documents a direct local public-safety UAS capability. The source confirms the purchase and intended Police and Fire use but does not establish current deployment status or a launch location.",
+        "contact_text": "Williamsburg Police public information",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "activity_source_url": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "latitude": "37.276675",
+        "longitude": "-76.711436",
+        "location_method": "",
+        "capabilities": [
+          "Payloads and mission systems"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "display_name": ""
+      },
+      "after": {
+        "short_description": "Williamsburg capital plan item for a tethered drone to support police and fire incident response.",
+        "overview": "The city described a proposed FotoKite purchase for public-safety incident documentation. The plan identifies Police as the requesting department and includes Fire as an intended user.",
+        "unmanned_systems_relevance": "An example of local government evaluating a tethered aircraft for emergency response, not evidence of a currently operating fleet.",
+        "contact_text": "Ask Williamsburg Police administration whether the budgeted equipment was acquired and is still in use.",
+        "location_role": "office",
+        "location_notes": "The police office is a contact point only, not an equipment or flight location.",
+        "location_source_url": "https://www.williamsburgva.gov/304/Police",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.williamsburgva.gov/DocumentCenter/View/4066",
+        "current_activity": "The city introduced the FotoKite item in its FY 2022 capital plan. Funding documentation alone does not establish delivery or current use.",
+        "activity_last_verified_at": "2026-12-12",
+        "latitude": "37.276600",
+        "longitude": "-76.711040",
+        "location_method": "published",
+        "capabilities": [],
+        "missions": [
+          "Public safety and emergency response"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "display_name": "Williamsburg Police and Fire FotoKite Proposal"
+      },
+      "reason": "Distinguish the FY 2022 capital item from a confirmed acquisition or active service."
+    },
+    {
+      "name": "Winchester Emergency Management sUAS Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "City emergency-management small UAS capability documented in the municipal budget.",
+        "overview": "City emergency-management small UAS capability documented in the municipal budget. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "website_url": "",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "contact_phone": "",
+        "contact_email": "",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "activity_source_url": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "latitude": "39.181078",
+        "longitude": "-78.161777",
+        "location_method": "",
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Perception, sensing, and sensor fusion"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ],
+        "contact_url": "https://www.winchesterva.gov/Government/Departments/Emergency-Management"
+      },
+      "after": {
+        "short_description": "Winchester Emergency Management coordinates a city drone program for public-safety response.",
+        "overview": "The city identifies a trained small-aircraft program supporting public services. Its FY 2023 and FY 2026 budgets describe the responsible department and program goals. Ask the department about current participation or interagency coordination.",
+        "unmanned_systems_relevance": "A municipal example of organizing drone support for emergency services. The budget is not an inventory of aircraft or an offer of flight services.",
+        "website_url": "https://www.winchesterva.gov/Government/Departments/Emergency-Management",
+        "contact_text": "Contact the Emergency Management Department for non-emergency program inquiries.",
+        "contact_phone": "540-773-1360",
+        "contact_email": "emd@winchesterva.gov",
+        "location_role": "office",
+        "location_notes": "Public Services Building, the administrative contact for Emergency Management. The point does not represent flight coverage.",
+        "location_source_url": "https://www.winchesterva.gov/Government/Departments/Emergency-Management",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.winchesterva.gov/files/assets/public/v/1/finance/fy26-budget-7.24.25-1.pdf",
+        "current_activity": "The FY 2026 city budget assigns direction of the small unmanned aircraft program to Emergency Management and calls for continuing training.",
+        "activity_last_verified_at": "2026-12-12",
+        "latitude": "39.178426",
+        "longitude": "-78.161931",
+        "location_method": "published",
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ],
+        "missions": [
+          "Public safety and emergency response"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ],
+        "contact_url": "https://www.winchesterva.gov/Government/Departments/Emergency-Management"
+      },
+      "reason": "Add the department contact and distinguish recurring budget evidence from live readiness.",
+      "accepted_baselines": [
+        {
+          "short_description": "City emergency-management small UAS capability documented in the municipal budget.",
+          "overview": "City emergency-management small UAS capability documented in the municipal budget. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+          "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+          "website_url": "",
+          "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "contact_phone": "",
+          "contact_email": "",
+          "location_role": "",
+          "location_notes": "",
+          "location_source_url": "",
+          "location_last_verified_at": null,
+          "activity_source_url": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "latitude": "39.181078",
+          "longitude": "-78.161777",
+          "location_method": "",
+          "capabilities": [
+            "Operations, maintenance, and sustainment",
+            "Perception, sensing, and sensor fusion"
+          ],
+          "missions": [
+            "Public safety and emergency response",
+            "Search and rescue",
+            "Surveying and mapping"
+          ],
+          "strategic_categories": [
+            "Core unmanned-systems asset",
+            "Multi-domain missions",
+            "Programs and initiatives"
+          ],
+          "contact_url": "https://www.winchesterva.gov/files/assets/public/v/1/finance/fy23_budget_book.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Wing Christiansburg Drone Delivery Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Documented commercial drone-delivery program launched in Christiansburg in 2019.",
+        "overview": "Documented commercial drone-delivery program launched in Christiansburg in 2019. Public sources support its classification as a Virginia program. Documented capabilities include Systems engineering and integration, Operations, maintenance, and sustainment, and Manufacturing, materials, and prototyping. Relevant mission areas include Infrastructure inspection and Logistics and contested logistics.",
+        "unmanned_systems_relevance": "Provides documented UAS technology, aircraft, services, integration, or operations.",
+        "website_url": "",
+        "contact_url": "https://www.vedp.org/industry/unmanned-systems",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "latitude": "37.161937",
+        "longitude": "-80.418745",
+        "location_method": "",
+        "location_precision": "site",
+        "address_line": "160 Welcome Street NE",
+        "postal_code": "24073",
+        "capabilities": [
+          "Manufacturing, materials, and prototyping",
+          "Operations, maintenance, and sustainment",
+          "Systems engineering and integration"
+        ],
+        "missions": [
+          "Infrastructure inspection",
+          "Logistics and contested logistics"
+        ],
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset"
+        ]
+      },
+      "after": {
+        "short_description": "Christiansburg was a launch market for Wing residential drone delivery and its US DoorDash partnership.",
+        "overview": "Wing describes deliveries of small consumer orders to residents and a later restaurant delivery partnership. This is a case study in last-mile service. Check current address eligibility with Wing before assuming service is available.",
+        "unmanned_systems_relevance": "A documented commercial drone delivery deployment, not a manufacturing facility or a public launch site.",
+        "website_url": "https://wing.com/news/wing-and-doordash-expand-drone-delivery",
+        "contact_url": "https://wing.com/contact",
+        "contact_text": "Use Wing support for service questions or its partner inquiry route for business proposals.",
+        "location_role": "service-area",
+        "location_notes": "Christiansburg is the documented community served. No current dispatch address or delivery boundary is asserted.",
+        "location_source_url": "https://wing.com/news/meet-team-behind-americas-first",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://wing.com/news/wing-and-doordash-expand-drone-delivery",
+        "activity_status": "historical",
+        "current_activity": "Wing launched residential deliveries here in October 2019 and announced its US DoorDash rollout in Christiansburg in March 2024.",
+        "activity_last_verified_at": "2026-12-12",
+        "latitude": null,
+        "longitude": null,
+        "location_method": "unmapped",
+        "location_precision": "regional",
+        "address_line": "",
+        "postal_code": "",
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ],
+        "missions": [
+          "Logistics and contested logistics"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ]
+      },
+      "reason": "Replace a generic industry redirect, remove the unsubstantiated dispatch pin and date the commercial service evidence.",
+      "add_sources": [
+        {
+          "url": "https://wing.com/contact",
+          "title": "Wing: contact and support routes"
+        }
+      ],
+      "replace_sources": [
+        {
+          "old_url": "https://www.vedp.org/industry/unmanned-systems",
+          "source": {
+            "url": "https://wing.com/get-delivery",
+            "title": "Wing: address eligibility and delivery locations"
+          }
+        }
+      ],
+      "accepted_baselines": [
+        {
+          "short_description": "Documented commercial drone-delivery program launched in Christiansburg in 2019.",
+          "overview": "Documented commercial drone-delivery program launched in Christiansburg in 2019. Public sources support its classification as a Virginia program. Documented capabilities include Systems engineering and integration and Operations, maintenance, and sustainment. Relevant mission areas include Infrastructure inspection and Logistics and contested logistics.",
+          "unmanned_systems_relevance": "Provides documented UAS technology, aircraft, services, integration, or operations.",
+          "website_url": "",
+          "contact_url": "https://www.vedp.org/industry/unmanned-systems",
+          "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "location_role": "",
+          "location_notes": "",
+          "location_source_url": "",
+          "location_last_verified_at": null,
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "latitude": "37.161937",
+          "longitude": "-80.418745",
+          "location_method": "",
+          "location_precision": "site",
+          "address_line": "160 Welcome Street NE",
+          "postal_code": "24073",
+          "capabilities": [
+            "Operations, maintenance, and sustainment",
+            "Systems engineering and integration"
+          ],
+          "missions": [
+            "Infrastructure inspection",
+            "Logistics and contested logistics"
+          ],
+          "strategic_categories": [
+            "Companies and solution providers",
+            "Core unmanned-systems asset"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Wise County Sheriff's Office Drone Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Sheriff's Office drone capability supported by a CY 2026 DCJS unmanned-aircraft grant.",
+        "overview": "Sheriff's Office drone capability supported by a CY 2026 DCJS unmanned-aircraft grant. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "website_url": "https://www.wisecounty.org/AgendaCenter/ViewFile/Agenda/_02122026-671",
+        "contact_url": "https://wisecounty.org/211/Sheriff---WCSO",
+        "contact_text": "Wise County Sheriff's Office",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "activity_status": "active",
+        "current_activity": "Wise County's 2026 grant record identifies the Sheriff's Office as the grantee and states that the award will purchase a drone.",
+        "activity_last_verified_at": "2026-08-21",
+        "partnership_opportunities": "Program and mutual-aid questions can be directed to the Wise County Sheriff's Office.",
+        "location_method": "",
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Perception, sensing, and sensor fusion"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ]
+      },
+      "after": {
+        "short_description": "Wise County records identify a Sheriff's Office drone purchase under Virginia's replacement grant program.",
+        "overview": "The county grant documents identify the responsible agency and intended purchase. The statewide program covers replacement aircraft for first responders. Ask the office whether procurement is complete and what public information it can provide.",
+        "unmanned_systems_relevance": "A local public-safety investment in unmanned aircraft. The award does not establish specific missions, operational readiness or outside access.",
+        "website_url": "https://wisecounty.org/211/Sheriff---WCSO",
+        "contact_url": "https://www.wisecounty.org/directory.aspx?did=18",
+        "contact_text": "Contact the Wise County Sheriff's Office administrative line for grant or program questions.",
+        "location_role": "office",
+        "location_notes": "The pin is the sheriff's administrative office in Wise, not a flight or storage location.",
+        "location_source_url": "https://www.wisecounty.org/directory.aspx?did=18",
+        "location_last_verified_at": "2026-12-12",
+        "activity_status": "",
+        "current_activity": "Wise County's 2026 grant paperwork identifies the sheriff as grantee and specifies a drone purchase.",
+        "activity_last_verified_at": "2026-12-12",
+        "partnership_opportunities": "",
+        "location_method": "published",
+        "capabilities": [],
+        "missions": [
+          "Public safety and emergency response"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ]
+      },
+      "reason": "Keep the sheriff attribution but remove unproved active status and specific mission claims."
+    },
+    {
+      "name": "WNK Aviation",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Arlington UAS and counter-UAS integrator providing technology sourcing, mission integration, training, electronic-warfare support, and capacity building.",
+        "overview": "WNK Aviation is an Arlington-based, service-disabled veteran-owned company focused on UAS and counter-UAS solutions. Its public capability pages describe drone and counter-drone technology sourcing, integration, advisory services, training, electronic-warfare support, and partner-nation capacity building.",
+        "unmanned_systems_relevance": "Provides direct UAS and counter-UAS integration, procurement support, training, and mission-advisory services.",
+        "contact_url": "https://www.wnkaviation.com/about-4",
+        "contact_text": "WNK Aviation company inquiries",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "activity_source_url": "https://www.wnkaviation.com/capabilities",
+        "current_activity": "WNK currently presents UAS, counter-UAS, electronic-warfare, training, integration, and capacity-building services from its Arlington office. These capability claims are company-published and have not been independently performance-tested by COSOLVE.",
+        "activity_last_verified_at": "2026-08-24",
+        "latitude": "38.894767",
+        "longitude": "-77.069545",
+        "location_method": "",
+        "location_precision": "exact",
+        "capabilities": [
+          "Command, control, and communications",
+          "Operations, maintenance, and sustainment",
+          "Systems engineering and integration"
+        ],
+        "missions": [
+          "Counter-UAS",
+          "Force protection and installation security",
+          "Training and experimentation"
+        ],
+        "platform_domains": [
+          "Counter-UAS",
+          "Unmanned aircraft systems"
+        ],
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Federal and defense customer access"
+        ]
+      },
+      "after": {
+        "short_description": "Arlington company providing unmanned aircraft systems integration and consulting.",
+        "overview": "WNK Aviation describes work with organizations adopting unmanned systems. For a prospective commercial engagement, ask the company which services are offered from Virginia and which are provided through partners.",
+        "unmanned_systems_relevance": "A private-sector integration provider. The office listing does not establish production capacity, training facilities or aircraft availability in Arlington.",
+        "contact_url": "https://www.wnkaviation.com/",
+        "contact_text": "Use the Arlington business contact for general company and partnership inquiries.",
+        "location_role": "office",
+        "location_notes": "The listed location is a business office, not a documented manufacturing plant or test site.",
+        "location_source_url": "https://www.wnkaviation.com/",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.wnkaviation.com/",
+        "current_activity": "WNK Aviation describes unmanned systems integration as a line of business.",
+        "activity_last_verified_at": "2026-12-12",
+        "latitude": "38.895276",
+        "longitude": "-77.069804",
+        "location_method": "published",
+        "location_precision": "site",
+        "capabilities": [
+          "Systems engineering and integration"
+        ],
+        "missions": [],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset"
+        ]
+      },
+      "reason": "Use the company contact page and avoid treating broad marketing claims as Virginia facilities or independently verified capacity."
+    },
+    {
+      "name": "WR Systems Norfolk Operations Center",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Norfolk operations center of a systems company that integrates USVs, navigation, payloads, command and control, testing, and maritime domain-awareness solutions.",
+        "overview": "WR Systems' Norfolk operations centre supports engineering and integration for uncrewed surface vessels. Its published unmanned-systems scope includes autonomous navigation, vessel control, sensors, communications, payload integration, cybersecurity support, and test planning through factory-acceptance and underway testing. WR also describes support for the Unmanned Maritime Autonomy Architecture.\n\nA vessel builder or operator can discuss integrating navigation, control and mission equipment into an existing platform, or supporting it through its lifecycle. Bring the vessel/interface baseline, payload requirements, desired autonomy functions and acceptance tests. The Norfolk office is distinct from Fairfax headquarters; confirm where fabrication, shore testing and on-water activities would occur for the actual contract.",
+        "unmanned_systems_relevance": "The company directly supports unmanned surface vessels and enabling systems. The marker is the public Norfolk operations center; the company does not allocate every listed unmanned-system function to a specific building.",
+        "contact_text": "WR Norfolk operations/project enquiries: USV integration, navigation, payloads, C2 and acceptance-test support.",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "current_activity": "WR Systems currently publishes USV integration and support capabilities and lists the Norfolk site as an operations center.",
+        "activity_last_verified_at": "2026-11-05",
+        "partnership_opportunities": "Scope a vessel-integration or lifecycle-support task, including interfaces, test evidence and the location of any fabrication or on-water work.",
+        "latitude": "36.878776",
+        "longitude": "-76.215932",
+        "location_method": "",
+        "location_precision": "exact",
+        "capabilities": [
+          "Command, control, and communications",
+          "Navigation and positioning",
+          "Payloads and mission systems",
+          "Systems engineering and integration",
+          "Testing, evaluation, verification, and validation"
+        ],
+        "missions": [
+          "ISR",
+          "Maritime domain awareness"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Maritime surface systems"
+        ],
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Federal and defense customer access",
+          "Multi-domain missions"
+        ]
+      },
+      "after": {
+        "short_description": "Norfolk operations center for an engineering firm specializing in unmanned surface vessel integration.",
+        "overview": "WR Systems describes engineering for navigation, vessel controls and payload integration on unmanned surface vehicles. A project team can ask which interfaces, integration work and lifecycle support the Norfolk group can provide.",
+        "unmanned_systems_relevance": "Marine systems engineering for uncrewed vessels, distinct from building hulls or providing access to a test range.",
+        "contact_text": "Ask the Norfolk operations center to route technical inquiries to the unmanned surface systems team.",
+        "location_role": "office",
+        "location_notes": "Published Norfolk operations center address. It does not identify a waterfront test or launch site.",
+        "location_source_url": "https://wrsystems.com/contact/",
+        "location_last_verified_at": "2026-12-12",
+        "current_activity": "WR Systems lists unmanned surface vehicle integration among its engineering services.",
+        "activity_last_verified_at": "2026-12-12",
+        "partnership_opportunities": "Ask which work can be performed in Norfolk and what integration documentation is required for a proposal.",
+        "latitude": "36.879587",
+        "longitude": "-76.215631",
+        "location_method": "published",
+        "location_precision": "site",
+        "capabilities": [
+          "Navigation and positioning",
+          "Systems engineering and integration"
+        ],
+        "missions": [],
+        "platform_domains": [
+          "Maritime surface systems"
+        ],
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset"
+        ]
+      },
+      "reason": "Tie the office to the documented surface systems business without assigning an unsupported production or testing role."
+    },
+    {
+      "name": "Wythe County Sheriff's Office Drone Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Sheriff's Office unmanned-aircraft capability supported by a CY 2026 DCJS replacement grant.",
+        "overview": "Sheriff's Office unmanned-aircraft capability supported by a CY 2026 DCJS replacement grant. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "website_url": "https://www.wytheco.org/AgendaCenter/ViewFile/Agenda/_01272026-119",
+        "contact_text": "Wythe County Sheriff's Office",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "activity_status": "active",
+        "current_activity": "Wythe County's January 2026 minutes identify the Sheriff's Office as the recipient of the CY 2026 unmanned-aircraft replacement award.",
+        "activity_last_verified_at": "2026-08-21",
+        "partnership_opportunities": "Program and mutual-aid questions can be directed to the Wythe County Sheriff's Office.",
+        "latitude": "36.947250",
+        "longitude": "-81.083722",
+        "location_method": "",
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Perception, sensing, and sensor fusion"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ]
+      },
+      "after": {
+        "short_description": "Wythe County approved a Sheriff's Office grant for unmanned aircraft replacement.",
+        "overview": "The board records tie the statewide replacement program to the county sheriff. Ask the office for any subsequent public update on procurement or program status.",
+        "unmanned_systems_relevance": "The award documents investment in public-safety drones but does not verify delivery, fleet size or specific missions.",
+        "website_url": "https://www.wytheco.org/170/Sheriff",
+        "contact_text": "Use the Wythe County Sheriff's Office administrative number for public program questions.",
+        "location_role": "office",
+        "location_notes": "The pin identifies the administrative office in Wytheville, not a deployment location.",
+        "location_source_url": "https://www.wytheco.org/170/Sheriff",
+        "location_last_verified_at": "2026-12-12",
+        "activity_status": "",
+        "current_activity": "The county recorded authorization to accept the Sheriff's Office unmanned aircraft replacement grant in January 2026.",
+        "activity_last_verified_at": "2026-12-12",
+        "partnership_opportunities": "",
+        "latitude": "36.947177",
+        "longitude": "-81.084074",
+        "location_method": "published",
+        "capabilities": [],
+        "missions": [
+          "Public safety and emergency response"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ]
+      },
+      "reason": "Distinguish grant acceptance from confirmed deployment and link directly to the named agency."
+    },
+    {
+      "name": "XG Imaging",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Fredericksburg-based provider of aerial mapping, remote inspection, and submersible imaging.",
+        "overview": "XG Imaging advertises remotely operated and uncrewed platforms for capturing imagery in the air and underwater. Its published deliverables include aerial topographic models and mapped imagery, plus specialized inspection with optical and thermal sensors. A project owner comparing approaches can ask the firm to scope both aerial and underwater work through one provider.\n\nUse its project inquiry form to specify the type of asset being inspected, required data products and approximate project area. Confirm the appropriate survey or inspection standard, sensor, terms and availability. There is no public test range or single field operations location.",
+        "unmanned_systems_relevance": "Civil aerial and submersible data gathering and analysis with uncrewed platforms.",
+        "contact_text": "Operator contact form for aerial mapping and underwater inspection inquiries.",
+        "location_notes": "Operator area and published business locality only. It provides services at customer sites; no public office or flight venue is shown.",
+        "location_last_verified_at": "2026-12-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null
+      },
+      "after": {
+        "short_description": "Fredericksburg imaging provider offering drone mapping, industrial inspection and underwater surveys.",
+        "overview": "XG Imaging describes optical, LiDAR, thermal and multispectral data collection. Its mapping service combines aerial images to create georeferenced maps and 3D models. Ask about resolution, measurement accuracy and file formats before commissioning a survey.",
+        "unmanned_systems_relevance": "A service provider using aerial and submersible platforms to inspect infrastructure and document sites, not an equipment manufacturer.",
+        "contact_text": "Use the company contact form to describe the survey area, conditions and required deliverables.",
+        "location_notes": "The company identifies Fredericksburg but does not publish a specific work site here. Confirm service coverage for the project.",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.xgimaging.com/",
+        "activity_status": "active",
+        "current_activity": "XG Imaging advertises aerial and submersible inspections, surveying and remote imaging.",
+        "activity_last_verified_at": "2026-12-12"
+      },
+      "reason": "Use the published inquiry form and limit the service area and sensing claims to operator evidence."
+    },
+    {
+      "name": "York County ROVER Team",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Joint fire and sheriff sUAS team supporting search, hazmat, tactical, storm, and emergency missions.",
+        "overview": "Joint fire and sheriff sUAS team supporting search, hazmat, tactical, storm, and emergency missions. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "contact_url": "https://www.yorkcounty.gov/1024/Administrative-Services",
+        "contact_text": "York County Fire and Life Safety",
+        "contact_email": "",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "current_activity": "The joint York County Fire and Life Safety and York-Poquoson Sheriff's Office team operates multiple aircraft for missing-person, hazmat, tactical, severe-weather, and other public-safety missions.",
+        "activity_last_verified_at": "2026-08-21",
+        "partnership_opportunities": "Public-safety and mutual-aid inquiries can be directed through York County Fire and Life Safety.",
+        "latitude": "37.235331",
+        "longitude": "-76.509799",
+        "location_method": "",
+        "address_line": "224 Ballard Street",
+        "postal_code": "23690",
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Perception, sensing, and sensor fusion"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Surveying and mapping"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Multi-domain missions",
+          "Programs and initiatives"
+        ]
+      },
+      "after": {
+        "short_description": "York County fire and sheriff's personnel use small drones to assist emergency response.",
+        "overview": "The Remotely Operated Vehicles for Emergency Response team supports incidents including missing-person searches and storm damage assessments. Other public agencies can ask the department about its experience building a joint team.",
+        "unmanned_systems_relevance": "A local model for sharing unmanned aircraft expertise across fire and law enforcement agencies. The team is not a public drone service.",
+        "contact_url": "https://www.yorkcounty.gov/m/directory/department?did=10",
+        "contact_text": "Contact York County Fire and Life Safety administration for non-emergency ROVER inquiries.",
+        "contact_email": "ycfd@yorkcounty.gov",
+        "location_role": "office",
+        "location_notes": "Fire and Life Safety administrative office, not a response base or a boundary of operations.",
+        "location_source_url": "https://www.yorkcounty.gov/m/directory/department?did=10",
+        "location_last_verified_at": "2026-12-12",
+        "current_activity": "York County describes a joint fire and sheriff's team established in 2016.",
+        "activity_last_verified_at": "2026-12-12",
+        "partnership_opportunities": "",
+        "latitude": "37.182639",
+        "longitude": "-76.466052",
+        "location_method": "published",
+        "address_line": "301 Goodwin Neck Road",
+        "postal_code": "23692",
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ],
+        "missions": [
+          "Public safety and emergency response",
+          "Search and rescue"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives"
+        ]
+      },
+      "reason": "Replace the generic county footer address with the department directory and keep the joint team distinct from proposed initiatives.",
+      "add_sources": [
+        {
+          "url": "https://www.yorkcounty.gov/m/directory/department?did=10",
+          "title": "York County: Fire and Life Safety contact directory"
+        }
+      ],
+      "accepted_baselines": [
+        {
+          "short_description": "Joint fire and sheriff sUAS team supporting search, hazmat, tactical, storm, and emergency missions.",
+          "overview": "Joint fire and sheriff sUAS team supporting search, hazmat, tactical, storm, and emergency missions. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+          "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+          "contact_url": "https://www.yorkcounty.gov/1024/Administrative-Services",
+          "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "contact_email": "",
+          "location_role": "",
+          "location_notes": "",
+          "location_source_url": "",
+          "location_last_verified_at": null,
+          "current_activity": "The joint York County Fire and Life Safety and York-Poquoson Sheriff's Office team operates multiple aircraft for missing-person, hazmat, tactical, severe-weather, and other public-safety missions.",
+          "activity_last_verified_at": "2026-08-11",
+          "partnership_opportunities": "Public-safety and mutual-aid inquiries can be directed through York County Fire and Life Safety.",
+          "latitude": "37.235331",
+          "longitude": "-76.509799",
+          "location_method": "",
+          "address_line": "224 Ballard Street",
+          "postal_code": "23690",
+          "capabilities": [
+            "Operations, maintenance, and sustainment",
+            "Perception, sensing, and sensor fusion"
+          ],
+          "missions": [
+            "Public safety and emergency response",
+            "Search and rescue",
+            "Surveying and mapping"
+          ],
+          "strategic_categories": [
+            "Core unmanned-systems asset",
+            "Multi-domain missions",
+            "Programs and initiatives"
+          ]
+        },
+        {
+          "short_description": "Joint fire and sheriff sUAS team supporting search, hazmat, tactical, storm, and emergency missions.",
+          "overview": "Joint fire and sheriff sUAS team supporting search, hazmat, tactical, storm, and emergency missions. Public sources support its classification as a Virginia program. Documented capabilities include Operations, maintenance, and sustainment and Perception, sensing, and sensor fusion. Relevant mission areas include Public safety and emergency response and Search and rescue.",
+          "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+          "contact_url": "https://www.yorkcounty.gov/1024/Administrative-Services",
+          "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "contact_email": "",
+          "location_role": "",
+          "location_notes": "",
+          "location_source_url": "",
+          "location_last_verified_at": null,
+          "current_activity": "The joint York County Fire and Life Safety and York-Poquoson Sheriff's Office team operates multiple aircraft for missing-person, hazmat, tactical, severe-weather, and other public-safety missions.",
+          "activity_last_verified_at": "2026-08-21",
+          "partnership_opportunities": "Public-safety and mutual-aid inquiries can be directed through York County Fire and Life Safety.",
+          "latitude": "37.235331",
+          "longitude": "-76.509799",
+          "location_method": "",
+          "address_line": "224 Ballard Street",
+          "postal_code": "23690",
+          "capabilities": [
+            "Operations, maintenance, and sustainment",
+            "Perception, sensing, and sensor fusion"
+          ],
+          "missions": [
+            "Public safety and emergency response",
+            "Search and rescue",
+            "Surveying and mapping"
+          ],
+          "strategic_categories": [
+            "Core unmanned-systems asset",
+            "Multi-domain missions",
+            "Programs and initiatives"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "757 Collab",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Norfolk startup-support nonprofit offering incubation, acceleration, investment connections and defense commercialization.",
+        "overview": "757 Collab supports founders through incubation, acceleration and investment connections. Its Defense Technology Accelerator, developed and delivered with the Mid-Atlantic Tech Bridge, supports defense commercialization and includes unmanned surface vehicle enablers among its technology focus areas.",
+        "unmanned_systems_relevance": "Commercialization support for maritime autonomy enabling technologies through the documented Defense Technology Accelerator focus. This identifies an ecosystem resource rather than an operational vehicle or test-range capability.",
+        "contact_text": "Use 757 Collab official program contacts for founder, partner and program inquiries.",
+        "location_role": "service-area",
+        "location_notes": "Regional program and entrepreneurship support coordinated from the Assembly campus in downtown Norfolk. Official organization evidence confirms co-location but does not establish a verified street/suite in this review. No single map point or coordinates are assigned.",
+        "location_last_verified_at": "2026-10-20",
+        "current_activity": "757 Collab and the Mid-Atlantic Tech Bridge jointly deliver the Defense Technology Accelerator, which supports early-stage defense technology commercialization.",
+        "activity_last_verified_at": "2026-10-20",
+        "partnership_opportunities": "Use 757 Collab official program contacts for founder, partner and program inquiries.",
+        "development_source_url": "https://757collab.org/757-accelerate-welcomes-cohort-7/",
+        "development_last_verified_at": "2026-10-20",
+        "latitude": null,
+        "longitude": null,
+        "location_method": "unmapped",
+        "location_precision": "regional",
+        "address_line": "",
+        "postal_code": ""
+      },
+      "after": {
+        "short_description": "Norfolk startup organization connecting founders to mentoring, acceleration, investment networks and defense commercialization programs.",
+        "overview": "757 Collab brings several startup programs together at Assembly. A maritime technology founder can ask the Defend team about customer discovery and accelerator eligibility; an early-stage company can ask Startup Studios about workspace and mentoring.",
+        "unmanned_systems_relevance": "The accelerator specifically identifies technologies for uncrewed surface vessels. This is business support, not a maritime test facility or a commitment to invest.",
+        "contact_text": "Use the program inquiry form for Startup Studios, Accelerate, Angels or Defend.",
+        "location_role": "office",
+        "location_notes": "The pin marks the published Assembly office in Norfolk. Program reach extends beyond this building.",
+        "location_last_verified_at": "2026-12-12",
+        "current_activity": "The Defense Technology Accelerator lists unmanned surface vehicle enabling technologies among its focus areas.",
+        "activity_last_verified_at": "2026-12-12",
+        "partnership_opportunities": "Confirm the relevant intake cycle and workspace requirements with the program team.",
+        "development_source_url": "https://757collab.org/campus/",
+        "development_last_verified_at": "2026-12-12",
+        "latitude": "36.851295",
+        "longitude": "-76.289428",
+        "location_method": "published",
+        "location_precision": "site",
+        "address_line": "400 Granby Street",
+        "postal_code": "23510"
+      },
+      "reason": "Use the official Assembly office rather than an unlocated regional record; identify direct maritime commercialization relevance."
+    },
+    {
+      "name": "Accomack County",
+      "provenance": "faa-public-airport",
+      "before": {
+        "short_description": "Operational public-use airport in Melfa (FAA identifier MFV).",
+        "overview": "Accomack County is an operational public-use airport listed by the FAA under identifier MFV. The Virginia airport sponsor directory classifies the facility as Regional Business.",
+        "unmanned_systems_relevance": "Accomack County is included as public aviation infrastructure serving Melfa. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+        "contact_text": "Airport public contact: Bruce Herbert Airport Manager",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "short_description": "Eastern Shore public-use airport in Melfa with a terminal, hangars and a 5,000-foot paved runway (MFV).",
+        "overview": "Accomack County lists aircraft parking, fuel services, T-hangars and a terminal with flight planning space. Ask the airport manager about ground support, availability and coordination before proposing an aviation project.",
+        "unmanned_systems_relevance": "A regional aviation contact for Eastern Shore project planning. Neither the airport point nor its public-use designation grants drone access.",
+        "contact_text": "Contact airport manager Bruce Herbert about airport services and project coordination.",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/US_Airport/FeatureServer/0/query?where=IDENT%3D%27MFV%27&outFields=IDENT%2CNAME%2COPERSTATUS&returnGeometry=false&f=html",
+        "activity_status": "active",
+        "current_activity": "The FAA lists MFV as an operational public-use airport. Contact the operator for current services and project requirements.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": []
+      },
+      "reason": "Verify the FAA reference point and identify the county airport manager and published ground services.",
+      "accepted_baselines": [
+        {
+          "short_description": "Operational public-use airport in Melfa (FAA identifier MFV).",
+          "overview": "Accomack County is an operational public-use airport listed by the FAA under identifier MFV. The Virginia airport sponsor directory classifies the facility as General Aviation Regional.",
+          "unmanned_systems_relevance": "Accomack County is included as public aviation infrastructure serving Melfa. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+          "contact_text": "Airport public contact: Bruce Herbert Airport Manager",
+          "location_last_verified_at": "2026-09-04",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Aerospace Academy of the Eastern Shore",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Multi-site Eastern Shore aerospace education program with dual enrollment and a published Part 107 UAS credential pathway.",
+        "unmanned_systems_relevance": "Supporting workforce pathway; curriculum does not establish a public flight range.",
+        "contact_text": "AAES program director and enrollment information",
+        "location_notes": "Accomack/Northampton school sites and ESCC. A Wallops ribbon-cutting venue is not the program's campus.",
+        "location_last_verified_at": "2026-10-20",
+        "current_activity": "Multi-site school program with a published course pathway.",
+        "activity_last_verified_at": "2026-10-20",
+        "partnership_opportunities": "Enrollment and program inquiries through ODU's listed director.",
+        "development_last_verified_at": "2026-10-20",
+        "capabilities": []
+      },
+      "after": {
+        "short_description": "Eastern Shore high school aerospace program with dual enrollment and a remote pilot credential pathway.",
+        "unmanned_systems_relevance": "An early workforce pathway connecting aerospace coursework to drone pilot preparation. Confirm cohort availability and credential requirements with the academy.",
+        "contact_text": "Ask director Rachel Sparks White about eligibility, the application lottery and dual enrollment.",
+        "location_notes": "Classes are distributed across participating high schools and Eastern Shore Community College in Melfa. There is no single academy site.",
+        "location_last_verified_at": "2026-12-12",
+        "current_activity": "ODU publishes aerospace technician and engineering technology pathways and includes Part 107 UAS among the credentials.",
+        "activity_last_verified_at": "2026-12-12",
+        "partnership_opportunities": "Ask the academy director about school participation and opportunities for industry partners.",
+        "development_last_verified_at": "2026-12-12",
+        "capabilities": [
+          "Safety, policy, regulatory, and airspace integration"
+        ]
+      },
+      "reason": "Verify delivery sites, credential and director with ODU; retain the multi-school footprint without a single pin."
+    },
+    {
+      "name": "Allan C Perkinson/Blackstone AAF",
+      "provenance": "faa-public-airport",
+      "before": {
+        "short_description": "Operational public-use airport in Blackstone (FAA identifier BKT).",
+        "overview": "Allen C. Perkinson Municipal Airport shares the Blackstone Army Airfield environment (BKT/KBKT). In addition to public aviation infrastructure, the supplied MAAP briefing describes a separate Class D test-site flight area, up to 2,500 ft MSL, excluding R-6602A. The September 2026 Smart Airspace briefing identifies a vertiport node and reports approach/departure activation on March 19, 2026 and demonstration flights. The airport point is not a vertiport pad or flight-area boundary; military, airport and MAAP arrangements must be coordinated separately.",
+        "unmanned_systems_relevance": "Allan C Perkinson/Blackstone AAF is included as public aviation infrastructure serving Blackstone. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+        "contact_text": "Airport public contact: Philip Vannoorbeeck, Town Manager",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "short_description": "Blackstone joint public and military airport associated with Virginia's Smart Airspace demonstrations (BKT).",
+        "overview": "The town describes two concrete runways at the municipal airport shared with Blackstone Army Airfield. Virginia Tech's September 2026 Smart Airspace briefing describes vertiport demonstrations at Blackstone. The airport, vertiport and MAAP flight area are separate records.",
+        "unmanned_systems_relevance": "A documented advanced air mobility demonstration site. Airport use does not grant access to the separate research area or authorize drone operations.",
+        "contact_text": "The town manager is the airport sponsor contact. Coordinate research inquiries separately with MAAP.",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/US_Airport/FeatureServer/0/query?where=IDENT%3D%27BKT%27&outFields=IDENT%2CNAME%2COPERSTATUS&returnGeometry=false&f=html",
+        "activity_status": "active",
+        "current_activity": "The FAA lists BKT as an operational public-use airport. Contact the operator for current services and project requirements.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": [
+          "Advanced Air Mobility",
+          "Unmanned aircraft systems"
+        ]
+      },
+      "reason": "Preserve the dated MAAP demonstration context without implying continuing access, and distinguish the town sponsor from research operators."
+    },
+    {
+      "name": "Army National Guard Readiness Center",
+      "provenance": "virginia-military-factbook",
+      "before": {
+        "short_description": "Army National Guard Readiness Center, a publicly documented military or federal installation in Arlington.",
+        "overview": "Army National Guard Readiness Center, a publicly documented military or federal installation in Arlington. Public sources support its classification as a Virginia organization. Documented capabilities include Systems engineering and integration. Relevant mission areas include Force protection and installation security.",
+        "unmanned_systems_relevance": "Army National Guard Readiness Center is included as documented federal or defense ecosystem presence in Arlington. Its map point is generalized and omits operational detail.",
+        "contact_url": "https://www.nationalguard.mil/About-the-Guard/Army-National-Guard/Contact-Us/",
+        "contact_text": "Installation or agency public information",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "activity_source_url": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "capabilities": [
+          "Systems engineering and integration"
+        ],
+        "missions": [
+          "Force protection and installation security"
+        ],
+        "platform_domains": [
+          "Cross-domain autonomy"
+        ]
+      },
+      "after": {
+        "short_description": "Arlington administrative contact for the Army National Guard, included for institutional context.",
+        "overview": "The National Guard directs general public questions through its public affairs offices. Start with that directory to identify the appropriate organization rather than requesting facility access.",
+        "unmanned_systems_relevance": "The wider Army Guard has documented drone training for disaster response. That does not establish a drone program, engineering capability or testing service at this address.",
+        "contact_url": "https://www.nationalguard.mil/Contact-Us/",
+        "contact_text": "Use the National Guard public inquiry guidance to find the appropriate public affairs office.",
+        "location_role": "office",
+        "location_notes": "Administrative reference only. The address is not a public research or flight facility.",
+        "location_source_url": "https://www.nationalguard.mil/About-the-Guard/Army-National-Guard/Contact-Us/",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.nationalguard.mil/About-the-Guard/Army-National-Guard/Contact-Us/",
+        "current_activity": "The Army National Guard identifies the Readiness Center as an administrative contact in Arlington.",
+        "activity_last_verified_at": "2026-12-12",
+        "capabilities": [],
+        "missions": [],
+        "platform_domains": []
+      },
+      "reason": "Separate institutional context from unsupported local missions and replace an unrelated personnel memo with public inquiry guidance.",
+      "add_sources": [
+        {
+          "url": "https://www.nationalguard.mil/News/Article-View/Article/3745588/army-guard-elevates-disaster-response-with-uas-training/",
+          "title": "Army Guard: disaster response UAS training outside Virginia"
+        }
+      ],
+      "replace_sources": [
+        {
+          "old_url": "https://www.ngbpmc.ng.mil/Portals/27/Publications/PPOM/CY24/U_PPOM%2024-006_20240729.pdf?ver=h4yHU1OntPicYSxgSbryPQ%3D%3D",
+          "source": {
+            "url": "https://www.nationalguard.mil/Contact-Us/",
+            "title": "National Guard Bureau: public inquiry routing"
+          }
+        }
+      ],
+      "accepted_baselines": [
+        {
+          "short_description": "Army National Guard Readiness Center, a publicly documented military or federal installation in Arlington.",
+          "overview": "Army National Guard Readiness Center, a publicly documented military or federal installation in Arlington. Public sources support its classification as a Virginia organization. Documented capabilities include Systems engineering and integration. Relevant mission areas include Force protection and installation security.",
+          "unmanned_systems_relevance": "Army National Guard Readiness Center is included as documented federal or defense ecosystem presence in Arlington. Its map point is generalized and omits operational detail.",
+          "contact_url": "https://www.vada.virginia.gov/media/governorvirginiagov/secretary-of-veterans-and-defense-affairs/pdf/VA-FactBook_WEB_2020-10-19-CSG.pdf",
+          "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "location_role": "",
+          "location_notes": "",
+          "location_source_url": "",
+          "location_last_verified_at": null,
+          "activity_source_url": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "capabilities": [
+            "Systems engineering and integration"
+          ],
+          "missions": [
+            "Force protection and installation security"
+          ],
+          "platform_domains": [
+            "Cross-domain autonomy"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Averett University",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "short_description": "Private nonprofit degree-granting college or university based in Danville, Virginia.",
+        "overview": "Averett University is included at the institution level as part of Virginia's education and workforce infrastructure. The listing does not claim a dedicated unmanned-systems program unless a separate source-backed program is documented.",
+        "unmanned_systems_relevance": "Averett University is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program.",
+        "contact_text": "Institution general information and admissions",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "latitude": "36.577287",
+        "longitude": "-79.413203",
+        "location_method": "",
+        "address_line": "420 W Main St",
+        "missions": []
+      },
+      "after": {
+        "short_description": "Danville university with an aeronautics program and a separate airport-based flight center.",
+        "overview": "Prospective students and workforce partners can ask about aviation education and how instruction is divided between the main campus and the flight center. Ask the program which credentials and activities are available.",
+        "unmanned_systems_relevance": "A supporting aviation workforce resource. The flight center listing alone does not establish a drone credential or independent test range.",
+        "contact_text": "Ask the university switchboard or admissions team for Aeronautics and the flight center.",
+        "location_notes": "The map shows the West Main Street campus, not the separate flight center at the airport.",
+        "location_source_url": "https://www.averett.edu/about-us/our-campuses/",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.averett.edu/about-us/our-campuses/",
+        "activity_status": "active",
+        "current_activity": "The university identifies the George J. Falk Averett Flight Center at Danville Regional Airport as the training location for Aeronautics students.",
+        "activity_last_verified_at": "2026-12-12",
+        "latitude": "36.577333",
+        "longitude": "-79.413076",
+        "location_method": "published",
+        "address_line": "420 West Main Street",
+        "missions": [
+          "Training and experimentation"
+        ]
+      },
+      "reason": "Use the university campus guide and distinguish aviation training from a dedicated unmanned aircraft program.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.averett.edu/about-us/our-campuses/",
+            "title": "Averett: campuses and flight center"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Virginia Wesleyan University",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "short_description": "Private nonprofit degree-granting college or university based in Virginia Beach, Virginia.",
+        "overview": "Batten University, formerly Virginia Wesleyan University, is a private nonprofit university in Virginia Beach.",
+        "unmanned_systems_relevance": "Listed as part of Virginia's higher-education and workforce infrastructure. This institution-level record does not establish a dedicated unmanned-systems program.",
+        "contact_text": "Institution general information and admissions",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "search_aliases": "",
+        "latitude": "36.868417",
+        "longitude": "-76.186060",
+        "location_method": "",
+        "capabilities": [],
+        "missions": []
+      },
+      "after": {
+        "short_description": "Virginia Beach university with environmental research and geographic information systems teaching facilities.",
+        "overview": "Batten University, formerly Virginia Wesleyan University, houses the Greer Environmental Sciences Center. Students and potential partners can ask about GIS instruction and environmental data projects.",
+        "unmanned_systems_relevance": "Spatial analysis is relevant to interpreting aerial survey data. The facilities listing does not establish a drone fleet or a flight program.",
+        "contact_text": "Ask enrollment staff about environmental science coursework, spatial analysis and faculty research connections.",
+        "location_notes": "Virginia Beach main campus. The pin does not mark a particular classroom or field research site.",
+        "location_source_url": "https://www.batten.edu/",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.batten.edu/academics/school-of-mathematics-and-science/greer-environmental-sciences-center",
+        "activity_status": "active",
+        "current_activity": "The Greer Environmental Sciences Center lists a geographic information systems classroom and dedicated environmental research labs.",
+        "activity_last_verified_at": "2026-12-12",
+        "search_aliases": "Virginia Wesleyan University",
+        "latitude": "36.867607",
+        "longitude": "-76.184471",
+        "location_method": "published",
+        "capabilities": [
+          "Data engineering, analytics, and edge computing"
+        ],
+        "missions": [
+          "Environmental monitoring"
+        ]
+      },
+      "reason": "Use the current university identity, replace legacy web addresses and document the narrower geospatial workforce connection.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.vwu.edu/enrollment-aid/",
+          "source": {
+            "url": "https://www.batten.edu/enrollment-aid/",
+            "title": "Batten University: enrollment and aid"
+          }
+        },
+        {
+          "old_url": "https://www.vwu.edu/",
+          "source": {
+            "url": "https://www.batten.edu/",
+            "title": "Batten University"
+          }
+        },
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.batten.edu/academics/school-of-mathematics-and-science/greer-environmental-sciences-center",
+            "title": "Batten: Greer Environmental Sciences Center"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Blue Ridge Community College",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "short_description": "Weyers Cave community college with a published drone operations workforce training offering.",
+        "overview": "Blue Ridge Community College is included at the institution level as part of Virginia's education and workforce infrastructure. The listing does not claim a dedicated unmanned-systems program unless a separate source-backed program is documented.\n\nDrone coursework: Blue Ridge Community College lists UMS 107 Remote Pilot Ground School in its 2026-27 academic catalog. Workforce Solutions also publishes drone operations training that prepares students for the FAA Part 107 exam. Check the college's schedule for current sections.",
+        "unmanned_systems_relevance": "The college's Drone Operations workforce offering gives prospective pilots a path to learn about safe small-UAS operation and Part 107 test preparation. Check with the college for the next offering.",
+        "website_url": "https://www.brcc.edu/",
+        "contact_url": "https://www.brcc.edu/admissions/",
+        "contact_text": "Institution general information and admissions",
+        "contact_phone": "540-234-9261",
+        "contact_email": "",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "postal_code": "24486-0080",
+        "capabilities": [],
+        "missions": [],
+        "platform_domains": [],
+        "strategic_categories": [
+          "Supporting ecosystem asset",
+          "Workforce and talent"
+        ]
+      },
+      "after": {
+        "short_description": "Weyers Cave community college offering drone exam preparation and hands-on flying instruction.",
+        "overview": "The college lists UMS 107 Remote Pilot Ground School in the academic catalog. Its workforce training includes Part 107 exam preparation and hands-on flying. Ask which option fits your experience, what equipment is provided and how exam registration works.",
+        "unmanned_systems_relevance": "A local drone workforce resource. The college course and external certification exam are separate steps.",
+        "website_url": "https://www.brcc.edu/workforce-development/aviation/",
+        "contact_url": "https://www.brcc.edu/workforce-development/aviation/",
+        "contact_text": "Ask Mark Fitzgerald about registration, course dates and hands-on flying time.",
+        "contact_phone": "540-453-2274",
+        "contact_email": "fitzgeraldm@brcc.edu",
+        "location_notes": "Weyers Cave main campus. Confirm the classroom and flying location with the college.",
+        "location_source_url": "https://www.brcc.edu/",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://catalog.brcc.edu/programs-study/drone-operations/",
+        "activity_status": "active",
+        "current_activity": "The 2026-27 catalog lists Drone Operations. The workforce page describes fall and spring offerings; check the schedule for open sections.",
+        "activity_last_verified_at": "2026-12-12",
+        "postal_code": "24486",
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Safety, policy, regulatory, and airspace integration"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Workforce and talent"
+        ]
+      },
+      "reason": "Keep individual classes within the college profile, add the workforce contact and distinguish preparation from certification.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://catalog.brcc.edu/programs-study/drone-operations/",
+            "title": "Blue Ridge Community College: Drone Operations"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Blue Ridge",
+      "provenance": "faa-public-airport",
+      "before": {
+        "short_description": "Operational public-use airport in Martinsville (FAA identifier MTV).",
+        "overview": "Blue Ridge is an operational public-use airport listed by the FAA under identifier MTV. The Virginia airport sponsor directory classifies the facility as Regional Business.",
+        "unmanned_systems_relevance": "Blue Ridge is included as public aviation infrastructure serving Martinsville. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+        "contact_url": "https://www.flyblueridge.com/",
+        "contact_text": "Airport public contact: Jason Davis, Managing Director",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "address_line": "525 Aiport Road",
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "short_description": "Martinsville-area regional airport offering fuel, hangar inquiries and business aviation services (MTV).",
+        "overview": "The airport lists a pilot lounge, business center and aircraft services. Project teams can ask about travel logistics, space for visiting aircraft and whether the airport can accommodate a proposed activity.",
+        "unmanned_systems_relevance": "Supporting transportation infrastructure. The published services do not establish a drone testing program or unrestricted site access.",
+        "contact_url": "https://www.flyblueridge.com/pilot-services",
+        "contact_text": "Contact managing director Jason Davis for airport services, hangar inquiries and project discussions.",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/US_Airport/FeatureServer/0/query?where=IDENT%3D%27MTV%27&outFields=IDENT%2CNAME%2COPERSTATUS&returnGeometry=false&f=html",
+        "activity_status": "active",
+        "current_activity": "The FAA lists MTV as an operational public-use airport. Contact the operator for current services and project requirements.",
+        "activity_last_verified_at": "2026-12-12",
+        "address_line": "525 Airport Road",
+        "platform_domains": []
+      },
+      "reason": "Correct the operator-confirmed Airport Road spelling and link directly to pilot services.",
+      "add_sources": [
+        {
+          "url": "https://www.flyblueridge.com/pilot-services",
+          "title": "Blue Ridge Regional Airport: pilot services"
+        }
+      ],
+      "accepted_baselines": [
+        {
+          "short_description": "Operational public-use airport in Martinsville (FAA identifier MTV).",
+          "overview": "Blue Ridge is an operational public-use airport listed by the FAA under identifier MTV. The Virginia airport sponsor directory classifies the facility as General Aviation Regional.",
+          "unmanned_systems_relevance": "Blue Ridge is included as public aviation infrastructure serving Martinsville. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+          "contact_url": "https://www.flyblueridge.com/",
+          "contact_text": "Airport public contact: Jason Davis, Managing Director",
+          "location_last_verified_at": "2026-09-04",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "address_line": "525 Aiport Road",
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bluefield University",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "short_description": "Private nonprofit degree-granting college or university based in Bluefield, Virginia.",
+        "overview": "Bluefield University is included at the institution level as part of Virginia's education and workforce infrastructure. The listing does not claim a dedicated unmanned-systems program unless a separate source-backed program is documented.",
+        "unmanned_systems_relevance": "Bluefield University is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program.",
+        "contact_text": "Institution general information and admissions",
+        "contact_phone": "276-326-3682",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "latitude": "37.244557",
+        "longitude": "-81.246233",
+        "location_method": "",
+        "capabilities": []
+      },
+      "after": {
+        "short_description": "Virginia university offering cybersecurity and network administration training in Bluefield and online.",
+        "overview": "The cybersecurity degree covers network fundamentals and protecting connected systems. Employers can ask the program about student skills relevant to securing connected equipment and data.",
+        "unmanned_systems_relevance": "An indirect workforce connection through network security. The degree is not presented as an unmanned systems specialization.",
+        "contact_text": "Ask admissions about the cybersecurity degree, on-campus labs and online options.",
+        "contact_phone": "800-872-0175",
+        "location_notes": "The pin represents the Virginia campus. Some instruction is available online.",
+        "location_source_url": "https://www.bluefield.edu/academics/programs-of-study/cybersecurity/",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.bluefield.edu/academics/programs-of-study/cybersecurity/",
+        "activity_status": "active",
+        "current_activity": "Bluefield University offers a cybersecurity BS with network defense, routing and server administration.",
+        "activity_last_verified_at": "2026-12-12",
+        "latitude": "37.244594",
+        "longitude": "-81.246173",
+        "location_method": "published",
+        "capabilities": [
+          "Cybersecurity and resilient systems"
+        ]
+      },
+      "reason": "Replace the generic classification with evidence of transferable cyber skills; do not infer a robotics or drone program.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.bluefield.edu/academics/programs-of-study/cybersecurity/",
+            "title": "Bluefield University: cybersecurity degree"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bridgewater Air Park",
+      "provenance": "faa-public-airport",
+      "before": {
+        "short_description": "Operational public-use airport in Bridgewater (FAA identifier VBW).",
+        "overview": "Bridgewater Air Park is an operational public-use airport listed by the FAA under identifier VBW. The Virginia airport sponsor directory classifies the facility as Local Service.",
+        "unmanned_systems_relevance": "Bridgewater Air Park is included as public aviation infrastructure serving Bridgewater. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+        "website_url": "https://www.dynamicaviation.com/community-engagement",
+        "contact_url": "https://www.dynamicaviation.com/community-engagement",
+        "contact_text": "Airport public contact: Aaron Lorson, Manager",
+        "contact_email": "alorson@dynamicaviation.com",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "short_description": "Bridgewater airpark at Dynamic Aviation's aircraft modification and integration campus (VBW).",
+        "overview": "Dynamic Aviation describes hangars, aircraft modification, integration and maintenance infrastructure. Contact the operator about engineering services, facility visits and what work it can support for a particular aircraft.",
+        "unmanned_systems_relevance": "Relevant to teams seeking aviation integration expertise. The airport reference point does not establish access to company facilities or a UAS test range.",
+        "website_url": "https://www.dynamicaviation.com/our-facilities",
+        "contact_url": "https://www.dynamicaviation.com/contact-us",
+        "contact_text": "Contact Dynamic Aviation about project fit or to arrange a visit.",
+        "contact_email": "info@dynamicaviation.com",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/US_Airport/FeatureServer/0/query?where=IDENT%3D%27VBW%27&outFields=IDENT%2CNAME%2COPERSTATUS&returnGeometry=false&f=html",
+        "activity_status": "active",
+        "current_activity": "The FAA lists VBW as an operational public-use airport. Contact the operator for current services and project requirements.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": []
+      },
+      "reason": "Replace the tour page as primary website with operator facilities and direct project contact information.",
+      "add_sources": [
+        {
+          "url": "https://www.dynamicaviation.com/our-facilities",
+          "title": "Dynamic Aviation: Bridgewater facilities"
+        },
+        {
+          "url": "https://www.dynamicaviation.com/contact-us",
+          "title": "Dynamic Aviation: office and general inquiries"
+        }
+      ],
+      "accepted_baselines": [
+        {
+          "short_description": "Operational public-use airport in Bridgewater (FAA identifier VBW).",
+          "overview": "Bridgewater Air Park is an operational public-use airport listed by the FAA under identifier VBW. The Virginia airport sponsor directory classifies the facility as General Aviation Local Service.",
+          "unmanned_systems_relevance": "Bridgewater Air Park is included as public aviation infrastructure serving Bridgewater. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+          "website_url": "https://www.dynamicaviation.com/community-engagement",
+          "contact_url": "https://www.dynamicaviation.com/community-engagement",
+          "contact_text": "Airport public contact: Aaron Lorson, Manager",
+          "contact_email": "alorson@dynamicaviation.com",
+          "location_last_verified_at": "2026-09-04",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bridgewater College",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "short_description": "Private nonprofit degree-granting college or university based in Bridgewater, Virginia.",
+        "overview": "Bridgewater College is included at the institution level as part of Virginia's education and workforce infrastructure. The listing does not claim a dedicated unmanned-systems program unless a separate source-backed program is documented.",
+        "unmanned_systems_relevance": "Bridgewater College is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program.",
+        "website_url": "https://www.bridgewater.edu/",
+        "contact_url": "https://www.bridgewater.edu/admissions-aid/",
+        "contact_text": "Institution general information and admissions",
+        "contact_phone": "540-828-8000",
+        "contact_email": "",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "latitude": "38.378484",
+        "longitude": "-78.969007",
+        "location_method": "",
+        "address_line": "402 E College St",
+        "postal_code": "22812-1599",
+        "capabilities": [],
+        "missions": []
+      },
+      "after": {
+        "short_description": "Bridgewater engineering program with practical training in mechanical design, electronics and controls.",
+        "overview": "Students combine computer-aided design, fabrication and electronics in an engineering degree. Employers or prospective students can ask the department about projects combining mechanical systems and control software.",
+        "unmanned_systems_relevance": "Relevant preparation for robotics and aerospace engineering. The degree is broader than a dedicated unmanned aircraft program.",
+        "website_url": "https://www.bridgewater.edu/academics/divisions/engineering-physics/engineering-major/",
+        "contact_url": "https://www.bridgewater.edu/academics/divisions/engineering-physics/engineering-major/",
+        "contact_text": "Contact engineering and physics department chair Dr. Deva O'Neil about the program and projects.",
+        "contact_phone": "540-828-8004",
+        "contact_email": "doneil@bridgewater.edu",
+        "location_notes": "Bridgewater College main campus, separate from Bridgewater Air Park.",
+        "location_source_url": "https://www.bridgewater.edu/academics/divisions/engineering-physics/engineering-major/",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.bridgewater.edu/academics/divisions/engineering-physics/engineering-major/",
+        "activity_status": "active",
+        "current_activity": "The engineering BS covers CAD, electronics, fabrication and control systems. The college identifies robotics and aerospace as career pathways.",
+        "activity_last_verified_at": "2026-12-12",
+        "latitude": "38.378965",
+        "longitude": "-78.970698",
+        "location_method": "published",
+        "address_line": "402 East College Street",
+        "postal_code": "22812",
+        "capabilities": [
+          "Systems engineering and integration"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ]
+      },
+      "reason": "Identify the engineering curriculum and department chair without labeling the college as a test facility.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.bridgewater.edu/academics/divisions/engineering-physics/engineering-major/",
+            "title": "Bridgewater College: engineering degree and robotics"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Brightpoint Community College",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "short_description": "Public degree-granting community college based in Chester, Virginia.",
+        "overview": "Brightpoint Community College is included at the institution level as part of Virginia's education and workforce infrastructure. The listing does not claim a dedicated unmanned-systems program unless a separate source-backed program is documented.\n\nDrone coursework: The Virginia Community College System catalog lists UMS 107 Remote Pilot Ground School at Brightpoint. It is a course for remote-pilot exam preparation, not evidence of a standalone drone certificate. Confirm section availability with the college.",
+        "unmanned_systems_relevance": "Brightpoint Community College is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program.",
+        "contact_text": "Institution general information and admissions",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "latitude": "37.346254",
+        "longitude": "-77.407919",
+        "location_method": "",
+        "capabilities": [],
+        "missions": [],
+        "platform_domains": []
+      },
+      "after": {
+        "short_description": "Chester-area community college with a catalog listing for small drone remote pilot ground school.",
+        "overview": "The Virginia Community College System lists UMS 107 Remote Pilot Ground School at Brightpoint. The course covers airspace, aircraft performance and crew responsibilities. Confirm the schedule before planning enrollment.",
+        "unmanned_systems_relevance": "A documented training pathway for prospective remote pilots. Ground school alone does not establish hands-on flight instruction or a dedicated testing site.",
+        "contact_text": "Ask Brightpoint to confirm whether UMS 107 is scheduled, where it meets and how to enroll.",
+        "location_notes": "The marker identifies the Chester campus. It does not assign a course to that campus or designate a flight location.",
+        "location_source_url": "https://www.brightpoint.edu/",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://courses.vccs.edu/colleges/brightpoint/courses/UMS-UnmannedSystems",
+        "current_activity": "The state course catalog lists UMS 107 for Brightpoint. A catalog listing does not confirm an open class for a particular term.",
+        "activity_last_verified_at": "2026-12-12",
+        "latitude": "37.347581",
+        "longitude": "-77.408741",
+        "location_method": "published",
+        "capabilities": [
+          "Safety, policy, regulatory, and airspace integration"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ],
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "reason": "Keep the class attached to its institution and separate catalog approval from current scheduling.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.brightpoint.edu/",
+            "title": "Brightpoint Community College official website"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Brookneal/Campbell County",
+      "provenance": "faa-public-airport",
+      "before": {
+        "short_description": "Operational public-use airport in Gladys (FAA identifier 0V4).",
+        "overview": "Brookneal/Campbell County is an operational public-use airport listed by the FAA under identifier 0V4. The Virginia airport sponsor directory classifies the facility as Community Business.",
+        "unmanned_systems_relevance": "Brookneal/Campbell County is included as public aviation infrastructure serving Brookneal. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+        "contact_text": "Airport public contact: Nina Rezai, Economic Development Manager",
+        "contact_phone": "434-592-9595",
+        "contact_email": "nrrezai@co.campbell.va.us",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "short_description": "General aviation airport in Gladys with a terminal and published airport development process (0V4).",
+        "overview": "Campbell County lists a paved runway, terminal and an application process for activities on airport property. Prospective tenants can ask about hangar development, ground leases and applicable airport rules.",
+        "unmanned_systems_relevance": "A contact for aviation infrastructure and site planning. The development process does not imply that a drone project is approved or that space is currently available.",
+        "contact_text": "Airport manager Jerry Jennings handles airport questions. Use the county development contact on the airport page for land leases.",
+        "contact_phone": "434-944-6223",
+        "contact_email": "",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/US_Airport/FeatureServer/0/query?where=IDENT%3D%270V4%27&outFields=IDENT%2CNAME%2COPERSTATUS&returnGeometry=false&f=html",
+        "activity_status": "active",
+        "current_activity": "The FAA lists 0V4 as an operational public-use airport. Contact the operator for current services and project requirements.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": []
+      },
+      "reason": "Use the airport manager instead of the economic development desk for operational questions and keep lease inquiries separate.",
+      "add_sources": [
+        {
+          "url": "https://www.campbellcountyva.gov/1032/Airport-Information",
+          "title": "Campbell County: airport facilities and contacts"
+        }
+      ],
+      "accepted_baselines": [
+        {
+          "short_description": "Operational public-use airport in Gladys (FAA identifier 0V4).",
+          "overview": "Brookneal/Campbell County is an operational public-use airport listed by the FAA under identifier 0V4. The Virginia airport sponsor directory classifies the facility as General Aviation Community.",
+          "unmanned_systems_relevance": "Brookneal/Campbell County is included as public aviation infrastructure serving Brookneal. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+          "contact_text": "Airport public contact: Nina Rezai, Economic Development Manager",
+          "contact_phone": "434-592-9595",
+          "contact_email": "nrrezai@co.campbell.va.us",
+          "location_last_verified_at": "2026-09-04",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Brunswick County",
+      "provenance": "faa-public-airport",
+      "before": {
+        "short_description": "Operational public-use airport in Lawrenceville (FAA identifier LVL).",
+        "overview": "Brunswick County is an operational public-use airport listed by the FAA under identifier LVL. The Virginia airport sponsor directory classifies the facility as Local Service.",
+        "unmanned_systems_relevance": "Brunswick County is included as public aviation infrastructure serving Lawrenceville. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+        "contact_text": "Airport public contact: Leslie R. Weddington, County Administrator",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "short_description": "Lawrenceville general aviation airport serving Brunswick County (LVL), distinct from Mecklenburg-Brunswick Regional Airport.",
+        "overview": "The county describes a 3,200-foot paved, lighted runway at Brunswick County Airport. Its regional transportation page also lists a separate airport with a longer runway. Specify LVL when asking about support or availability.",
+        "unmanned_systems_relevance": "Local aviation infrastructure for project logistics. No dedicated unmanned flight program or authorization is established by the county listing.",
+        "contact_text": "Ask the Brunswick County administrator to route an inquiry specifically to the Lawrenceville airport (LVL).",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/US_Airport/FeatureServer/0/query?where=IDENT%3D%27LVL%27&outFields=IDENT%2CNAME%2COPERSTATUS&returnGeometry=false&f=html",
+        "activity_status": "active",
+        "current_activity": "The FAA lists LVL as an operational public-use airport. Contact the operator for current services and project requirements.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": []
+      },
+      "reason": "Disambiguate the two airports on the county website and identify the county sponsor as the administrative route.",
+      "accepted_baselines": [
+        {
+          "short_description": "Operational public-use airport in Lawrenceville (FAA identifier LVL).",
+          "overview": "Brunswick County is an operational public-use airport listed by the FAA under identifier LVL. The Virginia airport sponsor directory classifies the facility as General Aviation Local Service.",
+          "unmanned_systems_relevance": "Brunswick County is included as public aviation infrastructure serving Lawrenceville. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+          "contact_text": "Airport public contact: Leslie R. Weddington, County Administrator",
+          "location_last_verified_at": "2026-09-04",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bryant & Stratton College-Virginia Beach",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "short_description": "Private nonprofit degree-granting college or university based in Virginia Beach, Virginia.",
+        "overview": "Bryant & Stratton College-Virginia Beach is included at the institution level as part of Virginia's education and workforce infrastructure. The listing does not claim a dedicated unmanned-systems program unless a separate source-backed program is documented.",
+        "unmanned_systems_relevance": "Bryant & Stratton College-Virginia Beach is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program.",
+        "website_url": "https://www.bryantstratton.edu/",
+        "contact_url": "https://www.bryantstratton.edu/Admissions",
+        "contact_text": "Institution general information and admissions",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "latitude": "36.827826",
+        "longitude": "-76.138190",
+        "location_method": "",
+        "address_line": "301 Centre Pointe Dr",
+        "display_name": ""
+      },
+      "after": {
+        "short_description": "Virginia Beach campus offering networking technology and IT support training.",
+        "overview": "The campus program list identifies local networking and IT training. An employer can ask about technical support skills, program format and recruiting opportunities.",
+        "unmanned_systems_relevance": "A supporting IT workforce resource for connected systems. No dedicated robotics, aircraft or autonomy program is claimed.",
+        "website_url": "https://www.bryantstratton.edu/location/virginia-beach/",
+        "contact_url": "https://www.bryantstratton.edu/location/virginia-beach/",
+        "contact_text": "Contact the Virginia Beach campus about Networking Technology, enrollment and delivery format.",
+        "location_notes": "Virginia Beach campus location, not the college system headquarters or an operations center.",
+        "location_source_url": "https://www.bryantstratton.edu/location/virginia-beach/",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.bryantstratton.edu/location/virginia-beach/",
+        "activity_status": "active",
+        "current_activity": "The campus lists an associate degree in Networking Technology and an Information Technology Assistant diploma.",
+        "activity_last_verified_at": "2026-12-12",
+        "latitude": "36.827754",
+        "longitude": "-76.138335",
+        "location_method": "published",
+        "address_line": "301 Centre Pointe Drive",
+        "display_name": "Bryant & Stratton College, Virginia Beach"
+      },
+      "reason": "Use the campus-specific website and its actual local programs rather than system-wide offerings.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.bryantstratton.edu/location/virginia-beach/",
+            "title": "Bryant & Stratton: Virginia Beach campus, location and programs"
+          }
+        }
+      ]
+    }
+  ]
+}
