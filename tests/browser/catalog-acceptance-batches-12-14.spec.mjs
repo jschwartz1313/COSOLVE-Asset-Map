@@ -11,14 +11,15 @@ test("CACI uses the newer SEC office address rather than its former address", as
   expect(caci?.geometry?.coordinates).toEqual([-77.344781, 38.95223]);
 });
 
-test("a replacement grant alone does not create an operating location", async ({ page, request }) => {
-  await page.goto("/assets/buchanan-county-first-responder-uas-capability/");
-  await expect(page.locator("main")).toContainText("the operating department and current use are unconfirmed");
-  const response = await request.get("/api/assets.geojson?q=Buchanan%20County");
-  expect(response.ok()).toBeTruthy();
-  const { features } = await response.json();
-  const county = features.find(({ properties }) => properties.slug === "buchanan-county-first-responder-uas-capability");
-  expect(county?.geometry).toBeNull();
+test("a replacement grant alone does not create a public program or pin", async ({ request }) => {
+  for (const county of ["bath", "buchanan"]) {
+    const slug = `${county}-county-first-responder-uas-capability`;
+    expect((await request.get(`/assets/${slug}/`)).status()).toBe(404);
+    const response = await request.get(`/api/assets.geojson?q=${county}%20County`);
+    expect(response.ok()).toBeTruthy();
+    const { features } = await response.json();
+    expect(features.some(({ properties }) => properties.slug === slug)).toBe(false);
+  }
 });
 
 test("Charles City links to the actual Sheriff's Office", async ({ page }) => {

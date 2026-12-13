@@ -15,7 +15,7 @@ test("practical-use searches find the relevant facilities and suppliers", async 
 test("historical corridor evidence and a published business contact remain distinct", async ({ page }) => {
   await page.goto("/assets/longbow-unmanned-systems-research-and-test-center/");
   await expect(page.locator(".activity-section")).toContainText("2021");
-  await expect(page.locator(".activity-section")).toContainText("not confirmed");
+  await expect(page.locator(".activity-section")).toContainText("No current service");
   await expect(page.locator(".activity-section")).not.toContainText("Active");
   await expect(page.locator(".detail-sidebar")).toContainText("msterk@thelongbowgroup.com");
   await expect(page.locator(".detail-sidebar")).toContainText("901-336-6551");

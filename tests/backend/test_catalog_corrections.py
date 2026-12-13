@@ -13,7 +13,7 @@ from django.test import TestCase
 from django.utils import timezone
 
 from apps.assets.models import Asset, AssetReviewComment
-from apps.catalog.models import StrategicCategory
+from apps.catalog.models import PlatformDomain, StrategicCategory
 from apps.sources.models import Source
 
 
@@ -55,6 +55,54 @@ class CatalogCorrectionTests(TestCase):
             call_command("apply_catalog_corrections", corrections=path, stdout=out)
         self.asset.refresh_from_db()
         return out.getvalue()
+
+    def legacy_accomack(self):
+        path = settings.BASE_DIR / "data/virginia_acceptance_batches_30_32_2026_12_12.json"
+        self.item = next(row for row in json.loads(path.read_text())["corrections"]
+                         if row["name"] == "Accomack County")
+        legacy = self.item["accepted_baselines"][-1]
+        self.asset = Asset.objects.create(
+            name=self.item["name"], slug="accomack-county", city="Melfa", state="VA",
+            record_type="infrastructure", status="source-backed", visibility="public",
+            internal_notes="Catalog provenance: faa-public-airport.",
+            **{k: v for k, v in legacy.items() if k != "platform_domains"},
+        )
+        domain, _ = PlatformDomain.objects.get_or_create(name="Unmanned aircraft systems")
+        self.asset.platform_domains.add(domain)
+        self.asset._history_user = get_user_model().objects.create_user("reviewer")
+        self.asset.review_notes = "Staff review only"
+        self.asset.save()
+
+    def test_review_only_accomack_matches_the_import_and_preserves_workflow(self):
+        self.legacy_accomack()
+        self.assertIn("Applied 1", self.apply())
+        self.assertEqual(self.asset.review_notes, "Staff review only")
+        self.assertEqual(self.asset.status, "source-backed")
+        self.assertEqual(self.asset.website_url, "https://www.accomack.gov/279/Airport")
+        self.assertEqual(self.asset.contact_url, self.asset.website_url)
+        self.assertTrue(self.asset.sources.filter(url=self.asset.website_url, is_public=True).exists())
+        self.assertFalse(self.asset.platform_domains.exists())
+        self.assertEqual(self.asset.location_role, "airport")
+        self.assertIn("Applied 0", self.apply())
+
+    def test_accomack_repair_rejects_modified_manifest_or_reverted_staff_field(self):
+        self.legacy_accomack()
+        original = self.asset.website_url
+        self.assertIn("Applied 0", self.apply([{**self.item, "reason": "Different change"}]))
+        self.asset._history_user = get_user_model().objects.get(username="reviewer")
+        for url in ["https://example.org/staff/", original]:
+            self.asset.website_url = url
+            self.asset.save()
+        self.assertIn("Applied 0", self.apply())
+        self.assertEqual(self.asset.website_url, original)
+
+    def test_accomack_repair_does_not_republish_removed_evidence(self):
+        self.legacy_accomack()
+        source = self.item["add_sources"][0]
+        Source.objects.create(asset=self.asset, is_public=False, **source)
+        self.assertIn("Applied 0", self.apply())
+        self.assertFalse(self.asset.sources.filter(is_public=True).exists())
+        self.assertEqual(self.asset.website_url, self.item["accepted_baselines"][-1]["website_url"])
 
     def test_conflict_reports_closest_field_names_without_edit_values(self):
         self.item["accepted_baselines"] = [{**self.item["before"], "longitude": -78}]

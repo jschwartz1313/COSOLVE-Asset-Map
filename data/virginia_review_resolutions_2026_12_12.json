@@ -1,0 +1,1332 @@
+{
+  "reviewed_at": "2026-12-12",
+  "description": "Virginia decision review: distinguish documented services from historic accounts, organizational references and site access. Preserve excluded leads in the archive.",
+  "corrections": [
+    {
+      "name": "Blackstone Smart Airspace Vertiport",
+      "provenance": "curated-public-source",
+      "before": {
+        "current_activity": "September 2026 briefing reports an active Blackstone node, March 19 procedure activation and demonstration flights. Current operational availability is not independently verified.",
+        "activity_last_verified_at": "2026-10-02"
+      },
+      "after": {
+        "current_activity": "The September 2026 Smart Airspace briefing describes demonstration flights at Blackstone. Ask the program team about current projects; the briefing is not an operating authorization.",
+        "activity_last_verified_at": "2026-12-12"
+      },
+      "reason": "Keep Blackstone as a documented demonstration node. A briefing is not a current approval or invitation to use the site."
+    },
+    {
+      "name": "Energy-Centric UAS Center for Critical Infrastructure",
+      "provenance": "curated-public-source",
+      "before": {
+        "activity_status": "",
+        "current_activity": "",
+        "contact_url": "https://www.rbc.edu/why-rbc/faculty-staff/staff/",
+        "contact_text": "Use the Richard Bland College staff directory to request the current Cardinal Center program contact. Confirm which planned operation is active and at which partner site.",
+        "overview": "CCALS's December 2025 launch material describes an energy/autonomy center with operations planned across Richard Bland College and airports in Dinwiddie, Danville and Wise County. Published priorities include hydrogen-hybrid aircraft development, resilient communications, critical-infrastructure applications, workforce training and technology demonstrations. The operator also uses the name Cardinal Center for Autonomy and Energy. These are program and deployment plans, not confirmation that every proposed test capability or airport approval is commissioned.\n\nUse CCALS's organizational inquiry route to describe the energy or infrastructure problem, aircraft, data and proposed demonstration. Ask which site, partner and current project fit the work and confirm facilities, fuel handling, communications, safety, funding and flight permissions. The published launch contacts include media/coordination roles; they are not range-control approval. The Richard Bland campus marker does not define all program operating areas.",
+        "activity_source_url": "",
+        "activity_last_verified_at": null
+      },
+      "after": {
+        "activity_status": "developing",
+        "current_activity": "Partners announced the center in December 2025. CCALS described program development in July 2026. Contact CCALS to identify a participating site and what it can currently support.",
+        "contact_url": "https://www.ccals.com/about-us/contact/",
+        "contact_text": "CCALS for project and partner inquiries. Richard Bland College is a participating institution.",
+        "overview": "The Cardinal Center brings together energy and aviation partners to explore infrastructure inspections, technology demonstrations and workforce training. Richard Bland College was announced as an operations site. The announcement also describes planned work at additional locations, not a list of sites open for reservations.",
+        "activity_source_url": "https://www.ccals.com/2026/07/20/ccals-summer-fellows-work-to-brand-market-new-uas-center-2/",
+        "activity_last_verified_at": "2026-12-12"
+      },
+      "reason": "Classify the Cardinal Center as a developing partnership, not a commissioned suite of facilities."
+    },
+    {
+      "name": "Hampton Roads Helicopters UAS Chase Support",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_notes": "",
+        "location_role": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "latitude": "36.775956",
+        "longitude": "-76.447132",
+        "location_method": "",
+        "location_precision": "exact"
+      },
+      "after": {
+        "location_notes": "The pin represents the operator's published business address at Hampton Roads Executive Airport, not a meeting point, hangar entrance or test area.",
+        "location_role": "office",
+        "location_source_url": "https://hrheli.com/contact/",
+        "location_last_verified_at": "2026-12-12",
+        "latitude": "36.776913",
+        "longitude": "-76.451962",
+        "location_method": "geocoded",
+        "location_precision": "site"
+      },
+      "reason": "Use the state address point for the published Chesapeake office instead of a street-range estimate. This is not a flight area."
+    },
+    {
+      "name": "Heven AeroTech Winchester Innovation and Manufacturing Campus",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Winchester UAS engineering, manufacturing, flight-test, payload-integration, and hydrogen-systems campus.",
+        "missions": [
+          "ISR",
+          "Logistics and contested logistics",
+          "Public safety and emergency response",
+          "Training and experimentation"
+        ],
+        "capabilities": [
+          "Manufacturing, materials, and prototyping",
+          "Payloads and mission systems",
+          "Propulsion, batteries, fuels, and energy systems",
+          "Testing, evaluation, verification, and validation"
+        ],
+        "current_activity": "Heven currently advertises Winchester manufacturing, production, integration, hydrogen engineering, and UAS flight-operations roles tied to the campus.",
+        "unmanned_systems_relevance": "Provides documented Virginia production, integration, propulsion, and flight-test capacity for hydrogen-powered and tactical uncrewed aircraft.",
+        "activity_last_verified_at": "2026-08-24",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing and supply chain",
+          "Manufacturing facilities",
+          "Test and operational environments"
+        ]
+      },
+      "after": {
+        "short_description": "Winchester campus for uncrewed aircraft engineering, assembly and integration.",
+        "missions": [],
+        "capabilities": [
+          "Manufacturing, materials, and prototyping",
+          "Payloads and mission systems",
+          "Propulsion, batteries, fuels, and energy systems"
+        ],
+        "current_activity": "The operator lists engineering and manufacturing roles in Winchester. Its recruiting pages are not evidence of a public test service or available production slots.",
+        "unmanned_systems_relevance": "A manufacturing and integration contact for uncrewed aircraft projects. Ask which work the Winchester team can accept; the listing does not establish independent test access.",
+        "activity_last_verified_at": "2026-12-12",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing and supply chain",
+          "Manufacturing facilities"
+        ]
+      },
+      "reason": "Keep the documented manufacturer and remove the separate test-site classification and unsupported mission filters."
+    },
+    {
+      "name": "HII Unmanned Systems Center of Excellence",
+      "provenance": "curated-public-source",
+      "before": {
+        "activity_status": "",
+        "current_activity": "HII's January 2021 company announcement records completion of the first campus phase. Current building-by-building capabilities and customer access have not been confirmed by the sources reviewed here.",
+        "development_status": "operational",
+        "platform_domains": [
+          "Maritime surface systems",
+          "Undersea systems"
+        ],
+        "missions": [
+          "Maritime domain awareness"
+        ],
+        "capabilities": [
+          "Manufacturing, materials, and prototyping",
+          "Systems engineering and integration"
+        ],
+        "overview": "HII established the Hampton campus for unmanned-maritime prototyping, production and testing. Its January 2021 completion announcement identifies a first 22,000-square-foot building for assembling hull structures for Boeing's Orca extra-large unmanned undersea vehicle program. The release also described a larger follow-on building as planned; it does not establish today's completed footprint or available equipment.\n\nThis is a route to a manufacturing or integration discussion with HII, rather than a general-purpose laboratory for hire. A prospective program partner or supplier should identify the structure, process, interfaces, qualification evidence and work package involved, then ask HII to confirm the current campus role and appropriate business team. Confirm contracting eligibility, information handling, site access, capacity and schedule directly. Do not assume HII's entire UUV and USV portfolio is built at this campus.",
+        "unmanned_systems_relevance": "Documented Virginia unmanned-maritime production investment; current campus workshare, equipment, and external access require HII confirmation.",
+        "activity_last_verified_at": "2026-09-07",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing and supply chain",
+          "Manufacturing facilities"
+        ]
+      },
+      "after": {
+        "activity_status": "historical",
+        "current_activity": "HII reported completion of the first Hampton building in January 2021. Its announcement does not establish current local production, staffing or availability.",
+        "development_status": "",
+        "platform_domains": [],
+        "missions": [],
+        "capabilities": [],
+        "overview": "HII announced a Hampton campus for maritime technology development and reported completing its first building in 2021. The announcement documents investment in the region, not an offer of manufacturing services. Contact HII to confirm what work, if any, remains at this location.",
+        "unmanned_systems_relevance": "Historical evidence of regional investment in maritime autonomy. Activities reported at other HII locations are not attributed to this campus.",
+        "activity_last_verified_at": "2026-12-12",
+        "strategic_categories": [
+          "Companies and solution providers"
+        ]
+      },
+      "reason": "Keep the documented Hampton first phase as a historical investment, not a current production plant."
+    },
+    {
+      "name": "L3Harris Orange County Propulsion Manufacturing Site",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Orange County propulsion manufacturer. This is a broader defense supply-chain listing, not a documented unmanned systems or counter-drone facility.",
+        "overview": "L3Harris identifies the Orange County operation as a propulsion manufacturing site. The operator's material does not establish a standalone unmanned-systems production line, a test venue for outside UxS projects, or an open range-booking service.",
+        "unmanned_systems_relevance": "Supporting defense manufacturing context only. The current sources do not establish a direct UxS or counter-UAS capability at this site.",
+        "website_url": "https://www.l3harris.com/all-capabilities/solid-rocket-motors",
+        "activity_status": "active",
+        "record_type": "facility",
+        "contact_url": "https://www.l3harris.com/contact-us",
+        "platform_domains": [],
+        "strategic_categories": [
+          "Federal and defense customer access",
+          "Manufacturing and supply chain",
+          "Manufacturing facilities",
+          "Supporting ecosystem asset"
+        ],
+        "missions": [],
+        "capabilities": [
+          "Manufacturing, materials, and prototyping",
+          "Propulsion, batteries, fuels, and energy systems",
+          "Testing, evaluation, verification, and validation"
+        ]
+      },
+      "after": {
+        "short_description": "Orange County propulsion manufacturer. This is a broader defense supply-chain listing, not a documented unmanned systems or counter-drone facility.",
+        "overview": "L3Harris identifies the Orange County operation as a propulsion manufacturing site. The operator's material does not establish a standalone unmanned-systems production line, a test venue for outside UxS projects, or an open range-booking service.",
+        "unmanned_systems_relevance": "Supporting defense manufacturing context only. The current sources do not establish a direct UxS or counter-UAS capability at this site.",
+        "website_url": "https://www.l3harris.com/all-capabilities/solid-rocket-motors",
+        "activity_status": "active",
+        "record_type": "facility",
+        "contact_url": "https://www.l3harris.com/contact-us",
+        "platform_domains": [],
+        "strategic_categories": [
+          "Federal and defense customer access",
+          "Manufacturing and supply chain",
+          "Manufacturing facilities",
+          "Supporting ecosystem asset"
+        ],
+        "missions": [],
+        "capabilities": [
+          "Manufacturing, materials, and prototyping",
+          "Propulsion, batteries, fuels, and energy systems",
+          "Testing, evaluation, verification, and validation"
+        ]
+      },
+      "reason": "Archive the broad propulsion listing. The public location evidence does not document a specific local uncrewed-systems role.",
+      "archive_out_of_scope": true
+    },
+    {
+      "name": "Longbow Unmanned Systems Research and Test Center",
+      "provenance": "curated-public-source",
+      "before": {
+        "activity_status": "",
+        "current_activity": "NASA's 2021 public agreement documents a collaborative research effort on high-density vertiplex technologies and proposed flight corridors; current services and corridor availability are not confirmed by that announcement.",
+        "activity_last_verified_at": "2026-09-29"
+      },
+      "after": {
+        "activity_status": "historical",
+        "current_activity": "NASA announced the research agreement in 2021. No current service, flight corridor or booking arrangement is established by that notice.",
+        "activity_last_verified_at": "2026-12-12"
+      },
+      "reason": "Keep the dated Fort Monroe collaboration, not a currently operating range."
+    },
+    {
+      "name": "MAAP Blackstone Class D Flight Area",
+      "provenance": "curated-public-source",
+      "before": {
+        "activity_status": "",
+        "current_activity": "",
+        "test_access": "Briefing explicitly excludes R-6602A. A simple airport-centered circle would omit this condition and is therefore not drawn. Obtain the current COA and project release from MAAP; this reference does not authorize flight.",
+        "location_notes": "No Blackstone geographic file supplied; no boundary generated from the diagram",
+        "activity_source_url": "",
+        "activity_last_verified_at": null,
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Test and operational environments"
+        ]
+      },
+      "after": {
+        "activity_status": "historical",
+        "current_activity": "The MAAP briefing documents a Blackstone research area. Confirm current scope, project eligibility and access with MAAP.",
+        "test_access": "MAAP coordination required. The supplied reference does not establish current operating rights or boundaries.",
+        "location_notes": "Regional research reference only. No approved flight boundary, launch point or independent access is implied.",
+        "activity_source_url": "https://cosolve-asset-map.onrender.com/references/maap/#blackstone",
+        "activity_last_verified_at": "2026-12-12",
+        "strategic_categories": [
+          "Core unmanned-systems asset"
+        ]
+      },
+      "reason": "Retain Blackstone as a dated MAAP research reference, not an active authorization or independently accessible range."
+    },
+    {
+      "name": "MAAP Central Virginia Flight Area",
+      "provenance": "curated-public-source",
+      "before": {
+        "activity_status": "",
+        "current_activity": "",
+        "test_access": "Supplied corridor outline skirts the Blackstone Class D area. Its draft labeling must be resolved with MAAP before operational use; airport access and current airspace approvals are separate. Obtain the current COA and project release from MAAP; this reference does not authorize flight.",
+        "location_notes": "Geographic area, not a point. View the MAAP supplied outlines layer; no airport or polygon centroid is substituted as an exact launch location.",
+        "activity_source_url": "",
+        "activity_last_verified_at": null,
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Test and operational environments"
+        ]
+      },
+      "after": {
+        "activity_status": "historical",
+        "current_activity": "MAAP supplied a draft Central Virginia outline for research context. It is not a verified current boundary. Request current project documents directly from MAAP.",
+        "test_access": "MAAP coordination required. The supplied draft outline does not establish current operating rights or boundaries.",
+        "location_notes": "Regional research reference only. No approved flight boundary, launch point or independent access is implied.",
+        "activity_source_url": "https://cosolve-asset-map.onrender.com/references/maap/#central-virginia",
+        "activity_last_verified_at": "2026-12-12",
+        "strategic_categories": [
+          "Core unmanned-systems asset"
+        ]
+      },
+      "reason": "Retain Central Virginia as a dated MAAP research reference, not an active authorization or independently accessible range."
+    },
+    {
+      "name": "MAAP Eastern Shore Offshore Flight Area",
+      "provenance": "curated-public-source",
+      "before": {
+        "activity_status": "",
+        "current_activity": "",
+        "test_access": "Over-water and warning-area research environment adjoining R-6609. Briefing describes different chase-aircraft provisions within the warning area; obtain the actual conditions from MAAP before planning a flight. Obtain the current COA and project release from MAAP; this reference does not authorize flight.",
+        "location_notes": "Geographic area, not a point. View the MAAP supplied outlines layer; no airport or polygon centroid is substituted as an exact launch location.",
+        "activity_source_url": "",
+        "activity_last_verified_at": null,
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Test and operational environments"
+        ]
+      },
+      "after": {
+        "activity_status": "historical",
+        "current_activity": "The MAAP briefing documents a Eastern Shore research area. Confirm current scope, project eligibility and access with MAAP.",
+        "test_access": "MAAP coordination required. The supplied reference does not establish current operating rights or boundaries.",
+        "location_notes": "Regional research reference only. No approved flight boundary, launch point or independent access is implied.",
+        "activity_source_url": "https://cosolve-asset-map.onrender.com/references/maap/#eastern-shore",
+        "activity_last_verified_at": "2026-12-12",
+        "strategic_categories": [
+          "Core unmanned-systems asset"
+        ]
+      },
+      "reason": "Retain Eastern Shore as a dated MAAP research reference, not an active authorization or independently accessible range."
+    },
+    {
+      "name": "MAAP Kentland Farm Flight Area",
+      "provenance": "curated-public-source",
+      "before": {
+        "activity_status": "",
+        "current_activity": "",
+        "test_access": "Coordinate with MAAP. Adjacent Radford Army Ammunition Plant acreage is not included in this supplied outline and is not available by implication. Obtain the current COA and project release from MAAP; this reference does not authorize flight.",
+        "location_notes": "Geographic area, not a point. View the MAAP supplied outlines layer; no airport or polygon centroid is substituted as an exact launch location.",
+        "activity_source_url": "",
+        "activity_last_verified_at": null,
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Test and operational environments"
+        ]
+      },
+      "after": {
+        "activity_status": "historical",
+        "current_activity": "The university lists Kentland Farm as a research location. This record describes a past flight-area reference, not the current extent of a flight authorization.",
+        "test_access": "MAAP coordination required. The supplied reference does not establish current operating rights or boundaries.",
+        "location_notes": "Regional research reference only. No approved flight boundary, launch point or independent access is implied.",
+        "activity_source_url": "https://cosolve-asset-map.onrender.com/references/maap/#kentland",
+        "activity_last_verified_at": "2026-12-12",
+        "strategic_categories": [
+          "Core unmanned-systems asset"
+        ]
+      },
+      "reason": "Retain Kentland Farm as a dated MAAP research reference, not an active authorization or independently accessible range."
+    },
+    {
+      "name": "Marine Corps Warfighting Laboratory",
+      "provenance": "curated-public-source",
+      "before": {
+        "platform_domains": [
+          "Ground vehicles and robotics",
+          "Maritime surface systems",
+          "Undersea systems",
+          "Unmanned aircraft systems"
+        ],
+        "missions": [
+          "Force protection and installation security",
+          "Training and experimentation"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Federal and defense customer access",
+          "Research and technical depth",
+          "Test and operational environments"
+        ],
+        "short_description": "Marine Corps experimentation organization with documented autonomous reconnaissance and unmanned-systems activities.",
+        "overview": "The Marine Corps Warfighting Laboratory develops and assesses concepts and technologies through demonstrations and experimentation. Its Future Technology Office describes screening commercial technology for relevance, maturity and feasibility before considering it for experimentation. This is a potential government engagement route for an autonomy, sensing or operational-support concept, not a public range rental or a general equipment-purchasing office.\n\nProspective performers should follow the current technology-screening and applicable white-paper instructions and explain the military problem, technical maturity, evidence, integration needs and proposed evaluation. The laboratory considers mission priorities, timing, lifecycle cost and related work before selecting projects; submitting material does not guarantee funding, a contract or inclusion in an event. Confirm the responsible office, solicitation, information-handling requirements, sponsor and site-access arrangements before sending technical material or planning a demonstration.",
+        "unmanned_systems_relevance": "Provides publicly documented federal research, experimentation, engineering, or test capacity for autonomous and uncrewed systems."
+      },
+      "after": {
+        "platform_domains": [],
+        "missions": [
+          "Training and experimentation"
+        ],
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Federal and defense customer access",
+          "Research and technical depth"
+        ],
+        "short_description": "Government research organization with a documented role in autonomy experiments.",
+        "overview": "The laboratory evaluates research concepts through government-led experimentation. Its public office is a point of contact for institutional inquiries, not a test facility available for booking.",
+        "unmanned_systems_relevance": "The organization has published work on uncrewed systems. This record does not assign particular platforms or operating locations to the office."
+      },
+      "reason": "Retain institutional research and experimentation. Remove unsupported platform, mission and standalone test-site claims."
+    },
+    {
+      "name": "MITRE National Range",
+      "provenance": "curated-public-source",
+      "before": {
+        "current_activity": "MITRE operates the Orange County range for controlled testing, evaluation, and prototyping of UAS, counter-UAS, ground systems, communications, and related technologies.",
+        "contact_url": "https://www.mitre.org/news-insights/fact-sheet/mitre-national-range",
+        "test_access": "Contact the MITRE range team for discussions and reservations. Confirm aircraft, project eligibility, operating limits and any counter-UAS authorities separately; the fact sheet is not flight or radio-frequency permission.",
+        "missions": [
+          "Counter-UAS",
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Training and experimentation"
+        ],
+        "activity_source_url": "https://www.mitre.org/news-insights/fact-sheet/mitre-national-range",
+        "activity_last_verified_at": "2026-08-21"
+      },
+      "after": {
+        "current_activity": "The EDGE Lab lists the National Range as a research resource. MITRE reviews projects individually; an inquiry does not reserve the site.",
+        "contact_url": "https://www.mitre.org/resources/edge-lab",
+        "test_access": "Ask MITRE's EDGE Lab team about research collaboration and project eligibility. Access, scheduling and applicable approvals require separate confirmation.",
+        "missions": [
+          "Training and experimentation"
+        ],
+        "activity_source_url": "https://www.mitre.org/resources/edge-lab",
+        "activity_last_verified_at": "2026-12-12"
+      },
+      "reason": "Use MITRE's project inquiry route. Its range description supports research partnerships, not guaranteed access."
+    },
+    {
+      "name": "NASA Autonomy Lab for Intelligent Flight Systems",
+      "provenance": "curated-public-source",
+      "before": {
+        "current_activity": "NASA Langley currently publishes A-LIFT as a multidisciplinary autonomy and robotics laboratory focused primarily on intelligent aerial navigation.",
+        "missions": [
+          "Environmental monitoring",
+          "Logistics and contested logistics",
+          "Training and experimentation"
+        ],
+        "contact_text": "Use the NASA Langley partnership interest form and name A-LIFT; the center's main number is not a booking line.",
+        "activity_last_verified_at": "2026-12-11"
+      },
+      "after": {
+        "current_activity": "NASA includes A-LIFT in its 2026 facilities inventory. Contact Langley about a research partnership and confirm the current equipment, staffing and schedule.",
+        "missions": [
+          "Training and experimentation"
+        ],
+        "contact_text": "NASA Langley partnership inquiries. The inventory does not offer direct lab booking.",
+        "activity_last_verified_at": "2026-12-12"
+      },
+      "reason": "Retain NASA's documented research laboratory without claiming open intake, staffing or available space."
+    },
+    {
+      "name": "NASA Wallops UAS Test and Integration Facility",
+      "provenance": "curated-public-source",
+      "before": {
+        "current_activity": "",
+        "activity_status": "",
+        "address_line": "NASA Wallops Flight Facility, hangars N-159 and D-1",
+        "location_notes": "NASA's 2024 handbook identifies the hangars, but a reliable hangar-specific point was not established. No parent-campus or visitor-center point is substituted.",
+        "activity_source_url": "",
+        "activity_last_verified_at": null,
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth",
+          "Test and operational environments"
+        ]
+      },
+      "after": {
+        "current_activity": "NASA accepts project inquiries through the Wallops business office. The 2024 handbook describes integration space but does not confirm its current configuration or availability.",
+        "activity_status": "historical",
+        "address_line": "NASA Wallops Flight Facility",
+        "location_notes": "The record refers to the Wallops campus. No current room or hangar location is assigned.",
+        "activity_source_url": "https://www.nasa.gov/wp-content/uploads/2023/09/wallopsrangeusershandbook-2024.pdf?emrc=6653c794daf15",
+        "activity_last_verified_at": "2026-12-12",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ]
+      },
+      "reason": "Keep NASA Wallops as the inquiry route. The named integration space is a handbook reference, not a currently advertised room for hire."
+    },
+    {
+      "name": "Naval Surface Warfare Center Dahlgren Division",
+      "provenance": "curated-public-source",
+      "before": {
+        "platform_domains": [
+          "Ground vehicles and robotics",
+          "Maritime surface systems",
+          "Undersea systems",
+          "Unmanned aircraft systems"
+        ],
+        "missions": [
+          "Force protection and installation security",
+          "Training and experimentation"
+        ],
+        "short_description": "Navy warfare center with publicly documented unmanned-systems research, engineering, ranges, and test facilities.",
+        "overview": "NSWC Dahlgren brings together digital engineering, modeling, systems integration and physical test resources for naval and expeditionary systems. Its Intelligent Automation program addresses autonomy, AI and unmanned systems, with published objectives for instrumented testing, data processing, verification and system safety. The division is a potential research and evaluation partner for government-relevant integration problems, not a single open-access drone range.\n\nA business or university should identify the proposed capability, maturity, interfaces and evaluation evidence and ask which government project team and engagement mechanism apply. The published Small Business Office is a procurement-engagement route; it is not flight control or a guarantee of range access. Confirm sponsorship, agreements, security and information handling, test resources and current approvals for the specific activity. The separately listed runway, outdoor lab and Dam Neck activity should not be treated as interchangeable facilities.",
+        "unmanned_systems_relevance": "Provides publicly documented federal research, experimentation, engineering, or test capacity for autonomous and uncrewed systems."
+      },
+      "after": {
+        "platform_domains": [],
+        "missions": [
+          "Training and experimentation"
+        ],
+        "short_description": "Government research and engineering organization with documented work in automation and autonomy.",
+        "overview": "The division publishes work on automation, modeling and systems integration. Its administrative contact can route research inquiries. This organizational listing does not establish access to a research facility or any particular equipment.",
+        "unmanned_systems_relevance": "Institutional autonomy research is documented. No specific vehicles or testing services are assigned to the administrative office."
+      },
+      "reason": "Classify Dahlgren as an institutional research organization. Do not assign an inventory of platforms or field missions to its administrative office."
+    },
+    {
+      "name": "NSWC Dahlgren Outdoor Autonomy Laboratory",
+      "provenance": "curated-public-source",
+      "before": {
+        "activity_status": "",
+        "current_activity": "",
+        "overview": "Dahlgren's Outdoor Autonomy Lab supports early prototypes and low-risk checkouts with ground, surface and underwater robots and radio-frequency systems. The Navy's August 2024 account identifies open/wooded terrain and a pond, intended to bridge bench development and larger evaluations. A planned operations-center conversion was still future-facing in that account; it is not presented here as completed. The published scope does not establish a general aerial-drone range.\n\nThe Navy states that government personnel can lead projects after lab training and that contractors, universities and industry require government sponsorship. Bring a defined test objective, vehicle, risk assessment, measurements and support needs to the sponsoring team. Confirm current rules, configurations, approvals, site access and availability. The Small Business Office can route engagement questions but cannot grant range access, and the locality marker does not identify the lab entrance or operating boundary.",
+        "test_access": "Trained government personnel lead projects. Contractors, academia, and industry need government sponsorship; confirm current lab rules and project eligibility with NSWCDD.",
+        "test_aircraft": "Unmanned ground, surface, and underwater vehicles; radio-frequency checkouts and other low-risk autonomy activities described by the Navy.",
+        "test_dimensions": "Open and wooded terrain plus a pond. The cited source does not publish site acreage, launch dimensions, or aircraft runway length.",
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Ground vehicles and robotics",
+          "Maritime surface systems",
+          "Undersea systems"
+        ],
+        "missions": [
+          "Force protection and installation security",
+          "Training and experimentation"
+        ],
+        "unmanned_systems_relevance": "A lower-complexity prototyping environment for ground and maritime autonomy, system integration, and communications checkout under Navy project oversight.",
+        "activity_source_url": "",
+        "activity_last_verified_at": null,
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Federal and defense customer access",
+          "Research and technical depth",
+          "Test and operational environments"
+        ]
+      },
+      "after": {
+        "activity_status": "historical",
+        "current_activity": "The 2024 publication describes a research initiative. Present condition, staffing and availability are not confirmed.",
+        "overview": "The division described an outdoor autonomy research initiative in 2024. The record preserves that research history, not a current facility offer.",
+        "test_access": "No current external access is established.",
+        "test_aircraft": "",
+        "test_dimensions": "",
+        "platform_domains": [],
+        "missions": [
+          "Training and experimentation"
+        ],
+        "unmanned_systems_relevance": "Historical evidence of autonomy research. Contact the institution about current work.",
+        "activity_source_url": "https://www.navsea.navy.mil/Media/News/Article/3886620/maximizing-resources-building-a-competitive-outdoor-autonomy-lab-environment/",
+        "activity_last_verified_at": "2026-12-12",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Federal and defense customer access",
+          "Research and technical depth"
+        ]
+      },
+      "reason": "Retain only the dated laboratory account. Do not infer that the planned facility is complete, staffed or accepting projects."
+    },
+    {
+      "name": "NSWC Dahlgren UAV Test Runway",
+      "provenance": "curated-public-source",
+      "before": {
+        "activity_status": "",
+        "current_activity": "",
+        "unmanned_systems_relevance": "Military UAV integration and evaluation infrastructure for aircraft-mounted systems and combat-system test campaigns.",
+        "activity_source_url": "",
+        "activity_last_verified_at": null,
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Federal and defense customer access",
+          "Research and technical depth",
+          "Test and operational environments"
+        ]
+      },
+      "after": {
+        "activity_status": "historical",
+        "current_activity": "The published account documents prior government research activity, not a current test offering.",
+        "unmanned_systems_relevance": "A historical example of institutional aircraft research, not evidence of a current flight program.",
+        "activity_source_url": "https://www.navsea.navy.mil/Home/Warfare-Centers/NSWC-Dahlgren/What-We-Do/PrinttheFleet/",
+        "activity_last_verified_at": "2026-12-12",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Federal and defense customer access",
+          "Research and technical depth"
+        ]
+      },
+      "reason": "Preserve the dated runway account as research history outside test-site results."
+    },
+    {
+      "name": "NSWCDD Dam Neck Activity",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Navy engineering and training organization with publicly documented digital engineering and automation work.",
+        "overview": "Dahlgren's Dam Neck Activity in Virginia Beach develops and sustains surface-Navy combat-system capabilities, including training technology, distributed testing and digital engineering. Its published technical thrusts include adaptive learning, AI/ML, augmented and virtual reality, cyber defense and readiness measurement. For an autonomy team, the useful connection is system integration, human/operator training and evaluation within a naval program, not an outdoor vehicle test field at the office address.\n\nDefine the software, interface, training scenario or readiness question and ask the government team which laboratory, agreement and program fit the work. Establish information-handling, security, test-data and visitor arrangements before a visit. The division-wide business-engagement office can route procurement questions, but neither that contact nor the parent Dahlgren range listing establishes access to Dam Neck facilities or permission to test aircraft or maritime vehicles there.",
+        "unmanned_systems_relevance": "Supporting defense research and engineering context. Reviewed first-party Dam Neck material does not establish a site-specific uncrewed platform program or public test environment.",
+        "website_url": "https://www.navsea.navy.mil/Home/Warfare-Centers/NSWC-Dahlgren/Dam-Neck/",
+        "activity_status": "",
+        "record_type": "organization",
+        "contact_url": "https://www.navsea.navy.mil/Home/Warfare-Centers/NSWC-Dahlgren/Dam-Neck/",
+        "platform_domains": [],
+        "strategic_categories": [
+          "Federal and defense customer access",
+          "Research and technical depth",
+          "Supporting ecosystem asset"
+        ],
+        "missions": [
+          "Force protection and installation security",
+          "Training and experimentation"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Systems engineering and integration",
+          "Testing, evaluation, verification, and validation"
+        ]
+      },
+      "after": {
+        "short_description": "Navy engineering and training organization with publicly documented digital engineering and automation work.",
+        "overview": "Dahlgren's Dam Neck Activity in Virginia Beach develops and sustains surface-Navy combat-system capabilities, including training technology, distributed testing and digital engineering. Its published technical thrusts include adaptive learning, AI/ML, augmented and virtual reality, cyber defense and readiness measurement. For an autonomy team, the useful connection is system integration, human/operator training and evaluation within a naval program, not an outdoor vehicle test field at the office address.\n\nDefine the software, interface, training scenario or readiness question and ask the government team which laboratory, agreement and program fit the work. Establish information-handling, security, test-data and visitor arrangements before a visit. The division-wide business-engagement office can route procurement questions, but neither that contact nor the parent Dahlgren range listing establishes access to Dam Neck facilities or permission to test aircraft or maritime vehicles there.",
+        "unmanned_systems_relevance": "Supporting defense research and engineering context. Reviewed first-party Dam Neck material does not establish a site-specific uncrewed platform program or public test environment.",
+        "website_url": "https://www.navsea.navy.mil/Home/Warfare-Centers/NSWC-Dahlgren/Dam-Neck/",
+        "activity_status": "",
+        "record_type": "organization",
+        "contact_url": "https://www.navsea.navy.mil/Home/Warfare-Centers/NSWC-Dahlgren/Dam-Neck/",
+        "platform_domains": [],
+        "strategic_categories": [
+          "Federal and defense customer access",
+          "Research and technical depth",
+          "Supporting ecosystem asset"
+        ],
+        "missions": [
+          "Force protection and installation security",
+          "Training and experimentation"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Systems engineering and integration",
+          "Testing, evaluation, verification, and validation"
+        ]
+      },
+      "reason": "Archive the general engineering office. Division-wide research does not demonstrate a specific uncrewed-systems role for this location.",
+      "archive_out_of_scope": true
+    },
+    {
+      "name": "Radian Forge Portsmouth Manufacturing Facility",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "latitude": "36.828755",
+        "longitude": "-76.296649",
+        "location_method": "",
+        "location_precision": "exact"
+      },
+      "after": {
+        "location_role": "manufacturing",
+        "location_notes": "The operator lists 176 Lincoln Street in Portsmouth. The state address point marks the site, not a receiving entrance. Confirm shipping and visitor arrangements with the company.",
+        "location_source_url": "https://radianforge.com/contact/",
+        "location_last_verified_at": "2026-12-12",
+        "latitude": "36.829669",
+        "longitude": "-76.295970",
+        "location_method": "geocoded",
+        "location_precision": "site"
+      },
+      "reason": "Use the state address point at 176 Lincoln Street for the Portsmouth facility. Keep the operator's mailing address; the map point is not a delivery entrance."
+    },
+    {
+      "name": "Textron Systems Aerosonde UAS Center of Excellence",
+      "provenance": "curated-public-source",
+      "before": {
+        "missions": [
+          "ISR",
+          "Logistics and contested logistics",
+          "Training and experimentation"
+        ],
+        "test_access": "Business and training inquiries go through Textron Systems. Confirm contract arrangements, eligibility and site access directly; no open public testing is established.",
+        "unmanned_systems_relevance": "Provides documented Virginia manufacturing, integration, testing, training, operations, and sustainment capacity for Aerosonde uncrewed aircraft systems.",
+        "current_activity": "Textron's current operational-footprint directory lists the Blackstone site for air systems, operations and logistics support, and test, training, and simulation.",
+        "activity_last_verified_at": "2026-08-24",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing and supply chain",
+          "Manufacturing facilities",
+          "Test and operational environments"
+        ]
+      },
+      "after": {
+        "missions": [
+          "Training and experimentation"
+        ],
+        "test_access": "Contact the operator about contract-specific support. Training for an existing customer does not imply public enrollment, site rental or independent testing access.",
+        "unmanned_systems_relevance": "The operator lists this location for its own aircraft program and customer support. No separate test service for other organizations is assumed.",
+        "current_activity": "Textron lists Blackstone in its operational footprint. Confirm the scope of customer support and training with the company.",
+        "activity_last_verified_at": "2026-12-12",
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing and supply chain",
+          "Manufacturing facilities"
+        ]
+      },
+      "reason": "Keep manufacturer and customer support functions. Remove the independent test-site listing and unsupported mission tags."
+    },
+    {
+      "name": "UVA Bio-Inspired Engineering Research Laboratory",
+      "provenance": "curated-public-source",
+      "before": {
+        "website_url": "https://engineering.virginia.edu/research/centers-labs-groups",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null
+      },
+      "after": {
+        "website_url": "https://engineering.virginia.edu/department/mechanical-and-aerospace-engineering/cyber-physical-systems-and-autonomy",
+        "location_notes": "University campus reference only. Ask the faculty contact for the laboratory location before arranging a visit.",
+        "location_source_url": "https://engineering.virginia.edu/research/centers-labs-groups",
+        "location_last_verified_at": "2026-12-12"
+      },
+      "reason": "Use the official UVA departmental section naming the BIER Laboratory and its director rather than an external site with an unreliable certificate.",
+      "add_sources": [
+        {
+          "url": "https://engineering.virginia.edu/department/mechanical-and-aerospace-engineering/cyber-physical-systems-and-autonomy",
+          "title": "UVA Engineering: Bio-Inspired Engineering Research Laboratory and director"
+        }
+      ]
+    },
+    {
+      "name": "UVA Coastal Research Center UAS Operations",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "location_method": ""
+      },
+      "after": {
+        "location_role": "research",
+        "location_notes": "The pin marks the Coastal Research Center on Cliffs Road near Oyster. UVA uses Cape Charles for directions. This is a station reference, not a flight area.",
+        "location_source_url": "https://abcrc.virginia.edu/contact-us",
+        "location_last_verified_at": "2026-12-12",
+        "location_method": "geocoded"
+      },
+      "reason": "The state point for 6364 Cliffs Road matches the existing station marker. Use the university's mailing city and distinguish research access from flight approval."
+    },
+    {
+      "name": "UVision USA Stafford Production and Training Center",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Stafford location documented by the operator and VEDP as a defense supplier facility. This is not a civil test or training listing.",
+        "overview": "Public state and operator sources identify a Stafford facility for UVision USA. This record shows industrial presence only. It does not describe training access, operating methods, or an available civilian service.",
+        "unmanned_systems_relevance": "Supporting defense-industry context for the catalog. No civil drone test or training service is established by the sources.",
+        "website_url": "https://uvisionusa.com/",
+        "activity_status": "active",
+        "record_type": "facility",
+        "contact_url": "https://uvisionusa.com/",
+        "platform_domains": [],
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Federal and defense customer access",
+          "Manufacturing and supply chain",
+          "Manufacturing facilities",
+          "Supporting ecosystem asset"
+        ],
+        "missions": [],
+        "capabilities": [
+          "Manufacturing, materials, and prototyping",
+          "Navigation and positioning",
+          "Payloads and mission systems",
+          "Systems engineering and integration"
+        ]
+      },
+      "after": {
+        "short_description": "Stafford location documented by the operator and VEDP as a defense supplier facility. This is not a civil test or training listing.",
+        "overview": "Public state and operator sources identify a Stafford facility for UVision USA. This record shows industrial presence only. It does not describe training access, operating methods, or an available civilian service.",
+        "unmanned_systems_relevance": "Supporting defense-industry context for the catalog. No civil drone test or training service is established by the sources.",
+        "website_url": "https://uvisionusa.com/",
+        "activity_status": "active",
+        "record_type": "facility",
+        "contact_url": "https://uvisionusa.com/",
+        "platform_domains": [],
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Federal and defense customer access",
+          "Manufacturing and supply chain",
+          "Manufacturing facilities",
+          "Supporting ecosystem asset"
+        ],
+        "missions": [],
+        "capabilities": [
+          "Manufacturing, materials, and prototyping",
+          "Navigation and positioning",
+          "Payloads and mission systems",
+          "Systems engineering and integration"
+        ]
+      },
+      "reason": "Archive the defense-only industrial listing. No independently documented civil or shared research function at the Virginia facility supports inclusion here.",
+      "archive_out_of_scope": true
+    },
+    {
+      "name": "ViDARR Virginia Beach Manufacturing Facility",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_email": "sales@vidarrinc.com",
+        "contact_text": "ViDARR sales for quotes and programme scope; Virginia Beach manufacturing visits are by appointment, not at the New Hampshire headquarters.",
+        "overview": "ViDARR identifies 2656 Lishelle Place as its Virginia Beach manufacturing site, distinct from headquarters and engineering in Portsmouth, New Hampshire. Its portfolio includes modular REAVERS UAS, deployable manufacturing, build-to-print work, reverse engineering, kitting, and logistics. The operator now describes a 19,000-sq-ft facility; an earlier state announcement used 16,410 sq ft, so usable floor area should be confirmed where it affects a project.\n\nA customer can request a programme-specific aircraft, component or manufacturing quote. The current product site is a capability presentation with datasheets available on request, not a live priced catalogue. Confirm configuration, payload, endurance, interfaces, quantities and delivery schedule through sales; visits are by appointment.",
+        "unmanned_systems_relevance": "Provides documented Virginia production, assembly, component, payload, and integration capacity for modular uncrewed aircraft and related sensing systems.",
+        "missions": [
+          "Force protection and installation security",
+          "ISR"
+        ]
+      },
+      "after": {
+        "contact_email": "",
+        "contact_text": "Use the company contact form or general number to ask about a manufacturing project and any visit requirements.",
+        "overview": "ViDARR identifies its Virginia Beach facility separately from its New Hampshire headquarters. The company describes custom manufacturing, assembly and related production support. The state announcement and operator describe the building at different stages. Neither provides a verified figure for floor space available to a customer.",
+        "unmanned_systems_relevance": "The company documents uncrewed aircraft production in Virginia Beach. Confirm current capacity and contract terms with the operator.",
+        "missions": []
+      },
+      "reason": "Remove an unconfirmed inbox and competing floor-area figures. Use the company's published inquiry route without inferring usable production space."
+    },
+    {
+      "name": "VIMS Autonomous Systems Laboratory",
+      "provenance": "curated-public-source",
+      "before": {
+        "display_name": "",
+        "location_notes": "VIMS Gloucester Point campus affiliation; not a confirmed current operating location for this research group.",
+        "current_activity": "The VIMS profile documents research history but does not confirm current staffing or platforms at Gloucester Point.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ],
+        "activity_last_verified_at": "2026-08-21"
+      },
+      "after": {
+        "display_name": "VIMS Autonomous Systems Laboratory (historical research)",
+        "location_notes": "VIMS campus affiliation only. This is not a confirmed current laboratory, launch location or service.",
+        "current_activity": "The VIMS faculty profile documents earlier research in Virginia. Northeastern lists the researcher's current lab in Massachusetts. Ask VIMS about current local research groups.",
+        "strategic_categories": [
+          "Research and technical depth",
+          "Supporting ecosystem asset"
+        ],
+        "activity_last_verified_at": "2026-12-12"
+      },
+      "reason": "Keep the lab as a historical VIMS research reference only, not a staffed Virginia service or the current location of the researcher's team."
+    },
+    {
+      "name": "Virginia Institute for Spaceflight and Autonomy",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_method": "",
+        "location_notes": "ODU research-enterprise coordination address. It is not confirmation that every VISA laboratory or test facility occupies this location.",
+        "location_last_verified_at": "2026-09-06"
+      },
+      "after": {
+        "location_method": "geocoded",
+        "location_notes": "ODU research coordination office only. Use the institute's contact form to confirm the project team and meeting location.",
+        "location_last_verified_at": "2026-12-12"
+      },
+      "reason": "Use ODU's published coordination office. Do not identify it as VISA's own entrance, test site or project location."
+    },
+    {
+      "name": "Virginia Tech Advanced Control Systems Lab",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_notes": "Blacksburg locality reference only. The university describes an indoor hangar but does not establish that it is at the listed faculty or administration office.",
+        "location_last_verified_at": "2026-12-11"
+      },
+      "after": {
+        "location_notes": "Blacksburg locality only. The university identifies the research group but does not establish a public street location for this lab. Confirm the meeting site with the research team.",
+        "location_last_verified_at": "2026-12-12"
+      },
+      "reason": "Keep a locality reference for the Advanced Control Systems Lab. Do not transfer a faculty office or administrative address to the lab."
+    },
+    {
+      "name": "Virginia Tech Center for Marine Autonomy and Robotics",
+      "provenance": "curated-public-source",
+      "before": {
+        "address_line": "",
+        "postal_code": "",
+        "location_role": "",
+        "location_notes": "General Blacksburg/university reference retained from the existing institution record, not a confirmed centre-specific laboratory. The generic university mailing address was removed. Contact the centre for the actual laboratory, meeting or field-test location; this is not an ocean launch site.",
+        "contact_url": "https://marinerobotics.centers.vt.edu/people/stilwell.html",
+        "overview": "Virginia Tech's marine robotics centre researches underwater vehicle design, autonomy, navigation, control and cooperative sensing. Its published VT690 work includes bathymetric-sonar mapping, acoustic communication, and aided inertial navigation, making the centre relevant to research partnerships on underwater surveys, communications and multi-vehicle missions.\n\nA prospective collaborator can discuss a research question, prototype platform, experiment or validation dataset with the appropriate co-director. Dan Stilwell is the published systems-and-autonomy contact. The existing map point is a university-campus reference, not a confirmed laboratory entrance, ocean launch point or commercial test range; agree on the actual work and meeting location with the team.",
+        "location_source_url": "https://marinerobotics.centers.vt.edu/people/stilwell.html",
+        "location_last_verified_at": "2026-11-05",
+        "latitude": "37.229012",
+        "longitude": "-80.423675",
+        "location_method": "locality",
+        "location_precision": "locality"
+      },
+      "after": {
+        "address_line": "620 Drillfield Drive",
+        "postal_code": "24061",
+        "location_role": "office",
+        "location_notes": "The center lists 3015 Torgersen Hall, Blacksburg. This building marker is for center inquiries, not a launch site. Confirm the project venue, including any work in Suffolk, directly with the team.",
+        "contact_url": "https://marinerobotics.centers.vt.edu/contact-us.html",
+        "overview": "Virginia Tech's marine robotics centre researches underwater vehicle design, autonomy, navigation, control and cooperative sensing. Its published VT690 work includes bathymetric-sonar mapping, acoustic communication, and aided inertial navigation, making the centre relevant to research partnerships on underwater surveys, communications and multi-vehicle missions.\n\nA prospective collaborator can discuss a research question, prototype platform, experiment or validation dataset with the appropriate co-director. Dan Stilwell is the published systems-and-autonomy contact.",
+        "location_source_url": "https://marinerobotics.centers.vt.edu/contact-us.html",
+        "location_last_verified_at": "2026-12-12",
+        "latitude": "37.229784",
+        "longitude": "-80.419973",
+        "location_method": "geocoded",
+        "location_precision": "site"
+      },
+      "reason": "Replace the general city pin with the university's named CMAR center location. Keep Suffolk work separate from the Blacksburg contact site.",
+      "add_sources": [
+        {
+          "url": "https://marinerobotics.centers.vt.edu/contact-us.html",
+          "title": "Virginia Tech: CMAR directors and center location"
+        },
+        {
+          "url": "https://www.vt.edu/about/locations/buildings/torgersen-hall.html",
+          "title": "Virginia Tech: Torgersen Hall address"
+        }
+      ]
+    },
+    {
+      "name": "Virginia Tech SpaceDrones Laboratory",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_notes": "Blacksburg reference only. The institution documents SpaceDrones research and names the director, but does not identify a visitor or test-lab address on the profile.",
+        "location_last_verified_at": "2026-12-11"
+      },
+      "after": {
+        "location_notes": "Blacksburg locality only. The university identifies the research group but does not establish a public street location for this lab. Confirm the meeting site with the research team.",
+        "location_last_verified_at": "2026-12-12"
+      },
+      "reason": "Keep a locality reference for the SpaceDrones Lab. Do not transfer a faculty office or administrative address to the lab."
+    },
+    {
+      "name": "Virginia Tech Stability Wind Tunnel",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_text": "Published tunnel director and scheduling contact. Confirm construction-era configuration and availability before planning a test.",
+        "current_activity": "The university publishes the wind tunnel's research capabilities and a construction-era upgrade plan. Confirm the current configuration and calendar with the tunnel director.",
+        "activity_last_verified_at": "2026-12-11"
+      },
+      "after": {
+        "contact_text": "William Devenport, tunnel director, for scheduling and research inquiries. The university also lists assistant director Aurelien Borgoltz for scheduling.",
+        "current_activity": "The department publishes an upgrade plan and separate scheduling contacts. Ask which configuration is available for the proposed test dates. The plan is not a booking calendar.",
+        "activity_last_verified_at": "2026-12-12"
+      },
+      "reason": "Keep documented research and industry inquiries separate from live scheduling. No date or completed upgrade is assumed."
+    },
+    {
+      "name": "Virginia Tech Uncrewed Systems Laboratory",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_notes": "Blacksburg university reference only. Faculty contact, laboratory equipment, and specific field-test sites are separate.",
+        "location_source_url": "https://me.vt.edu/people/faculty/kochersberger-kevin.html",
+        "location_last_verified_at": "2026-12-11"
+      },
+      "after": {
+        "location_notes": "Blacksburg locality only. The university identifies the research group but does not establish a public street location for this lab. Confirm the meeting site with the research team.",
+        "location_source_url": "https://usl.me.vt.edu/",
+        "location_last_verified_at": "2026-12-12"
+      },
+      "reason": "Keep a locality reference for the Uncrewed Systems Laboratory. Do not transfer a faculty office or administrative address to the lab."
+    },
+    {
+      "name": "Wallops Research Park",
+      "provenance": "curated-public-source",
+      "before": {
+        "development_status": "development-ready",
+        "development_notes": "The county describes the park as ready for private development. No acreage is reported here because the reviewed page does not identify a current available-acre figure.",
+        "location_notes": "",
+        "current_activity": "Accomack County markets the park for private aerospace, UAS, launch, research, and education development adjoining the Wallops federal and commercial space cluster.",
+        "activity_last_verified_at": "2026-08-21",
+        "location_source_url": "",
+        "location_last_verified_at": null
+      },
+      "after": {
+        "development_status": "",
+        "development_notes": "County planning records describe site development, not a current list of available lots. Confirm acreage, ownership, utility connections and lease terms directly with the county.",
+        "location_notes": "Research park reference near Wallops. The marker is not a parcel boundary, NASA access point or flight range.",
+        "current_activity": "Accomack County documents an aerospace development park adjacent to Wallops. Contact the county for current land and infrastructure information.",
+        "activity_last_verified_at": "2026-12-12",
+        "location_source_url": "https://www.accomack.gov/614/Background-Timeline",
+        "location_last_verified_at": "2026-12-12"
+      },
+      "reason": "Keep the park as development infrastructure without a parcel availability or readiness promise."
+    },
+    {
+      "name": "Xelevate Luray Mountain Range",
+      "provenance": "curated-public-source",
+      "before": {
+        "current_activity": "",
+        "overview": "Xelevate previously announced a separate Luray location for drone testing and training. Its current public range directory and Leesburg page do not list usable Luray specifications or confirm availability. That omission does not establish that the site closed.\n\nAsk Xelevate whether it still accepts projects at Luray and which requirements apply. Do not use the Leesburg address or aircraft criteria for Luray. This record has no map pin because an operator-published location suitable for public mapping is not available.",
+        "activity_last_verified_at": "2026-12-11"
+      },
+      "after": {
+        "current_activity": "Xelevate previously announced the Luray site. Its current directory does not confirm a separate Luray booking option. Ask the operator before planning a project.",
+        "overview": "Xelevate announced a mountain range near Luray. The current range directory does not confirm a separate Luray offering. That omission does not establish that the site closed.\n\nConfirm availability with Xelevate. The Leesburg address and specifications do not apply to this listing.",
+        "activity_last_verified_at": "2026-12-12"
+      },
+      "reason": "Keep Luray historical and unmapped. An older mention on a Leesburg page does not establish a current Luray booking option or usable limits."
+    },
+    {
+      "name": "Allocortech",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_notes": "Published company business address positioned with the U.S. Census address-range geocoder. Building/address reference only, not an exact suite, manufacturing footprint or operating boundary.",
+        "location_source_url": "https://geocoding.geo.census.gov/geocoder/locations/address?street=440+N+Commerce+Ave&city=Waynesboro&state=VA&zip=22980&benchmark=Public_AR_Current&format=json",
+        "location_last_verified_at": "2026-10-28"
+      },
+      "after": {
+        "location_notes": "Waynesboro headquarters and business contact. The company describes final assembly and testing in Virginia without assigning that work to this street address.",
+        "location_source_url": "https://www.allocor.tech/contact",
+        "location_last_verified_at": "2026-12-12"
+      },
+      "reason": "Keep the headquarters as a supplier contact. Statewide final assembly does not identify a plant at this address."
+    },
+    {
+      "name": "Alphatec Surveyors UAS Services",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_notes": "The operator publishes this Chesapeake office address. The retained map point is approximate; its exact position has not been independently verified.",
+        "location_last_verified_at": "2026-12-11",
+        "latitude": "36.780825",
+        "longitude": "-76.243328",
+        "location_method": "",
+        "location_precision": "approximate"
+      },
+      "after": {
+        "location_notes": "Business office at 530 Woodlake Circle, Suite 200. The marker is not a survey location or a drone operating area.",
+        "location_last_verified_at": "2026-12-12",
+        "latitude": "36.781185",
+        "longitude": "-76.243631",
+        "location_method": "geocoded",
+        "location_precision": "site"
+      },
+      "reason": "Use the Virginia address match for the published office suite. Do not interpret it as field operations or a surveyed entrance."
+    },
+    {
+      "name": "Ashland Police Department Drone Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "activity_status": "",
+        "current_activity": "Ashland Police documented drone use in 2024, and the town is listed in 2026 replacement grant materials. Current aircraft availability is unconfirmed.",
+        "activity_last_verified_at": "2026-08-21"
+      },
+      "after": {
+        "activity_status": "historical",
+        "current_activity": "Ashland Police documented drone use in July 2024. The later replacement grant listing does not confirm that a new aircraft entered service.",
+        "activity_last_verified_at": "2026-12-12"
+      },
+      "reason": "Retain documented past use. Do not treat older reports, grant decisions or proposed purchases as proof of current readiness or closure."
+    },
+    {
+      "name": "ATA Aviation",
+      "provenance": "curated-public-source",
+      "before": {
+        "current_activity": "",
+        "activity_status": "",
+        "activity_source_url": "",
+        "activity_last_verified_at": null
+      },
+      "after": {
+        "current_activity": "VIPC named ATA Aviation as a project management and integration lead at launch. Ask the company about current responsibilities and available services.",
+        "activity_status": "historical",
+        "activity_source_url": "https://vipc.org/virginia-launches-advanced-air-mobility-and-unmanned-systems-test-site-program/",
+        "activity_last_verified_at": "2026-12-12"
+      },
+      "reason": "Attribute the project-management role to the launch announcement, not an ongoing appointment or a current test site."
+    },
+    {
+      "name": "Bath County First Responder UAS Capability",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Bath County is listed in state drone replacement grant materials; the operating department and current use are unconfirmed.",
+        "overview": "Published replacement grant materials identify Bath County. They do not identify a current operating department or establish the use of a replacement aircraft. The record is a county-level reference without a map pin.",
+        "unmanned_systems_relevance": "County-level evidence of involvement in a public-sector drone replacement program, not a verified operating program.",
+        "website_url": "https://www.bathcountyva.gov/public_information/contact_us",
+        "activity_status": "",
+        "record_type": "program",
+        "contact_url": "https://www.bathcountyva.gov/public_information/contact_us",
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "strategic_categories": [
+          "Programs and initiatives",
+          "Supporting ecosystem asset"
+        ],
+        "missions": [],
+        "capabilities": []
+      },
+      "after": {
+        "short_description": "Bath County is listed in state drone replacement grant materials; the operating department and current use are unconfirmed.",
+        "overview": "Published replacement grant materials identify Bath County. They do not identify a current operating department or establish the use of a replacement aircraft. The record is a county-level reference without a map pin.",
+        "unmanned_systems_relevance": "County-level evidence of involvement in a public-sector drone replacement program, not a verified operating program.",
+        "website_url": "https://www.bathcountyva.gov/public_information/contact_us",
+        "activity_status": "",
+        "record_type": "program",
+        "contact_url": "https://www.bathcountyva.gov/public_information/contact_us",
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "strategic_categories": [
+          "Programs and initiatives",
+          "Supporting ecosystem asset"
+        ],
+        "missions": [],
+        "capabilities": []
+      },
+      "reason": "Archive the county-only grant lead. Funding records do not identify an operating department or an independently documented program.",
+      "archive_out_of_scope": true
+    },
+    {
+      "name": "Bedford County Sheriff's Office Drone Team",
+      "provenance": "curated-public-source",
+      "before": {
+        "activity_status": "",
+        "current_activity": "",
+        "activity_source_url": "",
+        "activity_last_verified_at": null
+      },
+      "after": {
+        "activity_status": "historical",
+        "current_activity": "An archived county profile records the sheriff's drone team and past search support. Ask the office about current program status.",
+        "activity_source_url": "https://sheriff.bedfordcountyva.gov/Home/Components/News/News/1947/3987?arch=1&npage=2",
+        "activity_last_verified_at": "2026-12-12"
+      },
+      "reason": "Retain documented past use. Do not treat older reports, grant decisions or proposed purchases as proof of current readiness or closure."
+    },
+    {
+      "name": "Bedford Fire Department UAS Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "activity_status": "",
+        "current_activity": "",
+        "activity_source_url": "",
+        "activity_last_verified_at": null
+      },
+      "after": {
+        "activity_status": "historical",
+        "current_activity": "The department reported drone use in 2018 and the town discussed replacement in 2022. These records do not confirm current availability.",
+        "activity_source_url": "https://www.bedfordva.gov/AgendaCenter/ViewFile/Minutes/_08232022-258",
+        "activity_last_verified_at": "2026-12-12"
+      },
+      "reason": "Retain documented past use. Do not treat older reports, grant decisions or proposed purchases as proof of current readiness or closure."
+    },
+    {
+      "name": "Blue Ridge Defense Works",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Historical Winchester-area listing. Current company operations and capabilities are unconfirmed.",
+        "overview": "The record is retained as a historical research lead. The available entity reference does not establish current Virginia operations, a usable location, or a current product offering.",
+        "unmanned_systems_relevance": "Previously cataloged uncrewed-systems industry lead; current relevance has not been independently established.",
+        "website_url": "",
+        "activity_status": "historical",
+        "record_type": "organization",
+        "contact_url": "",
+        "platform_domains": [],
+        "strategic_categories": [
+          "Supporting ecosystem asset"
+        ],
+        "missions": [],
+        "capabilities": []
+      },
+      "after": {
+        "short_description": "Historical Winchester-area listing. Current company operations and capabilities are unconfirmed.",
+        "overview": "The record is retained as a historical research lead. The available entity reference does not establish current Virginia operations, a usable location, or a current product offering.",
+        "unmanned_systems_relevance": "Previously cataloged uncrewed-systems industry lead; current relevance has not been independently established.",
+        "website_url": "",
+        "activity_status": "historical",
+        "record_type": "organization",
+        "contact_url": "",
+        "platform_domains": [],
+        "strategic_categories": [
+          "Supporting ecosystem asset"
+        ],
+        "missions": [],
+        "capabilities": []
+      },
+      "reason": "Archive the uncorroborated company lead. A registration alone does not demonstrate a current business or autonomy capability.",
+      "archive_out_of_scope": true
+    },
+    {
+      "name": "Buchanan County First Responder UAS Capability",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Buchanan County is listed in state drone replacement grant materials; the operating department and current use are unconfirmed.",
+        "overview": "Published replacement grant materials identify Buchanan County. They do not identify the operating department or establish use of a replacement aircraft. This is an unmapped county reference, not a verified operating program.",
+        "unmanned_systems_relevance": "County-level evidence of a public-sector drone replacement award, not independently verified local operations.",
+        "website_url": "https://buchanancountyvirginia.gov/",
+        "activity_status": "",
+        "record_type": "program",
+        "contact_url": "https://buchanancountyvirginia.gov/government-directories/",
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "strategic_categories": [
+          "Programs and initiatives",
+          "Supporting ecosystem asset"
+        ],
+        "missions": [],
+        "capabilities": []
+      },
+      "after": {
+        "short_description": "Buchanan County is listed in state drone replacement grant materials; the operating department and current use are unconfirmed.",
+        "overview": "Published replacement grant materials identify Buchanan County. They do not identify the operating department or establish use of a replacement aircraft. This is an unmapped county reference, not a verified operating program.",
+        "unmanned_systems_relevance": "County-level evidence of a public-sector drone replacement award, not independently verified local operations.",
+        "website_url": "https://buchanancountyvirginia.gov/",
+        "activity_status": "",
+        "record_type": "program",
+        "contact_url": "https://buchanancountyvirginia.gov/government-directories/",
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "strategic_categories": [
+          "Programs and initiatives",
+          "Supporting ecosystem asset"
+        ],
+        "missions": [],
+        "capabilities": []
+      },
+      "reason": "Archive the county-only grant lead. Funding records do not identify an operating department or an independently documented program.",
+      "archive_out_of_scope": true
+    },
+    {
+      "name": "BZRD Systems",
+      "provenance": "curated-public-source",
+      "before": {
+        "latitude": "37.229000",
+        "longitude": "-80.414000",
+        "location_method": "locality",
+        "location_notes": "Official material supports the listed locality, but a current public operating street address was not corroborated. The marker is a locality reference, not a building, test site or visitor entrance.",
+        "location_source_url": "https://www.linkedin.com/company/bzrd-systems",
+        "location_last_verified_at": "2026-09-16"
+      },
+      "after": {
+        "latitude": null,
+        "longitude": null,
+        "location_method": "unmapped",
+        "location_notes": "The company identifies Blacksburg but does not give a public operating address. No site pin is assigned.",
+        "location_source_url": "https://www.bzrdsystems.com/",
+        "location_last_verified_at": "2026-12-12"
+      },
+      "reason": "Keep the company's documented locality without claiming an operating site. Remove the arbitrary city-center pin."
+    },
+    {
+      "name": "Campbell County Sheriff's Office Drone Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "activity_status": "",
+        "current_activity": "",
+        "activity_source_url": "",
+        "activity_last_verified_at": null
+      },
+      "after": {
+        "activity_status": "historical",
+        "current_activity": "The sheriff's office documented earlier drone use. March 2026 funding records do not establish that a replacement aircraft entered service.",
+        "activity_source_url": "https://www.campbellcountyva.gov/AgendaCenter/ViewFile/Minutes/_03032026-676",
+        "activity_last_verified_at": "2026-12-12"
+      },
+      "reason": "Retain documented past use. Do not treat older reports, grant decisions or proposed purchases as proof of current readiness or closure."
+    },
+    {
+      "name": "Caroline County Fire and Rescue UAS Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "activity_status": "",
+        "current_activity": "",
+        "activity_source_url": "",
+        "activity_last_verified_at": null
+      },
+      "after": {
+        "activity_status": "historical",
+        "current_activity": "Fire and Rescue documented previous drone use and a proposed replacement. Contact the department to confirm current equipment and services.",
+        "activity_source_url": "https://co.caroline.va.us/AgendaCenter/ViewFile/Item/7378?fileID=11595",
+        "activity_last_verified_at": "2026-12-12"
+      },
+      "reason": "Retain documented past use. Do not treat older reports, grant decisions or proposed purchases as proof of current readiness or closure."
+    },
+    {
+      "name": "Chesterfield Police Drone as First Responder Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "current_activity": "The county documents local workflow testing and an ongoing rollout. Confirm current service scope with the county.",
+        "activity_last_verified_at": "2026-12-11"
+      },
+      "after": {
+        "current_activity": "Chesterfield's October 2026 update describes a multiagency rollout. The police page explains the program, but neither page confirms a countywide service start date.",
+        "activity_last_verified_at": "2026-12-12"
+      },
+      "reason": "Keep the countywide program in development. The county describes testing and rollout; a formal service start and coverage are not established."
+    },
+    {
+      "name": "City of Manassas First Responder UAS Capability",
+      "provenance": "curated-public-source",
+      "before": {
+        "activity_status": "",
+        "current_activity": "",
+        "activity_source_url": "",
+        "activity_last_verified_at": null
+      },
+      "after": {
+        "activity_status": "historical",
+        "current_activity": "Police records document drone use in 2023. The citywide grant listing does not independently identify the department or confirm current service.",
+        "activity_source_url": "https://cms9files.revize.com/manassasva/MCPD%20Press%20Release%2007.05.23.pdf",
+        "activity_last_verified_at": "2026-12-12"
+      },
+      "reason": "Retain documented past use. Do not treat older reports, grant decisions or proposed purchases as proof of current readiness or closure."
+    },
+    {
+      "name": "Colonial Heights Police Drone Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "activity_status": "",
+        "current_activity": "",
+        "activity_source_url": "",
+        "activity_last_verified_at": null
+      },
+      "after": {
+        "activity_status": "historical",
+        "current_activity": "Department reporting documents previous drone use. The city's 2026 replacement funding does not confirm delivery or operational status.",
+        "activity_source_url": "https://colonialheightsva.gov/AgendaCenter/ViewFile/Agenda/_02102026-750?packet=true",
+        "activity_last_verified_at": "2026-12-12"
+      },
+      "reason": "Retain documented past use. Do not treat older reports, grant decisions or proposed purchases as proof of current readiness or closure."
+    },
+    {
+      "name": "Counter-Drone Research Corporation",
+      "provenance": "curated-public-source",
+      "before": {
+        "current_activity": "The published state report documents earlier research; current commercial activity is unconfirmed.",
+        "location_notes": "The source identifies the locality; a current physical operating address has not been confirmed. No city-center or assumed facility pin is drawn.",
+        "activity_last_verified_at": "2026-12-11"
+      },
+      "after": {
+        "current_activity": "The 2017 state report describes a research award. VIPC still lists the organization in its portfolio. Neither establishes current operations or an active service.",
+        "location_notes": "Historical locality reference only. No verified current business address is shown.",
+        "activity_last_verified_at": "2026-12-12"
+      },
+      "reason": "Keep the VIPC portfolio association as research history, not a current provider. Retain the unpinned locality."
+    },
+    {
+      "name": "Cowden Technologies",
+      "provenance": "curated-public-source",
+      "before": {
+        "location_notes": "The source identifies the locality; a current physical operating address has not been confirmed. No city-center or assumed facility pin is drawn.",
+        "location_last_verified_at": "2026-10-28"
+      },
+      "after": {
+        "location_notes": "Blacksburg affiliation only. No public operating address or facility pin is assigned.",
+        "location_last_verified_at": "2026-12-12"
+      },
+      "reason": "Keep the documented Blacksburg affiliation and VIPC listing without assigning a street, factory or test location."
+    }
+  ]
+}

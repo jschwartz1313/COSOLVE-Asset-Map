@@ -88,6 +88,35 @@ def protected_asset(asset):
     )
 
 
+def review_only_airport_repair(asset, item):
+    """Allow the approved MFV repair only on the unchanged legacy import."""
+    if (
+        asset.slug != "accomack-county"
+        or asset.record_type != Asset.RecordType.INFRASTRUCTURE
+        or asset.city != "Melfa"
+        or asset.visibility != Asset.Visibility.PUBLIC
+        or asset.status not in Asset.public_status_values()
+        or asset.review_assignee_id
+        or asset.review_due_at
+    ):
+        return False
+    # Pin the full batch 31 item, including its accepted baselines. The ordinary
+    # correction key deliberately ignores those and is not sufficient here.
+    digest = hashlib.sha256(json.dumps(item, sort_keys=True).encode()).hexdigest()
+    if digest != "6c5cad7541557d025d9281c3bd9559b484431d1483eee75cc1248170b88bd71b":
+        return False
+    legacy = item["accepted_baselines"][-1]
+    if not all(same_value(current_value(asset, k), v) for k, v in legacy.items()):
+        return False
+    # A verification toggle is not a field edit. Even a reverted staff change
+    # to the profile or its platform tags requires manual reconciliation.
+    for revision in asset.history.filter(history_user_id__isnull=False):
+        previous = revision.prev_record
+        if not previous or revision.diff_against(previous, included_fields=set(legacy)).changes:
+            return False
+    return True
+
+
 def protected_source_history(asset, url, *, current_exists):
     history = Source.history.filter(asset_id=asset.pk, url=url)
     # A missing URL with prior history was deleted or changed. Absence of an
@@ -158,7 +187,7 @@ class Command(BaseCommand):
             asset = matches[0]
             if (
                 asset.internal_notes != f"Catalog provenance: {item['provenance']}."
-                or protected_asset(asset)
+                or (protected_asset(asset) and not review_only_airport_repair(asset, item))
                 or (archive and asset.is_vipc_portfolio)
             ):
                 skipped += 1
