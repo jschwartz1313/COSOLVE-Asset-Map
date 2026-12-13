@@ -1,0 +1,1384 @@
+{
+  "reviewed_at": "2026-12-12",
+  "description": "Virginia catalog review, batches 48-49. Distinguish active training, research and business support from flight access. Align university and airport contacts, services and map points with operator records.",
+  "corrections": [
+    {
+      "name": "Virginia Peninsula Community College",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "short_description": "Public degree-granting community college based in Hampton, Virginia.",
+        "overview": "Virginia Peninsula Community College is included at the institution level as part of Virginia's education and workforce infrastructure. The listing does not claim a dedicated unmanned-systems program unless a separate source-backed program is documented.",
+        "unmanned_systems_relevance": "Virginia Peninsula Community College is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program.",
+        "website_url": "https://vpcc.edu/",
+        "contact_url": "https://vpcc.edu/services/enrollment",
+        "contact_text": "Institution general information and admissions",
+        "contact_email": "",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_method": "",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [],
+        "capabilities": [],
+        "missions": [],
+        "latitude": "37.063821",
+        "longitude": "-76.420046",
+        "address_line": "99 Thomas Nelson Drive"
+      },
+      "after": {
+        "short_description": "Virginia Peninsula Community College offers a Drone Flight Technician certificate covering aircraft operation, construction and maintenance.",
+        "overview": "The 18-credit certificate includes remote pilot knowledge test preparation, manual and autonomous flight, and maintenance. The college provides equipment for coursework. Ask the information center about admission, then check the class schedule for the campus and format of each section.",
+        "unmanned_systems_relevance": "Prepares technicians to work with small unmanned aircraft. The certificate has its own program record; the Hampton campus is not a public test range.",
+        "website_url": "https://www.vpcc.edu/",
+        "contact_url": "https://www.vpcc.edu/contact-us",
+        "contact_text": "College information center. Ask about the Drone Flight Technician certificate and upcoming UMS sections.",
+        "contact_email": "informationcenter@vpcc.edu",
+        "location_notes": "Hampton campus at 99 College Drive. Some UMS sections meet elsewhere or online.",
+        "location_source_url": "https://www.vpcc.edu/about/locations/hampton-campus/",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.vpcc.edu/program/small-unmanned-aircraft-systems-drone-flight-technician/",
+        "activity_status": "active",
+        "current_activity": "The college publishes the certificate curriculum and lists UMS 107, 111 and 211 in its class search.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ],
+        "latitude": "37.063841",
+        "longitude": "-76.420254",
+        "address_line": "99 College Drive"
+      },
+      "reason": "Replace an enrollment-news redirect and former street name. Connect the institution to its documented small-drone credential.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.vpcc.edu/program/small-unmanned-aircraft-systems-drone-flight-technician/",
+            "title": "VPCC: Drone Flight Technician certificate and required equipment"
+          }
+        },
+        {
+          "old_url": "https://vpcc.edu/services/enrollment",
+          "source": {
+            "url": "https://www.vpcc.edu/contact-us",
+            "title": "VPCC: information center and enrollment services"
+          }
+        },
+        {
+          "old_url": "https://vpcc.edu/",
+          "source": {
+            "url": "https://www.vpcc.edu/",
+            "title": "Virginia Peninsula Community College"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "url": "https://www.vpcc.edu/about/locations/hampton-campus/",
+          "title": "VPCC: Hampton campus address"
+        },
+        {
+          "url": "https://www.vpcc.edu/academics/classes/?_filter_by_subject=unmanned-systems",
+          "title": "VPCC: unmanned systems class schedule"
+        }
+      ]
+    },
+    {
+      "name": "Virginia State University",
+      "provenance": "university-institution",
+      "before": {
+        "short_description": "Public university represented by a mapped institutional process for approved unmanned-aircraft research and operations.",
+        "overview": "This institution-level entry connects Virginia State University to its separately documented research, education, facilities, operations, and programs in the asset catalog.",
+        "unmanned_systems_relevance": "Virginia State University is mapped at the institution level to connect its source-backed unmanned-systems research, education, operations, facilities, and programs.",
+        "contact_url": "https://www.vsu.edu/admissions/index.php",
+        "contact_text": "Institution general information and admissions",
+        "contact_phone": "804-524-5000",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_method": "",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Cross-domain autonomy"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Systems engineering and integration"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ],
+        "latitude": "37.234692",
+        "longitude": "-77.419026"
+      },
+      "after": {
+        "short_description": "Virginia State University's Small Farm Outreach Program helps growers use drone imagery to assess field conditions.",
+        "overview": "Extension workshops illustrate how aerial images can reveal drainage patterns and missed or overlapping field treatments. Contact the Small Farm Outreach Program about demonstrations, eligibility and the next workshop location. Training is separate from the university's approval process for aircraft operations.",
+        "unmanned_systems_relevance": "An agricultural use of unmanned aerial imagery, not a general drone service or automatic permission to fly on university property.",
+        "contact_url": "https://www.ext.vsu.edu/sfop-contact",
+        "contact_text": "Small Farm Outreach Program office for aerial imagery workshops. Use the university directory for campus inquiries.",
+        "contact_phone": "804-524-3292",
+        "location_notes": "Main campus address at 1 Hayden Drive, using Petersburg for mail. Randolph Farm is a different location; confirm the venue with Extension.",
+        "location_source_url": "https://www.ext.vsu.edu/locate-us",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.ext.vsu.edu/blog/virginia-state-university-helps-small-beginning-and-veteran-farmers-adopt-precision-agriculture-technology",
+        "activity_status": "active",
+        "current_activity": "VSU Extension describes recurring aerial imagery workshops and field demonstrations. Confirm the next date with the program.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "capabilities": [],
+        "missions": [
+          "Surveying and mapping",
+          "Training and experimentation"
+        ],
+        "latitude": "37.233812",
+        "longitude": "-77.419701"
+      },
+      "reason": "Tie the university to its Extension drone imagery work rather than inferred AI or integration capabilities. Distinguish the main campus from the farm.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.ext.vsu.edu/blog/virginia-state-university-helps-small-beginning-and-veteran-farmers-adopt-precision-agriculture-technology",
+            "title": "VSU Extension: aerial imagery and precision agriculture workshops"
+          }
+        },
+        {
+          "old_url": "https://www.vsu.edu/admissions/index.php",
+          "source": {
+            "url": "https://www.ext.vsu.edu/sfop-contact",
+            "title": "VSU Extension: Small Farm Outreach Program staff and phone"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "url": "https://www.ext.vsu.edu/locate-us",
+          "title": "VSU Extension: campus and Randolph Farm locations"
+        },
+        {
+          "url": "https://www.vsu.edu/about/contact-us.php",
+          "title": "VSU: main contact directory"
+        },
+        {
+          "url": "https://www.vsu.edu/files/docs/policies/8000/use-unmanned-aerial-systems-drones.pdf",
+          "title": "VSU Policy 8100: university approval for UAS use"
+        }
+      ]
+    },
+    {
+      "name": "Virginia Tech",
+      "provenance": "university-institution",
+      "before": {
+        "short_description": "Public research university and institutional home of Virginia's FAA-designated UAS test-site team and a broad autonomy research network.",
+        "overview": "This institution-level entry connects Virginia Tech to its separately documented research, education, facilities, operations, and programs in the asset catalog.\n\nStudent project example: Virginia Tech's Interdisciplinary Projects listing describes GobbleBot as a student-developed autonomous food-delivery robot concept. It is an example of university robotics and entrepreneurship work, not evidence of an operating campus delivery service.\n\nHistorical research: Virginia Tech's Autonomous Systems and Control Laboratory was Dan Stilwell's research group. A 2010 university article describes its work on autonomous underwater vehicles and marine robotics. This is part of Virginia Tech's research history, not a currently bookable test facility.",
+        "unmanned_systems_relevance": "Virginia Tech is mapped at the institution level to connect its source-backed unmanned-systems research, education, operations, facilities, and programs.",
+        "contact_url": "https://vt.edu/admissions/undergraduate.html",
+        "contact_text": "Institution general information and admissions",
+        "contact_email": "",
+        "contact_phone": "540-231-6994",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_method": "",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "latitude": "37.229012",
+        "longitude": "-80.423675",
+        "address_line": "210 Burruss Hall, 800 Drillfield Dr.",
+        "postal_code": "24061-0131"
+      },
+      "after": {
+        "short_description": "Virginia Tech hosts the FAA-designated Mid-Atlantic Aviation Partnership test site and a network of autonomy and robotics laboratories.",
+        "overview": "Use the university's robotics directory to find researchers by subject. For aircraft testing or evaluation, start with the Mid-Atlantic Aviation Partnership (MAAP) and confirm project requirements and location with its team. The main campus marker is not a test site.\n\nStudent project example: Virginia Tech's Interdisciplinary Projects listing describes GobbleBot as a student-developed autonomous food-delivery robot concept. It is an example of university robotics and entrepreneurship work, not evidence of an operating campus delivery service.\n\nHistorical research: Virginia Tech's Autonomous Systems and Control Laboratory was Dan Stilwell's research group. A 2010 university article describes its work on autonomous underwater vehicles and marine robotics. This is part of Virginia Tech's research history, not a currently bookable test facility.",
+        "unmanned_systems_relevance": "The university brings together aircraft testing, ground robotics and marine autonomy research. Individual facilities have their own contacts and access conditions.",
+        "contact_url": "https://maap.ictas.vt.edu/Contact.html",
+        "contact_text": "MAAP for unmanned aircraft testing and evaluation inquiries. Use the university directory for other departments.",
+        "contact_email": "maapinfo@vt.edu",
+        "contact_phone": "540-231-9416",
+        "location_notes": "Burruss Hall is the main administration building in Blacksburg. It does not identify an approved flight area or any particular research lab.",
+        "location_source_url": "https://www.vt.edu/about/locations/buildings/burruss-hall.html",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://maap.ictas.vt.edu/",
+        "activity_status": "active",
+        "current_activity": "MAAP describes testing, evaluation and research services. The university separately lists autonomy labs and research centers.",
+        "activity_last_verified_at": "2026-12-12",
+        "latitude": "37.229003",
+        "longitude": "-80.423714",
+        "address_line": "800 Drillfield Drive",
+        "postal_code": "24061"
+      },
+      "reason": "Route flight research to MAAP and separate the university address, student projects and historical research from operating sites.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.vt.edu/about/locations/buildings/burruss-hall.html",
+            "title": "Virginia Tech: Burruss Hall and main campus address"
+          }
+        },
+        {
+          "old_url": "https://vt.edu/admissions/undergraduate.html",
+          "source": {
+            "url": "https://www.vt.edu/contacts.html",
+            "title": "Virginia Tech: university contacts"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "url": "https://autonomyandrobotics.centers.vt.edu/groups.html",
+          "title": "Virginia Tech: autonomy and robotics laboratories"
+        },
+        {
+          "url": "https://maap.ictas.vt.edu/",
+          "title": "Virginia Tech: Mid-Atlantic Aviation Partnership and test site"
+        },
+        {
+          "url": "https://maap.ictas.vt.edu/Contact.html",
+          "title": "MAAP: testing and research inquiries"
+        }
+      ]
+    },
+    {
+      "name": "Virginia Tech Corporate Research Center Newport News and Secure Energy Future Center",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Newport News research-commercialization and energy-innovation support at Tech Center Research Park.",
+        "overview": "Virginia Tech Corporate Research Center's Newport News operation supports research commercialization, entrepreneurship and industry collaboration at Tech Center Research Park. Its documented aerospace connection includes a NASA technology-commercialization accelerator pilot launched in 2021. The Secure Energy Future Center opened in April 2026 and supports energy innovation, commercialization and workforce development.",
+        "unmanned_systems_relevance": "Supporting commercialization, energy and workforce resource for the regional technology ecosystem. The local NASA pilot provides an aerospace-commercialization connection; Southwest Virginia autonomy activities are not assigned to this Newport News office.",
+        "website_url": "https://www.vtcrc.com/staff-and-contacts/",
+        "contact_text": "VTCRC's Newport News / Secure Energy Future Center inquiry team; confirm the suite before visiting.",
+        "contact_phone": "540-231-2507",
+        "location_notes": "Both official sites identify 700 Tech Center Parkway. VTCRC lists Suite 305 while SEFC's site lists Suite 301; retain the building-level address without selecting a suite. Census returned no address match and a separate map search resolved only the road, so no coordinate is assigned. Blacksburg headquarters is a distinct location.",
+        "location_source_url": "https://www.vtcrc.com/staff-and-contacts/",
+        "location_method": "",
+        "location_last_verified_at": "2026-11-02",
+        "activity_source_url": "https://www.innovateattechcenterva.com/secure-energy-future-center-opens-in-newport-news-va/",
+        "current_activity": "VTCRC lists a Newport News and Secure Energy Future Center operation. The center opened April 22, 2026 for energy innovation, commercialization and workforce development.",
+        "activity_last_verified_at": "2026-10-20",
+        "latitude": null,
+        "longitude": null,
+        "development_last_verified_at": "2026-10-20",
+        "partnership_opportunities": "Use the official VTCRC Newport News contact route for current office and program arrangements."
+      },
+      "after": {
+        "short_description": "Virginia Tech Corporate Research Center's Newport News office supports technology commercialization and hosts the Secure Energy Future Center.",
+        "overview": "Companies and research teams can ask about energy demonstrations, commercialization partnerships and workforce programs. NASA documented a technology accelerator pilot at Tech Center Research Park in 2021. That pilot is a past example, not an open application round.",
+        "unmanned_systems_relevance": "Regional commercialization and energy expertise for technology ventures. The NASA pilot is an aerospace connection, not evidence of an aircraft test facility.",
+        "website_url": "https://www.vtcrc.com/vtcrc-at-newport-news/",
+        "contact_text": "Secure Energy Future Center for program and partnership inquiries. VTCRC also lists a separate Newport News office line.",
+        "contact_phone": "540-443-9282",
+        "location_notes": "Both operators list 700 Tech Center Parkway. Their suite listings differ, so the pin marks the building. Confirm the suite before visiting.",
+        "location_source_url": "https://www.vtcrc.com/vtcrc-at-newport-news/",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.vtcrc.com/secure-energy-future-center-celebrates-grand-opening-on-earth-day-marking-new-era-for-energy-innovation-in-hampton-roads/",
+        "current_activity": "The center opened on April 22, 2026. Contact the team about current programs and workspace availability.",
+        "activity_last_verified_at": "2026-12-12",
+        "latitude": "37.099856",
+        "longitude": "-76.486183",
+        "development_last_verified_at": "2026-12-12",
+        "partnership_opportunities": "Email the center about research collaborations, business programs and regional partnerships."
+      },
+      "reason": "Use the Newport News office page and the center's own phone. Mark the documented building without choosing between conflicting suite numbers.",
+      "add_sources": [
+        {
+          "url": "https://www.vtcrc.com/vtcrc-at-newport-news/",
+          "title": "VTCRC: Newport News office and Tech Center Research Park"
+        }
+      ],
+      "replace_sources": [
+        {
+          "old_url": "https://www.innovateattechcenterva.com/secure-energy-future-center-opens-in-newport-news-va/",
+          "source": {
+            "url": "https://www.vtcrc.com/secure-energy-future-center-celebrates-grand-opening-on-earth-day-marking-new-era-for-energy-innovation-in-hampton-roads/",
+            "title": "VTCRC: April 2026 Secure Energy Future Center opening and programs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Virginia Tech DREAMS Additive Manufacturing Laboratory",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Blacksburg research lab that fabricated a working drone prototype and maintains additive manufacturing facilities.",
+        "overview": "Virginia Tech documents a project that produced a working additively manufactured drone prototype. The continuing DREAMS Lab operates a range of additive manufacturing equipment. It is relevant to research on how aircraft parts can be made or evaluated before production, not evidence of an operating drone factory or a contract production line.\n\nContact the lab director to discuss research collaboration and materials or prototyping needs. Confirm whether the lab can support the project, which equipment is appropriate and what access terms apply.",
+        "unmanned_systems_relevance": "Documented working uncrewed aircraft prototype and ongoing additive-manufacturing research.",
+        "contact_text": "Contact the lab director for a research collaboration. The facility page lists a separate lab tour contact.",
+        "location_notes": "The pin represents Goodwin Hall, one of several DREAMS Lab facilities, not a particular fabrication bay.",
+        "location_source_url": "https://geocoding.geo.census.gov/geocoder/Geocoding_Services_API.html",
+        "location_method": "geocoded",
+        "location_last_verified_at": "2026-12-06",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "latitude": "37.232967",
+        "longitude": "-80.425595",
+        "location_precision": "approximate"
+      },
+      "after": {
+        "short_description": "Virginia Tech's DREAMS Lab researches additive manufacturing and demonstrated a working 3D-printed drone prototype.",
+        "overview": "Teams can ask about materials, fabrication methods and design for additive manufacturing. Describe the research question and the type of prototype to the lab director. Staff can confirm equipment, project arrangements and access. A demonstration does not establish commercial production capacity.",
+        "unmanned_systems_relevance": "A documented aircraft prototype connects the lab's additive manufacturing work to unmanned aircraft development. It is not a production plant or flight range.",
+        "contact_text": "Christopher Williams, lab director, for research inquiries. The facilities page lists a separate contact for tours.",
+        "location_notes": "Goodwin Hall is one of several DREAMS Lab buildings. Confirm the meeting location with the lab.",
+        "location_source_url": "https://www.vt.edu/about/locations/buildings/signature-engineering.html",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://news.vt.edu/articles/2026/09/CM-Williams-WHYseries-2026.html",
+        "activity_status": "active",
+        "current_activity": "A 2026 university feature describes a completed drone demonstration. The lab lists its current research equipment separately.",
+        "activity_last_verified_at": "2026-12-12",
+        "latitude": "37.232393",
+        "longitude": "-80.425819",
+        "location_precision": "site"
+      },
+      "reason": "Distinguish the completed drone prototype from current lab capabilities and use the documented Goodwin Hall reference."
+    },
+    {
+      "name": "Virginia Tech Hume Center for National Security and Technology",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Research center for sensing, communications, autonomy, cybersecurity, and national-security technology.",
+        "overview": "Research center for sensing, communications, autonomy, cybersecurity, and national-security technology. Public sources support its classification as a Virginia organization. Documented capabilities include Manufacturing, materials, and prototyping and Systems engineering and integration. Relevant mission areas include Training and experimentation.",
+        "unmanned_systems_relevance": "Provides advanced manufacturing, modeling, sensing, communications, or prototyping capacity that enables unmanned-system development and scale-up.",
+        "website_url": "https://hume.vt.edu/about.html",
+        "contact_url": "https://www.vedp.org/industry/unmanned-systems",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "contact_email": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_method": "",
+        "location_last_verified_at": null,
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "capabilities": [
+          "Manufacturing, materials, and prototyping",
+          "Systems engineering and integration"
+        ],
+        "strategic_categories": [
+          "Manufacturing and supply chain",
+          "Research and technical depth",
+          "Supporting ecosystem asset"
+        ],
+        "latitude": "37.229012",
+        "longitude": "-80.423675",
+        "address_line": "210 Burruss Hall, 800 Drillfield Dr.",
+        "postal_code": "24061-0131",
+        "location_role": ""
+      },
+      "after": {
+        "short_description": "Virginia Tech's Hume Center connects students with research and education in autonomy, cybersecurity and communications.",
+        "overview": "Students can explore internships, mentorship, scholarships and sponsored research through the center. Ask which programs match the student's academic level and what eligibility requirements apply. Opportunities and deadlines vary by program.",
+        "unmanned_systems_relevance": "A workforce and research pathway for autonomy and communications. The center's education role does not establish a manufacturing plant, equipment rental service or flight range.",
+        "website_url": "https://hume.vt.edu/",
+        "contact_url": "https://hume.vt.edu/join.html",
+        "contact_text": "Hume Center team for research and student program inquiries.",
+        "contact_email": "humecenter@vt.edu",
+        "location_notes": "One published Blacksburg contact location. The center also lists other offices; confirm the relevant location before visiting.",
+        "location_source_url": "https://hume.vt.edu/about.html",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://hume.vt.edu/",
+        "activity_status": "active",
+        "current_activity": "The center lists student research opportunities, internships and fellowships through the university's National Security Institute.",
+        "activity_last_verified_at": "2026-12-12",
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Command, control, and communications"
+        ],
+        "strategic_categories": [
+          "Research and technical depth",
+          "Supporting ecosystem asset",
+          "Workforce and talent"
+        ],
+        "latitude": "37.206948",
+        "longitude": "-80.418833",
+        "address_line": "1311 Research Center Drive",
+        "postal_code": "24061",
+        "location_role": "office"
+      },
+      "reason": "Replace an unrelated industry link and generic campus marker with the center's own directory. Remove unsupported production classifications.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://hume.vt.edu/",
+            "title": "Virginia Tech: Hume Center programs and office directory"
+          }
+        },
+        {
+          "old_url": "https://www.vedp.org/industry/unmanned-systems",
+          "source": {
+            "url": "https://hume.vt.edu/join.html",
+            "title": "Hume Center: how to get involved"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Virginia Tech MADE",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "University advanced-manufacturing initiative including robotics, autonomous assembly, and field robotics.",
+        "overview": "Virginia Tech MADE connects advanced-manufacturing research across robotics, autonomous assembly, materials, additive processes and production systems. Its lab directory links resources such as DREAMS, Field and Space Experimental Robotics, the Advanced Control Systems Lab and the Learning Factory. It is a network for finding an appropriate research or manufacturing-development collaborator, not one factory with a common inventory of bookable equipment.\n\nAn industrial partner can describe a part, assembly process, inspection problem or workforce need and identify the relevant faculty and lab. The published industrial-engagement route includes Kelsey Coleman, who coordinates faculty consulting, external design projects and continuing education. Confirm technical fit, equipment location, project sponsorship, intellectual property, safety training, costs and dates with the responsible unit. A university contact point does not establish that all linked facilities occupy the mapped campus address.",
+        "unmanned_systems_relevance": "Provides advanced manufacturing, modeling, sensing, communications, or prototyping capacity that enables unmanned-system development and scale-up.",
+        "website_url": "https://made.vt.edu/robotics-autonomy.html",
+        "contact_url": "https://www.ise.vt.edu/people/faculty/coleman.html",
+        "contact_text": "Published MADE industrial-engagement faculty contact, Kelsey Coleman: client outreach, faculty consulting, external design projects and workforce development; not a reservation desk for every linked lab.",
+        "contact_email": "kelseycoleman@vt.edu",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_method": "",
+        "location_last_verified_at": null,
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Cross-domain autonomy"
+        ],
+        "latitude": "37.229012",
+        "longitude": "-80.423675",
+        "address_line": "210 Burruss Hall, 800 Drillfield Dr.",
+        "postal_code": "24061-0131",
+        "location_role": ""
+      },
+      "after": {
+        "short_description": "Virginia Tech MADE connects manufacturers with university researchers in robotics, automated assembly and advanced manufacturing.",
+        "overview": "Use the lab directory to identify expertise in manufacturing processes and robotics. Companies can discuss a business need or research partnership with the industry team. The workforce directory also lists contacts for faculty consulting, design projects and continuing education. Each lab sets its own access arrangements.",
+        "unmanned_systems_relevance": "Research in autonomous assembly and field robotics can support unmanned systems development. MADE is a network, not a factory or a shared equipment rental operation.",
+        "website_url": "https://made.vt.edu/",
+        "contact_url": "https://made.vt.edu/",
+        "contact_text": "John Ralston, LINK, for industry partnerships by email. The phone reaches Kelsey Coleman for faculty projects and workforce development.",
+        "contact_email": "jfr3f@vt.edu",
+        "location_notes": "Durham Hall is the published office of MADE's workforce engagement contact. It does not represent the locations of all participating laboratories.",
+        "location_source_url": "https://www.ise.vt.edu/people/faculty/coleman.html",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://made.vt.edu/robotics-autonomy.html",
+        "activity_status": "active",
+        "current_activity": "MADE lists faculty working on autonomous assembly, construction and field robotics, with separate lab and workforce directories.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": [
+          "Ground vehicles and robotics"
+        ],
+        "latitude": "37.231663",
+        "longitude": "-80.423679",
+        "address_line": "1145 Perry Street",
+        "postal_code": "24061",
+        "location_role": "office"
+      },
+      "reason": "Use MADE's central industry contact and distinguish its distributed labs from the address of a faculty engagement office.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://made.vt.edu/",
+            "title": "Virginia Tech MADE: industry and academic contacts"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "url": "https://partnerships.vt.edu/big-ideas/vtmade.html",
+          "title": "Virginia Tech: MADE research and industry partnerships"
+        }
+      ]
+    },
+    {
+      "name": "Virginia Tech/Montgomery Exec",
+      "provenance": "faa-public-airport",
+      "before": {
+        "short_description": "Operational public-use airport in Blacksburg (FAA identifier BCB).",
+        "overview": "Virginia Tech/Montgomery Exec is an operational public-use airport listed by the FAA under identifier BCB. The Virginia airport sponsor directory classifies the facility as Regional Business.",
+        "unmanned_systems_relevance": "Virginia Tech/Montgomery Exec is included as public aviation infrastructure serving Blacksburg. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+        "contact_url": "https://vtmea.com/",
+        "contact_text": "Airport public contact: Keith Holt, Executive Director",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "address_line": "1601 Tech Center Drive"
+      },
+      "after": {
+        "short_description": "Blacksburg airport (BCB) offering fuel and ground support to visiting aircraft.",
+        "overview": "Virginia Tech Montgomery Executive Airport publishes transient aircraft fees and offers fueling, ground power and battery cart service. Contact the terminal about an arrival or a ground service request. University flight research is coordinated separately.",
+        "unmanned_systems_relevance": "Supporting aviation infrastructure for regional planning. Public use does not authorize drone flights, testing or access to airport property.",
+        "contact_url": "https://vtmea.com/contact/",
+        "contact_text": "Terminal for services and arrivals. The email reaches executive director Keith Holt.",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/US_Airport/FeatureServer/0/query?where=IDENT%3D%27BCB%27&outFields=IDENT%2CNAME%2COPERSTATUS&returnGeometry=false&f=html",
+        "activity_status": "active",
+        "current_activity": "The FAA lists BCB as operational and public use. Check with the airport for current services and permissions.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": [],
+        "address_line": "1601 Research Center Drive"
+      },
+      "reason": "Use the airport's published terminal street and distinguish ground services from university flight research.",
+      "add_sources": [
+        {
+          "url": "https://vtmea.com/contact/",
+          "title": "Virginia Tech Montgomery Executive Airport: directions and terminal address"
+        },
+        {
+          "url": "https://vtmea.com/our-services-and-fees/",
+          "title": "Virginia Tech Montgomery Executive Airport: transient aircraft and ground services"
+        }
+      ],
+      "accepted_baselines": [
+        {
+          "short_description": "Operational public-use airport in Blacksburg (FAA identifier BCB).",
+          "overview": "Virginia Tech/Montgomery Exec is an operational public-use airport listed by the FAA under identifier BCB. The Virginia airport sponsor directory classifies the facility as General Aviation Regional.",
+          "unmanned_systems_relevance": "Virginia Tech/Montgomery Exec is included as public aviation infrastructure serving Blacksburg. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+          "contact_url": "https://vtmea.com/",
+          "contact_text": "Airport public contact: Keith Holt, Executive Director",
+          "location_last_verified_at": "2026-09-04",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ],
+          "address_line": "1601 Tech Center Drive"
+        }
+      ]
+    },
+    {
+      "name": "Virginia Union University",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "short_description": "Private nonprofit degree-granting college or university based in Richmond, Virginia.",
+        "overview": "Virginia Union University is included at the institution level as part of Virginia's education and workforce infrastructure. The listing does not claim a dedicated unmanned-systems program unless a separate source-backed program is documented.",
+        "unmanned_systems_relevance": "Virginia Union University is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program.",
+        "contact_url": "https://www.vuu.edu/admissions-at-union/apply-online",
+        "contact_text": "Institution general information and admissions",
+        "contact_email": "",
+        "contact_phone": "804-257-5600",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_method": "",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "latitude": "37.562405",
+        "longitude": "-77.450903"
+      },
+      "after": {
+        "short_description": "Richmond university offering computer science, cybersecurity and online mechatronics training.",
+        "overview": "Students can pursue computer science or combine computing with mathematics. Virginia Union's online career training catalog also covers robot programming and maintenance in its mechatronics course. Contact admissions about degree options and the training provider about online enrollment.",
+        "unmanned_systems_relevance": "The computing and robotics curriculum supports technical workforce development. The online course is not an on-campus robotics lab or a drone degree.",
+        "contact_url": "https://www.vuu.edu/admissions-at-union/undergraduate-recruitment",
+        "contact_text": "Undergraduate recruitment for degree options and admission.",
+        "contact_email": "admissions@vuu.edu",
+        "contact_phone": "800-368-3227",
+        "location_notes": "Main campus on North Lombardy Street. The online training does not require a visit to this address.",
+        "location_source_url": "https://www.vuu.edu/academics-at-union/academic-schools/school-of-arts-and-sciences",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.vuu.edu/academics-at-union/academic-schools/school-of-arts-and-sciences",
+        "activity_status": "active",
+        "current_activity": "The School of Arts and Sciences lists computer science and computer science with cybersecurity among its degree options.",
+        "activity_last_verified_at": "2026-12-12",
+        "latitude": "37.563161",
+        "longitude": "-77.449436"
+      },
+      "reason": "Replace a generic institutional description with published computing pathways and distinguish online robotics instruction from on-campus facilities.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.vuu.edu/academics-at-union/academic-schools/school-of-arts-and-sciences",
+            "title": "Virginia Union: School of Arts and Sciences programs and campus"
+          }
+        },
+        {
+          "old_url": "https://www.vuu.edu/admissions-at-union/apply-online",
+          "source": {
+            "url": "https://www.vuu.edu/admissions-at-union/undergraduate-recruitment",
+            "title": "Virginia Union: undergraduate recruitment"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "url": "https://my.vuu.edu/ICS/Registration/Office_of_the_Registrar.jnz?portlet=Free-form_Content",
+          "title": "Virginia Union: registrar's academic programs"
+        },
+        {
+          "url": "https://careertraining.vuu.edu/training-programs/mechatronics/",
+          "title": "Virginia Union: online mechatronics curriculum"
+        }
+      ]
+    },
+    {
+      "name": "Virginia Western Community College",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "short_description": "Roanoke community college offering an Autonomous Vehicle Technology Career Studies Certificate.",
+        "overview": "Virginia Western Community College is included at the institution level as part of Virginia's education and workforce infrastructure. The listing does not claim a dedicated unmanned-systems program unless a separate source-backed program is documented.",
+        "unmanned_systems_relevance": "Its published certificate combines mechatronics with operation and troubleshooting of autonomous vehicles. The college identifies applications in ground robotics and drones; this does not indicate that the campus is a flight-test site.",
+        "contact_url": "https://www.virginiawestern.edu/get-started/",
+        "contact_text": "Institution general information and admissions",
+        "contact_email": "",
+        "contact_phone": "540-857-8922",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_method": "",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [],
+        "capabilities": [],
+        "missions": [],
+        "latitude": "37.245029",
+        "longitude": "-79.973011"
+      },
+      "after": {
+        "short_description": "Roanoke college offering hands-on training in operating and troubleshooting robotic and autonomous vehicles.",
+        "overview": "The Autonomous Vehicle Technology Career Studies Certificate combines mechatronics with work on robotic vehicles. Students and employers can ask the mechatronics department about prerequisites, lab work and the next available sections.",
+        "unmanned_systems_relevance": "The college identifies applications in ground robotics and drones. This is a training pathway, not an offer of campus flight access.",
+        "contact_url": "https://www.virginiawestern.edu/academics/mechatronics/autonomous-vehicle-technology/",
+        "contact_text": "Dr. David Berry, mechatronics program head, for certificate and curriculum questions.",
+        "contact_email": "dberry@virginiawestern.edu",
+        "contact_phone": "540-857-6240",
+        "location_notes": "Main campus on Colonial Avenue in Roanoke. Confirm class locations with the department.",
+        "location_source_url": "https://www.virginiawestern.edu/",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.virginiawestern.edu/academics/mechatronics/autonomous-vehicle-technology/",
+        "activity_status": "active",
+        "current_activity": "Virginia Western lists an Autonomous Vehicle Technology certificate and a program contact for mechatronics.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": [
+          "Ground vehicles and robotics"
+        ],
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ],
+        "latitude": "37.244962",
+        "longitude": "-79.973030"
+      },
+      "reason": "Route inquiries to the certificate program head and describe vehicle training without implying that the campus offers flight testing.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.virginiawestern.edu/academics/mechatronics/mechatronics-mechanical-systems/",
+            "title": "Virginia Western: mechatronics mechanical systems pathway"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Virtus Innovation Center",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Arlington dual-use innovation center providing workspace, capital access, commercialization support, and government-market connections.",
+        "overview": "Virtus Innovation Center is a membership-based, 16,000-plus-square-foot dual-use technology hub launched in June 2026 at 1550 Crystal Drive in Arlington. It supports early-stage national-security technology companies through workspace, programming, investor access, and commercialization paths.",
+        "unmanned_systems_relevance": "Supports the wider dual-use company and investment ecosystem used by unmanned-systems ventures. Inclusion does not imply that every Virtus member works in UxS.",
+        "contact_text": "Virtus Innovation Center membership and partnership inquiries",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_method": "",
+        "location_last_verified_at": null,
+        "current_activity": "Virtus launched its Arlington center in June 2026 and currently accepts applications from dual-use founders, partners, investors, and government users.",
+        "activity_last_verified_at": "2026-08-24",
+        "platform_domains": [
+          "Cross-domain autonomy"
+        ],
+        "capabilities": [
+          "Systems engineering and integration"
+        ],
+        "strategic_categories": [
+          "Commercialization and capital",
+          "Companies and solution providers",
+          "Federal and defense customer access",
+          "Supporting ecosystem asset"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ],
+        "latitude": "38.860251",
+        "longitude": "-77.049381",
+        "location_precision": "exact",
+        "location_role": ""
+      },
+      "after": {
+        "short_description": "Membership workspace in Arlington connecting technology founders with investors, government customers and commercial partners.",
+        "overview": "Virtus offers private offices, shared workspace, events and introductions for companies developing technologies with both civilian and government applications. Ask the membership team about eligibility, workspace availability and participation in events.",
+        "unmanned_systems_relevance": "An autonomy startup can use the center to meet customers and investors. Membership does not guarantee financing or provide a manufacturing or flight-test site.",
+        "contact_text": "Virtus team for membership, partnership and workspace inquiries.",
+        "location_notes": "The pin marks the building at 1550 Crystal Drive. Virtus lists Suite 200; arrange a visit with the team.",
+        "location_source_url": "https://www.virtusinnovation.com/contact",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "current_activity": "Virtus launched its Arlington center in June 2026 and publishes membership and partnership options.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": [],
+        "capabilities": [],
+        "strategic_categories": [
+          "Commercialization and capital",
+          "Federal and defense customer access",
+          "Supporting ecosystem asset"
+        ],
+        "missions": [],
+        "latitude": "38.859506",
+        "longitude": "-77.049728",
+        "location_precision": "site",
+        "location_role": "office"
+      },
+      "reason": "Separate member companies' capabilities from the center's own workspace, investment connections and commercialization services.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.virtusinnovation.com/mission",
+          "source": {
+            "url": "https://virtusinnovation.com/mission",
+            "title": "Virtus: mission and commercialization support"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "url": "https://virtusinnovation.com/membership",
+          "title": "Virtus: membership and workspace options"
+        }
+      ]
+    },
+    {
+      "name": "Wakefield Muni",
+      "provenance": "faa-public-airport",
+      "before": {
+        "short_description": "Operational public-use airport in Wakefield (FAA identifier AKQ).",
+        "overview": "Wakefield Muni is an operational public-use airport listed by the FAA under identifier AKQ. The Virginia airport sponsor directory classifies the facility as Community Business.",
+        "unmanned_systems_relevance": "Wakefield Muni is included as public aviation infrastructure serving Wakefield. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+        "contact_text": "Airport public contact: Brian Laine, Mayor",
+        "contact_email": "blaine@featherlitecoaches.com",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "short_description": "Wakefield Municipal Airport (AKQ) offers self-service fuel, hangar rentals and meeting space.",
+        "overview": "The Town of Wakefield lists aircraft storage and conference space at the airport. Ask the town about rental terms, availability and ground arrangements before planning a visit.",
+        "unmanned_systems_relevance": "Supporting aviation infrastructure for regional planning. Public use does not authorize drone flights, testing or access to airport property.",
+        "contact_text": "Town of Wakefield airport office for manager Brian Laine, services and rental inquiries.",
+        "contact_email": "wakefieldtown3@verizon.net",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/US_Airport/FeatureServer/0/query?where=IDENT%3D%27AKQ%27&outFields=IDENT%2CNAME%2COPERSTATUS&returnGeometry=false&f=html",
+        "activity_status": "active",
+        "current_activity": "The FAA lists AKQ as operational and public use. Check with the airport for current services and permissions.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": []
+      },
+      "reason": "Use the town's airport contact instead of a private business address and identify municipal services.",
+      "accepted_baselines": [
+        {
+          "short_description": "Operational public-use airport in Wakefield (FAA identifier AKQ).",
+          "overview": "Wakefield Muni is an operational public-use airport listed by the FAA under identifier AKQ. The Virginia airport sponsor directory classifies the facility as General Aviation Community.",
+          "unmanned_systems_relevance": "Wakefield Muni is included as public aviation infrastructure serving Wakefield. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+          "contact_text": "Airport public contact: Brian Laine, Mayor",
+          "contact_email": "blaine@featherlitecoaches.com",
+          "location_last_verified_at": "2026-09-04",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Waltrip Williamsburg Exec Airport",
+      "provenance": "faa-public-airport",
+      "before": {
+        "short_description": "Operational public-use airport in Williamsburg (FAA identifier JGG).",
+        "overview": "Waltrip Williamsburg Exec Airport is an operational public-use airport listed by the FAA under identifier JGG. The Virginia airport sponsor directory classifies the facility as Community Business.",
+        "unmanned_systems_relevance": "Waltrip Williamsburg Exec Airport is included as public aviation infrastructure serving Williamsburg. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+        "contact_url": "https://waltripwilliamsburgexecutiveairport.com/",
+        "contact_text": "Airport public contact: Heron Weidner, Assistant Manager",
+        "contact_email": "heron@wweairport.com",
+        "location_notes": "FAA airport reference point. It is not a terminal entrance, a property boundary, or an approved drone launch point.",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "short_description": "Williamsburg airport (JGG) providing visiting aircraft with fuel, parking and hangar inquiries.",
+        "overview": "The operator lists overnight parking, fuel and a hangar waiting list. Contact the airport to arrange parking or ask about storage availability before a trip.",
+        "unmanned_systems_relevance": "Supporting aviation infrastructure for regional planning. Public use does not authorize drone flights, testing or access to airport property.",
+        "contact_url": "https://waltripwilliamsburgexecutiveairport.com/contact-us/",
+        "contact_text": "Airport information desk for arrivals, parking and hangar inquiries.",
+        "contact_email": "info@wweairport.com",
+        "location_notes": "FAA airport reference point, not a launch site. The state lists Marclay Road and the operator lists Marclay Drive. Confirm directions with the airport.",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/US_Airport/FeatureServer/0/query?where=IDENT%3D%27JGG%27&outFields=IDENT%2CNAME%2COPERSTATUS&returnGeometry=false&f=html",
+        "activity_status": "active",
+        "current_activity": "The FAA lists JGG as operational and public use. Check with the airport for current services and permissions.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": []
+      },
+      "reason": "Replace a personal contact with the operator's general desk. Preserve the state street name and flag the operator's different suffix.",
+      "add_sources": [
+        {
+          "url": "https://waltripwilliamsburgexecutiveairport.com/contact-us/",
+          "title": "Waltrip Williamsburg Executive Airport: contact and directions"
+        },
+        {
+          "url": "https://waltripwilliamsburgexecutiveairport.com/services/",
+          "title": "Waltrip Williamsburg Executive Airport: parking, fuel and hangar waitlist"
+        }
+      ],
+      "accepted_baselines": [
+        {
+          "short_description": "Operational public-use airport in Williamsburg (FAA identifier JGG).",
+          "overview": "Waltrip Williamsburg Exec Airport is an operational public-use airport listed by the FAA under identifier JGG. The Virginia airport sponsor directory classifies the facility as General Aviation Community.",
+          "unmanned_systems_relevance": "Waltrip Williamsburg Exec Airport is included as public aviation infrastructure serving Williamsburg. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+          "contact_url": "https://waltripwilliamsburgexecutiveairport.com/",
+          "contact_text": "Airport public contact: Heron Weidner, Assistant Manager",
+          "contact_email": "heron@wweairport.com",
+          "location_notes": "FAA airport reference point. It is not a terminal entrance, a property boundary, or an approved drone launch point.",
+          "location_last_verified_at": "2026-09-04",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Warrenton/Fauquier",
+      "provenance": "faa-public-airport",
+      "before": {
+        "short_description": "Operational public-use airport in Midland (FAA identifier HWY).",
+        "overview": "Warrenton/Fauquier is an operational public-use airport listed by the FAA under identifier HWY. The Virginia airport sponsor directory classifies the facility as Regional Business.",
+        "unmanned_systems_relevance": "Warrenton/Fauquier is included as public aviation infrastructure serving Warrenton. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+        "website_url": "https://www.fauquiercounty.gov/government/departments-h-z/warrenton-fauquier-airport",
+        "contact_url": "https://www.fauquiercounty.gov/government/departments-h-z/warrenton-fauquier-airport",
+        "contact_text": "Airport public contact: Stacey Williams Airport Manager",
+        "contact_phone": "540-422-8284",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "short_description": "Fauquier County's general aviation airport in Midland (HWY) participates in Virginia's drone integration project.",
+        "overview": "Contact the airport desk to arrange ground services and fuel. The Virginia Department of Aviation identifies Warrenton alongside Stafford and Winchester in a project studying drone integration into the national airspace system.",
+        "unmanned_systems_relevance": "The project documents local aviation experience with drone integration, not a separately bookable test range or permission to fly.",
+        "website_url": "https://www.fauquiercounty.gov/government/departments-h-z/warrenton-fauquier-airport?locale=en",
+        "contact_url": "https://www.fauquiercounty.gov/government/departments-h-z/warrenton-fauquier-airport?locale=en",
+        "contact_text": "County airport main line for services. The state sponsor directory lists the airport manager's email.",
+        "contact_phone": "540-422-8285",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/US_Airport/FeatureServer/0/query?where=IDENT%3D%27HWY%27&outFields=IDENT%2CNAME%2COPERSTATUS&returnGeometry=false&f=html",
+        "activity_status": "active",
+        "current_activity": "The FAA lists HWY as operational and public use. Check with the airport for current services and permissions.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": []
+      },
+      "reason": "Use the airport main line instead of the sponsor's individual line and distinguish the state integration project from bookable testing.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.fauquiercounty.gov/government/departments-h-z/warrenton-fauquier-airport",
+          "source": {
+            "url": "https://www.fauquiercounty.gov/government/departments-h-z/warrenton-fauquier-airport?locale=en",
+            "title": "Fauquier County: airport operations and main line"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "url": "https://doav.virginia.gov/advanced_air_mobility/",
+          "title": "Virginia Department of Aviation: Stafford Warrenton Winchester project"
+        }
+      ],
+      "accepted_baselines": [
+        {
+          "short_description": "Operational public-use airport in Midland (FAA identifier HWY).",
+          "overview": "Warrenton/Fauquier is an operational public-use airport listed by the FAA under identifier HWY. The Virginia airport sponsor directory classifies the facility as General Aviation Regional.",
+          "unmanned_systems_relevance": "Warrenton/Fauquier is included as public aviation infrastructure serving Warrenton. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+          "website_url": "https://www.fauquiercounty.gov/government/departments-h-z/warrenton-fauquier-airport",
+          "contact_url": "https://www.fauquiercounty.gov/government/departments-h-z/warrenton-fauquier-airport",
+          "contact_text": "Airport public contact: Stacey Williams Airport Manager",
+          "contact_phone": "540-422-8284",
+          "location_last_verified_at": "2026-09-04",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Washington and Lee University",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "short_description": "Private nonprofit degree-granting college or university based in Lexington, Virginia.",
+        "overview": "Washington and Lee University is included at the institution level as part of Virginia's education and workforce infrastructure. The listing does not claim a dedicated unmanned-systems program unless a separate source-backed program is documented.",
+        "unmanned_systems_relevance": "Washington and Lee University is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program.",
+        "contact_url": "https://www.wlu.edu/admissions",
+        "contact_text": "Institution general information and admissions",
+        "contact_email": "",
+        "contact_phone": "540-458-8400",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_method": "",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [],
+        "capabilities": [],
+        "missions": [],
+        "latitude": "37.788939",
+        "longitude": "-79.443018"
+      },
+      "after": {
+        "short_description": "Lexington university where computer science researchers simulate autonomous aircraft and teach robotics.",
+        "overview": "Professor Simon Levy studies high-fidelity simulation of autonomous aerial vehicles. Students and research partners can ask him about simulation, artificial intelligence and robotics projects.",
+        "unmanned_systems_relevance": "Simulation research can inform early work on drone autonomy. Physical flights are a separate matter subject to university approval; the campus is not listed as a public range.",
+        "contact_url": "https://www.wlu.edu/academics/areas-of-study/computer-science",
+        "contact_text": "Professor Simon Levy, Computer Science, for simulation and robotics research.",
+        "contact_email": "levys@wlu.edu",
+        "contact_phone": "540-458-8419",
+        "location_notes": "University campus on West Washington Street in Lexington, not a specific lab or flight area.",
+        "location_source_url": "https://www.wlu.edu/",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.wlu.edu/academics/areas-of-study/computer-science",
+        "activity_status": "active",
+        "current_activity": "The computer science faculty directory lists aerial vehicle simulation as a research focus and robotics among Levy's teaching areas.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ],
+        "latitude": "37.786236",
+        "longitude": "-79.444264"
+      },
+      "reason": "Identify the faculty research and separate simulation from access to physical flight facilities.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.wlu.edu/academics/areas-of-study/computer-science",
+            "title": "Washington and Lee: computer science faculty and research interests"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "url": "https://www.wlu.edu/office-of-general-counsel/code-of-policies/technology/use-and-safety-protocol-for-unmanned-aerial-systems-governed-by-faa-part-107-%28drones%29",
+          "title": "Washington and Lee: university unmanned aircraft policy"
+        }
+      ]
+    },
+    {
+      "name": "Washington Exec/Stafford Rgnl",
+      "provenance": "faa-public-airport",
+      "before": {
+        "short_description": "Operational public-use airport in Fredericksburg (FAA identifier RMN).",
+        "overview": "Washington Exec/Stafford Rgnl is an operational public-use airport listed by the FAA under identifier RMN. The Virginia airport sponsor directory classifies the facility as Regional Business.\n\nProject participation: Stafford Regional Airport is one of three airport participants in Virginia's Stafford-Warrenton-Winchester Advanced Air Mobility integration project. That participation does not establish a separate, independently bookable UAS test facility.",
+        "unmanned_systems_relevance": "Washington Exec/Stafford Rgnl is included as public aviation infrastructure serving Stafford. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+        "contact_url": "https://staffordairport.com/",
+        "contact_text": "Airport public contact: Jim Stover, Airport Director",
+        "contact_phone": "540-658-1212 ext. 200",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "short_description": "General aviation airport in Stafford County (RMN) with aircraft parking, ground support and a role in Virginia's drone integration project.",
+        "overview": "The airport offers fueling and aircraft parking. Ask the airport team about ground handling or leasing space. The operator uses a Fredericksburg mailing address.\n\nProject participation: Stafford Regional Airport is one of three airport participants in Virginia's Stafford-Warrenton-Winchester Advanced Air Mobility integration project. That participation does not establish a separate, independently bookable UAS test facility.",
+        "unmanned_systems_relevance": "The state documents the airport's participation in drone integration research. Ask the airport about project involvement; the listing does not grant site access or flight approval.",
+        "contact_url": "https://staffordairport.com/contact-us/",
+        "contact_text": "Airport main line. For airport director James L. Stover, use extension 200 or the director's email.",
+        "contact_phone": "540-658-1212",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/US_Airport/FeatureServer/0/query?where=IDENT%3D%27RMN%27&outFields=IDENT%2CNAME%2COPERSTATUS&returnGeometry=false&f=html",
+        "activity_status": "active",
+        "current_activity": "The FAA lists RMN as operational and public use. Check with the airport for current services and permissions.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": []
+      },
+      "reason": "Retain the consolidated project history while separating the terminal phone number and director's extension.",
+      "add_sources": [
+        {
+          "url": "https://staffordairport.com/contact-us/",
+          "title": "Stafford Regional Airport: authority and airport director contacts"
+        }
+      ],
+      "accepted_baselines": [
+        {
+          "short_description": "Operational public-use airport in Fredericksburg (FAA identifier RMN).",
+          "overview": "Washington Exec/Stafford Rgnl is an operational public-use airport listed by the FAA under identifier RMN. The Virginia airport sponsor directory classifies the facility as General Aviation Regional.\n\nProject participation: Stafford Regional Airport is one of three airport participants in Virginia's Stafford-Warrenton-Winchester Advanced Air Mobility integration project. That participation does not establish a separate, independently bookable UAS test facility.",
+          "unmanned_systems_relevance": "Washington Exec/Stafford Rgnl is included as public aviation infrastructure serving Stafford. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+          "contact_url": "https://staffordairport.com/",
+          "contact_text": "Airport public contact: Jim Stover, Airport Director",
+          "contact_phone": "540-658-1212 ext. 200",
+          "location_last_verified_at": "2026-09-04",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "William & Mary",
+      "provenance": "university-institution",
+      "before": {
+        "short_description": "Public research university and institutional home of the Virginia Institute of Marine Science and its coastal research capabilities.",
+        "overview": "This institution-level entry connects William & Mary to its separately documented research, education, facilities, operations, and programs in the asset catalog.",
+        "unmanned_systems_relevance": "William & Mary is mapped at the institution level to connect its source-backed unmanned-systems research, education, operations, facilities, and programs.",
+        "contact_url": "https://www.wm.edu/admission/",
+        "contact_text": "Institution general information and admissions",
+        "contact_email": "",
+        "contact_phone": "757-221-4000",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_method": "",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Cross-domain autonomy"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Systems engineering and integration"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ],
+        "latitude": "37.270259",
+        "longitude": "-76.708061"
+      },
+      "after": {
+        "short_description": "William & Mary researchers at the Virginia Institute of Marine Science use drones and mapping tools to study shorelines and wetlands.",
+        "overview": "The Center for Coastal Resources Management combines aerial imagery, field observations and geographic information systems to study coastal change. Contact the center about its research. The university's flight procedures page handles questions about aircraft use on campus.",
+        "unmanned_systems_relevance": "Researchers interested in coastal surveys can review the center's shoreline inventory methods. VIMS has its own procedures for aircraft use, separate from the Williamsburg campus.",
+        "contact_url": "https://www.wm.edu/offices/publicsafety/riskmanagement/uas-uav-drone-procedures/",
+        "contact_text": "William & Mary campus drone policy questions only. For marine research, use the VIMS center's research page.",
+        "contact_email": "B4UFLY@wm.edu",
+        "contact_phone": "",
+        "location_notes": "The Williamsburg marker identifies Undergraduate Admission at 116 Jamestown Road. The main VIMS campus is in Gloucester Point.",
+        "location_source_url": "https://www.wm.edu/admission/undergraduateadmission/contactus/",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.vims.edu/ccrm/topics/research/",
+        "activity_status": "active",
+        "current_activity": "The VIMS center describes drone imagery and GIS among the tools its researchers use for coastal field studies.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "capabilities": [],
+        "missions": [
+          "Surveying and mapping"
+        ],
+        "latitude": "37.269530",
+        "longitude": "-76.709106"
+      },
+      "reason": "Document coastal drone research without assigning the marine institute's operations to a Williamsburg admissions address. Preserve the VIPC association.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.vims.edu/ccrm/topics/research/",
+            "title": "VIMS: Center for Coastal Resources Management research methods"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "url": "https://www.vims.edu/about/at_a_glance/",
+          "title": "VIMS: Gloucester Point campus and university affiliation"
+        },
+        {
+          "url": "https://www.wm.edu/offices/publicsafety/riskmanagement/uas-uav-drone-procedures/",
+          "title": "William & Mary: drone procedures and questions"
+        },
+        {
+          "url": "https://www.vims.edu/about/working_here/vims_ppds/research_advisory/ppd_0113.php",
+          "title": "VIMS: policy on unmanned aircraft use"
+        }
+      ]
+    },
+    {
+      "name": "William M Tuck",
+      "provenance": "faa-public-airport",
+      "before": {
+        "short_description": "Operational public-use airport in South Boston (FAA identifier W78).",
+        "overview": "William M Tuck is an operational public-use airport listed by the FAA under identifier W78. The Virginia airport sponsor directory classifies the facility as Community Business.",
+        "unmanned_systems_relevance": "William M Tuck is included as public aviation infrastructure serving South Boston. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+        "contact_text": "Airport public contact: Jason Johnson",
+        "location_notes": "FAA airport reference point. It is not a terminal entrance, a property boundary, or an approved drone launch point.",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "short_description": "General aviation airport (W78) serving South Boston and surrounding Halifax County communities.",
+        "overview": "Halifax County identifies William M. Tuck as the area's general aviation airport. Start with county administration for an airport referral and confirm service availability with the operator before arranging a visit.",
+        "unmanned_systems_relevance": "Supporting aviation infrastructure for regional planning. Public use does not authorize drone flights, testing or access to airport property.",
+        "contact_text": "Halifax County administration phone for referrals. The state lists Jason Johnson as the sponsor contact by email.",
+        "location_notes": "The FAA reference point marks the airfield on Tuck Airport Road in South Boston, not the county offices in Halifax or an approved launch site.",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/US_Airport/FeatureServer/0/query?where=IDENT%3D%27W78%27&outFields=IDENT%2CNAME%2COPERSTATUS&returnGeometry=false&f=html",
+        "activity_status": "active",
+        "current_activity": "The FAA lists W78 as operational and public use. Check with the airport for current services and permissions.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": []
+      },
+      "reason": "Separate the airport from Halifax County's administration office and describe only the county's documented aviation role.",
+      "accepted_baselines": [
+        {
+          "short_description": "Operational public-use airport in South Boston (FAA identifier W78).",
+          "overview": "William M Tuck is an operational public-use airport listed by the FAA under identifier W78. The Virginia airport sponsor directory classifies the facility as General Aviation Community.",
+          "unmanned_systems_relevance": "William M Tuck is included as public aviation infrastructure serving South Boston. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+          "contact_text": "Airport public contact: Jason Johnson",
+          "location_notes": "FAA airport reference point. It is not a terminal entrance, a property boundary, or an approved drone launch point.",
+          "location_last_verified_at": "2026-09-04",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Winchester Rgnl",
+      "provenance": "faa-public-airport",
+      "before": {
+        "short_description": "Operational public-use airport in Winchester (FAA identifier OKV).",
+        "overview": "Winchester Rgnl is an operational public-use airport listed by the FAA under identifier OKV. The Virginia airport sponsor directory classifies the facility as Regional Business.",
+        "unmanned_systems_relevance": "Winchester Rgnl is included as public aviation infrastructure serving Winchester. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+        "website_url": "https://www.flyokv.com/home-regionalairport",
+        "contact_url": "https://www.flyokv.com/home-regionalairport",
+        "contact_text": "Airport public contact: Nick Sabo, Executive Director",
+        "contact_email": "nsabo@flyokv.com",
+        "contact_phone": "540-662-5786 ext. 5787",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "short_description": "Winchester Regional Airport (OKV) offers aircraft parking and participates in Virginia's drone integration project.",
+        "overview": "Use the airport's customer service form for general inquiries. The operator maintains a T-hangar waiting list; ask about current storage availability and application terms.",
+        "unmanned_systems_relevance": "The Virginia Department of Aviation includes Winchester in its drone integration project with Warrenton and Stafford. Participation does not imply public flight-test access.",
+        "website_url": "https://www.flyokv.com/",
+        "contact_url": "https://www.flyokv.com/about/contact-us",
+        "contact_text": "Airport main number and customer service form for general questions. The operator lists this email for T-hangar applications.",
+        "contact_email": "customerservice@flyokv.com",
+        "contact_phone": "540-662-5786",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/US_Airport/FeatureServer/0/query?where=IDENT%3D%27OKV%27&outFields=IDENT%2CNAME%2COPERSTATUS&returnGeometry=false&f=html",
+        "activity_status": "active",
+        "current_activity": "The FAA lists OKV as operational and public use. Check with the airport for current services and permissions.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": []
+      },
+      "reason": "Correct the alternate number recorded as an extension, link to airport customer service and document the state integration project.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.flyokv.com/home-regionalairport",
+          "source": {
+            "url": "https://www.flyokv.com/",
+            "title": "Winchester Regional Airport: airport and pilot services"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "url": "https://www.flyokv.com/about/contact-us",
+          "title": "Winchester Regional Airport: contact customer service"
+        },
+        {
+          "url": "https://www.flyokv.com/pilot-resources/t-hangars-tie-downs",
+          "title": "Winchester Regional Airport: T-hangars and tie-downs"
+        },
+        {
+          "url": "https://doav.virginia.gov/advanced_air_mobility/",
+          "title": "Virginia Department of Aviation: Stafford Warrenton Winchester project"
+        }
+      ],
+      "accepted_baselines": [
+        {
+          "short_description": "Operational public-use airport in Winchester (FAA identifier OKV).",
+          "overview": "Winchester Rgnl is an operational public-use airport listed by the FAA under identifier OKV. The Virginia airport sponsor directory classifies the facility as General Aviation Regional.",
+          "unmanned_systems_relevance": "Winchester Rgnl is included as public aviation infrastructure serving Winchester. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+          "website_url": "https://www.flyokv.com/home-regionalairport",
+          "contact_url": "https://www.flyokv.com/home-regionalairport",
+          "contact_text": "Airport public contact: Nick Sabo, Executive Director",
+          "contact_email": "nsabo@flyokv.com",
+          "contact_phone": "540-662-5786 ext. 5787",
+          "location_last_verified_at": "2026-09-04",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Wytheville Community College",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "short_description": "Public degree-granting community college based in Wytheville, Virginia.",
+        "overview": "Wytheville Community College is included at the institution level as part of Virginia's education and workforce infrastructure. The listing does not claim a dedicated unmanned-systems program unless a separate source-backed program is documented.",
+        "unmanned_systems_relevance": "Wytheville Community College is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program.",
+        "contact_url": "https://www.wcc.vccs.edu/admissions",
+        "contact_text": "Institution general information and admissions",
+        "contact_email": "",
+        "contact_phone": "276-223-4700",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_method": "",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "capabilities": [],
+        "missions": [],
+        "latitude": "36.957310",
+        "longitude": "-81.071181"
+      },
+      "after": {
+        "short_description": "Wytheville college providing industrial maintenance training in robotics, sensors and programmable controls.",
+        "overview": "The workforce program covers electrical, mechanical and fluid power systems alongside robotics and programmable logic controllers. Prospective students and employers can ask the workforce office about training dates, credentials and eligibility for assistance.",
+        "unmanned_systems_relevance": "Technicians can build skills used to maintain automated manufacturing equipment. This is industrial training, not evidence of aircraft production or a drone testing service.",
+        "contact_url": "https://www.wcc.vccs.edu/pathways/short-term-training/industrial-maintenance",
+        "contact_text": "Lisa Lowe, workforce credentials and career coach listed for industrial maintenance training.",
+        "contact_email": "llowe@wcc.vccs.edu",
+        "contact_phone": "276-223-4717",
+        "location_notes": "Main campus on East Main Street. Confirm the training venue with Workforce Development.",
+        "location_source_url": "https://www.wcc.vccs.edu/contact",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.wcc.vccs.edu/pathways/short-term-training/industrial-maintenance",
+        "activity_status": "active",
+        "current_activity": "The college lists robotics, sensors and programmable controls among its industrial maintenance credentials.",
+        "activity_last_verified_at": "2026-12-12",
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ],
+        "latitude": "36.957861",
+        "longitude": "-81.070381"
+      },
+      "reason": "Document the robotics and controls workforce pathway and replace the generic switchboard with the published training contact.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.wcc.vccs.edu/pathways/short-term-training/industrial-maintenance",
+            "title": "Wytheville Community College: industrial maintenance training and workforce contact"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "url": "https://www.wcc.vccs.edu/contact",
+          "title": "Wytheville Community College: campus address and contacts"
+        },
+        {
+          "url": "https://www.wcc.vccs.edu/pathways/advanced-manufacturing",
+          "title": "Wytheville Community College: advanced manufacturing pathways"
+        }
+      ]
+    }
+  ]
+}
