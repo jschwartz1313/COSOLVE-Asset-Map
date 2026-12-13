@@ -181,7 +181,9 @@ class Command(BaseCommand):
             ):
                 raise CommandError(f"Invalid accepted baselines for {item['name']}")
             matches = list(Asset.objects.select_for_update().filter(name=item["name"], state="VA"))
+            key = correction_key(item)
             if len(matches) != 1:
+                self.stdout.write(f"Preserved correction {key}; no unique Virginia match.")
                 skipped += 1
                 continue
             asset = matches[0]
@@ -190,9 +192,9 @@ class Command(BaseCommand):
                 or (protected_asset(asset) and not review_only_airport_repair(asset, item))
                 or (archive and asset.is_vipc_portfolio)
             ):
+                self.stdout.write(f"Preserved correction {key}; catalog ownership guard.")
                 skipped += 1
                 continue
-            key = correction_key(item)
             marker = f"{PREFIX} {key}"
             if asset.review_comments.filter(body__startswith=marker).exists():
                 continue

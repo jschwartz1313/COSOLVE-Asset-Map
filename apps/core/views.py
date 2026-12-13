@@ -226,6 +226,14 @@ def asset_detail(request, slug):
         "strategic_categories", "platform_domains", "capabilities", "missions", "sources"
     ).filter(slug=slug).first()
     if asset is None:
+        # Upgraded catalogs retained the earlier slug when the garrison was renamed.
+        if slug in {"fort-ap-hill", "fort-walker"}:
+            alternate = "fort-walker" if slug == "fort-ap-hill" else "fort-ap-hill"
+            garrison = get_object_or_404(
+                public_assets, slug=alternate, name="Fort Walker", state="VA",
+                internal_notes="Catalog provenance: virginia-military-factbook.",
+            )
+            return redirect(garrison)
         return redirect_consolidated_profile(public_assets, slug)
     relationships = asset.outgoing_relationships.filter(
         is_public=True,

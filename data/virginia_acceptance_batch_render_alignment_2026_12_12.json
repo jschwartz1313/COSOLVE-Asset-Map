@@ -1,0 +1,726 @@
+{
+  "reviewed_at": "2026-12-12",
+  "description": "Reconcile remaining public fields observed on the hosted Virginia profiles against the accepted catalog. Additional fields matched in both versions anchor each correction to the reviewed profile.",
+  "corrections": [
+    {
+      "name": "Hampton Roads Mobility Innovation Center",
+      "provenance": "curated-public-source",
+      "before": {
+        "overview": "The Hampton Roads Mobility Innovation Center is a funded, planned dual-site project anchored by Newport News-Williamsburg Airport and the Newport News Park Radio Control Club flying field. Public project materials describe an FAA-aligned environment for UAS and AAM testing, research, workforce training, BVLOS operations, and validation.",
+        "contact_text": "Newport News Economic Development Authority project inquiries",
+        "record_type": "operating-environment",
+        "address_line": "Newport News Park Radio Control Club Flying Field, Richneck Road",
+        "postal_code": "23603",
+        "latitude": "37.169681",
+        "longitude": "-76.509008",
+        "location_precision": "site",
+        "location_method": "",
+        "location_role": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives",
+          "Test and operational environments",
+          "Workforce and talent"
+        ],
+        "short_description": "Funded Newport News dual-site project for FAA-aligned UAS and AAM training, testing, research, BVLOS operations, and workforce development."
+      },
+      "after": {
+        "overview": "The Hampton Roads MIC is a funded, developing dual-site aviation initiative involving Newport News-Williamsburg Airport and the Newport News Park Radio Control Club field. City material describes training, workforce development, UAS/AAM research and future BVLOS integration, with the airport contributing office space and FAA coordination. These are implementation goals; they do not establish a commissioned public range, standing aircraft acceptance envelope or generally available BVLOS permission.\n\nA company or education partner can approach Newport News EDA about the intended use case, project stage, aircraft, training needs and evaluation outputs. Ask which implementation partner and site are responsible, what infrastructure is ready, and how participants are selected. Existing club flying rules remain separate from future MIC testing. Confirm agreements, costs, airspace/site permissions, insurance, safety and schedule with the relevant operator before planning a demonstration.",
+        "contact_text": "Published Newport News EDA project inquiry route. Request the current MIC implementation/technical team and distinguish airport, club-field and future research access.",
+        "record_type": "program",
+        "address_line": "",
+        "postal_code": "",
+        "latitude": null,
+        "longitude": null,
+        "location_precision": "regional",
+        "location_method": "unmapped",
+        "location_role": "service-area",
+        "location_notes": "The initiative connects the airport and the club field. This program listing does not assign one pin or imply that either site offers public research access.",
+        "location_source_url": "https://newportnewsva.com/mic/",
+        "location_last_verified_at": "2026-12-11",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives",
+          "Workforce and talent"
+        ],
+        "short_description": "Funded Newport News initiative developing UAS and advanced air mobility workforce and research resources across two sites."
+      },
+      "reason": "Present the developing two-site program without a single test-site pin. Restore the reviewed overview and contact guidance."
+    },
+    {
+      "name": "Liquid Robotics Herndon Headquarters and Production",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing and supply chain",
+          "Manufacturing facilities"
+        ],
+        "contact_phone": "703-376-9300",
+        "short_description": "Documented former Herndon headquarters/production footprint; the company now lists Jessup, Maryland, and current Virginia production is unconfirmed.",
+        "website_url": "https://www.liquid-robotics.com/contact-us/"
+      },
+      "after": {
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing and supply chain"
+        ],
+        "contact_phone": "",
+        "short_description": "Documented former Herndon headquarters/production footprint; the company now lists Jessup, Maryland, and current Virginia production is unconfirmed.",
+        "website_url": "https://www.liquid-robotics.com/contact-us/"
+      },
+      "reason": "Do not treat the former Herndon location as a current production site or publish the historical phone."
+    },
+    {
+      "name": "Mid-Atlantic Regional Spaceport",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Physical infrastructure and logistics",
+          "Research and technical depth",
+          "Supporting ecosystem asset"
+        ],
+        "contact_url": "https://www.vedp.org/industry/unmanned-systems",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "short_description": "Virginia Spaceport Authority launch and payload-integration facilities at NASA Wallops. The operator's separate UAS airfield has its own record.",
+        "website_url": "https://www.vaspace.org/our-facilities"
+      },
+      "after": {
+        "strategic_categories": [
+          "Physical infrastructure and logistics",
+          "Research and technical depth",
+          "Supporting ecosystem asset"
+        ],
+        "contact_url": "https://www.vaspace.org/contact-us",
+        "contact_text": "Facility or operator public information",
+        "short_description": "Virginia Spaceport Authority launch and payload-integration facilities at NASA Wallops. The operator's separate UAS airfield has its own record.",
+        "website_url": "https://www.vaspace.org/our-facilities"
+      },
+      "reason": "Use the spaceport operator contact and retain the reviewed supporting infrastructure classification."
+    },
+    {
+      "name": "Newport News Shipbuilding",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing and supply chain",
+          "Manufacturing facilities",
+          "Supporting ecosystem asset"
+        ],
+        "short_description": "HII shipyard providing naval manufacturing, engineering and supplier-network context.",
+        "website_url": "https://www.hii.com/newport-news-shipbuilding"
+      },
+      "after": {
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Manufacturing and supply chain",
+          "Manufacturing facilities",
+          "Supporting ecosystem asset"
+        ],
+        "short_description": "HII shipyard providing naval manufacturing, engineering and supplier-network context.",
+        "website_url": "https://www.hii.com/newport-news-shipbuilding"
+      },
+      "reason": "Keep the reviewed supporting role without a conflicting core classification."
+    },
+    {
+      "name": "RapidFlight UAS Manufacturing Headquarters",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing facilities"
+        ],
+        "short_description": "Historical Manassas UAS design and additive-manufacturing facility; selected technology and assets were acquired by AEVEX in 2025.",
+        "website_url": "https://aevex.com/aevex-launches-drone-factory-of-the-future-and-expands-its-robust-uas-portfolio-through-the-acquisition-of-select-assets-from-rapidflight/"
+      },
+      "after": {
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset"
+        ],
+        "short_description": "Historical Manassas UAS design and additive-manufacturing facility; selected technology and assets were acquired by AEVEX in 2025.",
+        "website_url": "https://aevex.com/aevex-launches-drone-factory-of-the-future-and-expands-its-robust-uas-portfolio-through-the-acquisition-of-select-assets-from-rapidflight/"
+      },
+      "reason": "Keep the historical facility profile without classifying it as a current manufacturing site."
+    },
+    {
+      "name": "Virginia Modeling, Analysis and Simulation Center",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_email": "bezell@odu.edu",
+        "contact_phone": "757-638-4439",
+        "short_description": "ODU research center with virtual-environment, robotics, and unmanned-surface-vehicle work.",
+        "website_url": "https://vmasc.org/"
+      },
+      "after": {
+        "contact_email": "",
+        "contact_phone": "",
+        "short_description": "ODU research center with virtual-environment, robotics, and unmanned-surface-vehicle work.",
+        "website_url": "https://vmasc.org/"
+      },
+      "reason": "Keep the reviewed public inquiry route and remove the unconfirmed legacy contact."
+    },
+    {
+      "name": "Virginia Smart Community Testbed",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Programs and initiatives",
+          "Supporting ecosystem asset"
+        ],
+        "short_description": "Stafford public-private pilot program with documented public-safety drone and ground-robot demonstrations.",
+        "website_url": "https://vatestbed.com/"
+      },
+      "after": {
+        "strategic_categories": [
+          "Programs and initiatives",
+          "Supporting ecosystem asset"
+        ],
+        "short_description": "Stafford public-private pilot program with documented public-safety drone and ground-robot demonstrations.",
+        "website_url": "https://vatestbed.com/"
+      },
+      "reason": "Keep the reviewed supporting role without a conflicting core classification."
+    },
+    {
+      "name": "Wrap Technologies Norton Manufacturing Headquarters",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Core unmanned-systems asset",
+          "Manufacturing and supply chain",
+          "Supporting ecosystem asset"
+        ],
+        "short_description": "Counter-drone program in development. Wrap operates an assembly and shipping facility in Norton, but has not confirmed drone production there.",
+        "website_url": "https://ir.wrap.com/news-releases/news-release-details/wrap-technologies-opens-new-virginia-facility-scale-bolawrapr"
+      },
+      "after": {
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Manufacturing and supply chain",
+          "Supporting ecosystem asset"
+        ],
+        "short_description": "Counter-drone program in development. Wrap operates an assembly and shipping facility in Norton, but has not confirmed drone production there.",
+        "website_url": "https://ir.wrap.com/news-releases/news-release-details/wrap-technologies-opens-new-virginia-facility-scale-bolawrapr"
+      },
+      "reason": "Keep the reviewed supporting role without a conflicting core classification."
+    },
+    {
+      "name": "Xelevate Leesburg Unmanned Systems Facility",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_email": "jburkel@xelevateus.com",
+        "short_description": "Dedicated Loudoun County facility for unmanned-systems testing, development, training, and demonstrations.",
+        "website_url": "https://xelevateus.com/leesburg-virginia/"
+      },
+      "after": {
+        "contact_email": "",
+        "short_description": "Dedicated Loudoun County facility for unmanned-systems testing, development, training, and demonstrations.",
+        "website_url": "https://xelevateus.com/leesburg-virginia/"
+      },
+      "reason": "Keep the reviewed public inquiry route and remove the unconfirmed legacy contact."
+    },
+    {
+      "name": "Zenith Aerotech",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_phone": "540-456-1147",
+        "short_description": "Virginia manufacturer of tethered unmanned aircraft systems for public-safety, defense, and industrial applications.",
+        "website_url": "https://zenithaerotech.com/"
+      },
+      "after": {
+        "contact_phone": "",
+        "short_description": "Virginia manufacturer of tethered unmanned aircraft systems for public-safety, defense, and industrial applications.",
+        "website_url": "https://zenithaerotech.com/"
+      },
+      "reason": "Keep the reviewed public inquiry route and remove the unconfirmed legacy contact."
+    },
+    {
+      "name": "Adaptive Aerospace Group",
+      "provenance": "curated-public-source",
+      "before": {
+        "capabilities": [
+          "Operations, maintenance, and sustainment",
+          "Systems engineering and integration"
+        ],
+        "short_description": "Hampton aerospace engineering company providing uncrewed-aircraft-system design and technical services.",
+        "website_url": "https://adaptiveaero.com/"
+      },
+      "after": {
+        "capabilities": [
+          "Manufacturing, materials, and prototyping",
+          "Operations, maintenance, and sustainment",
+          "Systems engineering and integration"
+        ],
+        "short_description": "Hampton aerospace engineering company providing uncrewed-aircraft-system design and technical services.",
+        "website_url": "https://adaptiveaero.com/"
+      },
+      "reason": "Restore the reviewed prototyping capability alongside integration and sustainment."
+    },
+    {
+      "name": "Commander, Helicopter Sea Combat Wing Atlantic",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Supporting ecosystem asset"
+        ],
+        "short_description": "Norfolk-area Navy aviation administration with publicly documented uncrewed aviation responsibilities.",
+        "website_url": "https://www.airlant.usff.navy.mil/comhelseacombatwinglant/"
+      },
+      "after": {
+        "strategic_categories": [
+          "Supporting ecosystem asset"
+        ],
+        "short_description": "Norfolk-area Navy aviation administration with publicly documented uncrewed aviation responsibilities.",
+        "website_url": "https://www.airlant.usff.navy.mil/comhelseacombatwinglant/"
+      },
+      "reason": "Keep the reviewed supporting role without a conflicting core classification."
+    },
+    {
+      "name": "Defense Supply Center Richmond",
+      "provenance": "virginia-military-factbook",
+      "before": {
+        "contact_url": "https://www.vada.virginia.gov/media/governorvirginiagov/secretary-of-veterans-and-defense-affairs/pdf/VA-FactBook_WEB_2020-10-19-CSG.pdf",
+        "short_description": "Defense Logistics Agency installation supporting federal logistics organizations in the Richmond area.",
+        "website_url": "https://www.dla.mil/Aviation/Installation/History/"
+      },
+      "after": {
+        "contact_url": "https://www.dla.mil/Aviation/Installation/Visitors-and-ID-Office/",
+        "short_description": "Defense Logistics Agency installation supporting federal logistics organizations in the Richmond area.",
+        "website_url": "https://www.dla.mil/Aviation/Installation/History/"
+      },
+      "reason": "Use the published agency inquiry route instead of the statewide factbook."
+    },
+    {
+      "name": "Emory & Henry University",
+      "provenance": "university-institution",
+      "before": {
+        "website_url": "https://www.ehc.edu/about/",
+        "contact_url": "https://www.emoryhenry.edu/academics/geography-earth-and-environmental-sciences/resources-opportunities/",
+        "short_description": "Emory campus with a cataloged environmental studies course in remote-pilot exam preparation."
+      },
+      "after": {
+        "website_url": "https://www.emoryhenry.edu/",
+        "contact_url": "https://www.emoryhenry.edu/academics/geography-earth-and-environmental-sciences/resources-opportunities/",
+        "short_description": "Emory campus with a cataloged environmental studies course in remote-pilot exam preparation."
+      },
+      "reason": "Use the institution homepage for the website and retain the reviewed contact route."
+    },
+    {
+      "name": "Fort Lee",
+      "provenance": "virginia-military-factbook",
+      "before": {
+        "website_url": "https://home.army.mil/greggadams/",
+        "short_description": "Virginia Army installation associated with logistics education and sustainment organizations."
+      },
+      "after": {
+        "website_url": "https://home.army.mil/lee/",
+        "short_description": "Virginia Army installation associated with logistics education and sustainment organizations."
+      },
+      "reason": "Use the current installation website rather than a former site or renaming article."
+    },
+    {
+      "name": "Fort Pickett",
+      "provenance": "virginia-military-factbook",
+      "before": {
+        "website_url": "https://www.army.mil/article-amp/264025/virginia_guards_fort_pickett_to_be_redesignated_fort_barfoot",
+        "short_description": "Virginia National Guard training installation near Blackstone, formerly known as Fort Barfoot."
+      },
+      "after": {
+        "website_url": "https://va.ng.mil/Installations/Fort-Pickett/",
+        "short_description": "Virginia National Guard training installation near Blackstone, formerly known as Fort Barfoot."
+      },
+      "reason": "Use the current installation website rather than a former site or renaming article."
+    },
+    {
+      "name": "George Mason University",
+      "provenance": "university-institution",
+      "before": {
+        "website_url": "https://www.gmu.edu/about/key-facts",
+        "contact_url": "https://electrical.gmu.edu/about/contact-us",
+        "short_description": "Fairfax university working on coordinated robotics and the feasibility of drones for emergency response."
+      },
+      "after": {
+        "website_url": "https://www.gmu.edu/",
+        "contact_url": "https://electrical.gmu.edu/about/contact-us",
+        "short_description": "Fairfax university working on coordinated robotics and the feasibility of drones for emergency response."
+      },
+      "reason": "Use the institution homepage for the website and retain the reviewed contact route."
+    },
+    {
+      "name": "James Madison University",
+      "provenance": "university-institution",
+      "before": {
+        "website_url": "https://www.jmu.edu/about/index.shtml",
+        "contact_url": "https://www.jmu.edu/cise/industry-partners-program/index.shtml",
+        "short_description": "Harrisonburg university with student drone research and an industry partnership program."
+      },
+      "after": {
+        "website_url": "https://www.jmu.edu/index.shtml",
+        "contact_url": "https://www.jmu.edu/cise/industry-partners-program/index.shtml",
+        "short_description": "Harrisonburg university with student drone research and an industry partnership program."
+      },
+      "reason": "Use the institution homepage for the website and retain the reviewed contact route."
+    },
+    {
+      "name": "Liberty University",
+      "provenance": "university-institution",
+      "before": {
+        "website_url": "https://www.liberty.edu/about/",
+        "contact_url": "https://www.liberty.edu/aeronautics/unmanned-aerial-systems/",
+        "short_description": "Lynchburg university with degree pathways in unmanned aircraft operations and aviation maintenance."
+      },
+      "after": {
+        "website_url": "https://www.liberty.edu/",
+        "contact_url": "https://www.liberty.edu/aeronautics/unmanned-aerial-systems/",
+        "short_description": "Lynchburg university with degree pathways in unmanned aircraft operations and aviation maintenance."
+      },
+      "reason": "Use the institution homepage for the website and retain the reviewed contact route."
+    },
+    {
+      "name": "Longwood University",
+      "provenance": "university-institution",
+      "before": {
+        "website_url": "https://www.longwood.edu/about/",
+        "contact_url": "https://www.seedva.org/",
+        "short_description": "Longwood students can explore product design and prototyping through the SEED Innovation Hub in Farmville."
+      },
+      "after": {
+        "website_url": "https://www.longwood.edu/",
+        "contact_url": "https://www.seedva.org/",
+        "short_description": "Longwood students can explore product design and prototyping through the SEED Innovation Hub in Farmville."
+      },
+      "reason": "Use the institution homepage for the website and retain the reviewed contact route."
+    },
+    {
+      "name": "National Geospatial-Intelligence Agency Springfield",
+      "provenance": "virginia-military-factbook",
+      "before": {
+        "contact_url": "https://www.vada.virginia.gov/media/governorvirginiagov/secretary-of-veterans-and-defense-affairs/pdf/VA-FactBook_WEB_2020-10-19-CSG.pdf",
+        "short_description": "National Geospatial-Intelligence Agency office in Springfield with public industry and university engagement channels.",
+        "website_url": "https://www.nga.mil/index.html"
+      },
+      "after": {
+        "contact_url": "https://www.nga.mil/contact/Contact_Us.html",
+        "short_description": "National Geospatial-Intelligence Agency office in Springfield with public industry and university engagement channels.",
+        "website_url": "https://www.nga.mil/index.html"
+      },
+      "reason": "Use the published agency inquiry route instead of the statewide factbook."
+    },
+    {
+      "name": "Norfolk State University",
+      "provenance": "university-institution",
+      "before": {
+        "website_url": "https://www.nsu.edu/About",
+        "contact_url": "https://www.nsu.edu/Admissions-Aid",
+        "short_description": "Norfolk State University lists drone photography courses and has reported research on autonomy."
+      },
+      "after": {
+        "website_url": "https://www.nsu.edu/",
+        "contact_url": "https://www.nsu.edu/Admissions-Aid",
+        "short_description": "Norfolk State University lists drone photography courses and has reported research on autonomy."
+      },
+      "reason": "Use the institution homepage for the website and retain the reviewed contact route."
+    },
+    {
+      "name": "Old Dominion University",
+      "provenance": "university-institution",
+      "before": {
+        "website_url": "https://www.odu.edu/about",
+        "contact_url": "https://www.odu.edu/risk-management/advisories/uas-drones",
+        "short_description": "Old Dominion University connects teams with maritime autonomy research and manages drone requests on university property."
+      },
+      "after": {
+        "website_url": "https://www.odu.edu/",
+        "contact_url": "https://www.odu.edu/risk-management/advisories/uas-drones",
+        "short_description": "Old Dominion University connects teams with maritime autonomy research and manages drone requests on university property."
+      },
+      "reason": "Use the institution homepage for the website and retain the reviewed contact route."
+    },
+    {
+      "name": "Radford University",
+      "provenance": "university-institution",
+      "before": {
+        "website_url": "https://www.radford.edu/about/",
+        "contact_url": "https://www.radford.edu/admissions/",
+        "short_description": "Radford University offers a minor in Unmanned Aerial Systems to students across majors."
+      },
+      "after": {
+        "website_url": "https://www.radford.edu/",
+        "contact_url": "https://www.radford.edu/admissions/",
+        "short_description": "Radford University offers a minor in Unmanned Aerial Systems to students across majors."
+      },
+      "reason": "Use the institution homepage for the website and retain the reviewed contact route."
+    },
+    {
+      "name": "Rivanna Station",
+      "provenance": "virginia-military-factbook",
+      "before": {
+        "contact_url": "https://www.vada.virginia.gov/media/governorvirginiagov/secretary-of-veterans-and-defense-affairs/pdf/VA-FactBook_WEB_2020-10-19-CSG.pdf",
+        "short_description": "Federal installation in Albemarle County, included for regional context in the Charlottesville area.",
+        "website_url": ""
+      },
+      "after": {
+        "contact_url": "https://home.army.mil/belvoir/contact/phonebook",
+        "short_description": "Federal installation in Albemarle County, included for regional context in the Charlottesville area.",
+        "website_url": ""
+      },
+      "reason": "Use the published agency inquiry route instead of the statewide factbook."
+    },
+    {
+      "name": "Shenandoah University",
+      "provenance": "university-institution",
+      "before": {
+        "website_url": "https://www.su.edu/about/",
+        "contact_url": "https://www.su.edu/scil/projects/drone-vr/",
+        "short_description": "Shenandoah University's Center for Immersive Learning developed Drone VR, a simulation for UAS students."
+      },
+      "after": {
+        "website_url": "https://www.su.edu/",
+        "contact_url": "https://www.su.edu/scil/projects/drone-vr/",
+        "short_description": "Shenandoah University's Center for Immersive Learning developed Drone VR, a simulation for UAS students."
+      },
+      "reason": "Use the institution homepage for the website and retain the reviewed contact route."
+    },
+    {
+      "name": "Shenandoah Valley Rgnl",
+      "provenance": "faa-public-airport",
+      "before": {
+        "city": "Staunton / Waynesboro / Harrisonburg",
+        "short_description": "Shenandoah Valley Regional Airport (SHD) offers commercial air service and general aviation support in Weyers Cave.",
+        "address_line": "77 Aviation Circle"
+      },
+      "after": {
+        "city": "Weyers Cave",
+        "short_description": "Shenandoah Valley Regional Airport (SHD) offers commercial air service and general aviation support in Weyers Cave.",
+        "address_line": "77 Aviation Circle"
+      },
+      "reason": "Align the FAA reference point with the reviewed airport locality and regional grouping."
+    },
+    {
+      "name": "Tappahannock/Essex County",
+      "provenance": "faa-public-airport",
+      "before": {
+        "region": "Greater Richmond",
+        "short_description": "Tappahannock-Essex County Airport (XSA) serves general aviation visitors in Essex County.",
+        "address_line": "1450 Aviation Road"
+      },
+      "after": {
+        "region": "Fredericksburg Region",
+        "short_description": "Tappahannock-Essex County Airport (XSA) serves general aviation visitors in Essex County.",
+        "address_line": "1450 Aviation Road"
+      },
+      "reason": "Align the FAA reference point with the reviewed airport locality and regional grouping."
+    },
+    {
+      "name": "Tazewell County",
+      "provenance": "faa-public-airport",
+      "before": {
+        "city": "Richlands",
+        "short_description": "Tazewell County Airport (JFZ) is a general aviation airport in Cedar Bluff with a paved runway and fueling services.",
+        "address_line": "2200 Airport Road"
+      },
+      "after": {
+        "city": "Cedar Bluff",
+        "short_description": "Tazewell County Airport (JFZ) is a general aviation airport in Cedar Bluff with a paved runway and fueling services.",
+        "address_line": "2200 Airport Road"
+      },
+      "reason": "Align the FAA reference point with the reviewed airport locality and regional grouping."
+    },
+    {
+      "name": "Tri Cities Exec/Dinwiddie County",
+      "provenance": "faa-public-airport",
+      "before": {
+        "region": "Southside Virginia",
+        "short_description": "Tri-Cities Executive Airport (PTB) serves general aviation in Dinwiddie County near Petersburg.",
+        "address_line": "6775 Beck-Chappell Drive"
+      },
+      "after": {
+        "region": "Greater Richmond",
+        "short_description": "Tri-Cities Executive Airport (PTB) serves general aviation in Dinwiddie County near Petersburg.",
+        "address_line": "6775 Beck-Chappell Drive"
+      },
+      "reason": "Align the FAA reference point with the reviewed airport locality and regional grouping."
+    },
+    {
+      "name": "Twin County",
+      "provenance": "faa-public-airport",
+      "before": {
+        "city": "Galax Hillsville",
+        "region": "New River Valley",
+        "short_description": "Twin County Airport (HLX) serves the Galax, Carroll County and Grayson County area from Hillsville.",
+        "address_line": "504 Hangar Road"
+      },
+      "after": {
+        "city": "Hillsville",
+        "region": "Southwest Virginia",
+        "short_description": "Twin County Airport (HLX) serves the Galax, Carroll County and Grayson County area from Hillsville.",
+        "address_line": "504 Hangar Road"
+      },
+      "reason": "Align the FAA reference point with the reviewed airport locality and regional grouping."
+    },
+    {
+      "name": "University of Virginia",
+      "provenance": "university-institution",
+      "before": {
+        "website_url": "https://www.virginia.edu/about-uva/",
+        "contact_url": "https://www.virginia.edu/contact-us/",
+        "short_description": "University of Virginia researchers study robotics, machine learning and control of autonomous systems through the Link Lab."
+      },
+      "after": {
+        "website_url": "https://www.virginia.edu/",
+        "contact_url": "https://www.virginia.edu/contact-us/",
+        "short_description": "University of Virginia researchers study robotics, machine learning and control of autonomous systems through the Link Lab."
+      },
+      "reason": "Use the institution homepage for the website and retain the reviewed contact route."
+    },
+    {
+      "name": "University of Virginia's College at Wise",
+      "provenance": "university-institution",
+      "before": {
+        "website_url": "https://www.uvawise.edu/about",
+        "contact_url": "https://www.uvawise.edu/visit/map-directions",
+        "short_description": "UVA Wise students can gain experience in GIS and field mapping through community projects."
+      },
+      "after": {
+        "website_url": "https://www.uvawise.edu/",
+        "contact_url": "https://www.uvawise.edu/visit/map-directions",
+        "short_description": "UVA Wise students can gain experience in GIS and field mapping through community projects."
+      },
+      "reason": "Use the institution homepage for the website and retain the reviewed contact route."
+    },
+    {
+      "name": "Virginia Commonwealth University",
+      "provenance": "university-institution",
+      "before": {
+        "website_url": "https://www.vcu.edu/about-vcu/",
+        "contact_url": "https://egr.vcu.edu/directory/robert.klenke/",
+        "short_description": "Virginia Commonwealth University researchers study collaborative unmanned aircraft, autonomous vehicles and coordinated robotics."
+      },
+      "after": {
+        "website_url": "https://www.vcu.edu/",
+        "contact_url": "https://egr.vcu.edu/directory/robert.klenke/",
+        "short_description": "Virginia Commonwealth University researchers study collaborative unmanned aircraft, autonomous vehicles and coordinated robotics."
+      },
+      "reason": "Use the institution homepage for the website and retain the reviewed contact route."
+    },
+    {
+      "name": "Virginia Military Institute",
+      "provenance": "university-institution",
+      "before": {
+        "website_url": "https://www.vmi.edu/about/",
+        "contact_url": "https://www.vmi.edu/admissions/",
+        "short_description": "Virginia Military Institute has documented cadet drone surveying exercises and undergraduate research on unmanned aircraft."
+      },
+      "after": {
+        "website_url": "https://www.vmi.edu/",
+        "contact_url": "https://www.vmi.edu/admissions/",
+        "short_description": "Virginia Military Institute has documented cadet drone surveying exercises and undergraduate research on unmanned aircraft."
+      },
+      "reason": "Use the institution homepage for the website and retain the reviewed contact route."
+    },
+    {
+      "name": "Virginia State University",
+      "provenance": "university-institution",
+      "before": {
+        "website_url": "https://www.vsu.edu/about/",
+        "contact_url": "https://www.ext.vsu.edu/sfop-contact",
+        "short_description": "Virginia State University's Small Farm Outreach Program helps growers use drone imagery to assess field conditions."
+      },
+      "after": {
+        "website_url": "https://www.vsu.edu/",
+        "contact_url": "https://www.ext.vsu.edu/sfop-contact",
+        "short_description": "Virginia State University's Small Farm Outreach Program helps growers use drone imagery to assess field conditions."
+      },
+      "reason": "Use the institution homepage for the website and retain the reviewed contact route."
+    },
+    {
+      "name": "Virginia Tech",
+      "provenance": "university-institution",
+      "before": {
+        "website_url": "https://www.vt.edu/about.html",
+        "contact_url": "https://maap.ictas.vt.edu/Contact.html",
+        "short_description": "Virginia Tech hosts the FAA-designated Mid-Atlantic Aviation Partnership test site and a network of autonomy and robotics laboratories."
+      },
+      "after": {
+        "website_url": "https://www.vt.edu/",
+        "contact_url": "https://maap.ictas.vt.edu/Contact.html",
+        "short_description": "Virginia Tech hosts the FAA-designated Mid-Atlantic Aviation Partnership test site and a network of autonomy and robotics laboratories."
+      },
+      "reason": "Use the institution homepage for the website and retain the reviewed contact route."
+    },
+    {
+      "name": "Warrenton/Fauquier",
+      "provenance": "faa-public-airport",
+      "before": {
+        "contact_email": "tbd@fauquiercounty.gov",
+        "city": "Warrenton",
+        "short_description": "Fauquier County's general aviation airport in Midland (HWY) participates in Virginia's drone integration project.",
+        "address_line": "1533 Iris Trail"
+      },
+      "after": {
+        "contact_email": "Stacey.Williams.air@fauquiercounty.gov",
+        "city": "Midland",
+        "short_description": "Fauquier County's general aviation airport in Midland (HWY) participates in Virginia's drone integration project.",
+        "address_line": "1533 Iris Trail"
+      },
+      "reason": "Align the FAA reference point with the reviewed airport locality and regional grouping. Replace the placeholder mailbox with the sponsor directory contact."
+    },
+    {
+      "name": "Washington Exec/Stafford Rgnl",
+      "provenance": "faa-public-airport",
+      "before": {
+        "city": "Stafford",
+        "short_description": "General aviation airport in Stafford County (RMN) with aircraft parking, ground support and a role in Virginia's drone integration project.",
+        "address_line": "95 Aviation Way"
+      },
+      "after": {
+        "city": "Fredericksburg",
+        "short_description": "General aviation airport in Stafford County (RMN) with aircraft parking, ground support and a role in Virginia's drone integration project.",
+        "address_line": "95 Aviation Way"
+      },
+      "reason": "Align the FAA reference point with the reviewed airport locality and regional grouping."
+    },
+    {
+      "name": "William & Mary",
+      "provenance": "university-institution",
+      "before": {
+        "website_url": "https://www.wm.edu/about/",
+        "contact_url": "https://www.wm.edu/offices/publicsafety/riskmanagement/uas-uav-drone-procedures/",
+        "short_description": "William & Mary researchers at the Virginia Institute of Marine Science use drones and mapping tools to study shorelines and wetlands."
+      },
+      "after": {
+        "website_url": "https://www.wm.edu/",
+        "contact_url": "https://www.wm.edu/offices/publicsafety/riskmanagement/uas-uav-drone-procedures/",
+        "short_description": "William & Mary researchers at the Virginia Institute of Marine Science use drones and mapping tools to study shorelines and wetlands."
+      },
+      "reason": "Use the institution homepage for the website and retain the reviewed contact route."
+    },
+    {
+      "name": "Winchester Rgnl",
+      "provenance": "faa-public-airport",
+      "before": {
+        "region": "Northern Virginia",
+        "short_description": "Winchester Regional Airport (OKV) offers aircraft parking and participates in Virginia's drone integration project.",
+        "address_line": "491 Airport Road"
+      },
+      "after": {
+        "region": "Shenandoah Valley",
+        "short_description": "Winchester Regional Airport (OKV) offers aircraft parking and participates in Virginia's drone integration project.",
+        "address_line": "491 Airport Road"
+      },
+      "reason": "Align the FAA reference point with the reviewed airport locality and regional grouping."
+    }
+  ]
+}

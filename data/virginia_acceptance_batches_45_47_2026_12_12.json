@@ -70,7 +70,23 @@
         "activity_last_verified_at": "2026-12-12",
         "platform_domains": []
       },
-      "reason": "Identify W91 as airport infrastructure and label the state-listed operator as the contact, not a UAS provider."
+      "reason": "Identify W91 as airport infrastructure and label the state-listed operator as the contact, not a UAS provider.",
+      "accepted_baselines": [
+        {
+          "short_description": "Operational public-use airport in Moneta (FAA identifier W91).",
+          "overview": "Smith Mountain Lake is an operational public-use airport listed by the FAA under identifier W91. The Virginia airport sponsor directory classifies the facility as General Aviation Local Service.",
+          "unmanned_systems_relevance": "Smith Mountain Lake is included as public aviation infrastructure serving Moneta. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+          "contact_text": "Smith Mountain Lake Airport LLC operator contact, as listed by Virginia DOAV.",
+          "location_last_verified_at": "2026-09-04",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ]
+        }
+      ]
     },
     {
       "name": "Southern Virginia Higher Education Center Robotics Training",
@@ -631,6 +647,20 @@
           "platform_domains": [
             "Unmanned aircraft systems"
           ]
+        },
+        {
+          "short_description": "Operational public-use airport in Tappahannock (FAA identifier XSA).",
+          "overview": "Tappahannock/Essex County is an operational public-use airport listed by the FAA under identifier XSA. The Virginia airport sponsor directory classifies the facility as General Aviation Regional.",
+          "unmanned_systems_relevance": "Tappahannock/Essex County is included as public aviation infrastructure serving Tappahannock. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+          "contact_text": "Airport public contact: Jim Evans, Manager",
+          "location_last_verified_at": "2026-09-04",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ]
         }
       ]
     },
@@ -676,6 +706,21 @@
         {
           "short_description": "Operational public-use airport in Cedar Bluff (FAA identifier JFZ).",
           "overview": "Tazewell County is an operational public-use airport listed by the FAA under identifier JFZ. The Virginia airport sponsor directory classifies the facility as General Aviation Community.",
+          "unmanned_systems_relevance": "Tazewell County is included as public aviation infrastructure serving Richlands. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+          "contact_url": "https://fly.tazewellcountyva.org/",
+          "contact_text": "Airport public contact: Jim French, Manager",
+          "location_last_verified_at": "2026-09-04",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ]
+        },
+        {
+          "short_description": "Operational public-use airport in Cedar Bluff (FAA identifier JFZ).",
+          "overview": "Tazewell County is an operational public-use airport listed by the FAA under identifier JFZ. The Virginia airport sponsor directory classifies the facility as General Aviation Regional.",
           "unmanned_systems_relevance": "Tazewell County is included as public aviation infrastructure serving Richlands. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
           "contact_url": "https://fly.tazewellcountyva.org/",
           "contact_text": "Airport public contact: Jim French, Manager",
@@ -746,6 +791,33 @@
             "title": "Army legal school: staff and education information"
           }
         }
+      ],
+      "accepted_baselines": [
+        {
+          "short_description": "The Judge Advocate General's Legal Center and School, a publicly documented military or federal installation in Charlottesville.",
+          "overview": "The Judge Advocate General's Legal Center and School, a publicly documented military or federal installation in Charlottesville. Public sources support its classification as a Virginia organization. Documented capabilities include Systems engineering and integration. Relevant mission areas include Force protection and installation security.",
+          "unmanned_systems_relevance": "The Judge Advocate General's Legal Center and School is included as documented federal or defense ecosystem presence in Charlottesville. Its map point is generalized and omits operational detail.",
+          "contact_url": "https://www.vada.virginia.gov/media/governorvirginiagov/secretary-of-veterans-and-defense-affairs/pdf/VA-FactBook_WEB_2020-10-19-CSG.pdf",
+          "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "contact_phone": "",
+          "location_notes": "",
+          "location_source_url": "",
+          "location_method": "",
+          "location_last_verified_at": null,
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Cross-domain autonomy"
+          ],
+          "capabilities": [
+            "Systems engineering and integration"
+          ],
+          "missions": [
+            "Force protection and installation security"
+          ]
+        }
       ]
     },
     {
@@ -797,6 +869,30 @@
             "url": "https://history.defense.gov/DOD-DOW-History/Pentagon/History/",
             "title": "Historical Office: the Pentagon building"
           }
+        }
+      ],
+      "accepted_baselines": [
+        {
+          "short_description": "The Pentagon, a publicly documented military or federal installation in Arlington.",
+          "overview": "The Pentagon, a publicly documented military or federal installation in Arlington. Public sources support its classification as a Virginia organization. Documented capabilities include Systems engineering and integration. Relevant mission areas include Force protection and installation security.",
+          "unmanned_systems_relevance": "The Pentagon is included as documented federal or defense ecosystem presence in Arlington. Its map point is generalized and omits operational detail.",
+          "website_url": "https://www.defense.gov/Pentagon-Tours/",
+          "contact_url": "https://www.vada.virginia.gov/media/governorvirginiagov/secretary-of-veterans-and-defense-affairs/pdf/VA-FactBook_WEB_2020-10-19-CSG.pdf",
+          "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "location_last_verified_at": "2026-09-16",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Cross-domain autonomy"
+          ],
+          "capabilities": [
+            "Systems engineering and integration"
+          ],
+          "missions": [
+            "Force protection and installation security"
+          ]
         }
       ]
     },
@@ -1748,6 +1844,72 @@
         {
           "url": "https://www.vedp.org/staff-directory?department=All&page=11",
           "title": "VEDP: aerospace business manager email"
+        }
+      ],
+      "accepted_baselines": [
+        {
+          "short_description": "Commonwealth economic-development authority providing business attraction, site selection, incentives, talent, and industry support for unmanned systems.",
+          "overview": "Commonwealth economic-development authority providing business attraction, site selection, incentives, talent, and industry support for unmanned systems. Public sources support its classification as a Virginia organization. Documented capabilities include Systems engineering and integration and Manufacturing, materials, and prototyping. Relevant mission areas include Training and experimentation.",
+          "unmanned_systems_relevance": "Provides documented economic-development coordination, business attraction, funding, site support, or partnership development relevant to Virginia's autonomy ecosystem.",
+          "contact_url": "https://www.vedp.org/staff-directory",
+          "contact_text": "Unmanned-systems business attraction and site-selection inquiries",
+          "contact_phone": "804-489-4391",
+          "location_notes": "",
+          "location_source_url": "",
+          "location_method": "",
+          "location_last_verified_at": null,
+          "activity_source_url": "https://www.vedp.org/industry/unmanned-systems",
+          "current_activity": "VEDP markets Virginia's unmanned-systems sector and provides companies with business intelligence, site-selection guidance, incentive support, and talent solutions.",
+          "activity_last_verified_at": "2026-08-11",
+          "platform_domains": [
+            "Cross-domain autonomy"
+          ],
+          "strategic_categories": [
+            "Manufacturing and supply chain",
+            "Programs and initiatives",
+            "State strategy and coordination",
+            "Supporting ecosystem asset"
+          ],
+          "missions": [
+            "Training and experimentation"
+          ],
+          "latitude": "37.537283",
+          "longitude": "-77.437109",
+          "location_precision": "exact",
+          "location_role": "",
+          "partnership_opportunities": "Domestic and international companies considering a Virginia location can use the industry-page contacts for confidential business-development assistance."
+        },
+        {
+          "short_description": "Commonwealth economic-development authority providing business attraction, site selection, incentives, talent, and industry support for unmanned systems.",
+          "overview": "Commonwealth economic-development authority providing business attraction, site selection, incentives, talent, and industry support for unmanned systems. Public sources support its classification as a Virginia organization. Documented capabilities include Systems engineering and integration and Manufacturing, materials, and prototyping. Relevant mission areas include Training and experimentation.",
+          "unmanned_systems_relevance": "Provides documented economic-development coordination, business attraction, funding, site support, or partnership development relevant to Virginia's autonomy ecosystem.",
+          "contact_url": "https://www.vedp.org/staff-directory",
+          "contact_text": "Unmanned-systems business attraction and site-selection inquiries",
+          "contact_phone": "804-489-4391",
+          "location_notes": "",
+          "location_source_url": "",
+          "location_method": "",
+          "location_last_verified_at": null,
+          "activity_source_url": "https://www.vedp.org/industry/unmanned-systems",
+          "current_activity": "VEDP markets Virginia's unmanned-systems sector and provides companies with business intelligence, site-selection guidance, incentive support, and talent solutions.",
+          "activity_last_verified_at": "2026-08-06",
+          "platform_domains": [
+            "Cross-domain autonomy"
+          ],
+          "strategic_categories": [
+            "Manufacturing and supply chain",
+            "Programs and initiatives",
+            "State strategy and coordination",
+            "Supporting ecosystem asset"
+          ],
+          "missions": [
+            "Training and experimentation"
+          ],
+          "latitude": "37.537283",
+          "longitude": "-77.437109",
+          "location_precision": "exact",
+          "location_role": "",
+          "partnership_opportunities": "Domestic and international companies considering a Virginia location can use the industry-page contacts for confidential business-development assistance."
         }
       ]
     },

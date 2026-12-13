@@ -364,6 +364,24 @@
             "Unmanned aircraft systems"
           ],
           "region": "Southside Virginia"
+        },
+        {
+          "short_description": "Operational public-use airport in Lynchburg (FAA identifier LYH).",
+          "overview": "Lynchburg Rgnl/Preston Glenn Fld is an operational public-use airport listed by the FAA under identifier LYH. The Virginia airport sponsor directory classifies the facility as Air Carrier.",
+          "unmanned_systems_relevance": "Lynchburg Rgnl/Preston Glenn Fld is included as public aviation infrastructure serving Lynchburg. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+          "contact_url": "https://flylyh.com/",
+          "contact_text": "Airport public contact: Andrew LaGala, Airport Director",
+          "contact_phone": "434-455-6089 ext. 1",
+          "contact_email": "andrew.lagala@lynchburgva.gov",
+          "location_last_verified_at": "2026-09-04",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ],
+          "region": "Lynchburg Region"
         }
       ]
     },
@@ -430,6 +448,34 @@
             "url": "https://www.quantico.marines.mil/Home/About/",
             "title": "Marine Corps Base Quantico: installation overview"
           }
+        }
+      ],
+      "accepted_baselines": [
+        {
+          "short_description": "Marine Corps Base Quantico, a publicly documented military or federal installation in Quantico.",
+          "overview": "Marine Corps Base Quantico, a publicly documented military or federal installation in Quantico. Public sources support its classification as a Virginia organization. Documented capabilities include Systems engineering and integration. Relevant mission areas include Force protection and installation security.",
+          "unmanned_systems_relevance": "Marine Corps Base Quantico is included as documented federal or defense ecosystem presence in Quantico. Its map point is generalized and omits operational detail.",
+          "website_url": "https://www.quantico.marines.mil/About/",
+          "contact_url": "https://www.vada.virginia.gov/media/governorvirginiagov/secretary-of-veterans-and-defense-affairs/pdf/VA-FactBook_WEB_2020-10-19-CSG.pdf",
+          "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "contact_email": "",
+          "location_role": "",
+          "location_notes": "Generalized public installation locality retained. A public contact or mailing address must not be confused with the installation boundary, autonomous-systems test area, or an unrestricted visitor entrance.",
+          "location_source_url": "https://www.quantico.marines.mil/About/",
+          "location_last_verified_at": "2026-09-16",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "capabilities": [
+            "Systems engineering and integration"
+          ],
+          "missions": [
+            "Force protection and installation security"
+          ],
+          "platform_domains": [
+            "Cross-domain autonomy"
+          ]
         }
       ]
     },
@@ -1001,6 +1047,23 @@
           ],
           "city": "West Point",
           "region": "Hampton Roads"
+        },
+        {
+          "short_description": "Operational public-use airport in Mattaponi (FAA identifier FYJ).",
+          "overview": "Middle Peninsula Rgnl is an operational public-use airport listed by the FAA under identifier FYJ. The Virginia airport sponsor directory classifies the facility as General Aviation Regional.",
+          "unmanned_systems_relevance": "Middle Peninsula Rgnl is included as public aviation infrastructure serving West Point. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+          "contact_text": "Airport public contact: Joel Mooney, Airport Manager",
+          "contact_email": "manager@fly-fyj.com",
+          "location_last_verified_at": "2026-09-04",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ],
+          "city": "West Point",
+          "region": "Hampton Roads"
         }
       ]
     },
@@ -1343,7 +1406,35 @@
         ],
         "platform_domains": []
       },
-      "reason": "Replace generic security and systems-integration labels with geospatial analysis and public engagement channels."
+      "reason": "Replace generic security and systems-integration labels with geospatial analysis and public engagement channels.",
+      "accepted_baselines": [
+        {
+          "short_description": "National Geospatial-Intelligence Agency Springfield, a publicly documented military or federal installation in Springfield.",
+          "overview": "National Geospatial-Intelligence Agency Springfield, a publicly documented military or federal installation in Springfield. Public sources support its classification as a Virginia organization. Documented capabilities include Systems engineering and integration. Relevant mission areas include Force protection and installation security.",
+          "unmanned_systems_relevance": "National Geospatial-Intelligence Agency Springfield is included as documented federal or defense ecosystem presence in Springfield. Its map point is generalized and omits operational detail.",
+          "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "contact_phone": "",
+          "contact_email": "",
+          "location_role": "",
+          "location_notes": "",
+          "location_source_url": "",
+          "location_last_verified_at": null,
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "search_aliases": "",
+          "capabilities": [
+            "Systems engineering and integration"
+          ],
+          "missions": [
+            "Force protection and installation security"
+          ],
+          "platform_domains": [
+            "Cross-domain autonomy"
+          ]
+        }
+      ]
     },
     {
       "name": "National Institute of Aerospace",
@@ -1795,6 +1886,34 @@
             "url": "https://ndw.cnic.navy.mil/Installations/NSA-South-Potomac/Installations/NSF-Dahlgren/",
             "title": "Naval Support Facility Dahlgren: official site"
           }
+        }
+      ],
+      "accepted_baselines": [
+        {
+          "short_description": "Naval Support Facility Dahlgren, a publicly documented military or federal installation in Dahlgren.",
+          "overview": "Naval Support Facility Dahlgren, a publicly documented military or federal installation in Dahlgren. Public sources support its classification as a Virginia organization. Documented capabilities include Systems engineering and integration. Relevant mission areas include Force protection and installation security.",
+          "unmanned_systems_relevance": "Naval Support Facility Dahlgren is included as documented federal or defense ecosystem presence in Dahlgren. Its map point is generalized and omits operational detail.",
+          "website_url": "https://cnrma.cnic.navy.mil/Installations/NSA-South-Potomac/",
+          "contact_url": "https://www.vada.virginia.gov/media/governorvirginiagov/secretary-of-veterans-and-defense-affairs/pdf/VA-FactBook_WEB_2020-10-19-CSG.pdf",
+          "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "contact_phone": "",
+          "contact_email": "",
+          "location_role": "",
+          "location_notes": "Generalized public installation locality retained. A public contact or mailing address must not be confused with the installation boundary, autonomous-systems test area, or an unrestricted visitor entrance.",
+          "location_source_url": "https://cnrma.cnic.navy.mil/Installations/NSA-South-Potomac/",
+          "location_last_verified_at": "2026-09-16",
+          "activity_source_url": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "capabilities": [
+            "Systems engineering and integration"
+          ],
+          "missions": [
+            "Force protection and installation security"
+          ],
+          "platform_domains": [
+            "Cross-domain autonomy"
+          ]
         }
       ]
     },
@@ -2357,6 +2476,36 @@
         {
           "url": "https://peninsulaairportcommission.org/wp-content/uploads/2026/03/2025-Annual-Report.pdf#page=12",
           "title": "Peninsula Airport Commission: 2025 annual report, AirCommerce Park"
+        }
+      ],
+      "accepted_baselines": [
+        {
+          "short_description": "Airport-property business park with corporate hangars, specialized military training facilities, and development capacity for aviation and UAS activity.",
+          "overview": "Airport-property business park with corporate hangars, specialized military training facilities, and development capacity for aviation and UAS activity. Public sources support its classification as a Virginia infrastructure. Documented capabilities include Manufacturing, materials, and prototyping and Operations, maintenance, and sustainment. Relevant mission areas include Training and experimentation and Logistics and contested logistics.",
+          "unmanned_systems_relevance": "Provides documented aviation-accessible land, facilities, or development capacity relevant to uncrewed-aircraft research, production, training, and operations.",
+          "contact_text": "Facility or operator public information",
+          "contact_phone": "800-274-8348",
+          "contact_email": "",
+          "location_notes": "",
+          "location_source_url": "",
+          "location_last_verified_at": null,
+          "current_activity": "Newport News and the Peninsula Airport Commission are advancing site-readiness work for aviation and aerospace development around the airport.",
+          "activity_last_verified_at": "2026-08-11",
+          "partnership_opportunities": "Aviation, aerospace, and UAS companies can contact Newport News Economic Development for current site information and project assistance.",
+          "development_notes": "The reviewed EDA page describes 280 available acres at AirCommerce Park West and 50 additional undeveloped acres at AirCommerce Park East. Only the 280 acres explicitly described as available are stored in the acreage field.",
+          "development_last_verified_at": "2026-08-11",
+          "location_method": "",
+          "capabilities": [
+            "Manufacturing, materials, and prototyping",
+            "Operations, maintenance, and sustainment"
+          ],
+          "missions": [
+            "Logistics and contested logistics",
+            "Training and experimentation"
+          ],
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ]
         }
       ]
     },

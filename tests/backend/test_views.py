@@ -262,6 +262,23 @@ class CoreViewTests(TestCase):
         self.assertNotContains(response, "records pending")
         self.assertNotContains(response, "<span>published assets</span>", html=True)
 
+    def test_garrison_bookmarks_follow_the_public_import_only(self):
+        asset = Asset.objects.create(
+            name="Fort Walker", record_type=Asset.RecordType.ORGANIZATION,
+            short_description="Public garrison profile.",
+            unmanned_systems_relevance="Regional context.",
+            internal_notes="Catalog provenance: virginia-military-factbook.",
+            status=Asset.Status.SOURCE_BACKED, visibility=Asset.Visibility.PUBLIC,
+        )
+        for current, alias in (("fort-walker", "fort-ap-hill"), ("fort-ap-hill", "fort-walker")):
+            asset.slug = current
+            asset.save()
+            url = reverse("core:asset-detail", kwargs={"slug": alias})
+            self.assertRedirects(self.client.get(url), asset.get_absolute_url())
+        asset.status = Asset.Status.ARCHIVED
+        asset.save()
+        self.assertEqual(self.client.get(url).status_code, 404)
+
     def test_asset_detail_preserves_profile_without_public_review_metadata(self):
         asset = Asset.objects.create(
             name="History Test Asset",

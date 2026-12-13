@@ -927,6 +927,32 @@
             "title": "Virginia DEQ: public environmental information for Radford"
           }
         }
+      ],
+      "accepted_baselines": [
+        {
+          "short_description": "Radford Army Ammunition Plant, a publicly documented military or federal installation in Radford.",
+          "overview": "Radford Army Ammunition Plant, a publicly documented military or federal installation in Radford. Public sources support its classification as a Virginia organization. Documented capabilities include Systems engineering and integration. Relevant mission areas include Force protection and installation security.",
+          "unmanned_systems_relevance": "Radford Army Ammunition Plant is included as documented federal or defense ecosystem presence in Radford. Its map point is generalized and omits operational detail.",
+          "website_url": "https://www.jmc.army.mil/Radford/About.aspx",
+          "contact_url": "https://www.vada.virginia.gov/media/governorvirginiagov/secretary-of-veterans-and-defense-affairs/pdf/VA-FactBook_WEB_2020-10-19-CSG.pdf",
+          "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "location_notes": "Generalized public installation locality retained. A public contact or mailing address must not be confused with the installation boundary, autonomous-systems test area, or an unrestricted visitor entrance.",
+          "location_source_url": "https://www.jmc.army.mil/Radford/About.aspx",
+          "location_last_verified_at": "2026-09-16",
+          "activity_source_url": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Cross-domain autonomy"
+          ],
+          "capabilities": [
+            "Systems engineering and integration"
+          ],
+          "missions": [
+            "Force protection and installation security"
+          ],
+          "location_role": ""
+        }
       ]
     },
     {
@@ -1410,6 +1436,21 @@
             "Unmanned aircraft systems"
           ],
           "address_line": "7511 Airfield Drive"
+        },
+        {
+          "short_description": "Operational public-use airport in Richmond (FAA identifier FCI).",
+          "overview": "Richmond Exec/Chesterfield County is an operational public-use airport listed by the FAA under identifier FCI. The Virginia airport sponsor directory classifies the facility as Reliever.",
+          "unmanned_systems_relevance": "Richmond Exec/Chesterfield County is included as public aviation infrastructure serving Richmond. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+          "contact_text": "Airport public contact: Jeremy Wilkinson, Airport Manager",
+          "location_last_verified_at": "2026-09-04",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ],
+          "address_line": "7511 Airfield Drive"
         }
       ]
     },
@@ -1643,7 +1684,36 @@
         "longitude": null,
         "location_role": "installation"
       },
-      "reason": "Remove a misleading city-center point and avoid substituting a general phonebook as the installation website. Keep administrative contact and Albemarle context."
+      "reason": "Remove a misleading city-center point and avoid substituting a general phonebook as the installation website. Keep administrative contact and Albemarle context.",
+      "accepted_baselines": [
+        {
+          "short_description": "Rivanna Station, a publicly documented military or federal installation in Charlottesville.",
+          "overview": "Rivanna Station, a publicly documented military or federal installation in Charlottesville. Public sources support its classification as a Virginia organization. Documented capabilities include Systems engineering and integration. Relevant mission areas include Force protection and installation security.",
+          "unmanned_systems_relevance": "Rivanna Station is included as documented federal or defense ecosystem presence in Charlottesville. Its map point is generalized and omits operational detail.",
+          "website_url": "https://home.army.mil/belvoir/contact/phonebook",
+          "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "location_notes": "Generalized public installation locality retained. A public contact or mailing address must not be confused with the installation boundary, autonomous-systems test area, or an unrestricted visitor entrance.",
+          "location_source_url": "https://home.army.mil/belvoir/contact/phonebook",
+          "location_method": "locality",
+          "location_last_verified_at": "2026-09-16",
+          "activity_source_url": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Cross-domain autonomy"
+          ],
+          "capabilities": [
+            "Systems engineering and integration"
+          ],
+          "missions": [
+            "Force protection and installation security"
+          ],
+          "city": "Charlottesville",
+          "latitude": "38.035000",
+          "longitude": "-78.503000",
+          "location_role": ""
+        }
+      ]
     },
     {
       "name": "Roanoke College",
@@ -1736,6 +1806,25 @@
         {
           "url": "https://flyroa.com/contact-us",
           "title": "Roanoke-Blacksburg Airport: address and commission contacts"
+        }
+      ],
+      "accepted_baselines": [
+        {
+          "short_description": "Operational public-use airport in Roanoke (FAA identifier ROA).",
+          "overview": "Roanoke-Blacksburg Regional Airport (ROA/KROA) is a public-use commercial airport in Class C airspace. The supplied September 2026 Smart Airspace briefing describes a temporary demonstration vertiport at the airport, flight validation, an instrument-procedure package submission and an Electra EL2 demonstration. This temporary project site is recorded separately from the airport; the supplied material does not establish a permanent vertiport location, unrestricted drone operations or a public AAM passenger service.\n\nPast demonstration: Roanoke-Blacksburg Regional Airport hosted a 2026 Virginia Smart Airspace demonstration with a temporary vertiport. The demonstration is not evidence of a permanent vertiport available to outside users or of a scheduled advanced air mobility service.",
+          "unmanned_systems_relevance": "Roanoke/Blacksburg Rgnl (Woodrum Fld) is included as public aviation infrastructure serving Roanoke. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+          "contact_url": "https://flyroa.com/",
+          "contact_text": "Airport public contact: Billie Jo Nipper, Operations Manager",
+          "contact_email": "billiejo.nipper@flyroa.com",
+          "contact_phone": "540-362-1999 ext. 260",
+          "location_last_verified_at": "2026-09-04",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ]
         }
       ]
     },
@@ -2039,6 +2128,82 @@
         {
           "url": "https://flyshd.com/contact-us/",
           "title": "Shenandoah Valley Airport: contact the airport office"
+        }
+      ],
+      "accepted_baselines": [
+        {
+          "short_description": "Aviation business and technology site at Shenandoah Valley Regional Airport with completed hangars and publicly documented expansion infrastructure.",
+          "overview": "Aviation business and technology site at Shenandoah Valley Regional Airport with completed hangars and publicly documented expansion infrastructure. Public sources support its classification as a Virginia infrastructure. Documented capabilities include Manufacturing, materials, and prototyping and Operations, maintenance, and sustainment. Relevant mission areas include Training and experimentation and Logistics and contested logistics.",
+          "unmanned_systems_relevance": "Provides documented aviation-accessible land, facilities, or development capacity relevant to uncrewed-aircraft research, production, training, and operations.",
+          "website_url": "https://cspdc.org/2023/11/27/shd-aviation-tech-park-holds-ribbon-cutting/",
+          "contact_url": "https://cspdc.org/2023/11/27/shd-aviation-tech-park-holds-ribbon-cutting/",
+          "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "contact_phone": "",
+          "location_notes": "",
+          "location_source_url": "",
+          "location_method": "",
+          "location_last_verified_at": null,
+          "activity_source_url": "https://cspdc.org/2023/11/27/shd-aviation-tech-park-holds-ribbon-cutting/",
+          "current_activity": "Two 14,000-square-foot corporate hangars are complete, and publicly funded utility work supports later phases of the Aviation Technology Park.",
+          "activity_last_verified_at": "2026-08-11",
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ],
+          "capabilities": [
+            "Manufacturing, materials, and prototyping",
+            "Operations, maintenance, and sustainment"
+          ],
+          "strategic_categories": [
+            "Manufacturing and supply chain",
+            "Physical infrastructure and logistics",
+            "Supporting ecosystem asset"
+          ],
+          "missions": [
+            "Logistics and contested logistics",
+            "Training and experimentation"
+          ],
+          "latitude": "38.263841",
+          "longitude": "-78.896447",
+          "development_notes": "The 58-acre park has two completed hangars. Its master plan identifies capacity for up to five additional hangars; this figure is a published site total, not a claim that all acreage is currently available.",
+          "development_last_verified_at": "2026-08-11",
+          "partnership_opportunities": "The airport describes the park as a site for aviation-related business growth; current space and project availability must be confirmed with the airport."
+        },
+        {
+          "short_description": "Aviation business and technology site at Shenandoah Valley Regional Airport with completed hangars and publicly documented expansion infrastructure.",
+          "overview": "Aviation business and technology site at Shenandoah Valley Regional Airport with completed hangars and publicly documented expansion infrastructure. Public sources support its classification as a Virginia infrastructure. Documented capabilities include Manufacturing, materials, and prototyping and Operations, maintenance, and sustainment. Relevant mission areas include Training and experimentation and Logistics and contested logistics.",
+          "unmanned_systems_relevance": "Provides documented aviation-accessible land, facilities, or development capacity relevant to uncrewed-aircraft research, production, training, and operations.",
+          "website_url": "https://cspdc.org/2023/11/27/shd-aviation-tech-park-holds-ribbon-cutting/",
+          "contact_url": "https://cspdc.org/2023/11/27/shd-aviation-tech-park-holds-ribbon-cutting/",
+          "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+          "contact_phone": "",
+          "location_notes": "",
+          "location_source_url": "",
+          "location_method": "",
+          "location_last_verified_at": null,
+          "activity_source_url": "https://cspdc.org/2023/11/27/shd-aviation-tech-park-holds-ribbon-cutting/",
+          "current_activity": "Two 14,000-square-foot corporate hangars are complete, and publicly funded utility work supports later phases of the Aviation Technology Park.",
+          "activity_last_verified_at": "2026-08-06",
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ],
+          "capabilities": [
+            "Manufacturing, materials, and prototyping",
+            "Operations, maintenance, and sustainment"
+          ],
+          "strategic_categories": [
+            "Manufacturing and supply chain",
+            "Physical infrastructure and logistics",
+            "Supporting ecosystem asset"
+          ],
+          "missions": [
+            "Logistics and contested logistics",
+            "Training and experimentation"
+          ],
+          "latitude": "38.263841",
+          "longitude": "-78.896447",
+          "development_notes": "The 58-acre park has two completed hangars. Its master plan identifies capacity for up to five additional hangars; this figure is a published site total, not a claim that all acreage is currently available.",
+          "development_last_verified_at": "2026-08-06",
+          "partnership_opportunities": "The airport describes the park as a site for aviation-related business growth; current space and project availability must be confirmed with the airport."
         }
       ]
     },
