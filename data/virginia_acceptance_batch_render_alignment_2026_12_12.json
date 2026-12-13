@@ -213,7 +213,20 @@
         "short_description": "Counter-drone program in development. Wrap operates an assembly and shipping facility in Norton, but has not confirmed drone production there.",
         "website_url": "https://ir.wrap.com/news-releases/news-release-details/wrap-technologies-opens-new-virginia-facility-scale-bolawrapr"
       },
-      "reason": "Keep the reviewed supporting role without a conflicting core classification."
+      "reason": "Keep the reviewed supporting role without a conflicting core classification.",
+      "accepted_baselines": [
+        {
+          "strategic_categories": [
+            "Companies and solution providers",
+            "Core unmanned-systems asset",
+            "Manufacturing and supply chain",
+            "Manufacturing facilities",
+            "Supporting ecosystem asset"
+          ],
+          "short_description": "Counter-drone program in development. Wrap operates an assembly and shipping facility in Norton, but has not confirmed drone production there.",
+          "website_url": "https://ir.wrap.com/news-releases/news-release-details/wrap-technologies-opens-new-virginia-facility-scale-bolawrapr"
+        }
+      ]
     },
     {
       "name": "Xelevate Leesburg Unmanned Systems Facility",
@@ -721,6 +734,50 @@
         "address_line": "491 Airport Road"
       },
       "reason": "Align the FAA reference point with the reviewed airport locality and regional grouping."
+    },
+    {
+      "name": "Fort Lee",
+      "provenance": "virginia-military-factbook",
+      "before": {
+        "short_description": "Virginia Army installation associated with logistics education and sustainment organizations.",
+        "website_url": "https://home.army.mil/lee/"
+      },
+      "after": {
+        "short_description": "Virginia Army installation associated with logistics education and sustainment organizations.",
+        "website_url": "https://home.army.mil/lee/"
+      },
+      "replace_sources": [
+        {
+          "old_url": "https://home.army.mil/greggadams/",
+          "source": {
+            "url": "https://home.army.mil/lee/",
+            "title": "U.S. Army Fort Lee"
+          }
+        }
+      ],
+      "reason": "Retire the previous installation name link in favor of the current official source, preserving editorial history."
+    },
+    {
+      "name": "Fort Pickett",
+      "provenance": "virginia-military-factbook",
+      "before": {
+        "short_description": "Virginia National Guard training installation near Blackstone, formerly known as Fort Barfoot.",
+        "website_url": "https://va.ng.mil/Installations/Fort-Pickett/"
+      },
+      "after": {
+        "short_description": "Virginia National Guard training installation near Blackstone, formerly known as Fort Barfoot.",
+        "website_url": "https://va.ng.mil/Installations/Fort-Pickett/"
+      },
+      "replace_sources": [
+        {
+          "old_url": "https://www.army.mil/article-amp/264025/virginia_guards_fort_pickett_to_be_redesignated_fort_barfoot",
+          "source": {
+            "url": "https://va.ng.mil/Installations/Fort-Pickett/",
+            "title": "Virginia National Guard Fort Pickett"
+          }
+        }
+      ],
+      "reason": "Retire the previous installation name link in favor of the current official source, preserving editorial history."
     }
   ]
 }

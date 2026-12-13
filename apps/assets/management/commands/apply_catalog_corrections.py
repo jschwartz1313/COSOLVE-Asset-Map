@@ -88,31 +88,48 @@ def protected_asset(asset):
     )
 
 
-def review_only_airport_repair(asset, item):
-    """Allow the approved MFV repair only on the unchanged legacy import."""
+def review_only_catalog_repair(asset, item):
+    """Match only pinned corrections for unchanged, previously reviewed imports."""
     if (
-        asset.slug != "accomack-county"
-        or asset.record_type != Asset.RecordType.INFRASTRUCTURE
-        or asset.city != "Melfa"
-        or asset.visibility != Asset.Visibility.PUBLIC
+        asset.visibility != Asset.Visibility.PUBLIC
         or asset.status not in Asset.public_status_values()
         or asset.review_assignee_id
         or asset.review_due_at
     ):
         return False
-    # Pin the full batch 31 item, including its accepted baselines. The ordinary
+    # Pin the full item, including its accepted baselines. The ordinary
     # correction key deliberately ignores those and is not sufficient here.
     digest = hashlib.sha256(json.dumps(item, sort_keys=True).encode()).hexdigest()
-    if digest != "6c5cad7541557d025d9281c3bd9559b484431d1483eee75cc1248170b88bd71b":
+    if (
+        digest == "6c5cad7541557d025d9281c3bd9559b484431d1483eee75cc1248170b88bd71b"
+        and asset.slug == "accomack-county"
+        and asset.record_type == Asset.RecordType.INFRASTRUCTURE
+        and asset.city == "Melfa"
+    ):
+        legacy = item["accepted_baselines"][-1]
+        history_fields = {"included_fields": set(legacy)}
+    elif (
+        digest == "7106dd8ec4726c8f418456a256470aef5cc450a56133ee0e819c809828936cec"
+        and asset.slug == "hampton-roads-mobility-innovation-center"
+        and asset.record_type == Asset.RecordType.OPERATING_ENVIRONMENT
+        and asset.city == "Newport News"
+        and not asset.review_comments.filter(author_id__isnull=False).exists()
+    ):
+        legacy = item["before"]
+        workflow = {
+            "reviewed_by", "reviewed_at", "review_notes", "last_verified_at",
+            "published_at", "updated_at", "status",
+        }
+        history_fields = {"excluded_fields": workflow}
+    else:
         return False
-    legacy = item["accepted_baselines"][-1]
     if not all(same_value(current_value(asset, k), v) for k, v in legacy.items()):
         return False
     # A verification toggle is not a field edit. Even a reverted staff change
     # to the profile or its platform tags requires manual reconciliation.
     for revision in asset.history.filter(history_user_id__isnull=False):
         previous = revision.prev_record
-        if not previous or revision.diff_against(previous, included_fields=set(legacy)).changes:
+        if not previous or revision.diff_against(previous, **history_fields).changes:
             return False
     return True
 
@@ -187,16 +204,16 @@ class Command(BaseCommand):
                 skipped += 1
                 continue
             asset = matches[0]
+            marker = f"{PREFIX} {key}"
+            if asset.review_comments.filter(body__startswith=marker).exists():
+                continue
             if (
                 asset.internal_notes != f"Catalog provenance: {item['provenance']}."
-                or (protected_asset(asset) and not review_only_airport_repair(asset, item))
+                or (protected_asset(asset) and not review_only_catalog_repair(asset, item))
                 or (archive and asset.is_vipc_portfolio)
             ):
                 self.stdout.write(f"Preserved correction {key}; catalog ownership guard.")
                 skipped += 1
-                continue
-            marker = f"{PREFIX} {key}"
-            if asset.review_comments.filter(body__startswith=marker).exists():
                 continue
             # Treat location/text groups atomically: never combine staff and catalog coordinates.
             current = {field: current_value(asset, field) for field in before}

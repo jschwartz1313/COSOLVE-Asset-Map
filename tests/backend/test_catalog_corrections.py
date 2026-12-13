@@ -106,6 +106,47 @@ class CatalogCorrectionTests(TestCase):
         self.assertFalse(self.asset.sources.filter(is_public=True).exists())
         self.assertEqual(self.asset.website_url, self.item["accepted_baselines"][-1]["website_url"])
 
+    def legacy_mobility_center(self):
+        path = settings.BASE_DIR / "data/virginia_acceptance_batch_render_alignment_2026_12_12.json"
+        self.item = next(row for row in json.loads(path.read_text())["corrections"]
+                         if row["name"] == "Hampton Roads Mobility Innovation Center")
+        legacy = self.item["before"]
+        self.asset = Asset.objects.create(
+            name=self.item["name"], city="Newport News", state="VA",
+            status="source-backed", visibility="public",
+            internal_notes="Catalog provenance: curated-public-source.",
+            unmanned_systems_relevance="Developing aviation program.",
+            **{k: v for k, v in legacy.items() if k != "strategic_categories"},
+        )
+        self.asset.strategic_categories.set([
+            StrategicCategory.objects.get_or_create(name=name)[0]
+            for name in legacy["strategic_categories"]
+        ])
+        self.asset._history_user = get_user_model().objects.create_user("reviewer")
+        self.asset.review_notes = "Reviewed the import"
+        self.asset.save()
+
+    def test_mobility_center_only_reclassifies_the_exact_unedited_import(self):
+        self.legacy_mobility_center()
+        self.assertIn("Applied 0", self.apply([{**self.item, "reason": "Different change"}]))
+        self.assertIn("Applied 1", self.apply())
+        self.assertEqual(self.asset.review_notes, "Reviewed the import")
+        self.assertEqual(self.asset.record_type, "program")
+        self.assertIsNone(self.asset.latitude)
+        self.assertIsNone(self.asset.longitude)
+        self.assertFalse(self.asset.strategic_categories.filter(
+            name="Test and operational environments"
+        ).exists())
+        self.assertIn("Applied 0", self.apply())
+
+    def test_mobility_center_preserves_even_reverted_staff_edits(self):
+        self.legacy_mobility_center()
+        for value in ["Staff revision", self.item["before"]["overview"]]:
+            self.asset.overview = value
+            self.asset.save()
+        self.assertIn("Applied 0", self.apply())
+        self.assertEqual(self.asset.record_type, "operating-environment")
+
     def test_conflict_reports_closest_field_names_without_edit_values(self):
         self.item["accepted_baselines"] = [{**self.item["before"], "longitude": -78}]
         self.asset.city = "Unpublished change"
