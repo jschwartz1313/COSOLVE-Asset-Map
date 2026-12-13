@@ -13,13 +13,18 @@ export function currentProfiles(batch) {
   const profiles = new Map();
   for (const path of batches.slice(start)) {
     const { corrections } = JSON.parse(readFileSync(new URL(path, root)));
-    for (const { name, after } of corrections) {
+    for (const { name, after, archive_out_of_scope } of corrections) {
       if (path === batches[start] || profiles.has(name)) {
-        profiles.set(name, { ...profiles.get(name), ...after });
+        const prior = profiles.get(name);
+        profiles.set(name, {
+          name,
+          after: { ...prior?.after, ...after },
+          archived: Boolean(prior?.archived || archive_out_of_scope),
+        });
       }
     }
   }
-  return [...profiles].map(([name, after]) => ({ name, after }));
+  return [...profiles.values()];
 }
 
 export async function expectContactRoute(page, expectedURL) {

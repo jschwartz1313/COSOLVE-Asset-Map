@@ -14,7 +14,11 @@ test('30 remaining facility profiles render practical detail and fit desktop and
     const parent=merged.find(item=>item.name===change.name);
     if(parent){
       expect(new URL(page.url()).pathname).toBe(`/assets/${parent.parent}/`);
-      await expect(page.locator('.overview-section')).toContainText(parent.summary);
+      // VMI now summarizes both cadet projects in one institutional profile.
+      const evidence = parent.parent === 'virginia-military-institute'
+        ? 'In 2026 VMI also profiled a summer research survey of drone detection methods'
+        : parent.summary;
+      await expect(page.locator('.overview-section')).toContainText(evidence);
       continue;
     }
     await expect(page.locator('.overview-section')).toContainText(change.after.overview.split('\n\n')[0]);
@@ -34,7 +38,7 @@ test('30 remaining facility profiles render practical detail and fit desktop and
 test('specific manufacturing and equipment terms find enriched profiles',async({page})=>{
   for(const [query,name] of [
     ['traceable calibration','Industrial Control Specialties'],
-    ['photovoltaic','Polaris Semiconductor'],
+    ['low-noise voltage regulators','Polaris Semiconductor'],
     ['FlexBE','CNU Capable Humanitarian Robotics and Intelligent Systems Lab'],
   ]){
     await page.goto(`/directory/?q=${encodeURIComponent(query)}`);

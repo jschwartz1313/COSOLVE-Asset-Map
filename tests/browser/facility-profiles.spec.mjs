@@ -7,7 +7,11 @@ const slug = name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|
 test('all expanded facility profiles render their evidence-backed uses without overflow', async ({page}, testInfo) => {
   test.setTimeout(120_000);
   for (const change of changes) {
-    await page.goto(`/assets/${slug(change.name)}/`);
+    const response = await page.goto(`/assets/${slug(change.name)}/`);
+    if (change.archived) {
+      expect(response.status(), change.name).toBe(404);
+      continue;
+    }
     await expect(page.locator('.overview-section')).toContainText(change.after.overview.split('\n\n')[0]);
     await expect(page.locator('.contact-section')).toContainText(change.after.contact_text);
     await expectContactRoute(page, change.after.contact_url);

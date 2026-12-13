@@ -7,7 +7,11 @@ const slug=name=>name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,
 test('36 practical facility profiles show uses, contact routes and fitting text',async({page},testInfo)=>{
   test.setTimeout(180_000);
   for(const change of changes){
-    await page.goto(`/assets/${slug(change.name)}/`);
+    const response = await page.goto(`/assets/${slug(change.name)}/`);
+    if (change.archived) {
+      expect(response.status(), change.name).toBe(404);
+      continue;
+    }
     await expect(page.locator('.overview-section')).toContainText(change.after.overview.split('\n\n')[0]);
     await expect(page.locator('.contact-section')).toContainText(change.after.contact_text);
     await expectContactRoute(page, change.after.contact_url);

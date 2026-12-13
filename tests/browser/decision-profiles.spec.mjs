@@ -4,7 +4,7 @@ test('practical profiles retain direct sources and fit desktop and phone layouts
   for(const [slug,text] of [
     ['commonwealth-center-for-advanced-manufacturing','intellectual-property'],
     ['advanced-aircraft-company','confirm the model, available configuration and project scope'],
-    ['vidarr-virginia-beach-manufacturing-facility','by appointment'],
+    ['vidarr-virginia-beach-manufacturing-facility','custom manufacturing, assembly and related production support'],
     ['liquid-robotics-herndon-headquarters-and-production','whether all Herndon production has ceased'],
   ]) {
     await page.goto(`/assets/${slug}/`);
