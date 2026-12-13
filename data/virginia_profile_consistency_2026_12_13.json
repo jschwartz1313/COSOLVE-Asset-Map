@@ -1,0 +1,391 @@
+{
+  "reviewed_at": "2026-12-13",
+  "corrections": [
+    {
+      "name": "CNU Autonomous Systems and Drone Lab",
+      "provenance": "curated-public-source",
+      "reason": "CNU documents indoor flights, development and testing in its SERC lab. Do not imply commercial access.",
+      "before": {
+        "test_source_url": "",
+        "test_last_verified_at": null,
+        "test_activities": [],
+        "test_access_types": [],
+        "test_suitability_source_url": "",
+        "test_suitability_reviewed_at": null,
+        "unmanned_systems_relevance": "Provides documented research, engineering, or test capacity for aerial and cross-domain autonomous systems.",
+        "test_aircraft": "",
+        "test_dimensions": "",
+        "test_access": ""
+      },
+      "after": {
+        "test_source_url": "https://cnu.edu/news/2026/02/19-cnu-serc-drone-lab/",
+        "test_last_verified_at": "2026-12-13",
+        "test_activities": [
+          "enclosed",
+          "flight"
+        ],
+        "test_access_types": [
+          "research"
+        ],
+        "test_suitability_source_url": "https://cnu.edu/news/2026/02/19-cnu-serc-drone-lab/",
+        "test_suitability_reviewed_at": "2026-12-13",
+        "unmanned_systems_relevance": "Students and researchers can compare a simulated flight with motion-tracking measurements from a drone flying indoors.",
+        "test_aircraft": "Indoor UAV programming and flight experiments for teaching and research.",
+        "test_dimensions": "Two-story high-bay lab with motion tracking. CNU does not specify an allowable aircraft size here.",
+        "test_access": "Ask Abhishek Phadke about a supervised project. Confirm equipment, scheduling and approvals before visiting."
+      }
+    },
+    {
+      "name": "Virginia Tech Advanced Control Systems Lab",
+      "provenance": "curated-public-source",
+      "reason": "Virginia Tech describes an indoor hangar, aerial robot experiments and control research at ACSL.",
+      "before": {
+        "test_source_url": "",
+        "test_last_verified_at": null,
+        "test_activities": [],
+        "test_access_types": [],
+        "test_suitability_source_url": "",
+        "test_suitability_reviewed_at": null,
+        "test_aircraft": "",
+        "test_dimensions": "",
+        "test_access": ""
+      },
+      "after": {
+        "test_source_url": "https://www.ise.vt.edu/research/labs/advanced-control-systems-lab.html",
+        "test_last_verified_at": "2026-12-13",
+        "test_activities": [
+          "autonomy",
+          "enclosed",
+          "flight"
+        ],
+        "test_access_types": [
+          "research"
+        ],
+        "test_suitability_source_url": "https://www.ise.vt.edu/research/labs/advanced-control-systems-lab.html",
+        "test_suitability_reviewed_at": "2026-12-13",
+        "test_aircraft": "Indoor experiments with autonomous aircraft and lightweight ground robots, including control and state estimation.",
+        "test_dimensions": "6,400 sq ft hangar with motion capture. Floor area is not a flight envelope.",
+        "test_access": "Contact Andrea L'Afflitto about a research collaboration. Confirm usable space, aircraft limits and supervision with the lab."
+      }
+    },
+    {
+      "name": "Virginia Tech Alexandria Drone Testing Cage",
+      "provenance": "curated-public-source",
+      "reason": "The Institute for Advanced Computing confirms a fully enclosed drone lab. No general external access or maximum dimensions inferred.",
+      "before": {
+        "test_activities": [],
+        "test_suitability_source_url": "",
+        "test_suitability_reviewed_at": null,
+        "test_last_verified_at": "2026-12-04",
+        "test_aircraft": "",
+        "test_dimensions": ""
+      },
+      "after": {
+        "test_activities": [
+          "enclosed"
+        ],
+        "test_suitability_source_url": "https://iac.vt.edu/about/Location.html",
+        "test_suitability_reviewed_at": "2026-12-13",
+        "test_last_verified_at": "2026-12-13",
+        "test_aircraft": "Enclosed UAS experiments for students and faculty in Academic Building One.",
+        "test_dimensions": "Two-story indoor drone cage. Ask the facility team about usable clearance and aircraft limits."
+      }
+    },
+    {
+      "name": "NASA Autonomy Lab for Intelligent Flight Systems",
+      "provenance": "curated-public-source",
+      "reason": "Use NASA's 2026 inventory, p. 398, for indoor flight space and autonomy research, and distinguish the center switchboard from project intake.",
+      "before": {
+        "test_source_url": "https://ntrs.nasa.gov/api/citations/20240012414/downloads/ISAM_State_of_Play_2024_final.pdf",
+        "test_last_verified_at": "2026-11-06",
+        "test_activities": [],
+        "test_suitability_source_url": "",
+        "test_suitability_reviewed_at": null,
+        "test_dimensions": "NASA's 2024 ISAM inventory lists 1,680 sq ft of indoor flight space and an outdoor 60 x 60 x 50 ft area. These are dated facility descriptions, not current allowable aircraft dimensions.",
+        "contact_text": "NASA Langley partnership inquiries. The inventory does not offer direct lab booking."
+      },
+      "after": {
+        "test_source_url": "https://assets.science.nasa.gov/content/dam/science/missions/isam/ISAM_State_of_Play_2026.pdf#page=398",
+        "test_last_verified_at": "2026-12-13",
+        "test_activities": [
+          "autonomy",
+          "enclosed"
+        ],
+        "test_suitability_source_url": "https://assets.science.nasa.gov/content/dam/science/missions/isam/ISAM_State_of_Play_2026.pdf#page=398",
+        "test_suitability_reviewed_at": "2026-12-13",
+        "test_dimensions": "NASA's 2026 inventory lists 1,680 sq ft of indoor flight space and a 60 by 60 ft outdoor area, 50 ft tall. Neither is an aircraft size limit.",
+        "contact_text": "Use the partnership form for A-LIFT inquiries. The phone number is NASA Langley's main operator, not a direct lab booking line."
+      },
+      "add_sources": [
+        {
+          "url": "https://www.nasa.gov/centers-and-facilities/langley/contacting-nasas-langley-research-center/",
+          "title": "NASA Langley: center telephone directory and main operator"
+        }
+      ]
+    },
+    {
+      "name": "ODU Unmanned and Autonomous Vehicle Laboratory",
+      "provenance": "curated-public-source",
+      "reason": "ODU documents sponsored research, autonomous control projects and an inquiry route. No on-site flight field is inferred.",
+      "before": {
+        "test_source_url": "",
+        "test_last_verified_at": null,
+        "test_activities": [],
+        "test_access_types": [],
+        "test_suitability_source_url": "",
+        "test_suitability_reviewed_at": null,
+        "test_aircraft": "",
+        "test_access": ""
+      },
+      "after": {
+        "test_source_url": "https://www.odu.edu/mechanical-aerospace-engineering/instructional-laboratories/uav-lab",
+        "test_last_verified_at": "2026-12-13",
+        "test_activities": [
+          "autonomy"
+        ],
+        "test_access_types": [
+          "research"
+        ],
+        "test_suitability_source_url": "https://www.odu.edu/mechanical-aerospace-engineering/instructional-laboratories/uav-lab",
+        "test_suitability_reviewed_at": "2026-12-13",
+        "test_aircraft": "Small uncrewed aircraft design and autonomous control projects, plus support for surface vehicle research.",
+        "test_access": "Contact Drew Landman about a sponsored or student research project. Confirm any flight location separately; the lab is not a public airfield."
+      }
+    },
+    {
+      "name": "NASA Langley ROAM UAS Operations Center",
+      "provenance": "curated-public-source",
+      "reason": "NASA describes human-in-the-loop studies involving multiple autonomous vehicles. ROAM is not a separate outdoor range.",
+      "before": {
+        "test_activities": [],
+        "test_suitability_source_url": "",
+        "test_suitability_reviewed_at": null,
+        "test_last_verified_at": "2026-09-29"
+      },
+      "after": {
+        "test_activities": [
+          "autonomy",
+          "multi-aircraft"
+        ],
+        "test_suitability_source_url": "https://csaob.larc.nasa.gov/roam/",
+        "test_suitability_reviewed_at": "2026-12-13",
+        "test_last_verified_at": "2026-12-13"
+      }
+    },
+    {
+      "name": "University of Virginia Morven Sustainability Lab",
+      "provenance": "curated-public-source",
+      "reason": "Remove leftover screening fields that included a completed agricultural sensing project in test-site results. Retain research and access guidance on the profile.",
+      "before": {
+        "test_access": "Contact Morven's operations and outreach team. Confirm collaboration, site access and flight approval.",
+        "test_source_url": "https://morven.virginia.edu/contact-us",
+        "test_last_verified_at": "2026-12-06"
+      },
+      "after": {
+        "test_access": "",
+        "test_source_url": "",
+        "test_last_verified_at": null
+      }
+    },
+    {
+      "name": "ODU Maritime Autonomous Systems Test Site",
+      "provenance": "curated-public-source",
+      "reason": "Link directly to the ODU institute's dedicated MASTS page instead of the opening announcement.",
+      "before": {
+        "website_url": "https://www.odu.edu/article/beyond-boats-and-submarines-odu-city-of-norfolk-celebrate-the-opening-of-the-maritime",
+        "contact_text": "For MASTS research coordination, contact Yiannis Papelis at ODU, or start with the ODU research inbox (research@odu.edu) listed on the facility page."
+      },
+      "after": {
+        "website_url": "https://visaatodu.org/masts/",
+        "contact_text": "Contact Yiannis Papelis at ODU about a MASTS research project. Confirm staff, dock and vessel availability with the team."
+      }
+    },
+    {
+      "name": "HII Unmanned Systems Center of Excellence",
+      "provenance": "curated-public-source",
+      "reason": "Hampton's meeting minutes and subsequent announcement supersede the original plan. Preserve the historical listing without implying current test or production access.",
+      "before": {
+        "short_description": "Hampton campus with operator-documented initial investment in unmanned systems engineering and manufacturing; current site scope unconfirmed.",
+        "overview": "HII announced a Hampton campus for maritime technology development and reported completing its first building in 2021. The announcement documents investment in the region, not an offer of manufacturing services. Contact HII to confirm what work, if any, remains at this location.",
+        "current_activity": "HII reported completion of the first Hampton building in January 2021. Its announcement does not establish current local production, staffing or availability.",
+        "activity_source_url": "https://www.globenewswire.com/news-release/2021/01/11/2156355/0/en/Huntington-Ingalls-Industries-Completes-First-Phase-of-Unmanned-Systems-Center-of-Excellence-Campus.html",
+        "activity_last_verified_at": "2026-12-12",
+        "development_notes": "HII described plans for a 20-acre campus and reported a first building in 2021. The investment announcement does not establish available space or current production.",
+        "infrastructure_access": "Purpose-built prototyping, production, testing, and digital-manufacturing campus for uncrewed systems.",
+        "development_source_url": "https://www.hii.com/news/first-quarter-2021-earnings",
+        "development_last_verified_at": "2026-08-21"
+      },
+      "after": {
+        "short_description": "Historical maritime autonomy investment in Hampton. In 2025 the city announced plans to convert the site to advanced manufacturing.",
+        "overview": "HII reported completing the first building of its Hampton unmanned systems campus in 2021. In November 2025, Hampton's economic development authority recorded a request to change the site's primary use. The city announced plans for a $28 million conversion in December 2025. These records do not establish current unmanned systems production at the site.",
+        "current_activity": "Hampton announced a change in planned use for the campus in 2025. Confirm its present role with HII before relying on it for a project.",
+        "activity_source_url": "https://www.hampton.gov/4355/2025-State-of-the-City",
+        "activity_last_verified_at": "2026-12-13",
+        "development_notes": "The city described a planned conversion of an existing facility, not new space available for lease or a public test range.",
+        "infrastructure_access": "No current third-party prototyping, testing or manufacturing access is established. Direct project inquiries to HII.",
+        "development_source_url": "https://www.hampton.gov/AgendaCenter/ViewFile/Minutes/_11182025-3238#page=4",
+        "development_last_verified_at": "2026-12-13"
+      },
+      "add_sources": [
+        {
+          "url": "https://www.hampton.gov/AgendaCenter/ViewFile/Minutes/_11182025-3238#page=4",
+          "title": "Hampton Economic Development Authority: proposed change of use, November 18, 2025"
+        },
+        {
+          "url": "https://www.hampton.gov/4355/2025-State-of-the-City",
+          "title": "City of Hampton: 2025 State of the City, announced facility conversion"
+        }
+      ]
+    },
+    {
+      "name": "Captured Ag",
+      "provenance": "curated-public-source",
+      "reason": "The former About page returns 404. The operator now provides its background on the homepage and business contact on its Ag page.",
+      "before": {
+        "contact_email": "",
+        "contact_text": "Published Captured Ag project intake for growers and landowners."
+      },
+      "after": {
+        "contact_email": "justin.capturedmedia@hotmail.com",
+        "contact_text": "Use Captured Ag's project form or the operator's published email. Include the county, approximate acreage and requested service."
+      },
+      "replace_sources": [
+        {
+          "old_url": "https://allcaptured.com/about-us/",
+          "source": {
+            "url": "https://allcaptured.com/",
+            "title": "All Captured operator and business information"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Frederick County Sheriff's Office sUAS Program",
+      "provenance": "curated-public-source",
+      "reason": "Frederick County lists the Sheriff's Office separately from non-emergency dispatch. Use the office for program inquiries.",
+      "before": {
+        "contact_phone": "540-662-6162",
+        "contact_text": "Sheriff's Office general inquiries. Ask for Special Operations."
+      },
+      "after": {
+        "contact_phone": "540-662-6168",
+        "contact_text": "For administrative questions about the program, call the Sheriff's Office and ask for Special Operations."
+      },
+      "add_sources": [
+        {
+          "url": "https://www.fcva.us/departments",
+          "title": "Frederick County department directory: Sheriff's Office phone"
+        }
+      ]
+    },
+    {
+      "name": "Virginia UAS",
+      "provenance": "curated-public-source",
+      "reason": "The old /home/ address redirects to the operator homepage. Keep the contact section on the canonical address.",
+      "before": {
+        "contact_url": "https://virginiauas.com/home/#contact"
+      },
+      "after": {
+        "contact_url": "https://virginiauas.com/#contact"
+      },
+      "replace_sources": [
+        {
+          "old_url": "https://virginiauas.com/home/#contact",
+          "source": {
+            "url": "https://virginiauas.com/",
+            "title": "Virginia UAS"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Global Center for Automotive Performance Simulation",
+      "provenance": "curated-public-source",
+      "reason": "VTTI's current contact page lists a dedicated GCAPS email and a general institute number. The older fact sheet is no longer directly available.",
+      "before": {
+        "contact_text": "GCAPS technical-services intake for tire testing, vehicle models and sensor simulation. Ask which deliverables match your tools and test objectives.",
+        "contact_phone": "434-766-6644"
+      },
+      "after": {
+        "contact_text": "Email GCAPS directly for tire testing, vehicle models or sensor simulation. The phone number is VTTI's general line; ask for GCAPS.",
+        "contact_phone": "540-231-1500"
+      }
+    },
+    {
+      "name": "Newport News Park Radio Control Club Flying Field",
+      "provenance": "curated-public-source",
+      "reason": "The club documents a paved runway for model aircraft. Preserve member-only flight access and do not infer commercial testing.",
+      "before": {
+        "test_launch_methods": [],
+        "test_suitability_source_url": "",
+        "test_suitability_reviewed_at": null,
+        "test_last_verified_at": "2026-10-20"
+      },
+      "after": {
+        "test_launch_methods": [
+          "runway"
+        ],
+        "test_suitability_source_url": "https://newportnewsrc.org/",
+        "test_suitability_reviewed_at": "2026-12-13",
+        "test_last_verified_at": "2026-12-13"
+      }
+    },
+    {
+      "name": "Duncan-Parnell Ashland Unmanned Solutions",
+      "provenance": "curated-public-source",
+      "reason": "Use the Ashland branch's stated services and link the operator's UAS catalog separately from local availability.",
+      "before": {
+        "overview": "The Ashland branch lists UAV sales, software, parts, service and operator training. Survey teams can contact the branch about equipment, support and course dates. Confirm the location of any hands-on training before traveling."
+      },
+      "after": {
+        "overview": "The Ashland branch offers drone equipment, software, parts, maintenance and operator training. Survey teams can ask about LiDAR payload options and service for their equipment. Confirm course dates and the location of hands-on instruction with the branch."
+      },
+      "add_sources": [
+        {
+          "url": "https://www.duncan-parnell.com/catsearch/44/unmanned-solutions",
+          "title": "Duncan-Parnell: unmanned solutions catalog"
+        }
+      ]
+    },
+    {
+      "name": "McQ Fredericksburg Sensor Systems",
+      "provenance": "curated-public-source",
+      "reason": "Direct inquiries to McQ's published contact form and document its maritime application separately.",
+      "before": {
+        "contact_url": "https://www.mcqinc.com/",
+        "contact_text": "McQ general and project inquiries. Ask about maritime applications."
+      },
+      "after": {
+        "contact_url": "https://www.mcqinc.com/contact-us/",
+        "contact_text": "McQ's Fredericksburg office accepts product and project inquiries. Ask about maritime monitoring for an uncrewed surface vessel."
+      },
+      "add_sources": [
+        {
+          "url": "https://www.mcqinc.com/contact-us/",
+          "title": "McQ: Fredericksburg office and inquiry form"
+        },
+        {
+          "url": "https://www.mcqinc.com/products/mcq-sonowatch/",
+          "title": "McQ: maritime sound monitoring for uncrewed surface vessels"
+        }
+      ]
+    },
+    {
+      "name": "Mecklenburg County Sheriff's Office Drone Team",
+      "provenance": "curated-public-source",
+      "reason": "Keep the drone team description on the department page and direct administrative inquiries to the county's office directory.",
+      "before": {
+        "contact_url": "https://www.mecklenburgva.com/194/Sheriffs-Office"
+      },
+      "after": {
+        "contact_url": "https://mecklenburgva.com/m/directory/department?did=24"
+      },
+      "add_sources": [
+        {
+          "url": "https://mecklenburgva.com/m/directory/department?did=24",
+          "title": "Mecklenburg County: Sheriff's Office administrative contacts"
+        }
+      ]
+    }
+  ]
+}

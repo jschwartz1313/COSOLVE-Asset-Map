@@ -1,5 +1,21 @@
 import {test, expect} from '@playwright/test';
 
+test('indoor lab evidence is searchable without implying commercial access', async ({page}) => {
+  await page.goto('/test-sites/?activity=enclosed&outcome=match');
+  for (const name of [
+    'CNU Autonomous Systems and Drone Lab',
+    'Virginia Tech Advanced Control Systems Lab',
+    'Virginia Tech Alexandria Drone Testing Cage',
+    'NASA Autonomy Lab for Intelligent Flight Systems',
+  ]) {
+    const lab = page.locator('.test-site-result').filter({hasText:name});
+    await expect(lab.getByRole('link', {name:'Criteria source'})).toHaveAttribute('href', /^https:\/\//);
+    await expect(lab).not.toContainText('Commercial inquiries');
+  }
+  await page.goto('/test-sites/?activity=enclosed&access=commercial&outcome=match');
+  await expect(page.locator('.test-site-result h3')).toHaveText(['Virginia Tech Drone Park']);
+});
+
 test('aircraft criteria distinguish documented matches, strict conflicts and unknowns', async ({page},testInfo) => {
   await page.goto('/test-sites/');
   await expect(page.getByRole('heading', {name:'Find a test site'})).toBeVisible();

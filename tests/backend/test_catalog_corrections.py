@@ -56,6 +56,23 @@ class CatalogCorrectionTests(TestCase):
         self.asset.refresh_from_db()
         return out.getvalue()
 
+    def test_access_correction_preserves_local_changes_and_replays_once(self):
+        self.item["before"] = {"infrastructure_access": "Original plan"}
+        self.item["after"] = {"infrastructure_access": "Confirm access with operator"}
+        self.asset.development_source_url = "https://example.org/plan"
+        self.asset.development_last_verified_at = date(2026, 12, 13)
+        self.asset.infrastructure_access = "Local update"
+        self.asset.save()
+        self.apply()
+        self.assertEqual(self.asset.infrastructure_access, "Local update")
+        self.asset.infrastructure_access = "Original plan"
+        self.asset.save()
+        self.apply()
+        self.assertEqual(self.asset.infrastructure_access, "Confirm access with operator")
+        history_count = self.asset.history.count()
+        self.apply()
+        self.assertEqual(self.asset.history.count(), history_count)
+
     def legacy_accomack(self):
         path = settings.BASE_DIR / "data/virginia_acceptance_batches_30_32_2026_12_12.json"
         self.item = next(row for row in json.loads(path.read_text())["corrections"]

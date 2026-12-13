@@ -52,6 +52,7 @@ ALLOWED_FIELDS = {
     "owner_operator",
     "development_status",
     "development_notes",
+    "infrastructure_access",
     "development_source_url",
     "development_last_verified_at",
 }
