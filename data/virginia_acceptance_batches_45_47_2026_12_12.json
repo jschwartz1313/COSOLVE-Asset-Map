@@ -1,0 +1,2078 @@
+{
+  "reviewed_at": "2026-12-12",
+  "description": "Virginia catalog review, batches 45-47. Match aviation and port records to their operators, college profiles to academic evidence, and company and government records to their actual Virginia roles.",
+  "corrections": [
+    {
+      "name": "SITECH Chesapeake",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Chesapeake supplier of commercial drone systems, mapping software and workflow training for construction and earthmoving.",
+        "overview": "SITECH Chesapeake offers commercial drone hardware, aerial data processing, training and support. Its published workflows include measuring volumes, monitoring construction progress and comparing site models with designs. The Chesapeake office is an inquiry point; the operator also publishes branches in the Richmond and Salem areas.\n\nContact the branch for a consultation. Discuss the data products and tolerances needed for your work, along with deployment, training and continuing support. This is a supplier and integrator, not an aircraft production plant or a public flight site.",
+        "unmanned_systems_relevance": "Virginia supplier and workflow integrator supporting civil drone adoption by construction and mapping teams.",
+        "contact_text": "",
+        "location_notes": "Census address-range estimate for the published business office. Services are coordinated from this location; it is not a test site.",
+        "location_source_url": "https://geocoding.geo.census.gov/geocoder/Geocoding_Services_API.html",
+        "location_method": "geocoded",
+        "location_last_verified_at": "2026-12-06",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "latitude": "36.792100",
+        "longitude": "-76.242281",
+        "location_precision": "approximate"
+      },
+      "after": {
+        "short_description": "Chesapeake supplier of drone surveying systems, mapping software and training for construction crews.",
+        "overview": "SITECH helps teams turn aerial surveys into 3D site maps, volume estimates and progress checks against a design. Ask the Chesapeake branch about a demonstration, equipment selection, staff training and software support. This is a supplier office, not a flight range or factory.",
+        "unmanned_systems_relevance": "Supports the use of unmanned aircraft for measuring earthwork and tracking construction progress.",
+        "contact_text": "Chesapeake branch for drone mapping consultations, training and support.",
+        "location_notes": "Branch office in Suite 2. The marker represents the business address, not an area available for flying.",
+        "location_source_url": "https://sitech-ches.com/pages/chesapeake-va",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://sitech-ches.com/pages/drone-solutions",
+        "activity_status": "active",
+        "current_activity": "SITECH lists surveying equipment, Propeller mapping software and hands-on customer training.",
+        "activity_last_verified_at": "2026-12-12",
+        "latitude": "36.791054",
+        "longitude": "-76.242645",
+        "location_precision": "site"
+      },
+      "reason": "Anchor the Chesapeake supplier to its published suite and distinguish jobsite mapping support from aircraft production."
+    },
+    {
+      "name": "Smith Mountain Lake",
+      "provenance": "faa-public-airport",
+      "before": {
+        "short_description": "Operational public-use airport in Moneta (FAA identifier W91).",
+        "overview": "Smith Mountain Lake is an operational public-use airport listed by the FAA under identifier W91. The Virginia airport sponsor directory classifies the facility as Local Service.",
+        "unmanned_systems_relevance": "Smith Mountain Lake is included as public aviation infrastructure serving Moneta. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+        "contact_text": "Smith Mountain Lake Airport LLC operator contact, as listed by Virginia DOAV.",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "short_description": "Smith Mountain Lake Airport (W91) is a public-use airport in Moneta operated by Smith Mountain Lake Airport, LLC.",
+        "overview": "Virginia lists W91 as a Local Service airport. Use the operator contact in the state sponsor directory to ask about facilities and coordination for a proposed visit. The listing does not establish a drone training or test program.",
+        "unmanned_systems_relevance": "Supporting aviation infrastructure for regional planning. Public use does not authorize drone flights, testing or access to airport property.",
+        "contact_text": "Smith Mountain Lake Airport, LLC. Look for W91 in Virginia's airport sponsor directory.",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/US_Airport/FeatureServer/0/query?where=IDENT%3D%27W91%27&outFields=IDENT%2CNAME%2COPERSTATUS&returnGeometry=false&f=html",
+        "activity_status": "active",
+        "current_activity": "The FAA lists W91 as operational and public use. Check with the airport for current services and permissions.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": []
+      },
+      "reason": "Identify W91 as airport infrastructure and label the state-listed operator as the contact, not a UAS provider."
+    },
+    {
+      "name": "Southern Virginia Higher Education Center Robotics Training",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "South Boston workforce center offering automation and robotics training through its Career Tech Academy.",
+        "overview": "SVHEC's South Boston workforce programs cover industrial maintenance, automated systems and robot operations. Published course content includes robot safety, teach-pendant operation, coordinate frames, faults and recovery, sensors and programmable controllers. Employers can discuss customized workforce training. These are supporting robotics skills, not a documented autonomous-vehicle flight-test service; current schedules and places should be confirmed with the center.",
+        "unmanned_systems_relevance": "SVHEC documents robotics programming, maintenance and automated-systems instruction and reports continuing workforce activity in 2026. This supports the robotics workforce rather than a claimed dedicated unmanned-vehicle program.",
+        "contact_text": "SVHEC industrial maintenance / automated-systems training inquiries; confirm current classes and eligibility.",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_method": "",
+        "location_last_verified_at": null,
+        "activity_source_url": "https://www.svhec.org/news/career-tech-academy-opens-application-period/",
+        "activity_status": "",
+        "current_activity": "SVHEC documents automation and robotics instruction in its annual reports and 2025-26 Career Tech Academy recruitment. Its 2026 reporting describes continuing workforce activity, but a currently open 2026-27 robotics intake was not confirmed in this review.",
+        "activity_last_verified_at": "2026-09-16",
+        "latitude": "36.695510",
+        "longitude": "-78.901827"
+      },
+      "after": {
+        "short_description": "South Boston workforce training in industrial automation, robot operation and equipment maintenance.",
+        "overview": "The Southern Virginia Higher Education Center lists industrial robot operation, sensors and programmable controllers in its automated technology curriculum. Employers can discuss workforce needs with the center. Prospective students can use the interest form to ask about the next session, prerequisites and cost.",
+        "unmanned_systems_relevance": "Training in industrial robotics and troubleshooting can prepare technicians to support automated production. It is not a vehicle testing or flight program.",
+        "contact_text": "Industrial Maintenance and Automated Systems Technology enrollment inquiries.",
+        "location_notes": "820 Bruce Street is one of the center's South Boston buildings. Confirm the classroom or lab when registering.",
+        "location_source_url": "https://www.svhec.org/about-svhec/our-campus/",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.svhec.org/job-training/automation/ats-courses/",
+        "activity_status": "active",
+        "current_activity": "SVHEC lists Robot Systems Operations in its training catalog. The prior Career Tech Academy application period is not a current enrollment notice.",
+        "activity_last_verified_at": "2026-12-12",
+        "latitude": "36.695453",
+        "longitude": "-78.902360"
+      },
+      "reason": "Use the center's industrial training catalog rather than an expired high-school recruitment window; anchor the campus address.",
+      "add_sources": [
+        {
+          "url": "https://www.svhec.org/about-svhec/our-campus/",
+          "title": "SVHEC: South Boston campus buildings and addresses"
+        }
+      ]
+    },
+    {
+      "name": "Southern Virginia University",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "short_description": "Private nonprofit degree-granting college or university based in Buena Vista, Virginia.",
+        "overview": "Southern Virginia University is included at the institution level as part of Virginia's education and workforce infrastructure. The listing does not claim a dedicated unmanned-systems program unless a separate source-backed program is documented.",
+        "unmanned_systems_relevance": "Southern Virginia University is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program.",
+        "contact_url": "https://svu.edu/admissions/",
+        "contact_text": "Institution general information and admissions",
+        "contact_email": "",
+        "contact_phone": "540-261-8400",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_method": "",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "latitude": "37.740368",
+        "longitude": "-79.350370"
+      },
+      "after": {
+        "short_description": "Buena Vista university offering computer science training in software development, databases and system design.",
+        "overview": "Students can study computer science as a major or minor. Contact admissions about the degree path and ask the department about current software projects and opportunities to work with students.",
+        "unmanned_systems_relevance": "A potential source of software talent for autonomy projects. The computer science curriculum does not establish a drone program or flight facility.",
+        "contact_url": "https://svu.edu/contact/",
+        "contact_text": "Southern Virginia University admissions. Use the department directory for academic inquiries.",
+        "contact_email": "admissions@svu.edu",
+        "contact_phone": "540-261-8401",
+        "location_notes": "Main campus in Buena Vista, not a location for aircraft operations.",
+        "location_source_url": "https://svu.edu/contact/",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://svu.edu/academics/majors-minors/computer-science/",
+        "activity_status": "active",
+        "current_activity": "The university lists a computer science major and minor and identifies a program coordinator.",
+        "activity_last_verified_at": "2026-12-12",
+        "latitude": "37.740408",
+        "longitude": "-79.350050"
+      },
+      "reason": "Replace generic education language with the computer science pathway and a direct admissions contact.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://svu.edu/academics/majors-minors/computer-science/",
+            "title": "Southern Virginia University: computer science major and minor"
+          }
+        },
+        {
+          "old_url": "https://svu.edu/admissions/",
+          "source": {
+            "url": "https://svu.edu/contact/",
+            "title": "Southern Virginia University: admissions and department contacts"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Southside Virginia Community College",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "short_description": "Public degree-granting community college based in Alberta, Virginia.",
+        "overview": "Southside Virginia Community College is included at the institution level as part of Virginia's education and workforce infrastructure. The listing does not claim a dedicated unmanned-systems program unless a separate source-backed program is documented.",
+        "unmanned_systems_relevance": "Southside Virginia Community College is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program.",
+        "website_url": "https://www.southside.edu/",
+        "contact_url": "https://southside.edu/admissions",
+        "contact_text": "Institution general information and admissions",
+        "contact_phone": "888-220-7822",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_method": "",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "missions": [],
+        "latitude": "36.839066",
+        "longitude": "-77.917962"
+      },
+      "after": {
+        "short_description": "Southside Virginia Community College lists mechatronics and industrial maintenance credentials for technicians.",
+        "overview": "The college lists a career studies certificate in mechatronics and an associate degree pathway in industrial maintenance. Ask which campus offers the credential, what equipment is used and when the next cohort starts.",
+        "unmanned_systems_relevance": "Relevant to employers seeking technicians for automated equipment. The credentials are not evidence of a dedicated unmanned aircraft program.",
+        "website_url": "https://southside.edu/",
+        "contact_url": "https://southside.edu/locations",
+        "contact_text": "Christanna campus in Alberta. The college directory lists separate numbers for other sites.",
+        "contact_phone": "434-949-1000",
+        "location_notes": "Christanna campus in Alberta. This is a college contact point, not a claim that every program runs here.",
+        "location_source_url": "https://southside.edu/locations",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://southside.edu/program-cip-codes",
+        "activity_status": "active",
+        "current_activity": "The college's program list includes Mechatronics and Technical Studies in Industrial Maintenance Technician. Check current availability with the college.",
+        "activity_last_verified_at": "2026-12-12",
+        "missions": [
+          "Training and experimentation"
+        ],
+        "latitude": "36.839030",
+        "longitude": "-77.917998"
+      },
+      "reason": "Use the college's mechatronics and industrial maintenance credentials, current campus contact and a clear multi-campus qualification.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://southside.edu/program-cip-codes",
+            "title": "SVCC: program codes and credentials"
+          }
+        },
+        {
+          "old_url": "https://www.southside.edu/",
+          "source": {
+            "url": "https://southside.edu/",
+            "title": "Southside Virginia Community College"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "url": "https://southside.edu/locations",
+          "title": "SVCC: campus and center locations and contacts"
+        }
+      ]
+    },
+    {
+      "name": "Southwest Virginia Community College",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "short_description": "Public degree-granting community college based in Cedar Bluff, Virginia.",
+        "overview": "Southwest Virginia Community College is included at the institution level as part of Virginia's education and workforce infrastructure. The listing does not claim a dedicated unmanned-systems program unless a separate source-backed program is documented.",
+        "unmanned_systems_relevance": "Southwest Virginia Community College is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program.",
+        "website_url": "https://sw.edu/",
+        "contact_url": "https://sw.edu/admissions/",
+        "contact_text": "Institution general information and admissions",
+        "contact_email": "",
+        "contact_phone": "276-964-2555",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_method": "",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [],
+        "missions": [],
+        "address_line": "369 College Road US Rt. 19, 6 Miles S. Claypool Hill"
+      },
+      "after": {
+        "short_description": "Southwest Virginia Community College lists small-drone workforce training at Southern Gap, separate from its Cedar Bluff campus.",
+        "overview": "The workforce course covers flight planning, aircraft handling and post-flight data processing. Contact the college to express interest and confirm a date and venue before planning travel. Training is part of the college profile, not a separate facility.",
+        "unmanned_systems_relevance": "Direct preparation for small unmanned aircraft operations. The college listing does not grant flight privileges or establish a public testing area.",
+        "website_url": "https://www.sw.edu/",
+        "contact_url": "https://www.sw.edu/workforce/small-unmanned-aircraft-systems",
+        "contact_text": "Workforce training inquiries for the Southern Gap drone course.",
+        "contact_email": "Emma.Starr@sw.edu",
+        "contact_phone": "276-964-7355",
+        "location_notes": "Main campus address in Cedar Bluff. Southern Gap is the listed training location; the campus pin does not represent the class site.",
+        "location_source_url": "https://www.sw.edu/workforce/small-unmanned-aircraft-systems",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.sw.edu/workforce/small-unmanned-aircraft-systems",
+        "current_activity": "The workforce page invites inquiries but lists no upcoming flight classes.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ],
+        "address_line": "724 Dr. Charles R. King Road"
+      },
+      "reason": "Correct the main address, distinguish the Southern Gap training location and avoid advertising a class with no scheduled dates.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.sw.edu/workforce/small-unmanned-aircraft-systems",
+            "title": "Southwest: small unmanned aircraft training, location, schedule and contact"
+          }
+        },
+        {
+          "old_url": "https://sw.edu/",
+          "source": {
+            "url": "https://www.sw.edu/",
+            "title": "Southwest Virginia Community College"
+          }
+        },
+        {
+          "old_url": "https://sw.edu/admissions/",
+          "source": {
+            "url": "https://www.sw.edu/admissions/",
+            "title": "Southwest: admissions and campus contact"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SRC Herndon RF and Systems Engineering Lab",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Herndon RF and systems-engineering office within a company that develops radar, electronic-warfare, direction-finding, and counter-UAS technology.",
+        "overview": "SRC's Herndon operation includes static-safe laboratory space for developing and testing radio-electronic circuits, devices and systems. Its site-specific equipment list includes spectrum/network analyzers, oscilloscopes, signal generators and recorders, a temperature chamber and an RF-anechoic chamber. This can support a discussion about instrumented RF/electronics development, communications integration or environmental evaluation, rather than assuming all SRC counter-UAS products are built or demonstrated at this office.\n\nUse the published Herndon phone to identify a suitable technical team and government/commercial engagement route. Bring frequency/power ranges, interfaces, test-article geometry, environmental conditions, measurements and information-handling needs. Confirm chamber dimensions, equipment configuration, permissions, costs and scheduling directly. The advertised 16,000-plus square feet covers office space including laboratories, not a usable chamber or aircraft envelope, and the listing does not promise public laboratory rental or outdoor transmissions.",
+        "unmanned_systems_relevance": "Provides a Virginia RF and systems-engineering lab inside a direct counter-UAS technology company. It is classified as supporting because public sources do not assign a specific counter-UAS product line to the Herndon office.",
+        "contact_text": "Published SRC Herndon office phone for RF, communications and systems-engineering project routing. Arrange laboratory access and any emissions/environmental testing with the responsible team.",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_method": "",
+        "location_last_verified_at": null,
+        "current_activity": "SRC currently lists the Herndon office and RF laboratory as active and continues to market passive direction-finding and counter-UAS spectrum-sensing systems.",
+        "activity_last_verified_at": "2026-08-24",
+        "platform_domains": [
+          "Counter-UAS"
+        ],
+        "capabilities": [
+          "Command, control, and communications",
+          "Perception, sensing, and sensor fusion",
+          "Systems engineering and integration",
+          "Testing, evaluation, verification, and validation"
+        ],
+        "missions": [
+          "Counter-UAS",
+          "Force protection and installation security"
+        ],
+        "location_precision": "exact",
+        "location_role": ""
+      },
+      "after": {
+        "short_description": "SRC's Herndon office provides communications and systems engineering with electronics laboratory space.",
+        "overview": "The Herndon team supports government customers and lists a laboratory for electronics development and evaluation. Contact the local office to determine whether a project is within its remit. The location page does not offer public lab rentals or outdoor flight testing.",
+        "unmanned_systems_relevance": "Communications and integration expertise can support unmanned systems. Company-wide product lines do not establish specific activities in Herndon.",
+        "contact_text": "Herndon office for project routing and eligibility inquiries.",
+        "location_notes": "Published Herndon office location, not a public testing area.",
+        "location_source_url": "https://www.srcinc.com/about/locations/herndon-va.html",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "current_activity": "SRC lists communications engineering, systems engineering and laboratory space at the Herndon location.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": [],
+        "capabilities": [
+          "Command, control, and communications",
+          "Systems engineering and integration",
+          "Testing, evaluation, verification, and validation"
+        ],
+        "missions": [],
+        "location_precision": "site",
+        "location_role": "office"
+      },
+      "reason": "Limit Herndon tags to the engineering services described for this office; remove corporate product and mission assumptions."
+    },
+    {
+      "name": "STEM Takes Flight at Virginia's Community Colleges",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "VSGC, VCCS, and NASA research-experience program for Virginia community college STEM students and faculty.",
+        "overview": "The initiative connects community college students with paid research experiences at NASA Langley and Wallops and offers faculty professional development. It is coordinated by Hampton-based VSGC and serves participants across Virginia rather than a single mapped training site. The regional classification identifies the coordinator, not the program's service boundary.",
+        "unmanned_systems_relevance": "Supporting aerospace and technical workforce pathway, including community college technician tracks. Participation does not itself establish drone-pilot certification or UAS-specific project placement.",
+        "contact_text": "Nicole Shaw, student research experience contact",
+        "location_last_verified_at": "2026-09-16",
+        "current_activity": "The published 2026 student research session ran June 1-August 7. Those application deadlines have passed; a later intake has not been confirmed in this record.",
+        "activity_last_verified_at": "2026-09-06"
+      },
+      "after": {
+        "short_description": "Virginia Space Grant Consortium program connecting community college students and faculty with NASA research experiences.",
+        "overview": "STEM Takes Flight offered paid student research at NASA Langley and Wallops and a separate professional development opportunity for faculty. Students can ask the coordinator about future funding, eligibility and project assignments. The Hampton region identifies the coordinator, not a single host site.",
+        "unmanned_systems_relevance": "An aerospace workforce pathway. The research topic depends on the placement; a drone assignment or pilot credential is not guaranteed.",
+        "contact_text": "Nicole Shaw handles student research inquiries. The program page lists a separate faculty contact.",
+        "location_last_verified_at": "2026-12-12",
+        "current_activity": "The student session ran June 1 to August 7, 2026. The May faculty session has also ended. Check for a new call before applying.",
+        "activity_last_verified_at": "2026-12-12"
+      },
+      "reason": "Separate the completed 2026 cycle from possible future placements and distinguish student and faculty contacts."
+    },
+    {
+      "name": "Suffolk Exec",
+      "provenance": "faa-public-airport",
+      "before": {
+        "short_description": "Operational public-use airport in Suffolk (FAA identifier SFQ).",
+        "overview": "Suffolk Exec is an operational public-use airport listed by the FAA under identifier SFQ. The Virginia airport sponsor directory classifies the facility as Regional Business.",
+        "unmanned_systems_relevance": "Suffolk Exec is included as public aviation infrastructure serving Suffolk. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+        "contact_text": "Airport public contact: Tim Daniel, Manager",
+        "contact_phone": "757-514-4411",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "short_description": "Suffolk Executive Airport (SFQ) provides general aviation services, with on-site flight training and aircraft maintenance businesses.",
+        "overview": "The city lists a terminal, hangar leasing and independent commercial operators. Contact the airport about availability and facility use. Aircraft rental, instruction and maintenance are arranged with the businesses listed by the city.",
+        "unmanned_systems_relevance": "Supporting aviation infrastructure for regional planning. Public use does not authorize drone flights, testing or access to airport property.",
+        "contact_text": "City airport front desk by phone. The state sponsor directory lists the manager's email.",
+        "contact_phone": "757-514-4410",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/US_Airport/FeatureServer/0/query?where=IDENT%3D%27SFQ%27&outFields=IDENT%2CNAME%2COPERSTATUS&returnGeometry=false&f=html",
+        "activity_status": "active",
+        "current_activity": "The FAA lists SFQ as operational and public use. Check with the airport for current services and permissions.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": []
+      },
+      "reason": "Use the city's airport front desk and describe documented tenant services without implying drone access.",
+      "accepted_baselines": [
+        {
+          "short_description": "Operational public-use airport in Suffolk (FAA identifier SFQ).",
+          "overview": "Suffolk Exec is an operational public-use airport listed by the FAA under identifier SFQ. The Virginia airport sponsor directory classifies the facility as General Aviation Regional.",
+          "unmanned_systems_relevance": "Suffolk Exec is included as public aviation infrastructure serving Suffolk. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+          "contact_text": "Airport public contact: Tim Daniel, Manager",
+          "contact_phone": "757-514-4411",
+          "location_last_verified_at": "2026-09-04",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Surface Combat Systems Center Wallops Island",
+      "provenance": "virginia-military-factbook",
+      "before": {
+        "short_description": "Surface Combat Systems Center Wallops Island, a publicly documented military or federal installation in Wallops Island.",
+        "overview": "Surface Combat Systems Center Wallops Island, a publicly documented military or federal installation in Wallops Island. Public sources support its classification as a Virginia organization. Documented capabilities include Systems engineering and integration. Relevant mission areas include Force protection and installation security.",
+        "unmanned_systems_relevance": "Surface Combat Systems Center Wallops Island is included as documented federal or defense ecosystem presence in Wallops Island. Its map point is generalized and omits operational detail.",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "contact_email": "",
+        "location_last_verified_at": "2026-09-16",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Cross-domain autonomy"
+        ],
+        "missions": [
+          "Force protection and installation security"
+        ]
+      },
+      "after": {
+        "short_description": "U.S. Navy organization on Wallops Island, distinct from the NASA flight facility at the same location.",
+        "overview": "The Surface Combat Systems Center is part of the Navy's presence on the Eastern Shore. Use the command's public affairs office for general information. This record does not imply access to government facilities or a public test service.",
+        "unmanned_systems_relevance": "Federal engineering and employer context for the region. No local unmanned aircraft service or specific project is attributed to this record.",
+        "contact_text": "Command public affairs for general inquiries.",
+        "contact_email": "SCSCWI_PUBLICAFFAIRS@us.navy.mil",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.navsea.navy.mil/Home/SCSC/Contact-Us/",
+        "activity_status": "active",
+        "current_activity": "The Navy maintains a public contact directory for the Wallops Island command.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": [],
+        "missions": []
+      },
+      "reason": "Describe the Navy organization as institutional context, not a public facility or an inferred unmanned-systems mission."
+    },
+    {
+      "name": "Sweet Briar College",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "short_description": "Private nonprofit degree-granting college or university based in Sweet Briar, Virginia.",
+        "overview": "Sweet Briar College is included at the institution level as part of Virginia's education and workforce infrastructure. The listing does not claim a dedicated unmanned-systems program unless a separate source-backed program is documented.",
+        "unmanned_systems_relevance": "Sweet Briar College is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program.",
+        "contact_text": "Institution general information and admissions",
+        "contact_email": "",
+        "contact_phone": "434-381-6100",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_method": "",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "capabilities": [],
+        "missions": [],
+        "latitude": "37.556725",
+        "longitude": "-79.081014",
+        "address_line": "134 Chapel Drive",
+        "postal_code": "24595-9998"
+      },
+      "after": {
+        "short_description": "Sweet Briar College teaches electronics, mechatronics and prototyping through hands-on engineering labs.",
+        "overview": "Engineering students can work with microcontrollers, sensors and actuators and use rapid prototyping equipment for design projects. Ask admissions about the engineering program or a campus visit. External use of teaching equipment is not assumed.",
+        "unmanned_systems_relevance": "The labs teach sensing, control and prototype fabrication skills applicable to robotics. They are not listed as a contract manufacturer or flight site.",
+        "contact_text": "Sweet Briar admissions for engineering program and visit inquiries.",
+        "contact_email": "admissions@sbc.edu",
+        "contact_phone": "434-381-6142",
+        "location_notes": "Main campus at 134 Chapel Road. The college uses Sweet Briar, VA 24595 for mail. This is not a particular lab entrance.",
+        "location_source_url": "https://www.sbc.edu/academics/engineering/engineering-facilities/",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.sbc.edu/academics/engineering/engineering-facilities/",
+        "activity_status": "active",
+        "current_activity": "The engineering program lists an Electronics and Mechatronics Lab and a Rapid Prototyping Lab.",
+        "activity_last_verified_at": "2026-12-12",
+        "capabilities": [
+          "Manufacturing, materials, and prototyping"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ],
+        "latitude": "37.554654",
+        "longitude": "-79.080546",
+        "address_line": "134 Chapel Road",
+        "postal_code": "24595"
+      },
+      "reason": "Correct the main campus street, use the admissions office and document the engineering teaching labs.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.sbc.edu/academics/engineering/engineering-facilities/",
+            "title": "Sweet Briar College: engineering teaching labs and campus address"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tangier Island",
+      "provenance": "faa-public-airport",
+      "before": {
+        "short_description": "Operational public-use airport in Tangier (FAA identifier TGI).",
+        "overview": "Tangier Island is an operational public-use airport listed by the FAA under identifier TGI. The Virginia airport sponsor directory classifies the facility as Community Business.",
+        "unmanned_systems_relevance": "Tangier Island is included as public aviation infrastructure serving Tangier. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+        "contact_text": "Town of Tangier airport sponsor contact, as listed by Virginia DOAV.",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "short_description": "Tangier Island Airport (TGI) is a public-use airport on Virginia's Eastern Shore sponsored by the Town of Tangier.",
+        "overview": "Virginia lists Tangier Island as a Community Business airport. Contact the town office to confirm local arrangements, staffing and services for an island visit. The sponsor listing does not establish an unmanned aircraft program.",
+        "unmanned_systems_relevance": "Supporting aviation infrastructure for regional planning. Public use does not authorize drone flights, testing or access to airport property.",
+        "contact_text": "Town of Tangier sponsor inquiries. Find TGI in the state airport directory.",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/US_Airport/FeatureServer/0/query?where=IDENT%3D%27TGI%27&outFields=IDENT%2CNAME%2COPERSTATUS&returnGeometry=false&f=html",
+        "activity_status": "active",
+        "current_activity": "The FAA lists TGI as operational and public use. Check with the airport for current services and permissions.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": []
+      },
+      "reason": "Identify the Town of Tangier as sponsor and make island services and access subject to confirmation.",
+      "accepted_baselines": [
+        {
+          "short_description": "Operational public-use airport in Tangier (FAA identifier TGI).",
+          "overview": "Tangier Island is an operational public-use airport listed by the FAA under identifier TGI. The Virginia airport sponsor directory classifies the facility as General Aviation Community.",
+          "unmanned_systems_relevance": "Tangier Island is included as public aviation infrastructure serving Tangier. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+          "contact_text": "Town of Tangier airport sponsor contact, as listed by Virginia DOAV.",
+          "location_last_verified_at": "2026-09-04",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tappahannock/Essex County",
+      "provenance": "faa-public-airport",
+      "before": {
+        "short_description": "Operational public-use airport in Tappahannock (FAA identifier XSA).",
+        "overview": "Tappahannock/Essex County is an operational public-use airport listed by the FAA under identifier XSA. The Virginia airport sponsor directory classifies the facility as Community Business.",
+        "unmanned_systems_relevance": "Tappahannock/Essex County is included as public aviation infrastructure serving Tappahannock. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+        "contact_text": "Airport public contact: Jim Evans, Manager",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "short_description": "Tappahannock-Essex County Airport (XSA) serves general aviation visitors in Essex County.",
+        "overview": "The county lists a paved runway, terminal, transient aircraft tie-downs and a courtesy vehicle on request. Ask the airport manager about availability, ground arrangements and any required coordination before a visit.",
+        "unmanned_systems_relevance": "Supporting aviation infrastructure for regional planning. Public use does not authorize drone flights, testing or access to airport property.",
+        "contact_text": "Airport manager via Essex County. The state directory provides the airport email.",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/US_Airport/FeatureServer/0/query?where=IDENT%3D%27XSA%27&outFields=IDENT%2CNAME%2COPERSTATUS&returnGeometry=false&f=html",
+        "activity_status": "active",
+        "current_activity": "The FAA lists XSA as operational and public use. Check with the airport for current services and permissions.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": []
+      },
+      "reason": "Tie XSA to the county's current terminal, transient parking and manager rather than a generic flight capability.",
+      "accepted_baselines": [
+        {
+          "short_description": "Operational public-use airport in Tappahannock (FAA identifier XSA).",
+          "overview": "Tappahannock/Essex County is an operational public-use airport listed by the FAA under identifier XSA. The Virginia airport sponsor directory classifies the facility as General Aviation Community.",
+          "unmanned_systems_relevance": "Tappahannock/Essex County is included as public aviation infrastructure serving Tappahannock. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+          "contact_text": "Airport public contact: Jim Evans, Manager",
+          "location_last_verified_at": "2026-09-04",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tazewell County",
+      "provenance": "faa-public-airport",
+      "before": {
+        "short_description": "Operational public-use airport in Cedar Bluff (FAA identifier JFZ).",
+        "overview": "Tazewell County is an operational public-use airport listed by the FAA under identifier JFZ. The Virginia airport sponsor directory classifies the facility as Community Business.",
+        "unmanned_systems_relevance": "Tazewell County is included as public aviation infrastructure serving Richlands. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+        "contact_url": "https://fly.tazewellcountyva.org/",
+        "contact_text": "Airport public contact: Jim French, Manager",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "short_description": "Tazewell County Airport (JFZ) is a general aviation airport in Cedar Bluff with a paved runway and fueling services.",
+        "overview": "The airport publishes separate contacts for the manager and the line crew. Direct facility and visit questions to the manager and confirm services and timing before traveling.",
+        "unmanned_systems_relevance": "Supporting aviation infrastructure for regional planning. Public use does not authorize drone flights, testing or access to airport property.",
+        "contact_url": "https://fly.tazewellcountyva.org/index.php/contact-us/",
+        "contact_text": "Jim French, airport manager. The contact page also identifies fueling staff.",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/US_Airport/FeatureServer/0/query?where=IDENT%3D%27JFZ%27&outFields=IDENT%2CNAME%2COPERSTATUS&returnGeometry=false&f=html",
+        "activity_status": "active",
+        "current_activity": "The FAA lists JFZ as operational and public use. Check with the airport for current services and permissions.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": []
+      },
+      "reason": "Use the airport's own manager contact and distinguish its general aviation services from drone flight testing.",
+      "add_sources": [
+        {
+          "url": "https://fly.tazewellcountyva.org/index.php/contact-us/",
+          "title": "Tazewell County Airport: manager, contacts and physical address"
+        }
+      ],
+      "accepted_baselines": [
+        {
+          "short_description": "Operational public-use airport in Cedar Bluff (FAA identifier JFZ).",
+          "overview": "Tazewell County is an operational public-use airport listed by the FAA under identifier JFZ. The Virginia airport sponsor directory classifies the facility as General Aviation Community.",
+          "unmanned_systems_relevance": "Tazewell County is included as public aviation infrastructure serving Richlands. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+          "contact_url": "https://fly.tazewellcountyva.org/",
+          "contact_text": "Airport public contact: Jim French, Manager",
+          "location_last_verified_at": "2026-09-04",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Judge Advocate General's Legal Center and School",
+      "provenance": "virginia-military-factbook",
+      "before": {
+        "short_description": "The Judge Advocate General's Legal Center and School, a publicly documented military or federal installation in Charlottesville.",
+        "overview": "The Judge Advocate General's Legal Center and School, a publicly documented military or federal installation in Charlottesville. Public sources support its classification as a Virginia organization. Documented capabilities include Systems engineering and integration. Relevant mission areas include Force protection and installation security.",
+        "unmanned_systems_relevance": "The Judge Advocate General's Legal Center and School is included as documented federal or defense ecosystem presence in Charlottesville. Its map point is generalized and omits operational detail.",
+        "contact_url": "https://tjaglcs.army.mil/G6-itd",
+        "contact_text": "Installation or agency public information",
+        "contact_phone": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_method": "",
+        "location_last_verified_at": null,
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Cross-domain autonomy"
+        ],
+        "capabilities": [
+          "Systems engineering and integration"
+        ],
+        "missions": [
+          "Force protection and installation security"
+        ]
+      },
+      "after": {
+        "short_description": "Army legal education institution on the University of Virginia campus in Charlottesville.",
+        "overview": "The school provides professional legal education and publishes short-course information. Ask reception to route questions about course eligibility. This is not a source of individual legal advice or aircraft testing services.",
+        "unmanned_systems_relevance": "Government and legal education context only. No dedicated autonomy program, systems engineering service or unmanned aircraft coursework is established here.",
+        "contact_url": "https://tjaglcs.army.mil/",
+        "contact_text": "School reception for general information and course inquiries.",
+        "contact_phone": "434-971-3300",
+        "location_notes": "School address on the university campus. A listing does not establish public access.",
+        "location_source_url": "https://tjaglcs.army.mil/",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://tjaglcs.army.mil/",
+        "activity_status": "active",
+        "current_activity": "The school publishes legal education programs and course information.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": [],
+        "capabilities": [],
+        "missions": []
+      },
+      "reason": "Replace an IT help desk with school reception; remove unfounded technical and operational classifications.",
+      "replace_sources": [
+        {
+          "old_url": "https://tjaglcs.army.mil/G6-itd",
+          "source": {
+            "url": "https://tjaglcs.army.mil/G3",
+            "title": "Army legal school: staff and education information"
+          }
+        }
+      ]
+    },
+    {
+      "name": "The Pentagon",
+      "provenance": "virginia-military-factbook",
+      "before": {
+        "short_description": "The Pentagon, a publicly documented military or federal installation in Arlington.",
+        "overview": "The Pentagon, a publicly documented military or federal installation in Arlington. Public sources support its classification as a Virginia organization. Documented capabilities include Systems engineering and integration. Relevant mission areas include Force protection and installation security.",
+        "unmanned_systems_relevance": "The Pentagon is included as documented federal or defense ecosystem presence in Arlington. Its map point is generalized and omits operational detail.",
+        "website_url": "https://www.defense.gov/Pentagon-Tours/",
+        "contact_url": "https://www.defense.gov/Pentagon-Tours/",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "location_last_verified_at": "2026-09-16",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Cross-domain autonomy"
+        ],
+        "capabilities": [
+          "Systems engineering and integration"
+        ],
+        "missions": [
+          "Force protection and installation security"
+        ]
+      },
+      "after": {
+        "short_description": "Federal headquarters in Arlington, included for the region's government and policy context.",
+        "overview": "The Pentagon is a headquarters building, not a program office, supplier or public test facility. Use the federal agency directory for general inquiries. The department's Washington mailing address is distinct from the building's Virginia location.",
+        "unmanned_systems_relevance": "Represents the regional presence of a federal customer. No site-specific unmanned systems capability, procurement opportunity or access is implied.",
+        "website_url": "https://history.defense.gov/DOD-DOW-History/Pentagon/History/",
+        "contact_url": "https://www.usa.gov/agencies/u-s-department-of-defense",
+        "contact_text": "USAGov agency directory for general public inquiries, not appointments or project submissions.",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.usa.gov/agencies/u-s-department-of-defense",
+        "activity_status": "active",
+        "current_activity": "USAGov identifies the Pentagon as the department's headquarters address.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": [],
+        "capabilities": [],
+        "missions": []
+      },
+      "reason": "Replace a tours link with the official building history and agency inquiry route; remove unsupported engineering and operational tags.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.defense.gov/Pentagon-Tours/",
+          "source": {
+            "url": "https://history.defense.gov/DOD-DOW-History/Pentagon/History/",
+            "title": "Historical Office: the Pentagon building"
+          }
+        }
+      ]
+    },
+    {
+      "name": "The Port of Virginia",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Virginia port authority and terminal network supporting maritime and intermodal logistics.",
+        "overview": "Virginia port authority and terminal network supporting maritime and intermodal logistics. Public sources support its classification as a Virginia organization. Documented capabilities include Operations, maintenance, and sustainment and Data engineering, analytics, and edge computing. Relevant mission areas include Logistics and contested logistics and Infrastructure inspection.",
+        "unmanned_systems_relevance": "Provides port, intermodal, staging, or semi-automated logistics infrastructure relevant to maritime autonomy, inspection, and deployment.",
+        "contact_url": "https://www.portofvirginia.com/contact/",
+        "contact_text": "Organization public information and inquiries",
+        "contact_email": "vitrates@vit.org",
+        "contact_phone": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_method": "",
+        "location_last_verified_at": null,
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Cross-domain autonomy",
+          "Maritime surface systems"
+        ],
+        "capabilities": [
+          "Data engineering, analytics, and edge computing",
+          "Operations, maintenance, and sustainment"
+        ],
+        "missions": [
+          "Infrastructure inspection",
+          "Logistics and contested logistics"
+        ],
+        "latitude": "36.846140",
+        "longitude": "-76.293320",
+        "location_role": ""
+      },
+      "after": {
+        "short_description": "The Port of Virginia connects marine terminals with rail, truck and inland freight services.",
+        "overview": "Start here to identify the right terminal for a shipment, ask about a rail connection or reach the port's customer service team. Virginia Inland Port and Virginia International Gateway have their own listings. The Norfolk office is not a freight gate.",
+        "unmanned_systems_relevance": "Freight and intermodal logistics can support movement of equipment and components. Port operations do not establish a service for unmanned vessel trials.",
+        "contact_url": "https://operations.portofvirginia.com/contact-us/",
+        "contact_text": "Port customer service, option 3. Use the separate sales contact for rates.",
+        "contact_email": "povcustomerservice@vit.org",
+        "contact_phone": "757-440-7160",
+        "location_notes": "Norfolk administrative office in the World Trade Center. Terminal and cargo destinations differ.",
+        "location_source_url": "https://operations.portofvirginia.com/terminal-directions/",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.portofvirginia.com/gateway/capabilities/",
+        "activity_status": "active",
+        "current_activity": "The port lists its terminal network and provides separate contacts for service, reservations and sales.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": [],
+        "capabilities": [
+          "Operations, maintenance, and sustainment"
+        ],
+        "missions": [
+          "Logistics and contested logistics"
+        ],
+        "latitude": "36.846217",
+        "longitude": "-76.293287",
+        "location_role": "office"
+      },
+      "reason": "Separate the Norfolk administration office from terminal operations and route general inquiries to customer service instead of rate quotes.",
+      "add_sources": [
+        {
+          "url": "https://operations.portofvirginia.com/terminal-directions/",
+          "title": "Port of Virginia: Norfolk office and terminal addresses"
+        },
+        {
+          "url": "https://operations.portofvirginia.com/contact-us/",
+          "title": "Port of Virginia: customer service and sales routing"
+        }
+      ]
+    },
+    {
+      "name": "The Spaceport Company",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Mobile launch-infrastructure and telemetry company listed in VIPC's Aerospace portfolio.",
+        "overview": "The Spaceport Company publishes mobile offshore launch infrastructure, transportable telemetry/tracking services and inertial-measurement products. VIPC associates its portfolio listing with Woodbridge. Publicly described maritime operations outside Virginia are not mapped as a Virginia launch site.",
+        "unmanned_systems_relevance": "Supporting launch logistics, telemetry and maritime/space infrastructure expertise. Confirm the current Virginia organizational footprint and service locations directly; no Virginia launch range is inferred.",
+        "contact_text": "Published company inquiry route; confirm current scope and availability directly.",
+        "location_notes": "The source identifies the locality; a current physical operating address has not been confirmed. No city-center or assumed facility pin is drawn.",
+        "location_source_url": "https://vipc.org/the-spaceport-company/",
+        "location_last_verified_at": "2026-10-28",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "missions": [
+          "Communications relay"
+        ]
+      },
+      "after": {
+        "short_description": "Aerospace infrastructure company headquartered in Northern Virginia, with offshore launch and tracking services.",
+        "overview": "VIPC lists the company in Woodbridge. The company identifies Florida for engineering and some fabrication and Mississippi for marine work. Contact the company about project fit and service locations, not to arrange a launch from Woodbridge.",
+        "unmanned_systems_relevance": "Adjacent aerospace infrastructure and communications expertise. The Virginia listing does not identify a launch facility or drone range.",
+        "contact_text": "Company inquiries about commercial services and project location.",
+        "location_notes": "Woodbridge is the VIPC portfolio locality. The company confirms Northern Virginia but does not provide a headquarters street address here; no pin is assigned.",
+        "location_source_url": "https://thespaceportcompany.com/faq/",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://thespaceportcompany.com/faq/",
+        "activity_status": "active",
+        "current_activity": "The company's FAQ separates its Virginia headquarters from engineering and marine operations elsewhere.",
+        "activity_last_verified_at": "2026-12-12",
+        "missions": []
+      },
+      "reason": "Distinguish the Northern Virginia headquarters and VIPC locality from fabrication and marine activity in other states.",
+      "add_sources": [
+        {
+          "url": "https://thespaceportcompany.com/faq/",
+          "title": "The Spaceport Company: locations and functions by state"
+        }
+      ]
+    },
+    {
+      "name": "THRYVE Automation Richmond",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Richmond industrial robotics and machine-vision integrator formerly known as Jewett Automation.",
+        "overview": "THRYVE, formerly Jewett Automation, engineers and builds automated production systems using robotics, machine vision, material handling and inspection. Published processes include robot-guided assembly, part feeding, machine tending, adhesive dispensing, joining, leak testing, barcode reading and traceability. A manufacturer of uncrewed-system components could discuss automating repeatable assembly or inspection work; the company is supporting industrial capacity, not a documented aircraft or marine-drone production line.\n\nStart with the process sequence, part samples or drawings, required throughput, tolerances, inspection criteria and factory interfaces. The company offers assessments, proof-of-principle work, simulation, integration, installation, training and lifecycle support. Ask the Richmond sales team which facility and equipment would perform the work. Its published combined footprint spans Virginia and Indiana and is not the size of the Richmond site or capacity available to a particular project.",
+        "unmanned_systems_relevance": "The company builds automated assembly and material-handling systems. It provides supporting robotic integration, fabrication and production expertise; the reviewed source does not establish an unmanned-vehicle product line.",
+        "contact_text": "Published Richmond sales number for production-line and automation projects. The website lists a separate support number for existing systems.",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_method": "",
+        "location_last_verified_at": null,
+        "current_activity": "Richmond industrial robotics and machine-vision integrator formerly known as Jewett Automation.",
+        "activity_last_verified_at": "2026-09-04",
+        "latitude": "37.515421",
+        "longitude": "-77.431392"
+      },
+      "after": {
+        "short_description": "Richmond automation integrator offering robotic assembly, machine vision and inspection systems, formerly Jewett Automation.",
+        "overview": "Manufacturers can ask THRYVE to assess a repetitive assembly or inspection task, evaluate a concept in simulation and integrate equipment into a production line. Discuss parts, throughput, inspection criteria and service needs with sales. Confirm which work would take place in Virginia rather than Indiana.",
+        "unmanned_systems_relevance": "Industrial robotics and inspection can support suppliers of unmanned systems. The Richmond address is not evidence of a drone production line.",
+        "contact_text": "Richmond sales for new projects. The website lists a separate support line for existing installations.",
+        "location_notes": "Published Richmond business address. Confirm the location of project work with THRYVE.",
+        "location_source_url": "https://thryve.co/",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "current_activity": "THRYVE lists automation assessments, proof-of-principle work, integration, training and lifecycle service.",
+        "activity_last_verified_at": "2026-12-12",
+        "latitude": "37.515032",
+        "longitude": "-77.431577"
+      },
+      "reason": "Describe the Richmond automation supplier's engineering services without assigning its combined footprint or production to a single facility."
+    },
+    {
+      "name": "Tidal Flight Chesapeake Development Hangar",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Chesapeake Regional Airport hangar expansion for development and testing of a hybrid-electric amphibious aircraft platform.",
+        "overview": "Tidal Flight's Chesapeake Regional Airport hangar supports development of hybrid-electric amphibious aircraft. The company describes subscale flight testing and full-scale powertrain hardware, and its 2026 expansion announcement identifies engineering, prototype development and testing in 13,000 square feet of hangar space. This is an aircraft-development resource in the broader AAM ecosystem, not a documented autonomous aircraft production line or a public UAS test facility.\n\nPotential suppliers and research partners can discuss propulsion, structures, systems integration or a defined prototype work package through the company's published contact. Confirm whether external collaboration is offered, the relevant hardware configuration, development stage, work location, safety arrangements and schedule. Marketed aircraft performance and future operating concepts should not be read as present certification, customer service availability or permission for third-party flights from the hangar.",
+        "unmanned_systems_relevance": "Adds adjacent AAM propulsion, aircraft-development, airport, and test capacity that may support the broader autonomy ecosystem. Public sources do not describe the aircraft as uncrewed or autonomous, so this is a supporting asset.",
+        "website_url": "https://www.tidalflight.com/",
+        "contact_url": "https://www.tidalflight.com/",
+        "contact_text": "Published Tidal Flight company and partnership email. Ask about a specific engineering, supplier or prototype collaboration; no general hangar or range rental is established.",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_method": "",
+        "location_last_verified_at": null,
+        "activity_source_url": "https://www.tidalflight.com/news/governor-spanberger-announces-hybrid-electric-seaplane-startup-expands-with-more-than-500000-investment-in-chesapeake",
+        "current_activity": "Tidal Flight announced a 2026 investment and planned 13,000-square-foot Chesapeake hangar expansion while developing its hybrid-electric aircraft.",
+        "activity_last_verified_at": "2026-08-25",
+        "missions": [
+          "Training and experimentation"
+        ],
+        "latitude": "36.665553",
+        "longitude": "-76.325201"
+      },
+      "after": {
+        "short_description": "Tidal Flight's Chesapeake Regional Airport project supports development of a hybrid-electric amphibious aircraft.",
+        "overview": "Tidal Flight announced plans to lease 13,000 square feet for engineering, prototyping and testing. The company describes subscale flights and full-scale powertrain hardware. Ask its team about supplier or research opportunities and confirm project status; the announcement is not a public hangar rental offer.",
+        "unmanned_systems_relevance": "Advanced air mobility development, not evidence of an autonomous aircraft line or a public drone range.",
+        "website_url": "https://tidalflight.com/",
+        "contact_url": "https://tidalflight.com/contact-us/",
+        "contact_text": "Company contact for engineering, supplier and partnership inquiries.",
+        "location_notes": "Company address at Chesapeake Regional Airport. VIPC lists Suffolk for the company; this record represents the Chesapeake project, not a specific hangar entrance.",
+        "location_source_url": "https://tidalflight.com/",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://tidalflight.com/governor-spanberger-announces-hybrid-electric-seaplane-startup-expands-with-more-than-500000-investment-in-chesapeake/",
+        "current_activity": "The April 2026 announcement described a future hangar lease. It does not establish that the expansion is complete.",
+        "activity_last_verified_at": "2026-12-12",
+        "missions": [],
+        "latitude": "36.666758",
+        "longitude": "-76.325178"
+      },
+      "reason": "Keep the announced lease separate from confirmed operations, and distinguish the company portfolio locality from the Chesapeake site.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.tidalflight.com/news/governor-spanberger-announces-hybrid-electric-seaplane-startup-expands-with-more-than-500000-investment-in-chesapeake",
+          "source": {
+            "url": "https://tidalflight.com/governor-spanberger-announces-hybrid-electric-seaplane-startup-expands-with-more-than-500000-investment-in-chesapeake/",
+            "title": "Tidal Flight: announced Chesapeake lease and development plans"
+          }
+        },
+        {
+          "old_url": "https://www.tidalflight.com/",
+          "source": {
+            "url": "https://tidalflight.com/contact-us/",
+            "title": "Tidal Flight: Chesapeake office and company inquiries"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tidewater Community College",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "short_description": "Public degree-granting community college based in Norfolk, Virginia.",
+        "overview": "Tidewater Community College is included at the institution level as part of Virginia's education and workforce infrastructure. The listing does not claim a dedicated unmanned-systems program unless a separate source-backed program is documented.\n\nDrone coursework: Tidewater Community College documents UMS 107 as a credit-bearing introduction to small unmanned aircraft systems and Part 107 exam preparation. Its course page shows past sections; confirm the next offering with the college.",
+        "unmanned_systems_relevance": "Tidewater Community College is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program.",
+        "contact_url": "https://www.tcc.edu/admission",
+        "contact_text": "Institution general information and admissions",
+        "contact_email": "",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_method": "",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [],
+        "missions": [],
+        "latitude": "36.850090",
+        "longitude": "-76.291376",
+        "location_role": "campus"
+      },
+      "after": {
+        "short_description": "Tidewater Community College documented small-drone coursework and FAA Part 107 exam preparation in Hampton Roads.",
+        "overview": "TCC describes UMS 107 as a credit course combining online instruction and on-campus training. Topics included regulations, weather, performance and preflight inspection. Ask student support about current sections and campus location before making plans.",
+        "unmanned_systems_relevance": "A documented education pathway for prospective remote pilots, not certification, a testing center or flight permission.",
+        "contact_url": "https://www.tcc.edu/about-TCC/contact-us/",
+        "contact_text": "TCC student support and college directory. Ask about UMS 107 by course number.",
+        "contact_email": "info@tcc.edu",
+        "location_notes": "Green District Administration Building in Norfolk. This address does not identify a training location.",
+        "location_source_url": "https://www.tcc.edu/about-TCC/contact-us/",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.tcc.edu/programs/career-pathways/engineering-maritime-skilled-trades/small-unmanned-aircraft-systems/",
+        "current_activity": "TCC's course page shows summer and fall 2023 sections. It does not confirm a current offering.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ],
+        "latitude": "36.850023",
+        "longitude": "-76.291399",
+        "location_role": "office"
+      },
+      "reason": "Replace a misdirected scholarship link and retain UMS 107 as dated coursework on the college, not an open class or new asset.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.tcc.edu/admission",
+          "source": {
+            "url": "https://www.tcc.edu/about-TCC/contact-us/",
+            "title": "TCC: student support and Green District Administration Building"
+          }
+        },
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.tcc.edu/class-search/",
+            "title": "TCC: search current course sections"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tri Cities Exec/Dinwiddie County",
+      "provenance": "faa-public-airport",
+      "before": {
+        "short_description": "Operational public-use airport in Petersburg (FAA identifier PTB).",
+        "overview": "Tri Cities Exec/Dinwiddie County is an operational public-use airport listed by the FAA under identifier PTB. The Virginia airport sponsor directory classifies the facility as Regional Business.",
+        "unmanned_systems_relevance": "Tri Cities Exec/Dinwiddie County is included as public aviation infrastructure serving Petersburg. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+        "contact_url": "https://ptbairport.com/",
+        "contact_text": "Airport public contact: Jeremy Pultz, Manager",
+        "location_notes": "FAA airport reference point. It is not a terminal entrance, a property boundary, or an approved drone launch point.",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "city": "Petersburg"
+      },
+      "after": {
+        "short_description": "Tri-Cities Executive Airport (PTB) serves general aviation in Dinwiddie County near Petersburg.",
+        "overview": "The Dinwiddie Airport and Industrial Authority lists fuel and scheduled airport services. Call ahead for availability and ask the authority about arrangements outside staffed hours. Virginia's sponsor directory also lists PTB under Dinwiddie County Airport.",
+        "unmanned_systems_relevance": "Supporting aviation infrastructure for regional planning. Public use does not authorize drone flights, testing or access to airport property.",
+        "contact_url": "https://ptbairport.com/contact",
+        "contact_text": "Dinwiddie Airport and Industrial Authority. The manager's email is listed by the state.",
+        "location_notes": "FAA reference point. The operator uses North Dinwiddie; the state sponsor directory uses Petersburg for the same airport. This is not an entrance or launch point.",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/US_Airport/FeatureServer/0/query?where=IDENT%3D%27PTB%27&outFields=IDENT%2CNAME%2COPERSTATUS&returnGeometry=false&f=html",
+        "activity_status": "active",
+        "current_activity": "The FAA lists PTB as operational and public use. Check with the airport for current services and permissions.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": [],
+        "city": "North Dinwiddie"
+      },
+      "reason": "Use the airport authority's physical locality for PTB while retaining the state directory name and postal reference.",
+      "add_sources": [
+        {
+          "url": "https://ptbairport.com/contact",
+          "title": "Airport authority: physical address and service inquiries"
+        }
+      ],
+      "accepted_baselines": [
+        {
+          "short_description": "Operational public-use airport in Petersburg (FAA identifier PTB).",
+          "overview": "Tri Cities Exec/Dinwiddie County is an operational public-use airport listed by the FAA under identifier PTB. The Virginia airport sponsor directory classifies the facility as General Aviation Regional.",
+          "unmanned_systems_relevance": "Tri Cities Exec/Dinwiddie County is included as public aviation infrastructure serving Petersburg. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+          "contact_url": "https://ptbairport.com/",
+          "contact_text": "Airport public contact: Jeremy Pultz, Manager",
+          "location_notes": "FAA airport reference point. It is not a terminal entrance, a property boundary, or an approved drone launch point.",
+          "location_last_verified_at": "2026-09-04",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ],
+          "city": "Petersburg"
+        }
+      ]
+    },
+    {
+      "name": "Twin County",
+      "provenance": "faa-public-airport",
+      "before": {
+        "short_description": "Operational public-use airport in Hillsville (FAA identifier HLX).",
+        "overview": "Twin County is an operational public-use airport listed by the FAA under identifier HLX. The Virginia airport sponsor directory classifies the facility as Community Business.",
+        "unmanned_systems_relevance": "Twin County is included as public aviation infrastructure serving Galax Hillsville. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+        "contact_text": "Airport public contact: Lovie Price",
+        "contact_phone": "",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "short_description": "Twin County Airport (HLX) serves the Galax, Carroll County and Grayson County area from Hillsville.",
+        "overview": "The airport publishes fuel services and an after-hours information page. Contact the airport office to ask about service availability, parking and arrangements for a visit.",
+        "unmanned_systems_relevance": "Supporting aviation infrastructure for regional planning. Public use does not authorize drone flights, testing or access to airport property.",
+        "contact_text": "Twin County Airport office for services and visit inquiries.",
+        "contact_phone": "276-728-4504",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/US_Airport/FeatureServer/0/query?where=IDENT%3D%27HLX%27&outFields=IDENT%2CNAME%2COPERSTATUS&returnGeometry=false&f=html",
+        "activity_status": "active",
+        "current_activity": "The FAA lists HLX as operational and public use. Check with the airport for current services and permissions.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": []
+      },
+      "reason": "Remove a stale personal contact and use the published airport office and services page.",
+      "add_sources": [
+        {
+          "url": "https://twincountyairport.us/facilities-services/",
+          "title": "Twin County Airport: facilities and services"
+        }
+      ],
+      "accepted_baselines": [
+        {
+          "short_description": "Operational public-use airport in Hillsville (FAA identifier HLX).",
+          "overview": "Twin County is an operational public-use airport listed by the FAA under identifier HLX. The Virginia airport sponsor directory classifies the facility as General Aviation Community.",
+          "unmanned_systems_relevance": "Twin County is included as public aviation infrastructure serving Galax Hillsville. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+          "contact_text": "Airport public contact: Lovie Price",
+          "contact_phone": "",
+          "location_last_verified_at": "2026-09-04",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "U.S. Coast Guard Base Portsmouth",
+      "provenance": "virginia-military-factbook",
+      "before": {
+        "short_description": "U.S. Coast Guard Base Portsmouth, a publicly documented military or federal installation in Portsmouth.",
+        "overview": "U.S. Coast Guard Base Portsmouth, a publicly documented military or federal installation in Portsmouth. Public sources support its classification as a Virginia organization. Documented capabilities include Systems engineering and integration. Relevant mission areas include Force protection and installation security.",
+        "unmanned_systems_relevance": "U.S. Coast Guard Base Portsmouth is included as documented federal or defense ecosystem presence in Portsmouth. Its map point is generalized and omits operational detail.",
+        "website_url": "https://www.atlanticarea.uscg.mil/Our-Organization/District-Units/East-District/Sector-Virginia/",
+        "contact_url": "https://www.atlanticarea.uscg.mil/Our-Organization/District-Units/East-District/Sector-Virginia/",
+        "contact_text": "Public information route; a direct asset contact is not published in the catalog",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_method": "",
+        "location_last_verified_at": null,
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Cross-domain autonomy"
+        ],
+        "capabilities": [
+          "Systems engineering and integration"
+        ],
+        "missions": [
+          "Force protection and installation security"
+        ]
+      },
+      "after": {
+        "short_description": "Coast Guard support command in Portsmouth serving the regional maritime community.",
+        "overview": "Base Portsmouth supports Coast Guard units. Sector Virginia is one tenant, not another name for the base. Consult the base directory for the office responsible for a particular administrative question.",
+        "unmanned_systems_relevance": "Maritime institutional context only. The base listing does not establish a public test area, engineering service or specific uncrewed vessel program.",
+        "website_url": "https://www.dcms.uscg.mil/our-organization/logcom/bases/base-portsmouth/",
+        "contact_url": "https://www.dcms.uscg.mil/our-organization/logcom/bases/base-portsmouth/",
+        "contact_text": "Official Base Portsmouth directory for administrative inquiries.",
+        "location_notes": "General base address documented by Sector Virginia, a tenant. Not a public access point.",
+        "location_source_url": "https://www.atlanticarea.uscg.mil/Our-Organization/District-Units/East-District/Sector-Virginia/",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.dcms.uscg.mil/Our-Organization/LOGCOM/Bases/Base-Portsmouth/Command/",
+        "activity_status": "active",
+        "current_activity": "The Coast Guard identifies the command's role as providing support to its customers and personnel.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": [],
+        "capabilities": [],
+        "missions": []
+      },
+      "reason": "Correct the Base Portsmouth website; distinguish the base from its tenant Sector Virginia and remove unsupported technical tags.",
+      "add_sources": [
+        {
+          "url": "https://www.dcms.uscg.mil/our-organization/logcom/bases/base-portsmouth/",
+          "title": "Coast Guard: Base Portsmouth"
+        },
+        {
+          "url": "https://www.dcms.uscg.mil/Our-Organization/LOGCOM/Bases/Base-Portsmouth/Command/",
+          "title": "Coast Guard: Base Portsmouth command and support role"
+        }
+      ]
+    },
+    {
+      "name": "University of Lynchburg",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "short_description": "Private nonprofit degree-granting college or university based in Lynchburg, Virginia.",
+        "overview": "University of Lynchburg is included at the institution level as part of Virginia's education and workforce infrastructure. The listing does not claim a dedicated unmanned-systems program unless a separate source-backed program is documented.",
+        "unmanned_systems_relevance": "University of Lynchburg is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program.",
+        "contact_url": "https://www.lynchburg.edu/undergraduate-admission/",
+        "contact_text": "Institution general information and admissions",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_method": "",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [],
+        "missions": [],
+        "latitude": "37.399774",
+        "longitude": "-79.181653",
+        "postal_code": "24501-3113"
+      },
+      "after": {
+        "short_description": "University of Lynchburg environmental science coursework has covered drone imagery, aerial photography and satellite data.",
+        "overview": "The 2025-26 undergraduate catalog discusses drones in the context of remote sensing and data analysis. Ask the university which sections currently cover aerial data and whether students can take part in field projects.",
+        "unmanned_systems_relevance": "Relevant to interpreting imagery collected by unmanned aircraft. The catalog does not establish a remote pilot credential or access to a drone fleet.",
+        "contact_url": "https://www.lynchburg.edu/admissions/apply/apply-as-a-first-year-student/",
+        "contact_text": "University switchboard and undergraduate admissions. Ask for Environmental Sciences and Sustainability.",
+        "location_notes": "Lakeside Drive campus in Lynchburg. Fieldwork locations depend on the course.",
+        "location_source_url": "https://www.lynchburg.edu/",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.lynchburg.edu/wp-content/uploads/2026/01/2025-2026-Undergraduate-Catalog-for-web-updated.pdf",
+        "current_activity": "The 2025-26 catalog documents the topic. Confirm a later offering and practical field component with the department.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "missions": [
+          "Surveying and mapping"
+        ],
+        "latitude": "37.398159",
+        "longitude": "-79.182602",
+        "postal_code": "24501"
+      },
+      "reason": "Document drone imagery in the 2025-26 catalog as an example, not a current standalone course or service.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.lynchburg.edu/wp-content/uploads/2026/01/2025-2026-Undergraduate-Catalog-for-web-updated.pdf",
+            "title": "University of Lynchburg: 2025-26 undergraduate catalog, remote sensing, p. 110"
+          }
+        },
+        {
+          "old_url": "https://www.lynchburg.edu/undergraduate-admission/",
+          "source": {
+            "url": "https://www.lynchburg.edu/admissions/apply/apply-as-a-first-year-student/",
+            "title": "University of Lynchburg: undergraduate admissions"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "url": "https://www.lynchburg.edu/academics/majors-and-minors/environmental-sciences-and-sustainability/",
+          "title": "University of Lynchburg: environmental sciences and sustainability"
+        }
+      ]
+    },
+    {
+      "name": "University of Mary Washington",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "short_description": "Public degree-granting college or university based in Fredericksburg, Virginia.",
+        "overview": "University of Mary Washington is included at the institution level as part of Virginia's education and workforce infrastructure. The listing does not claim a dedicated unmanned-systems program unless a separate source-backed program is documented.",
+        "unmanned_systems_relevance": "University of Mary Washington is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program.",
+        "contact_url": "https://www.umw.edu/admissions/",
+        "contact_text": "Institution general information and admissions",
+        "contact_email": "",
+        "contact_phone": "540-654-1000",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_method": "",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "missions": [],
+        "address_line": "1301 College Ave",
+        "postal_code": "22401-5300"
+      },
+      "after": {
+        "short_description": "University of Mary Washington offers geospatial analysis degrees and a GIS certificate through its geography department.",
+        "overview": "Students can compare an undergraduate major, a certificate and a master's program in geospatial analysis. Ask the department chair about prerequisites, visiting campus and current capstone projects.",
+        "unmanned_systems_relevance": "GIS graduates can work with spatial data from aerial surveys. A GIS credential is not evidence of flight operations or pilot training.",
+        "contact_url": "https://cas.umw.edu/gis/contact-the-chair/",
+        "contact_text": "Dr. Melina Patterson, department chair, for GIS and geospatial program questions.",
+        "contact_email": "mpatters@umw.edu",
+        "contact_phone": "540-654-1493",
+        "location_notes": "Fredericksburg campus address. Geography is in Monroe Hall; the marker represents the campus.",
+        "location_source_url": "https://cas.umw.edu/gis/department-of-geography/",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://cas.umw.edu/gis/department-of-geography/",
+        "activity_status": "active",
+        "current_activity": "UMW lists GIS and geospatial analysis programs in the Department of Geography.",
+        "activity_last_verified_at": "2026-12-12",
+        "missions": [
+          "Surveying and mapping"
+        ],
+        "address_line": "1301 College Avenue",
+        "postal_code": "22401"
+      },
+      "reason": "Use the geography department's direct GIS contact and distinguish spatial analysis credentials from drone flight training.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://cas.umw.edu/gis/department-of-geography/",
+            "title": "UMW: geography and geospatial analysis programs"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "url": "https://cas.umw.edu/gis/contact-the-chair/",
+          "title": "UMW: geospatial program chair and office contact"
+        }
+      ]
+    },
+    {
+      "name": "University of Richmond",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "short_description": "Private nonprofit degree-granting college or university based in University of Richmond, Virginia.",
+        "overview": "University of Richmond is included at the institution level as part of Virginia's education and workforce infrastructure. The listing does not claim a dedicated unmanned-systems program unless a separate source-backed program is documented.",
+        "unmanned_systems_relevance": "University of Richmond is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program.",
+        "contact_url": "https://admissions.richmond.edu/process/index.html",
+        "contact_text": "Institution general information and admissions",
+        "contact_email": "",
+        "contact_phone": "804-289-8000",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_method": "",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [],
+        "missions": [],
+        "latitude": "37.577393",
+        "longitude": "-77.538806"
+      },
+      "after": {
+        "short_description": "University of Richmond supports geospatial analysis and has used drone imagery in historic cemetery research.",
+        "overview": "The Spatial Analysis Lab supports university students and staff using GIS. A university team used drone imagery to build a 3D terrain model and identify possible burial locations. Ask the geography department about teaching and project collaboration.",
+        "unmanned_systems_relevance": "A documented use of unmanned aerial imagery for mapping. The project is an example, not a standing commercial survey service.",
+        "contact_url": "https://geography.richmond.edu/contact/index.html",
+        "contact_text": "Spatial Analysis Laboratory by phone; geography department by email.",
+        "contact_email": "geography@richmond.edu",
+        "contact_phone": "804-484-1518",
+        "location_notes": "University campus address. The pin does not mark the cemetery or an authorized launch site.",
+        "location_source_url": "https://geography.richmond.edu/contact/index.html",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://geography.richmond.edu/spatial-analysis-lab/index.html",
+        "activity_status": "active",
+        "current_activity": "The university lists the Spatial Analysis Lab. The cemetery mapping example was published in April 2022.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "missions": [
+          "Surveying and mapping"
+        ],
+        "latitude": "37.575036",
+        "longitude": "-77.540919"
+      },
+      "reason": "Link the Spatial Analysis Lab and a documented drone mapping project, not the undergraduate application portal.",
+      "replace_sources": [
+        {
+          "old_url": "https://admissions.richmond.edu/process/index.html",
+          "source": {
+            "url": "https://geography.richmond.edu/contact/index.html",
+            "title": "Richmond: geography department and Spatial Analysis Laboratory contacts"
+          }
+        },
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://geography.richmond.edu/spatial-analysis-lab/index.html",
+            "title": "Richmond: Spatial Analysis Laboratory"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "url": "https://urnow.richmond.edu/features/article/-/21337/ur-team-uses-drones-to-reclaim-historic-african-american-cemetery.html",
+          "title": "Richmond: drone mapping in cemetery research, 2022"
+        }
+      ]
+    },
+    {
+      "name": "University of Virginia",
+      "provenance": "university-institution",
+      "before": {
+        "short_description": "Public research university represented by mapped robotics, autonomous-systems, embedded-systems, and institutional UAS activities.",
+        "overview": "This institution-level entry connects University of Virginia to its separately documented research, education, facilities, operations, and programs in the asset catalog.",
+        "unmanned_systems_relevance": "University of Virginia is mapped at the institution level to connect its source-backed unmanned-systems research, education, operations, facilities, and programs.",
+        "contact_url": "https://admission.virginia.edu/",
+        "contact_text": "Institution general information and admissions",
+        "contact_phone": "434-924-0311",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_method": "",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "latitude": "38.035665",
+        "longitude": "-78.503428",
+        "postal_code": "22903-2628"
+      },
+      "after": {
+        "short_description": "University of Virginia researchers study robotics, machine learning and control of autonomous systems through the Link Lab.",
+        "overview": "Explore the Link Lab's robotics research and publications to identify a team working on a relevant project. The School of Engineering can route an inquiry about academic collaboration. A university listing does not confer access to a lab, vehicle or field site.",
+        "unmanned_systems_relevance": "Research on how autonomous systems perceive their surroundings, learn and coordinate is relevant to uncrewed platforms.",
+        "contact_url": "https://www.virginia.edu/contact-us/",
+        "contact_text": "School of Engineering and Applied Science. Ask to be directed to the Link Lab.",
+        "contact_phone": "434-924-3072",
+        "location_notes": "Madison Hall is a university address, not the Link Lab. The engineering school has a separate office in Thornton Hall.",
+        "location_source_url": "https://www.virginia.edu/contact-us/",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://engineering.virginia.edu/labs-groups/link-lab/research/robotics-and-autonomous-systems",
+        "activity_status": "active",
+        "current_activity": "The Link Lab publishes robotics and autonomous systems research, including work on multi-agent learning.",
+        "activity_last_verified_at": "2026-12-12",
+        "latitude": "38.037096",
+        "longitude": "-78.502711",
+        "postal_code": "22903"
+      },
+      "reason": "Replace generic campus claims with Link Lab robotics research and the engineering school contact; keep lab and campus locations distinct.",
+      "replace_sources": [
+        {
+          "old_url": "https://admission.virginia.edu/",
+          "source": {
+            "url": "https://www.virginia.edu/contact-us/",
+            "title": "UVA: university addresses and School of Engineering contact"
+          }
+        },
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://engineering.virginia.edu/labs-groups/link-lab/research/robotics-and-autonomous-systems",
+            "title": "UVA Engineering: Link Lab robotics and autonomous systems"
+          }
+        }
+      ]
+    },
+    {
+      "name": "University of Virginia's College at Wise",
+      "provenance": "university-institution",
+      "before": {
+        "short_description": "Public liberal-arts college represented by a regional robotics, drone, coding, and autonomous-systems outreach program.",
+        "overview": "This institution-level entry connects University of Virginia's College at Wise to its separately documented research, education, facilities, operations, and programs in the asset catalog.",
+        "unmanned_systems_relevance": "University of Virginia's College at Wise is mapped at the institution level to connect its source-backed unmanned-systems research, education, operations, facilities, and programs.",
+        "contact_url": "https://www.uvawise.edu/admissions/incoming-freshmen",
+        "contact_text": "Institution general information and admissions",
+        "contact_email": "",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_method": "",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Cross-domain autonomy"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Systems engineering and integration"
+        ],
+        "strategic_categories": [
+          "Research and technical depth",
+          "Supporting ecosystem asset",
+          "Workforce and talent"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ],
+        "postal_code": "24293-4400"
+      },
+      "after": {
+        "short_description": "UVA Wise students can gain experience in GIS and field mapping through community projects.",
+        "overview": "In 2026 the college documented an environmental science student's work with Wise County to map campus buildings for emergency response using GPS and laser measurements. Ask the college about related faculty and current project opportunities.",
+        "unmanned_systems_relevance": "Applied mapping is relevant to geospatial data workflows. The example does not establish drone use, autonomous control research or a campus flight service.",
+        "contact_url": "https://www.uvawise.edu/visit/map-directions",
+        "contact_text": "UVA Wise general inquiries. Ask for environmental science or the appropriate project contact.",
+        "contact_email": "info@uvawise.edu",
+        "location_notes": "College Avenue campus in Wise. The marker represents the institution, not a particular mapping project.",
+        "location_source_url": "https://www.uvawise.edu/visit/map-directions",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.uvawise.edu/news/2026/11/uva-wise-student-maps-campus-buildings-strengthen-911-emergency-response",
+        "activity_status": "active",
+        "current_activity": "UVA Wise reported its student mapping collaboration with Wise County in November 2026.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": [],
+        "capabilities": [],
+        "strategic_categories": [
+          "Supporting ecosystem asset",
+          "Workforce and talent"
+        ],
+        "missions": [
+          "Surveying and mapping"
+        ],
+        "postal_code": "24293"
+      },
+      "reason": "Replace inherited autonomy claims with a specific student GIS project and the Wise campus contact.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.uvawise.edu/news/2026/11/uva-wise-student-maps-campus-buildings-strengthen-911-emergency-response",
+            "title": "UVA Wise: GPS and laser mapping collaboration with Wise County, 2026"
+          }
+        },
+        {
+          "old_url": "https://www.uvawise.edu/about",
+          "source": {
+            "url": "https://www.uvawise.edu/about/our-mission-history",
+            "title": "UVA Wise: mission and history"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "url": "https://www.uvawise.edu/visit/map-directions",
+          "title": "UVA Wise: campus directions and contacts"
+        }
+      ]
+    },
+    {
+      "name": "Virginia Commonwealth University",
+      "provenance": "university-institution",
+      "before": {
+        "short_description": "Public research university represented by autonomous-vehicle, robotics, UAV research, and institutional flight-operations records.",
+        "overview": "This institution-level entry connects Virginia Commonwealth University to its separately documented research, education, facilities, operations, and programs in the asset catalog.",
+        "unmanned_systems_relevance": "Virginia Commonwealth University is mapped at the institution level to connect its source-backed unmanned-systems research, education, operations, facilities, and programs.",
+        "contact_url": "https://www.vcu.edu/admissions/",
+        "contact_text": "Institution general information and admissions",
+        "contact_email": "",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_method": "",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Cross-domain autonomy"
+        ],
+        "latitude": "37.549620",
+        "longitude": "-77.452697",
+        "address_line": "910 W Franklin St"
+      },
+      "after": {
+        "short_description": "Virginia Commonwealth University researchers study collaborative unmanned aircraft, autonomous vehicles and coordinated robotics.",
+        "overview": "VCU's engineering faculty document work on unmanned aircraft and controls. Its Autonomous Robots and Vehicles Laboratory studies how machines coordinate with people and with one another. Contact the researcher about project alignment and participation; lab use requires a separate arrangement.",
+        "unmanned_systems_relevance": "Specific university expertise in collaborative unmanned aircraft and autonomous robots. VIPC's listing applies to the university, not necessarily to each project.",
+        "contact_url": "https://egr.vcu.edu/directory/robert.klenke/",
+        "contact_text": "Dr. Robert Klenke for collaborative UAS research by email. The phone reaches the university switchboard.",
+        "contact_email": "rhklenke@vcu.edu",
+        "location_notes": "University administrative address in Richmond. It does not identify a research lab or flying location.",
+        "location_source_url": "https://president.vcu.edu/contact/",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://arvl.lab.vcu.edu/",
+        "activity_status": "active",
+        "current_activity": "VCU lists an Autonomous Robots and Vehicles Laboratory and faculty research on collaborative unmanned aircraft.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": [
+          "Ground vehicles and robotics",
+          "Unmanned aircraft systems"
+        ],
+        "latitude": "37.549606",
+        "longitude": "-77.452689",
+        "address_line": "910 West Franklin Street"
+      },
+      "reason": "Use direct engineering evidence for collaborative UAS and robotics, with separate campus and researcher contacts.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://president.vcu.edu/contact/",
+            "title": "VCU: administrative street address"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "url": "https://egr.vcu.edu/directory/robert.klenke/",
+          "title": "VCU Engineering: collaborative UAS research and faculty contact"
+        },
+        {
+          "url": "https://arvl.lab.vcu.edu/",
+          "title": "VCU: Autonomous Robots and Vehicles Laboratory"
+        }
+      ]
+    },
+    {
+      "name": "Virginia Economic Development Partnership",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Commonwealth economic-development authority providing business attraction, site selection, incentives, talent, and industry support for unmanned systems.",
+        "overview": "Commonwealth economic-development authority providing business attraction, site selection, incentives, talent, and industry support for unmanned systems. Public sources support its classification as a Virginia organization. Documented capabilities include Systems engineering and integration and Manufacturing, materials, and prototyping. Relevant mission areas include Training and experimentation.",
+        "unmanned_systems_relevance": "Provides documented economic-development coordination, business attraction, funding, site support, or partnership development relevant to Virginia's autonomy ecosystem.",
+        "contact_url": "https://www.vedp.org/staff-directory",
+        "contact_text": "Unmanned-systems business attraction and site-selection inquiries",
+        "contact_phone": "804-489-4391",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_method": "",
+        "location_last_verified_at": null,
+        "activity_source_url": "https://www.vedp.org/industry/unmanned-systems",
+        "current_activity": "VEDP markets Virginia's unmanned-systems sector and provides companies with business intelligence, site-selection guidance, incentive support, and talent solutions.",
+        "activity_last_verified_at": "2026-08-21",
+        "platform_domains": [
+          "Cross-domain autonomy"
+        ],
+        "strategic_categories": [
+          "Manufacturing and supply chain",
+          "Programs and initiatives",
+          "State strategy and coordination",
+          "Supporting ecosystem asset"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ],
+        "latitude": "37.537283",
+        "longitude": "-77.437109",
+        "location_precision": "exact",
+        "location_role": "",
+        "partnership_opportunities": "Domestic and international companies considering a Virginia location can use the industry-page contacts for confidential business-development assistance."
+      },
+      "after": {
+        "short_description": "Virginia Economic Development Partnership helps aerospace and unmanned systems businesses evaluate locations and expand in Virginia.",
+        "overview": "Companies can ask VEDP to compare site requirements, identify workforce resources and connect with regional partners. Share the intended location, space and hiring needs with the aerospace team. VEDP advises businesses; it is not a manufacturer, training provider or test range.",
+        "unmanned_systems_relevance": "Business development and site selection support for advanced air mobility and unmanned systems companies.",
+        "contact_url": "https://www.vedp.org/profile/swanka-burnette?directory=experts",
+        "contact_text": "Swanka Burnette, aerospace and defense business manager, by email. The phone is VEDP's general line.",
+        "contact_phone": "804-545-5600",
+        "location_notes": "Richmond office for a statewide agency. Not a business expansion site.",
+        "location_source_url": "https://www.vedp.org/experts-directory",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.vedp.org/industry/aerospace-defense",
+        "current_activity": "VEDP lists real estate advisory, workforce planning and partner coordination for aerospace businesses.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": [],
+        "strategic_categories": [
+          "State strategy and coordination",
+          "Supporting ecosystem asset"
+        ],
+        "missions": [],
+        "latitude": "37.536439",
+        "longitude": "-77.437027",
+        "location_precision": "site",
+        "location_role": "office",
+        "partnership_opportunities": "Ask the aerospace team for introductions to regional economic development, workforce and site partners."
+      },
+      "reason": "Route business inquiries to the current aerospace team. Remove engineering, training and operating implications and use the published general line.",
+      "replace_sources": [
+        {
+          "old_url": "https://www.vedp.org/industry/unmanned-systems",
+          "source": {
+            "url": "https://www.vedp.org/profile/swanka-burnette?directory=experts",
+            "title": "VEDP: Swanka Burnette, aerospace and defense business development"
+          }
+        },
+        {
+          "old_url": "https://www.vedp.org/contact-us",
+          "source": {
+            "url": "https://www.vedp.org/experts-directory",
+            "title": "VEDP: expert directory and Richmond contact details"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "url": "https://www.vedp.org/staff-directory?department=All&page=11",
+          "title": "VEDP: aerospace business manager email"
+        }
+      ]
+    },
+    {
+      "name": "Virginia Highlands",
+      "provenance": "faa-public-airport",
+      "before": {
+        "short_description": "Operational public-use airport in Abingdon (FAA identifier VJI).",
+        "overview": "Virginia Highlands is an operational public-use airport listed by the FAA under identifier VJI. The Virginia airport sponsor directory classifies the facility as Regional Business.",
+        "unmanned_systems_relevance": "Virginia Highlands is included as public aviation infrastructure serving Abingdon. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+        "contact_url": "https://www.vahighlandsairport.com/",
+        "contact_text": "Airport public contact: Mickey Hines, Manager",
+        "contact_email": "mhines@vahighlandsairport.com",
+        "contact_phone": "276-628-2909",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ]
+      },
+      "after": {
+        "short_description": "Virginia Highlands Airport (VJI) is a general aviation airport in Washington County serving the Abingdon area.",
+        "overview": "Call operations about ramp services, transient aircraft parking or fuel. The airport provides a separate administrative number for leases and records. Confirm any facility use with the airport authority.",
+        "unmanned_systems_relevance": "Supporting aviation infrastructure for regional planning. Public use does not authorize drone flights, testing or access to airport property.",
+        "contact_url": "https://www.vahighlandsairport.com/contact",
+        "contact_text": "Airport operations by phone. The contact page also lists administration and a general inquiry form.",
+        "contact_email": "",
+        "contact_phone": "276-628-6030",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/ArcGIS/rest/services/US_Airport/FeatureServer/0/query?where=IDENT%3D%27VJI%27&outFields=IDENT%2CNAME%2COPERSTATUS&returnGeometry=false&f=html",
+        "activity_status": "active",
+        "current_activity": "The FAA lists VJI as operational and public use. Check with the airport for current services and permissions.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": []
+      },
+      "reason": "Remove the outdated manager attribution and give the airport's own operations number and contact form.",
+      "add_sources": [
+        {
+          "url": "https://www.vahighlandsairport.com/contact",
+          "title": "Virginia Highlands Airport: operations, administration and inquiry form"
+        }
+      ],
+      "accepted_baselines": [
+        {
+          "short_description": "Operational public-use airport in Abingdon (FAA identifier VJI).",
+          "overview": "Virginia Highlands is an operational public-use airport listed by the FAA under identifier VJI. The Virginia airport sponsor directory classifies the facility as General Aviation Regional.",
+          "unmanned_systems_relevance": "Virginia Highlands is included as public aviation infrastructure serving Abingdon. Its inclusion does not imply authorization for unmanned-aircraft operations; airport, operator, and airspace approvals still apply.",
+          "contact_url": "https://www.vahighlandsairport.com/",
+          "contact_text": "Airport public contact: Mickey Hines, Manager",
+          "contact_email": "mhines@vahighlandsairport.com",
+          "contact_phone": "276-628-2909",
+          "location_last_verified_at": "2026-09-04",
+          "activity_source_url": "",
+          "activity_status": "",
+          "current_activity": "",
+          "activity_last_verified_at": null,
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Virginia Highlands Community College",
+      "provenance": "nces-ipeds-higher-education",
+      "before": {
+        "short_description": "Public degree-granting community college based in Abingdon, Virginia.",
+        "overview": "Virginia Highlands Community College is included at the institution level as part of Virginia's education and workforce infrastructure. The listing does not claim a dedicated unmanned-systems program unless a separate source-backed program is documented.",
+        "unmanned_systems_relevance": "Virginia Highlands Community College is included as statewide higher-education and workforce infrastructure. Inclusion identifies institutional capacity and does not by itself indicate a documented unmanned-systems program.",
+        "contact_url": "https://www.vhcc.edu/start-vhcc",
+        "contact_text": "Institution general information and admissions",
+        "contact_phone": "276-739-2400",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_method": "",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [],
+        "missions": [],
+        "latitude": "36.698866",
+        "longitude": "-82.001118",
+        "postal_code": "24212-0828"
+      },
+      "after": {
+        "short_description": "Virginia Highlands Community College lists remote pilot exam preparation and certificates in applied and advanced mechatronics.",
+        "overview": "The Remote Airman Pilot class prepares learners for the FAA Part 107 knowledge test. Students interested in automated equipment can also explore mechatronics certificates. Call workforce training for the next available date, location and registration requirements.",
+        "unmanned_systems_relevance": "Supports prospective remote pilots and automation technicians. Completing a preparation class is not pilot certification.",
+        "contact_url": "https://www.vhcc.edu/remote-airman-pilot",
+        "contact_text": "Workforce registration for Remote Airman Pilot. Ask about dates before traveling.",
+        "contact_phone": "276-739-2445",
+        "location_notes": "Abingdon campus at 100 VHCC Drive, ZIP 24210. ZIP 24212 is used for the college's post office box.",
+        "location_source_url": "https://www.vhcc.edu/",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.vhcc.edu/remote-airman-pilot",
+        "activity_status": "active",
+        "current_activity": "The college lists November and December 2026 preparation sessions. Check for a later intake.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ],
+        "latitude": "36.698876",
+        "longitude": "-82.001122",
+        "postal_code": "24210"
+      },
+      "reason": "Correct the mailing ZIP used as a site ZIP and identify remote pilot exam preparation and mechatronics as college offerings.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.vhcc.edu/remote-airman-pilot",
+            "title": "VHCC: Remote Airman Pilot preparation and registration"
+          }
+        }
+      ],
+      "add_sources": [
+        {
+          "url": "https://vhcc.edu/careers-less-year",
+          "title": "VHCC: applied and advanced mechatronics certificates"
+        }
+      ]
+    },
+    {
+      "name": "Virginia Inland Port",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Intermodal rail terminal connecting inland markets to Hampton Roads container terminals.",
+        "overview": "Intermodal rail terminal connecting inland markets to Hampton Roads container terminals. Public sources support its classification as a Virginia infrastructure. Documented capabilities include Operations, maintenance, and sustainment and Data engineering, analytics, and edge computing. Relevant mission areas include Logistics and contested logistics and Infrastructure inspection.",
+        "unmanned_systems_relevance": "Supporting supply-chain infrastructure linking inland freight to Hampton Roads terminals by rail. This is neither a maritime operating environment nor a documented autonomy facility.",
+        "contact_url": "https://www.portofvirginia.com/contact/",
+        "contact_text": "Facility or operator public information",
+        "contact_email": "vitrates@vit.org",
+        "contact_phone": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_method": "",
+        "location_last_verified_at": null,
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "missions": [
+          "Infrastructure inspection",
+          "Logistics and contested logistics"
+        ],
+        "latitude": "38.987050",
+        "longitude": "-78.180598"
+      },
+      "after": {
+        "short_description": "Virginia Inland Port in Front Royal transfers containers between truck and rail for movement to and from Hampton Roads.",
+        "overview": "The terminal connects inland shippers with the port's marine terminals through Norfolk Southern rail service. Ask port customer service about container handling, schedules and truck arrangements. Consult the port's registration requirements before arranging site access.",
+        "unmanned_systems_relevance": "Potential freight route for equipment and components. This is a logistics facility, not evidence of autonomous trucking trials or access for drone surveys.",
+        "contact_url": "https://operations.portofvirginia.com/contact-us/",
+        "contact_text": "Port customer service, option 3. Specify Virginia Inland Port (VIP) in Front Royal.",
+        "contact_email": "povcustomerservice@vit.org",
+        "contact_phone": "757-440-7160",
+        "location_notes": "Street address of the Front Royal terminal in Warren County. Use the operator's current directions for a visit.",
+        "location_source_url": "https://operations.portofvirginia.com/terminal-directions/",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://operations.portofvirginia.com/terminal-gate-hours/",
+        "activity_status": "active",
+        "current_activity": "The operator publishes gate hours for the inland terminal separately from the marine terminals.",
+        "activity_last_verified_at": "2026-12-12",
+        "missions": [
+          "Logistics and contested logistics"
+        ],
+        "latitude": "38.986742",
+        "longitude": "-78.177998"
+      },
+      "reason": "Describe actual inland rail and truck connections, not a generic inspection or testing capability. Correct the contact and terminal marker.",
+      "add_sources": [
+        {
+          "url": "https://operations.portofvirginia.com/contact-us/",
+          "title": "Port of Virginia: customer service contacts"
+        },
+        {
+          "url": "https://operations.portofvirginia.com/terminal-gate-hours/",
+          "title": "Port of Virginia: terminal hours"
+        },
+        {
+          "url": "https://operations.portofvirginia.com/risk-management/",
+          "title": "Port of Virginia: terminal access registration"
+        }
+      ]
+    },
+    {
+      "name": "Virginia International Gateway",
+      "provenance": "curated-public-source",
+      "before": {
+        "short_description": "Semi-automated container terminal with rail, highway, and deep-water access.",
+        "overview": "Semi-automated container terminal with rail, highway, and deep-water access. Public sources support its classification as a Virginia infrastructure. Documented capabilities include Operations, maintenance, and sustainment and Data engineering, analytics, and edge computing. Relevant mission areas include Logistics and contested logistics and Infrastructure inspection.",
+        "unmanned_systems_relevance": "Supporting container logistics and an example of automation in yard operations. The port's descriptions of stacking cranes do not establish autonomous vessel handling or external UxS testing access.",
+        "contact_text": "Facility or operator public information",
+        "contact_email": "",
+        "contact_phone": "",
+        "location_notes": "",
+        "location_source_url": "",
+        "location_method": "",
+        "location_last_verified_at": null,
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "missions": [
+          "Infrastructure inspection",
+          "Logistics and contested logistics"
+        ],
+        "latitude": "36.872573",
+        "longitude": "-76.358894"
+      },
+      "after": {
+        "short_description": "Virginia International Gateway in Portsmouth connects deep-water container berths with a semi-automated stacking yard and on-dock rail.",
+        "overview": "The port describes semi-automated stacking cranes and rail service by Norfolk Southern and CSX. Ask port customer service about shipment options and terminal procedures. Check registration requirements before planning a visit.",
+        "unmanned_systems_relevance": "A documented example of semi-automated cargo handling in a working marine terminal. It is not a public robotics lab or unmanned vessel test area.",
+        "contact_text": "Port customer service, option 3. Specify Virginia International Gateway (VIG) in Portsmouth.",
+        "contact_email": "povcustomerservice@vit.org",
+        "contact_phone": "757-440-7160",
+        "location_notes": "Portsmouth terminal address. The pin is not a designated entry gate or permission to enter.",
+        "location_source_url": "https://operations.portofvirginia.com/terminal-directions/",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://operations.portofvirginia.com/terminal-gate-hours/",
+        "activity_status": "active",
+        "current_activity": "The operator publishes gate hours for VIG and describes the terminal's container and rail services.",
+        "activity_last_verified_at": "2026-12-12",
+        "missions": [
+          "Logistics and contested logistics"
+        ],
+        "latitude": "36.873776",
+        "longitude": "-76.356232"
+      },
+      "reason": "Ground the terminal's automation description in port documents, remove unsupported inspection claims and distinguish terminal from headquarters.",
+      "add_sources": [
+        {
+          "url": "https://operations.portofvirginia.com/terminal-gate-hours/",
+          "title": "Port of Virginia: terminal hours"
+        },
+        {
+          "url": "https://operations.portofvirginia.com/risk-management/",
+          "title": "Port of Virginia: terminal access registration"
+        }
+      ]
+    },
+    {
+      "name": "Virginia Military Institute",
+      "provenance": "university-institution",
+      "before": {
+        "short_description": "Public military college represented by documented cadet research in drone detection and counter-UAS sensing.",
+        "overview": "This institution-level entry connects Virginia Military Institute to its separately documented research, education, facilities, operations, and programs in the asset catalog.\n\nVMI documented a 2026 cadet research survey of drone detection methods through its Summer Undergraduate Research Institute. This is a scoped academic project, not a separate center, flight site, or service.",
+        "unmanned_systems_relevance": "Virginia Military Institute is mapped at the institution level to connect its source-backed unmanned-systems research, education, operations, facilities, and programs.",
+        "contact_url": "https://www.vmi.edu/admissions-and-aid/",
+        "contact_text": "Institution general information and admissions",
+        "contact_email": "",
+        "contact_phone": "540-464-7207",
+        "location_notes": "Institution-level location from the catalog's institutional directory record. It does not identify every campus, a particular research laboratory, or a drone operating site.",
+        "location_source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+        "location_method": "",
+        "location_last_verified_at": "2026-09-04",
+        "activity_source_url": "",
+        "activity_status": "",
+        "current_activity": "",
+        "activity_last_verified_at": null,
+        "platform_domains": [
+          "Cross-domain autonomy"
+        ],
+        "capabilities": [
+          "Autonomy and artificial intelligence",
+          "Systems engineering and integration"
+        ],
+        "missions": [
+          "Training and experimentation"
+        ]
+      },
+      "after": {
+        "short_description": "Virginia Military Institute has documented cadet drone surveying exercises and undergraduate research on unmanned aircraft.",
+        "overview": "Civil engineering cadets have used drones for surveying and mapping exercises. In 2026 VMI also profiled a summer research survey of drone detection methods. Both examples belong to the institute, not standalone facilities. Ask admissions about related academic pathways and current student projects.",
+        "unmanned_systems_relevance": "Evidence of applied aerial mapping and student research. Neither example establishes a current commercial service, ongoing research center or public flying site.",
+        "contact_url": "https://www.vmi.edu/admissions/",
+        "contact_text": "VMI admissions for degree and student opportunity inquiries.",
+        "contact_email": "admissions@vmi.edu",
+        "contact_phone": "540-464-7230",
+        "location_notes": "VMI's published Lexington campus navigation address. It does not identify an exercise location or research site.",
+        "location_source_url": "https://www.vmi.edu/about/our-location/",
+        "location_method": "published",
+        "location_last_verified_at": "2026-12-12",
+        "activity_source_url": "https://www.vmi.edu/drone-detection-focus-of-cadet-research/",
+        "activity_status": "active",
+        "current_activity": "VMI described a cadet's Summer Undergraduate Research Institute project in July 2026. It is a dated research example.",
+        "activity_last_verified_at": "2026-12-12",
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "capabilities": [],
+        "missions": [
+          "Surveying and mapping",
+          "Training and experimentation"
+        ]
+      },
+      "reason": "Keep the prior cadet project within VMI, add an actual aerial surveying example and use the admissions office's current contact.",
+      "replace_sources": [
+        {
+          "old_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+          "source": {
+            "url": "https://www.vmi.edu/civil-engineering-in-the-field/",
+            "title": "VMI: civil engineering drone surveying exercise"
+          }
+        },
+        {
+          "old_url": "https://www.vmi.edu/admissions-and-aid/",
+          "source": {
+            "url": "https://www.vmi.edu/admissions/",
+            "title": "VMI: admissions office and contact information"
+          }
+        }
+      ]
+    }
+  ]
+}
