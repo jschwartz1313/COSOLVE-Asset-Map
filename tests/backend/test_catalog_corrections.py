@@ -80,7 +80,9 @@ class CatalogCorrectionTests(TestCase):
         self.assertEqual(self.asset.status, "source-backed")
         self.assertEqual(self.asset.website_url, "https://www.accomack.gov/279/Airport")
         self.assertEqual(self.asset.contact_url, self.asset.website_url)
-        self.assertTrue(self.asset.sources.filter(url=self.asset.website_url, is_public=True).exists())
+        self.assertTrue(
+            self.asset.sources.filter(url=self.asset.website_url, is_public=True).exists()
+        )
         self.assertFalse(self.asset.platform_domains.exists())
         self.assertEqual(self.asset.location_role, "airport")
         self.assertIn("Applied 0", self.apply())
