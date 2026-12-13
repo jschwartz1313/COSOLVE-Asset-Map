@@ -1,0 +1,98 @@
+{
+  "reviewed_at": "2026-12-13",
+  "corrections": [
+    {
+      "name": "Virginia Tech Southern Piedmont Agricultural Research and Extension Center",
+      "provenance": "curated-public-source",
+      "reason": "Cite the station's published address rather than a disabled geocoding directory. The address-level pin is unchanged.",
+      "before": {
+        "location_source_url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer",
+        "location_last_verified_at": "2026-12-06"
+      },
+      "after": {
+        "location_source_url": "https://www.arec.vaes.vt.edu/arec/southern-piedmont/about/contact.html",
+        "location_last_verified_at": "2026-12-13"
+      }
+    },
+    {
+      "name": "Bedford County Sheriff's Office Drone Team",
+      "provenance": "curated-public-source",
+      "reason": "Replace the missing county article with FAA evidence identifying the Virginia agency. A waiver does not establish operational readiness or access.",
+      "before": {
+        "short_description": "Bedford County Sheriff’s Office drone team documented by the county for emergency response and search support.",
+        "overview": "The Bedford County Sheriff's Office publicly described its drone team and search support. The listed address is the department office, not a drone operating site. Confirm current program availability with the department.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety.",
+        "activity_status": "historical",
+        "current_activity": "An archived county profile records the sheriff's drone team and past search support. Ask the office about current program status.",
+        "activity_source_url": "https://sheriff.bedfordcountyva.gov/Home/Components/News/News/1947/3987?arch=1&npage=2",
+        "activity_last_verified_at": "2026-12-12"
+      },
+      "after": {
+        "short_description": "Bedford County Sheriff's Office drone team documented in a 2026 FAA record for the Virginia agency.",
+        "overview": "The FAA identifies the Bedford County Sheriff's Office as the holder of a small unmanned aircraft waiver. The address shown is the sheriff's office, not a flight site. Contact the department for information about its public safety program.",
+        "unmanned_systems_relevance": "Local public safety use of small unmanned aircraft. The agency's waiver does not extend to other operators.",
+        "activity_status": "",
+        "current_activity": "The FAA issued waiver 107W-2026-00098 to the sheriff's office in 2026. The document does not confirm current staffing, deployment or availability for outside requests.",
+        "activity_source_url": "https://www.faa.gov/media/109081",
+        "activity_last_verified_at": "2026-12-13"
+      },
+      "replace_sources": [
+        {
+          "old_url": "https://sheriff.bedfordcountyva.gov/Home/Components/News/News/1947/3987?arch=1&npage=2",
+          "source": {
+            "url": "https://www.faa.gov/media/109081",
+            "title": "FAA certificate of waiver 107W-2026-00098: Bedford County Sheriff's Office, Virginia"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Global Center for Automotive Performance Simulation",
+      "provenance": "curated-public-source",
+      "reason": "Retire the unavailable project roster in favor of the university's existing description of this center's work.",
+      "before": {},
+      "after": {},
+      "replace_sources": [
+        {
+          "old_url": "https://soads.vtti.vt.edu/partners",
+          "source": {
+            "url": "https://www.vtti.vt.edu/research/gcaps/index.html",
+            "title": "VTTI's current GCAPS tire testing and modeling pages"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Commonwealth Center for Advanced Logistics Systems",
+      "provenance": "curated-public-source",
+      "reason": "Replace the missing overview with the center's documented launch and partner roles.",
+      "before": {},
+      "after": {},
+      "replace_sources": [
+        {
+          "old_url": "https://www.ccals.com/what-we-do/",
+          "source": {
+            "url": "https://www.ccals.com/2025/12/10/ribbon-cutting-marks-launch-of-cardinal-center-for-autonomy-and-energy-funded-by-the-virginia-tobacco-region-revitalization-commission/",
+            "title": "CCALS: Cardinal Center for Autonomy and Energy launch and research partners"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cavalier Autonomous Racing",
+      "provenance": "curated-public-source",
+      "reason": "Use the working UVA Engineering hostname for the Link Lab autonomous racing research reference.",
+      "before": {},
+      "after": {},
+      "replace_sources": [
+        {
+          "old_url": "https://www.engineering.virginia.edu/labs-groups/link-lab/research/robotics-and-autonomous-systems",
+          "source": {
+            "url": "https://engineering.virginia.edu/labs-groups/link-lab/research/robotics-and-autonomous-systems",
+            "title": "UVA Link Lab: robotics and autonomous racing research"
+          }
+        }
+      ]
+    }
+  ]
+}
