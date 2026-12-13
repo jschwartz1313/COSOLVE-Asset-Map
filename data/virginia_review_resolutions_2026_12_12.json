@@ -616,7 +616,34 @@
         ]
       },
       "reason": "Archive the general engineering office. Division-wide research does not demonstrate a specific uncrewed-systems role for this location.",
-      "archive_out_of_scope": true
+      "archive_out_of_scope": true,
+      "accepted_baselines": [
+        {
+          "short_description": "Navy engineering and training organization with publicly documented digital engineering and automation work.",
+          "overview": "Dahlgren's Dam Neck Activity in Virginia Beach develops and sustains surface-Navy combat-system capabilities, including training technology, distributed testing and digital engineering. Its published technical thrusts include adaptive learning, AI/ML, augmented and virtual reality, cyber defense and readiness measurement. For an autonomy team, the useful connection is system integration, human/operator training and evaluation within a naval program, not an outdoor vehicle test field at the office address.\n\nDefine the software, interface, training scenario or readiness question and ask the government team which laboratory, agreement and program fit the work. Establish information-handling, security, test-data and visitor arrangements before a visit. The division-wide business-engagement office can route procurement questions, but neither that contact nor the parent Dahlgren range listing establishes access to Dam Neck facilities or permission to test aircraft or maritime vehicles there.",
+          "unmanned_systems_relevance": "Supporting defense research and engineering context. Reviewed first-party Dam Neck material does not establish a site-specific uncrewed platform program or public test environment.",
+          "website_url": "https://www.navsea.navy.mil/Home/Warfare-Centers/NSWC-Dahlgren/Dam-Neck/",
+          "activity_status": "",
+          "record_type": "organization",
+          "contact_url": "https://www.navsea.navy.mil/Home/Warfare-Centers/NSWC-Dahlgren/Dam-Neck/",
+          "platform_domains": [],
+          "strategic_categories": [
+            "Core unmanned-systems asset",
+            "Federal and defense customer access",
+            "Research and technical depth",
+            "Supporting ecosystem asset"
+          ],
+          "missions": [
+            "Force protection and installation security",
+            "Training and experimentation"
+          ],
+          "capabilities": [
+            "Autonomy and artificial intelligence",
+            "Systems engineering and integration",
+            "Testing, evaluation, verification, and validation"
+          ]
+        }
+      ]
     },
     {
       "name": "Radian Forge Portsmouth Manufacturing Facility",
@@ -775,7 +802,34 @@
         ]
       },
       "reason": "Archive the defense-only industrial listing. No independently documented civil or shared research function at the Virginia facility supports inclusion here.",
-      "archive_out_of_scope": true
+      "archive_out_of_scope": true,
+      "accepted_baselines": [
+        {
+          "short_description": "Stafford location documented by the operator and VEDP as a defense supplier facility. This is not a civil test or training listing.",
+          "overview": "Public state and operator sources identify a Stafford facility for UVision USA. This record shows industrial presence only. It does not describe training access, operating methods, or an available civilian service.",
+          "unmanned_systems_relevance": "Supporting defense-industry context for the catalog. No civil drone test or training service is established by the sources.",
+          "website_url": "https://uvisionusa.com/",
+          "activity_status": "active",
+          "record_type": "facility",
+          "contact_url": "https://uvisionusa.com/",
+          "platform_domains": [],
+          "strategic_categories": [
+            "Companies and solution providers",
+            "Core unmanned-systems asset",
+            "Federal and defense customer access",
+            "Manufacturing and supply chain",
+            "Manufacturing facilities",
+            "Supporting ecosystem asset"
+          ],
+          "missions": [],
+          "capabilities": [
+            "Manufacturing, materials, and prototyping",
+            "Navigation and positioning",
+            "Payloads and mission systems",
+            "Systems engineering and integration"
+          ]
+        }
+      ]
     },
     {
       "name": "ViDARR Virginia Beach Manufacturing Facility",
@@ -1084,7 +1138,28 @@
         "capabilities": []
       },
       "reason": "Archive the county-only grant lead. Funding records do not identify an operating department or an independently documented program.",
-      "archive_out_of_scope": true
+      "archive_out_of_scope": true,
+      "accepted_baselines": [
+        {
+          "short_description": "Bath County is listed in state drone replacement grant materials; the operating department and current use are unconfirmed.",
+          "overview": "Published replacement grant materials identify Bath County. They do not identify a current operating department or establish the use of a replacement aircraft. The record is a county-level reference without a map pin.",
+          "unmanned_systems_relevance": "County-level evidence of involvement in a public-sector drone replacement program, not a verified operating program.",
+          "website_url": "https://www.bathcountyva.gov/public_information/contact_us",
+          "activity_status": "",
+          "record_type": "program",
+          "contact_url": "https://www.bathcountyva.gov/public_information/contact_us",
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ],
+          "strategic_categories": [
+            "Core unmanned-systems asset",
+            "Programs and initiatives",
+            "Supporting ecosystem asset"
+          ],
+          "missions": [],
+          "capabilities": []
+        }
+      ]
     },
     {
       "name": "Bedford County Sheriff's Office Drone Team",
@@ -1154,7 +1229,25 @@
         "capabilities": []
       },
       "reason": "Archive the uncorroborated company lead. A registration alone does not demonstrate a current business or autonomy capability.",
-      "archive_out_of_scope": true
+      "archive_out_of_scope": true,
+      "accepted_baselines": [
+        {
+          "short_description": "Historical Winchester-area listing. Current company operations and capabilities are unconfirmed.",
+          "overview": "The record is retained as a historical research lead. The available entity reference does not establish current Virginia operations, a usable location, or a current product offering.",
+          "unmanned_systems_relevance": "Previously cataloged uncrewed-systems industry lead; current relevance has not been independently established.",
+          "website_url": "",
+          "activity_status": "historical",
+          "record_type": "organization",
+          "contact_url": "https://blueridgedefense.com/",
+          "platform_domains": [],
+          "strategic_categories": [
+            "Core unmanned-systems asset",
+            "Supporting ecosystem asset"
+          ],
+          "missions": [],
+          "capabilities": []
+        }
+      ]
     },
     {
       "name": "Buchanan County First Responder UAS Capability",
@@ -1196,7 +1289,28 @@
         "capabilities": []
       },
       "reason": "Archive the county-only grant lead. Funding records do not identify an operating department or an independently documented program.",
-      "archive_out_of_scope": true
+      "archive_out_of_scope": true,
+      "accepted_baselines": [
+        {
+          "short_description": "Buchanan County is listed in state drone replacement grant materials; the operating department and current use are unconfirmed.",
+          "overview": "Published replacement grant materials identify Buchanan County. They do not identify the operating department or establish use of a replacement aircraft. This is an unmapped county reference, not a verified operating program.",
+          "unmanned_systems_relevance": "County-level evidence of a public-sector drone replacement award, not independently verified local operations.",
+          "website_url": "https://buchanancountyvirginia.gov/",
+          "activity_status": "",
+          "record_type": "program",
+          "contact_url": "https://buchanancountyvirginia.gov/government-directories/",
+          "platform_domains": [
+            "Unmanned aircraft systems"
+          ],
+          "strategic_categories": [
+            "Core unmanned-systems asset",
+            "Programs and initiatives",
+            "Supporting ecosystem asset"
+          ],
+          "missions": [],
+          "capabilities": []
+        }
+      ]
     },
     {
       "name": "BZRD Systems",

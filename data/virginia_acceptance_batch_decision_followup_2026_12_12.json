@@ -1,0 +1,269 @@
+{
+  "reviewed_at": "2026-12-12",
+  "description": "Reconcile earlier Virginia imports observed in the signed-in directory. Require matching public fields and preserve staff changes, private notes and original links to published profiles.",
+  "corrections": [
+    {
+      "name": "Energy-Centric UAS Center for Critical Infrastructure",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_email": "info@ccals.com",
+        "contact_url": "https://www.ccals.com/about-us/contact/",
+        "current_activity": "Partners announced the center in December 2025. CCALS described program development in July 2026. Contact CCALS to identify a participating site and what it can currently support."
+      },
+      "after": {
+        "contact_email": "",
+        "contact_url": "https://www.ccals.com/about-us/contact/",
+        "current_activity": "Partners announced the center in December 2025. CCALS described program development in July 2026. Contact CCALS to identify a participating site and what it can currently support."
+      },
+      "reason": "Use the published organization form. The operator does not list this inbox for the named project."
+    },
+    {
+      "name": "Xelevate Luray Mountain Range",
+      "provenance": "curated-public-source",
+      "before": {
+        "contact_email": "jburkel@xelevateus.com",
+        "contact_url": "https://xelevateus.com/contact/",
+        "current_activity": "Xelevate previously announced the Luray site. Its current directory does not confirm a separate Luray booking option. Ask the operator before planning a project."
+      },
+      "after": {
+        "contact_email": "",
+        "contact_url": "https://xelevateus.com/contact/",
+        "current_activity": "Xelevate previously announced the Luray site. Its current directory does not confirm a separate Luray booking option. Ask the operator before planning a project."
+      },
+      "reason": "Use the published organization form. The operator does not list this inbox for the named project."
+    },
+    {
+      "name": "Hampton Roads Helicopters UAS Chase Support",
+      "provenance": "curated-public-source",
+      "before": {
+        "platform_domains": [
+          "Advanced Air Mobility",
+          "Unmanned aircraft systems"
+        ],
+        "location_notes": "The pin represents the operator's published business address at Hampton Roads Executive Airport, not a meeting point, hangar entrance or test area."
+      },
+      "after": {
+        "platform_domains": [
+          "Unmanned aircraft systems"
+        ],
+        "location_notes": "The pin represents the operator's published business address at Hampton Roads Executive Airport, not a meeting point, hangar entrance or test area."
+      },
+      "reason": "Retain the published UAS support role without an additional advanced air mobility classification."
+    },
+    {
+      "name": "HII Unmanned Systems Center of Excellence",
+      "provenance": "curated-public-source",
+      "before": {
+        "address_line": "North Campus Parkway at Commander Shepard Boulevard",
+        "activity_status": "historical",
+        "development_notes": "HII described a 20-acre campus and Hampton documented completion and occupancy of the first 22,000-square-foot building. Campus size is not presented as available acreage."
+      },
+      "after": {
+        "address_line": "Hampton Roads Center - North Campus",
+        "activity_status": "historical",
+        "development_notes": "HII described plans for a 20-acre campus and reported a first building in 2021. The investment announcement does not establish available space or current production."
+      },
+      "reason": "Use the campus reference for the historical investment rather than a precise intersection.",
+      "accepted_baselines": [
+        {
+          "address_line": "Hampton Roads Center - North Campus",
+          "activity_status": "historical",
+          "development_notes": "HII described a 20-acre campus and Hampton documented completion and occupancy of the first 22,000-square-foot building. Campus size is not presented as available acreage."
+        }
+      ]
+    },
+    {
+      "name": "MITRE National Range",
+      "provenance": "curated-public-source",
+      "before": {
+        "current_activity": "MITRE operates the Orange County range for controlled testing, evaluation, and prototyping of UAS, counter-UAS, ground systems, communications, and related technologies.",
+        "contact_url": "https://www.mitre.org/news-insights/fact-sheet/mitre-national-range",
+        "test_access": "Contact the MITRE range team for discussions and reservations. Confirm aircraft, project eligibility, operating limits and any counter-UAS authorities separately; the fact sheet is not flight or radio-frequency permission.",
+        "missions": [
+          "Counter-UAS",
+          "Public safety and emergency response",
+          "Search and rescue",
+          "Training and experimentation"
+        ],
+        "activity_source_url": "https://www.mitre.org/news-insights/fact-sheet/mitre-national-range",
+        "contact_text": "Use the published MITRE National Range inquiry route for research and evaluation partnerships. The EDGE Lab is related but not the contact page for this range."
+      },
+      "after": {
+        "current_activity": "The EDGE Lab lists the National Range as a research resource. MITRE reviews projects individually; an inquiry does not reserve the site.",
+        "contact_url": "https://www.mitre.org/resources/edge-lab",
+        "test_access": "Ask MITRE's EDGE Lab team about research collaboration and project eligibility. Access, scheduling and applicable approvals require separate confirmation.",
+        "missions": [
+          "Training and experimentation"
+        ],
+        "activity_source_url": "https://www.mitre.org/resources/edge-lab",
+        "contact_text": "MITRE lists Craig Ulsh as the range contact on its EDGE Lab page. Ask about project fit and availability before making arrangements."
+      },
+      "reason": "Use MITRE's published range contact and distinguish a project inquiry from approval.",
+      "accepted_baselines": [
+        {
+          "current_activity": "The EDGE Lab lists the National Range as a research resource. MITRE reviews projects individually; an inquiry does not reserve the site.",
+          "contact_url": "https://www.mitre.org/resources/edge-lab",
+          "test_access": "Ask MITRE's EDGE Lab team about research collaboration and project eligibility. Access, scheduling and applicable approvals require separate confirmation.",
+          "missions": [
+            "Training and experimentation"
+          ],
+          "activity_source_url": "https://www.mitre.org/resources/edge-lab",
+          "contact_text": "Use the published MITRE National Range inquiry route for research and evaluation partnerships. The EDGE Lab is related but not the contact page for this range."
+        },
+        {
+          "current_activity": "MITRE operates the Orange County range for controlled testing, evaluation, and prototyping of UAS, counter-UAS, ground systems, communications, and related technologies.",
+          "contact_url": "",
+          "test_access": "Contact the MITRE range team for discussions and reservations. Confirm aircraft, project eligibility, operating limits and any counter-UAS authorities separately; the fact sheet is not flight or radio-frequency permission.",
+          "missions": [
+            "Counter-UAS",
+            "Public safety and emergency response",
+            "Search and rescue",
+            "Training and experimentation"
+          ],
+          "activity_source_url": "https://www.mitre.org/news-insights/fact-sheet/mitre-national-range",
+          "contact_text": "Use the published MITRE National Range inquiry route for research and evaluation partnerships. The EDGE Lab is related but not the contact page for this range."
+        }
+      ]
+    },
+    {
+      "name": "VIMS Autonomous Systems Laboratory",
+      "provenance": "curated-public-source",
+      "before": {
+        "display_name": "",
+        "location_notes": "VIMS Gloucester Point campus affiliation; not a confirmed current operating location for this research group.",
+        "current_activity": "The VIMS profile documents research history but does not confirm current staffing or platforms at Gloucester Point.",
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Research and technical depth"
+        ]
+      },
+      "after": {
+        "display_name": "VIMS Autonomous Systems Laboratory (historical research)",
+        "location_notes": "VIMS campus affiliation only. This is not a confirmed current laboratory, launch location or service.",
+        "current_activity": "The VIMS faculty profile documents earlier research in Virginia. Northeastern lists the researcher's current lab in Massachusetts. Ask VIMS about current local research groups.",
+        "strategic_categories": [
+          "Research and technical depth",
+          "Supporting ecosystem asset"
+        ]
+      },
+      "reason": "Keep the lab as a historical VIMS research reference only, not a staffed Virginia service or the current location of the researcher's team.",
+      "accepted_baselines": [
+        {
+          "display_name": "VIMS Autonomous Systems Laboratory",
+          "location_notes": "VIMS Gloucester Point campus affiliation; not a confirmed current operating location for this research group.",
+          "current_activity": "The VIMS profile documents research history but does not confirm current staffing or platforms at Gloucester Point.",
+          "strategic_categories": [
+            "Core unmanned-systems asset",
+            "Research and technical depth"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Wallops Research Park",
+      "provenance": "curated-public-source",
+      "before": {
+        "development_status": "development-ready",
+        "development_notes": "The county describes the park as ready for private development. No acreage is reported here because the reviewed page does not identify a current available-acre figure.",
+        "location_notes": "",
+        "current_activity": "Accomack County markets the park for private aerospace, UAS, launch, research, and education development adjoining the Wallops federal and commercial space cluster.",
+        "location_source_url": "",
+        "location_last_verified_at": null,
+        "strategic_categories": [
+          "Core unmanned-systems asset",
+          "Physical infrastructure and logistics",
+          "Supporting ecosystem asset"
+        ]
+      },
+      "after": {
+        "development_status": "",
+        "development_notes": "County planning records describe site development, not a current list of available lots. Confirm acreage, ownership, utility connections and lease terms directly with the county.",
+        "location_notes": "Research park reference near Wallops. The marker is not a parcel boundary, NASA access point or flight range.",
+        "current_activity": "Accomack County documents an aerospace development park adjacent to Wallops. Contact the county for current land and infrastructure information.",
+        "location_source_url": "https://www.accomack.gov/614/Background-Timeline",
+        "location_last_verified_at": "2026-12-12",
+        "strategic_categories": [
+          "Physical infrastructure and logistics",
+          "Supporting ecosystem asset"
+        ]
+      },
+      "reason": "Keep the park as development infrastructure without a parcel availability or readiness promise.",
+      "accepted_baselines": [
+        {
+          "development_status": "",
+          "development_notes": "County planning records describe site development, not a current list of available lots. Confirm acreage, ownership, utility connections and lease terms directly with the county.",
+          "location_notes": "Research park reference near Wallops. The marker is not a parcel boundary, NASA access point or flight range.",
+          "current_activity": "Accomack County documents an aerospace development park adjacent to Wallops. Contact the county for current land and infrastructure information.",
+          "location_source_url": "https://www.accomack.gov/614/Background-Timeline",
+          "location_last_verified_at": "2026-12-12",
+          "strategic_categories": [
+            "Core unmanned-systems asset",
+            "Physical infrastructure and logistics",
+            "Supporting ecosystem asset"
+          ]
+        },
+        {
+          "development_status": "development-ready",
+          "development_notes": "The county describes the park as ready for private development. No acreage is reported here because the reviewed page does not identify a current available-acre figure.",
+          "location_notes": "",
+          "current_activity": "Accomack County markets the park for private aerospace, UAS, launch, research, and education development adjoining the Wallops federal and commercial space cluster.",
+          "location_source_url": "",
+          "location_last_verified_at": null,
+          "strategic_categories": [
+            "Physical infrastructure and logistics",
+            "Supporting ecosystem asset"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ashland Police Department Drone Program",
+      "provenance": "curated-public-source",
+      "before": {
+        "activity_status": "active",
+        "current_activity": "Ashland Police documented drone use in 2024, and the town is listed in 2026 replacement grant materials. Current aircraft availability is unconfirmed.",
+        "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety."
+      },
+      "after": {
+        "activity_status": "historical",
+        "current_activity": "Ashland Police documented drone use in July 2024. The later replacement grant listing does not confirm that a new aircraft entered service.",
+        "unmanned_systems_relevance": "The department documented drone use in a public-safety response. This is a past example, not confirmation of an available service."
+      },
+      "reason": "Retain documented past use. Do not treat older reports, grant decisions or proposed purchases as proof of current readiness or closure.",
+      "accepted_baselines": [
+        {
+          "activity_status": "",
+          "current_activity": "Ashland Police documented drone use in 2024, and the town is listed in 2026 replacement grant materials. Current aircraft availability is unconfirmed.",
+          "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety."
+        },
+        {
+          "activity_status": "historical",
+          "current_activity": "Ashland Police documented drone use in July 2024. The later replacement grant listing does not confirm that a new aircraft entered service.",
+          "unmanned_systems_relevance": "Operates, coordinates, or funds a documented public-sector UAS capability for emergency response, mapping, inspection, conservation, or public safety."
+        }
+      ]
+    },
+    {
+      "name": "Counter-Drone Research Corporation",
+      "provenance": "curated-public-source",
+      "before": {
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Research and technical depth",
+          "Supporting ecosystem asset",
+          "Core unmanned-systems asset"
+        ],
+        "current_activity": "The 2017 state report describes a research award. VIPC still lists the organization in its portfolio. Neither establishes current operations or an active service."
+      },
+      "after": {
+        "strategic_categories": [
+          "Companies and solution providers",
+          "Research and technical depth",
+          "Supporting ecosystem asset"
+        ],
+        "current_activity": "The 2017 state report describes a research award. VIPC still lists the organization in its portfolio. Neither establishes current operations or an active service."
+      },
+      "reason": "The documented research history supports a supporting role, not a second, conflicting core designation."
+    }
+  ]
+}

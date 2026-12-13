@@ -19,6 +19,8 @@ test("archived leads do not appear in profile, directory or map results", async 
     ["Dam Neck", "nswcdd-dam-neck-activity"],
     ["UVision USA", "uvision-usa-stafford-production-and-training-center"],
     ["Blue Ridge Defense Works", "blue-ridge-defense-works"],
+    ["Bath County", "bath-county-first-responder-uas-capability"],
+    ["Buchanan County", "buchanan-county-first-responder-uas-capability"],
   ]) {
     expect((await request.get(`/assets/${slug}/`)).status()).toBe(404);
     const q = encodeURIComponent(query);
@@ -34,6 +36,12 @@ test("contact-only locations and historical programs are clearly scoped", async 
   await expect(page.locator(".location-section")).toContainText("3015 Torgersen Hall");
   await page.goto("/assets/ashland-police-department-drone-program/");
   await expect(page.locator(".activity-section")).toContainText("Historical");
+  await expect(page.locator("main")).toContainText("a past example");
+  await page.goto("/assets/mitre-national-range/");
+  await expect(page.locator(".contact-section")).toContainText("Craig Ulsh");
+  await expect(page.getByRole("link", { name: "Open contact information" })).toHaveAttribute("href", "https://www.mitre.org/resources/edge-lab");
+  await page.goto("/assets/vims-autonomous-systems-laboratory/");
+  await expect(page.locator("main h1")).toContainText("historical research");
   await page.goto("/assets/vidarr-virginia-beach-manufacturing-facility/");
   await expect(page.locator(".contact-section a[href^='mailto:']")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Open contact information" })).toHaveAttribute("href", "https://vidarrinc.com/contact/");
