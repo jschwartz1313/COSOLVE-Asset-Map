@@ -9,7 +9,7 @@ services:
   - type: web
     name: cosolve-asset-map
     runtime: python
-    plan: free
+    plan: 0.5c-512mb
     buildCommand: ./build.sh
     startCommand: bash start.sh
     healthCheckPath: /health/
