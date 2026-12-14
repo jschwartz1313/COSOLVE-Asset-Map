@@ -2,7 +2,6 @@
 
 import logging
 import time
-from datetime import datetime, timezone
 from ipaddress import IPv6Address, ip_address, ip_network
 
 from allauth.account.adapter import get_adapter
@@ -11,8 +10,7 @@ from django.conf import settings
 from django.core.cache import cache, caches
 from django.core.exceptions import ImproperlyConfigured, PermissionDenied
 from django.http import HttpResponse, JsonResponse
-from django.shortcuts import redirect, render
-from django.urls import reverse
+from django.shortcuts import render
 from django.utils.crypto import salted_hmac
 from redis.exceptions import RedisError
 
@@ -207,29 +205,6 @@ def staff_mfa_ready(request):
     )
 
 
-def mic_review_editor(request):
-    """Temporary pre-enrollment policy for the private owner's single pending edit."""
-    owner = getattr(settings, "MIC_REVIEW_OWNER", "")
-    user = request.user
-    if not (
-        owner and settings.REQUIRE_SITE_LOGIN
-        and datetime(2026, 12, 14, 2, 15, tzinfo=timezone.utc) <= datetime.now(timezone.utc)
-        < datetime(2026, 12, 14, 2, 40, tzinfo=timezone.utc)
-        and user.is_authenticated and user.is_active and user.is_staff and user.is_superuser
-        and user.get_username() == owner and user.has_usable_password()
-        and not is_mfa_enabled(user)
-    ):
-        return None
-
-    from apps.assets.models import Asset
-
-    # End the window at the first successful reclassification, even before the deadline.
-    return Asset.public.filter(
-        slug="hampton-roads-mobility-innovation-center", state="VA", city="Newport News",
-        record_type=Asset.RecordType.OPERATING_ENVIRONMENT,
-    ).values_list("pk", flat=True).first()
-
-
 class StaffMFAMiddleware:
     def __init__(self, get_response):
         self.get_response = get_response
@@ -240,23 +215,5 @@ class StaffMFAMiddleware:
             path.startswith("/admin/") and request.user.is_staff
             and not staff_mfa_ready(request)
         ):
-            asset_id = mic_review_editor(request)
-            if asset_id:
-                editor = reverse("admin:assets_asset_change", args=[asset_id])
-                if request.method == "GET" and request.path_info == reverse("admin:index"):
-                    return redirect(editor)
-                if (
-                    request.method == "GET" and request.path_info in {
-                        reverse("admin:assets_asset_history", args=[asset_id]),
-                        reverse("admin:jsi18n"),
-                    }
-                ) or (
-                    request.path_info == editor and request.method in {"GET", "POST"}
-                    and "_saveasnew" not in request.POST
-                ):
-                    logger.info(
-                        "Private MIC staff review: %s by owner %s", request.method, request.user.pk,
-                    )
-                    return self.get_response(request)
             return render(request, "staff_mfa_required.html", status=403)
         return self.get_response(request)
