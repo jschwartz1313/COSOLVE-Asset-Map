@@ -28,7 +28,10 @@ jobs:
           python scripts/build_drone_airspace_layers.py --faa-only --output-dir tmp/reference-refresh
           python scripts/build_heliport_layer.py --output-dir tmp/reference-refresh
       - name: Check completeness and geometry
-        run: python scripts/review_reference_refresh.py tmp/reference-refresh
+        shell: bash
+        run: |
+          set -o pipefail
+          python scripts/review_reference_refresh.py tmp/reference-refresh | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Save snapshots for maintainer review
         uses: actions/upload-artifact@v4
         with:

@@ -55,6 +55,10 @@ export function bindResultBreakdown(root, applyType) {
   return {
     setLoading(active) {
       options.inert = active;
+      if (active) {
+        bar.replaceChildren();
+        options.replaceChildren();
+      }
     },
     render(features, activeType) {
       const groups = new Map();

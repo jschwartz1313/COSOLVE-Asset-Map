@@ -70,12 +70,41 @@ class LayerFreshnessTests(SimpleTestCase):
                 retrieved = date.fromisoformat(payload["metadata"]["generated_at"])
                 validate_layer(payload, payload, retrieved)
 
+    def test_grid_changes_follow_footprints_when_ids_and_order_change(self):
+        previous = json.loads(
+            (settings.BASE_DIR / "static/data/virginia-uas-facility-map.geojson").read_text()
+        )
+        previous["features"] = previous["features"][:3]
+        previous["metadata"]["feature_count"] = 3
+        today = date.fromisoformat(previous["metadata"]["generated_at"])
+        for feature in previous["features"]:
+            feature["properties"]["ceiling_agl_ft"] = 200
+        candidate = copy.deepcopy(previous)
+        candidate["features"].reverse()
+        for index, feature in enumerate(candidate["features"]):
+            feature["id"] = index + 100000
+        first, second, last = candidate["features"]
+        first["properties"]["ceiling_agl_ft"] = 0
+        second["properties"]["ceiling_agl_ft"] = 350
+        self.assertEqual(
+            validate_layer(candidate, previous, today),
+            "FAA grid: 3 matched footprints, 1 lower, 1 higher, 0 new, 0 removed",
+        )
+        for bad in (None, False, "0", -1, 401):
+            first["properties"]["ceiling_agl_ft"] = bad
+            with self.assertRaisesRegex(ValueError, "grid ceiling"):
+                validate_layer(candidate, previous, today)
+        first["properties"]["ceiling_agl_ft"] = 0
+        last["geometry"] = first["geometry"]
+        with self.assertRaisesRegex(ValueError, "Duplicate FAA grid"):
+            validate_layer(candidate, previous, today)
+
     def test_refresh_rejects_empty_incomplete_or_duplicate_data(self):
         previous = json.loads(
             (settings.BASE_DIR / "static/data/virginia-heliports.geojson").read_text()
         )
         today = date.fromisoformat(previous["metadata"]["generated_at"])
-        for kind in ("empty", "count", "duplicate", "date", "fields", "source", "geometry"):
+        for kind in ("empty", "count", "duplicate", "id", "date", "fields", "source", "geometry"):
             with self.subTest(kind=kind):
                 candidate = copy.deepcopy(previous)
                 if kind == "empty":
@@ -84,6 +113,8 @@ class LayerFreshnessTests(SimpleTestCase):
                     candidate["metadata"]["feature_count"] += 1
                 elif kind == "duplicate":
                     candidate["features"][1] = candidate["features"][0]
+                elif kind == "id":
+                    candidate["features"][0]["properties"]["identifier"] = ""
                 elif kind == "date":
                     candidate["metadata"]["generated_at"] = "2000-01-01"
                 elif kind == "fields":

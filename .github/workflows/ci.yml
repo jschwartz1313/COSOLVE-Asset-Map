@@ -122,6 +122,8 @@ jobs:
               user = get_user_model().objects.create_user(name, password=os.environ["TRANSFER_QA_PASSWORD"], is_staff=name != "ui-guest")
               if user.is_staff:
                   user.user_permissions.add(Permission.objects.get(content_type__app_label="assets", codename="view_asset"))
+              if name == "ui-owner":
+                  user.user_permissions.add(Permission.objects.get(content_type__app_label="assets", codename="can_export_asset"))
           '
 
       - name: Rehearse database transfer and compare contents
@@ -165,7 +167,8 @@ jobs:
           COSOLVE_MULTISTATE_QA_USERNAME: ui-owner
         run: |
           export COSOLVE_MULTISTATE_QA_PASSWORD="$TRANSFER_QA_PASSWORD"
-          npx playwright test tests/browser/state-access.spec.mjs --grep "restored owner|other staff and guests" --workers=1
+          npx playwright test tests/browser/state-access.spec.mjs tests/browser/multistate.spec.mjs \
+            --grep "restored owner|other staff and guests|export and saved views retain the chosen state" --workers=1
 
       - name: Run browser tests
         env:

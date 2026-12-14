@@ -856,7 +856,9 @@ export function createMap(root) {
         maxHeight: Math.max(160, Math.min(420, map.getSize().y - 170)),
       });
       if (showLabels) {
-        marker.bindTooltip(feature.properties.name, {
+        const label = document.createElement("span");
+        label.textContent = feature.properties.name;
+        marker.bindTooltip(label, {
           className: "asset-search-label",
           direction: "top",
           offset: [0, -12],

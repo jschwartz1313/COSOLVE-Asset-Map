@@ -29,7 +29,10 @@ function validNumber(value, minimum, maximum) {
 export function filterParamsFromMapUrl(params) {
   const filters = new URLSearchParams();
   for (const [key, value] of params) {
-    if (FILTER_KEYS.includes(key) && value.trim()) filters.append(key, value.trim());
+    const trimmed = value.trim();
+    if (FILTER_KEYS.includes(key) && trimmed && !filters.getAll(key).includes(trimmed)) {
+      filters.append(key, trimmed);
+    }
   }
   return filters;
 }
@@ -42,7 +45,6 @@ export function mapStateFromParams(params, defaultBasemap = "street") {
 
   const latitude = hasCenter ? validNumber(params.get("map_lat"), -90, 90) : null;
   const longitude = hasCenter ? validNumber(params.get("map_lon"), -180, 180) : null;
-  const zoom = hasCenter ? validNumber(params.get("map_zoom"), 1, 19) : null;
   let layers = hasLayers
     ? params
         .get("map_layers")
@@ -56,6 +58,7 @@ export function mapStateFromParams(params, defaultBasemap = "street") {
   const requestedBasemap = params.get("map_basemap");
   const fallback = MAP_BASEMAPS.includes(defaultBasemap) ? defaultBasemap : "street";
   const basemap = MAP_BASEMAPS.includes(requestedBasemap) ? requestedBasemap : fallback;
+  const zoom = hasCenter ? validNumber(params.get("map_zoom"), 0, basemap === "light" ? 20 : 19) : null;
 
   return {
     latitude,

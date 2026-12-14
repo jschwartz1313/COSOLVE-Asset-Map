@@ -752,7 +752,7 @@ class SavedView(models.Model):
         numeric_map_values = {
             "map_lat": (-90, 90),
             "map_lon": (-180, 180),
-            "map_zoom": (1, 19),
+            "map_zoom": (0, 20 if params.get("map_basemap") == "light" else 19),
         }
         for key, (minimum, maximum) in numeric_map_values.items():
             if key not in params:

@@ -20,6 +20,33 @@ FILES = (
 )
 
 
+def grid_ceilings(features):
+    # FAA object IDs are reassigned between releases. Match the actual cell footprints.
+    cells = {}
+    for feature in features:
+        geometry = feature["geometry"]
+        if geometry["type"] != "Polygon":
+            raise ValueError("Expected a polygon for each FAA grid cell")
+        key = json.dumps(geometry["coordinates"], separators=(",", ":"))
+        if key in cells:
+            raise ValueError("Duplicate FAA grid cell geometry")
+        value = feature["properties"]["ceiling_agl_ft"]
+        if type(value) is not int or not 0 <= value <= 400:
+            raise ValueError("Invalid or unexpected FAA grid ceiling; review before publishing")
+        cells[key] = value
+    return cells
+
+
+def grid_changes(previous, candidate):
+    common = previous.keys() & candidate.keys()
+    lower = sum(candidate[key] < previous[key] for key in common)
+    higher = sum(candidate[key] > previous[key] for key in common)
+    return (
+        f"FAA grid: {len(common)} matched footprints, {lower} lower, {higher} higher, "
+        f"{len(candidate) - len(common)} new, {len(previous) - len(common)} removed"
+    )
+
+
 def validate_layer(candidate, previous, today=None):
     today = today or datetime.now(UTC).date()
     if candidate.get("type") != "FeatureCollection":
@@ -46,9 +73,14 @@ def validate_layer(candidate, previous, today=None):
             raise ValueError("Unparseable geometry") from exc
         if geometry.empty or not geometry.valid:
             raise ValueError("Empty or invalid geometry")
-        identifiers.append(feature.get("id", feature["properties"].get("identifier")))
+        identifier = feature.get("id", feature["properties"].get("identifier"))
+        if identifier is None or not str(identifier).strip():
+            raise ValueError("Missing feature identifier")
+        identifiers.append(identifier)
     if len(set(identifiers)) != len(identifiers):
         raise ValueError("Duplicate feature identifiers")
+    if "ceiling_agl_ft" in required_properties:
+        return grid_changes(grid_ceilings(previous["features"]), grid_ceilings(features))
 
 
 def main():
@@ -59,8 +91,10 @@ def main():
     for filename in FILES:
         candidate = json.loads((args.candidate_dir / filename).read_text())
         previous = json.loads((DATA_DIR / filename).read_text())
-        validate_layer(candidate, previous)
+        changes = validate_layer(candidate, previous)
         print(f"{filename}: {len(previous['features'])} -> {len(candidate['features'])} features")
+        if changes:
+            print(changes)
     # Do not replace any shipped file until every candidate passes validation.
     if args.publish:
         for filename in FILES:

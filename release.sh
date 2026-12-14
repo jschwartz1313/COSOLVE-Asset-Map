@@ -99,4 +99,5 @@ python manage.py apply_catalog_corrections --corrections data/virginia_profile_c
 python manage.py apply_catalog_corrections --corrections data/virginia_activity_evidence_2026_12_13.json
 python manage.py apply_catalog_corrections --corrections data/virginia_contact_followup_2026_12_13.json
 python manage.py apply_catalog_corrections --corrections data/virginia_reference_repairs_2026_12_13.json
+python manage.py apply_catalog_corrections --corrections data/virginia_contact_sources_2026_12_14.json
 python manage.py ensure_admin_user --skip-recovery

@@ -9,6 +9,7 @@ from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 
 from apps.api.query import filter_public_assets
+from apps.api.serializers import asset_feature
 from apps.api.views import asset_geojson, asset_list, limited_assets
 from apps.assets.models import Asset, Relationship
 from apps.catalog.models import Capability, MissionArea, PlatformDomain, StrategicCategory
@@ -134,6 +135,25 @@ class SearchPerformanceTests(TestCase):
             self.assertFalse(any(
                 query["sql"].startswith('SELECT "sources_source".') for query in queries
             ))
+
+    def test_map_projection_matches_full_records_and_has_bounded_queries(self):
+        self.asset.capabilities.add(Capability.objects.create(name="Aerial survey"))
+        expected = [asset_feature(asset) for asset in Asset.public.order_by("name")]
+        with self.assertNumQueries(5):
+            result = json.loads(asset_geojson(self.public_request()).content)
+        self.assertEqual(result["features"], expected)
+
+    def test_profile_reads_each_connection_direction_once(self):
+        Relationship.objects.create(from_asset=self.asset, to_asset=self.partner,
+                                    relationship_type="hosts")
+        Relationship.objects.create(from_asset=self.partner, to_asset=self.asset,
+                                    relationship_type="supports")
+        with CaptureQueriesContext(connection) as queries:
+            response = self.client.get(self.asset.get_absolute_url())
+        self.assertContains(response, self.partner.public_name, count=2)
+        self.assertEqual(response.context["relationship_count"], 1)
+        self.assertEqual(response.context["incoming_relationship_count"], 1)
+        self.assertEqual(sum('FROM "assets_relationship"' in q["sql"] for q in queries), 2)
 
     def test_directory_only_counts_matching_assets_once(self):
         with CaptureQueriesContext(connection) as queries:

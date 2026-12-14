@@ -1,0 +1,210 @@
+{
+  "reviewed_at": "2026-12-14",
+  "corrections": [
+    {
+      "name": "Longbow Unmanned Systems Research and Test Center",
+      "provenance": "curated-public-source",
+      "reason": "Use the company's published inbox for first contact and identify the date and scope of the award contact.",
+      "before": {
+        "contact_url": "https://www.sbir.gov/awards/220639",
+        "contact_email": "msterk@thelongbowgroup.com",
+        "contact_text": "The Longbow Group business contact published in its 2025 NASA SBIR award; confirm center-specific services and access."
+      },
+      "after": {
+        "contact_url": "https://www.thelongbowgroup.com/",
+        "contact_email": "info@thelongbowgroup.com",
+        "contact_text": "Email The Longbow Group about center services and access. The phone number is the business contact in its 2025 NASA award, not a dedicated center line."
+      },
+      "add_sources": [
+        {
+          "url": "https://www.thelongbowgroup.com/",
+          "title": "The Longbow Group: company inquiries"
+        }
+      ]
+    },
+    {
+      "name": "Pittsylvania County First Responder UAS Capability",
+      "provenance": "curated-public-source",
+      "reason": "Direct first-responder grant inquiries to the county's public safety office without assuming the operating department.",
+      "before": {
+        "contact_phone": "434-432-7700",
+        "contact_url": "https://www.pittsylvaniacountyva.gov/",
+        "contact_text": "County government switchboard. Ask which department manages the unmanned aircraft replacement grant."
+      },
+      "after": {
+        "contact_phone": "434-432-7920",
+        "contact_url": "https://www.pittsylvaniacountyva.gov/220/Public-Safety",
+        "contact_text": "Call the county Public Safety office for a referral to the department handling the aircraft replacement grant. The operating agency is not confirmed."
+      },
+      "add_sources": [
+        {
+          "url": "https://www.pittsylvaniacountyva.gov/220/Public-Safety",
+          "title": "Pittsylvania County: Public Safety office and directory"
+        }
+      ]
+    },
+    {
+      "name": "Town of Rocky Mount First Responder UAS Capability",
+      "provenance": "curated-public-source",
+      "reason": "Link to the grant coordinator's directory entry while retaining the town's general contacts.",
+      "before": {
+        "contact_url": "https://www.rockymountva.org/m/directory/department?did=15",
+        "contact_text": "Ask the town clerk to route a public inquiry to the recipient department."
+      },
+      "after": {
+        "contact_url": "https://www.rockymountva.org/m/directory/employee?eid=42",
+        "contact_text": "Ask the town grant coordinator to identify the department handling the aircraft grant. The phone and email are town contacts, not a confirmed operator."
+      },
+      "add_sources": [
+        {
+          "url": "https://www.rockymountva.org/m/directory/employee?eid=42",
+          "title": "Town of Rocky Mount: grant coordinator"
+        }
+      ]
+    },
+    {
+      "name": "Town of Scottsville First Responder UAS Capability",
+      "provenance": "curated-public-source",
+      "reason": "Use the town's emergency services directory for referrals without attributing the award to a specific operator.",
+      "before": {
+        "contact_url": "https://www.scottsvilleva.gov/",
+        "contact_text": "Ask town administration to route a public inquiry to the grant recipient."
+      },
+      "after": {
+        "contact_url": "https://www.scottsvilleva.gov/emergencyservices",
+        "contact_text": "Contact town administration for a referral to the aircraft grant recipient. The emergency services directory lists local agencies but does not identify the operator."
+      },
+      "add_sources": [
+        {
+          "url": "https://www.scottsvilleva.gov/emergencyservices",
+          "title": "Town of Scottsville: emergency services and town office"
+        }
+      ]
+    },
+    {
+      "name": "Mc Laughlin",
+      "provenance": "faa-public-airport",
+      "reason": "Use the manager listing for 2G6 instead of the state switchboard. Retain the state directory as background.",
+      "before": {
+        "contact_phone": "804-236-3624",
+        "contact_url": "https://doav.virginia.gov/",
+        "contact_text": "State aviation department referral only. Ask for the current operator of McLaughlin (2G6); this is not a direct base number."
+      },
+      "after": {
+        "contact_phone": "804-641-0423",
+        "contact_url": "https://aeronav.faa.gov/afd/29oct2026/NE_340_29oct2026.pdf",
+        "contact_text": "The FAA lists this number for the manager of Mc Laughlin Seaplane Base (2G6). Confirm current access with the manager before visiting."
+      },
+      "add_sources": [
+        {
+          "url": "https://aeronav.faa.gov/afd/29oct2026/NE_340_29oct2026.pdf",
+          "title": "FAA Chart Supplement, October 29, 2026: Mc Laughlin SPB (2G6), manager contact"
+        }
+      ]
+    },
+    {
+      "name": "New Market",
+      "provenance": "faa-public-airport",
+      "reason": "Distinguish the Virginia sponsor listing from the different FAA directory number. Retain the state contact and recommend email confirmation.",
+      "before": {
+        "contact_text": "Virginia lists Bob Thomas as airport manager. Ask about use of the River Road site before planning a visit."
+      },
+      "after": {
+        "contact_text": "Use the sponsor email listed by Virginia for 8W2 to confirm arrangements. The phone shown is from the state sponsor directory; the FAA's October 2026 manager listing gives a different number."
+      },
+      "add_sources": [
+        {
+          "url": "https://aeronav.faa.gov/afd/29oct2026/NE_362_29oct2026.pdf",
+          "title": "FAA Chart Supplement, October 29, 2026: New Market Airport (8W2), manager contact"
+        }
+      ]
+    },
+    {
+      "name": "Smith Mountain Lake",
+      "provenance": "faa-public-airport",
+      "reason": "Distinguish the Virginia sponsor listing from the different FAA directory number. Retain the state contact and recommend email confirmation.",
+      "before": {
+        "contact_text": "Smith Mountain Lake Airport, LLC. Look for W91 in Virginia's airport sponsor directory."
+      },
+      "after": {
+        "contact_text": "Use the sponsor email listed by Virginia for W91 to confirm arrangements. The phone shown is from the state sponsor directory; the FAA's October 2026 manager listing gives a different number."
+      },
+      "add_sources": [
+        {
+          "url": "https://aeronav.faa.gov/afd/29oct2026/NE_361_29oct2026.pdf",
+          "title": "FAA Chart Supplement, October 29, 2026: Smith Mountain Lake Airport (W91), manager contact"
+        }
+      ]
+    },
+    {
+      "name": "Tangier Island",
+      "provenance": "faa-public-airport",
+      "reason": "Offer a town inquiry form for airport sponsor questions, retaining phone and email from the state directory.",
+      "before": {
+        "contact_url": "https://doav.virginia.gov/airport_sponsors/",
+        "contact_text": "Town of Tangier sponsor inquiries. Find TGI in the state airport directory."
+      },
+      "after": {
+        "contact_url": "https://tangiervirginia.org/contact/",
+        "contact_text": "Ask the Town of Tangier about airport (TGI) arrangements. The town form is for general inquiries; the sponsor phone and email come from Virginia's airport directory."
+      },
+      "add_sources": [
+        {
+          "url": "https://tangiervirginia.org/contact/",
+          "title": "Town of Tangier: inquiry form"
+        }
+      ]
+    },
+    {
+      "name": "Inertial Labs",
+      "provenance": "curated-public-source",
+      "reason": "Use the company's own description of its headquarters, research and manufacturing locations in place of a restricted inspection detail link.",
+      "before": {},
+      "after": {},
+      "replace_sources": [
+        {
+          "old_url": "https://www.osha.gov/ords/imis/establishment.inspection_detail?id=1729205.015",
+          "source": {
+            "url": "https://inertiallabs.com/inertial-labs-inc/",
+            "title": "Inertial Labs Headquarters and R&D"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Virginia Advanced Air Mobility Alliance",
+      "provenance": "curated-public-source",
+      "reason": "Cite the alliance background on page 6 of VIPC's published report without implying new activity.",
+      "before": {
+        "activity_source_url": "https://vipc.org/wp-content/uploads/Website-Virginias-Advanced-Air-Mobility-Future_OTk4Mj.pdf",
+        "activity_last_verified_at": "2026-12-11"
+      },
+      "after": {
+        "activity_source_url": "https://vipc.org/wp-content/uploads/Virginias-Advanced-Air-Mobility-Future.pdf#page=6",
+        "activity_last_verified_at": "2026-12-14"
+      },
+      "replace_sources": [
+        {
+          "old_url": "https://vipc.org/wp-content/uploads/Website-Virginias-Advanced-Air-Mobility-Future_OTk4Mj.pdf",
+          "source": {
+            "url": "https://vipc.org/wp-content/uploads/Virginias-Advanced-Air-Mobility-Future.pdf#page=6",
+            "title": "VIPC: Virginia's Advanced Air Mobility Future, p. 6, alliance background"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Randolph College",
+      "provenance": "nces-ipeds-higher-education",
+      "reason": "Link the degree requirements as well as the course descriptions. Keep one institutional record.",
+      "before": {},
+      "after": {},
+      "add_sources": [
+        {
+          "url": "https://www.randolphcollege.edu/registrar/wp-content/uploads/sites/68/2025/08/2025-2026-Catalog-FINAL.pdf#page=114",
+          "title": "Randolph College 2025-2026 catalog: BS in Robotics and Mechatronics Engineering"
+        }
+      ]
+    }
+  ]
+}

@@ -36,6 +36,7 @@ test("failed searches clear stale pins and prevent analysis until recovery", asy
   await expect(page.locator("#directory-link")).toHaveAttribute("href", /region=hampton-roads/);
   await expect(page.locator("#select-polygon")).toBeDisabled();
   await page.unroute("**/api/assets.geojson?*");
+  if (await page.locator(".filter-open").isVisible()) await page.locator(".filter-open").click();
   await page.locator("#asset-filters button[type=submit]").click();
   await expect(page.locator(".asset-marker")).toHaveCount(1);
   await expect(page.locator("#print-view")).toBeEnabled();

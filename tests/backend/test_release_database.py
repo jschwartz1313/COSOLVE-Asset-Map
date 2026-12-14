@@ -2,7 +2,7 @@ from io import StringIO
 from unittest.mock import patch
 
 from django.core.management import CommandError, call_command
-from django.db import connection
+from django.db import OperationalError, connection
 from django.test import TestCase, override_settings
 
 from apps.core.models import CompletedRelease
@@ -75,6 +75,36 @@ class ReleaseDatabaseTests(TestCase):
         self.run_release(force=True)
         self.assertEqual(run.call_count, 2)
         self.assertEqual(CompletedRelease.objects.count(), 1)
+
+    @patch("apps.assets.management.commands.release_database.call_command")
+    def test_failed_force_invalidates_only_its_own_marker_until_retry(self, run):
+        self.run_release("b" * 40)
+        self.run_release()
+        run.side_effect = CommandError("Step failed")
+        with self.assertRaises(CommandError):
+            self.run_release(force=True)
+        self.assertEqual(list(CompletedRelease.objects.values_list("version", flat=True)),
+                         ["b" * 40])
+        with patch.dict("os.environ", {"APP_RELEASE_SHA": "a" * 40}):
+            with self.assertRaisesMessage(CommandError, "has not completed"):
+                call_command("release_database", "--check-only")
+            run.side_effect = None
+            self.run_release()
+            call_command("release_database", "--check-only", stdout=StringIO())
+        self.assertEqual(run.call_count, 4)
+
+    @patch("apps.assets.management.commands.release_database.call_command")
+    def test_database_outage_blocks_release_and_check_without_connection_details(self, run):
+        with patch.object(connection.introspection, "table_names",
+                          side_effect=OperationalError("private details")), patch.dict(
+            "os.environ", {"APP_RELEASE_SHA": "a" * 40}
+        ):
+            for args in ([], ["--check-only"]):
+                with self.subTest(args=args):
+                    with self.assertRaises(CommandError) as error:
+                        call_command("release_database", *args, stdout=StringIO())
+                    self.assertNotIn("private details", str(error.exception))
+        run.assert_not_called()
 
     @patch("apps.assets.management.commands.release_database.call_command")
     def test_failed_release_is_not_marked_complete_and_can_retry(self, run):

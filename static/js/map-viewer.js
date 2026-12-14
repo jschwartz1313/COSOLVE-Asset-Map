@@ -15,7 +15,7 @@ import {
   featuresWithinRadius,
   summarizeRegion,
 } from "./map-analysis.js?v=20261124-4";
-import { createMap } from "./map.js?v=20261211-1";
+import { createMap } from "./map.js?v=20261214-1";
 import {
   analysisStateFromParams,
   filterParamsFromMapUrl,
@@ -24,10 +24,10 @@ import {
   serializePolygonAnalysis,
   serializeRadiusAnalysis,
   serializeRectangleAnalysis,
-} from "./map-state.js?v=20261207-2";
+} from "./map-state.js?v=20261214-1";
 import { bindPanelResizers } from "./panel-resize.js?v=20260821-1";
 import { captureResultOrigin, restoreResultOrigin } from "./result-navigation.js?v=20261203-1";
-import { bindResultBreakdown, renderResults, selectResult } from "./results.js?v=20261203-1";
+import { bindResultBreakdown, renderResults, selectResult } from "./results.js?v=20261214-1";
 import { hydrateForm, paramsFromForm, updateUrl } from "./state.js?v=20261207-2";
 
 const root = document.querySelector("[data-map-app]");
@@ -122,9 +122,13 @@ function applyQuickFilter(key, value) {
   const next = new URLSearchParams(activeFilterParams);
   if (value) next.set(key, value);
   else next.delete(key);
+  applyFilters(next);
+}
+
+function applyFilters(next) {
   hydrateForm(form, next);
   updateFilterIndicators();
-  const mapParams = key === "record_type" && analysisActive ? currentMapParams() : null;
+  const mapParams = analysisActive ? currentMapParams() : null;
   load(next, mapParams ? {
     analysisState: analysisStateFromParams(mapParams),
     viewState: mapStateFromParams(mapParams, defaultBasemap),
@@ -164,6 +168,13 @@ if (explorer) {
   bindPanelResizers(root, { onResize: () => mapController.refresh() });
 }
 const closeDrawer = bindFilterDrawer(root, { alwaysDrawer: Boolean(explorer) });
+// A permitted review filter has a removable chip but no visible form control.
+if (root.hasAttribute("data-allow-verification-filter")) {
+  const verification = document.createElement("input");
+  verification.type = "hidden";
+  verification.name = "verification";
+  form.append(verification);
+}
 const updateFilterIndicators = bindFilterIndicators(form);
 let activeFilterParams = initialFilterParams;
 let allFeatures = [];
@@ -185,8 +196,11 @@ function pageMapParams(origin) {
 }
 
 function highlightResult(id, { scroll = true } = {}) {
-  const row = selectResult(list, id);
-  const asset = currentResults.get(id)?.properties;
+  // History stores data-asset-id as text, but GeoJSON IDs can be numbers.
+  const feature = currentResults.get(String(id));
+  if (!feature) return;
+  const row = selectResult(list, feature.id);
+  const asset = feature.properties;
   if (!row) return;
   if (asset?.slug) {
     compareButton.dataset.compareAsset = asset.slug;
@@ -238,6 +252,13 @@ function setAssetDataReady(ready) {
 }
 
 function setAssetsLoading(active) {
+  if (active) {
+    list.replaceChildren();
+    if (currentResults.size) {
+      currentResults.clear();
+      mapController.draw([], highlightResult, { fit: false });
+    }
+  }
   breakdown?.setLoading(active);
   countSummary.hidden = active || !assetDataReady;
   assetsLoadingLabel.textContent = active ? "Loading assets..." : assetDataReady ? "" : "Assets unavailable";
@@ -321,7 +342,7 @@ function updateViewActions() {
   updateLegendVisibility();
   const params = currentMapParams();
   if (saveViewLink) {
-    saveViewLink.href = `/saved-views/?view_type=map&query=${encodeURIComponent(params)}`;
+    saveViewLink.href = sitePath(`/saved-views/?view_type=map&query=${encodeURIComponent(params)}`);
   }
   if (exportLink) {
     if (analysisActive) {
@@ -333,9 +354,11 @@ function updateViewActions() {
       );
       exportLink.setAttribute("aria-disabled", String(analysisFeatures.length === 0));
     } else {
-      exportLink.href = activeFilterParams.toString()
-        ? `/admin/imports/export/?${activeFilterParams}`
-        : "/admin/imports/export/";
+      exportLink.href = sitePath(
+        activeFilterParams.toString()
+          ? `/admin/imports/export/?${activeFilterParams}`
+          : "/admin/imports/export/",
+      );
       exportLink.textContent = "Export CSV";
       exportLink.removeAttribute("aria-label");
       exportLink.removeAttribute("aria-disabled");
@@ -407,7 +430,7 @@ function renderFeatureCollection(
   { fit = false, resultCount = features.length, showSearchLabels = false, revealResults = true } = {},
 ) {
   if (revealResults) showAssetResults();
-  currentResults = new Map(features.map(feature => [feature.id, feature]));
+  currentResults = new Map(features.map(feature => [String(feature.id), feature]));
   compareButton.remove();
   const selectOnMap = (id) => {
     mapController.select(id);
@@ -498,15 +521,24 @@ function applyNearbySelection(center, radius, { revealResults = true } = {}) {
     serialized: serializeRadiusAnalysis(center, radius),
   }, { revealResults });
   mapController.showNearbyRadius(radius, center);
+  nearbyRadius.querySelector("[data-restored-radius]")?.remove();
   nearbyRadius.value = String(radius);
-  analysisStatus.textContent = `${assetCountLabel(analysisFeatures.length)} within ${radius} miles`;
+  const distance = `${radius} ${radius === 1 ? "mile" : "miles"}`;
+  if (!nearbyRadius.value) {
+    // Saved links allow distances between the preset choices.
+    const option = new Option(distance, String(radius), false, true);
+    option.dataset.restoredRadius = "";
+    nearbyRadius.add(option);
+  }
+  analysisStatus.textContent = `${assetCountLabel(analysisFeatures.length)} within ${distance}`;
 }
 
 function filterDescription(key, value) {
   if (key === "portfolio" && value === "vipc") return "VIPC portfolio listings";
   if (key === "verification") return value === "verified" ? "Editorially verified" : "Editorial review pending";
   const fields = [...form.querySelectorAll(`[name="${CSS.escape(key)}"]`)];
-  const field = fields.find((candidate) => candidate.value === value) || fields[0];
+  const match = fields.find((candidate) => candidate.value === value);
+  const field = match || fields[0];
   const fallbackLabel = key.replaceAll("_", " ");
   if (!field) return `${fallbackLabel}: ${value}`;
 
@@ -514,7 +546,7 @@ function filterDescription(key, value) {
     const details = field.closest("details");
     const summary = details?.querySelector(":scope > summary");
     const groupLabel = summary?.childNodes[0]?.textContent?.trim() || fallbackLabel;
-    const valueLabel = field.closest("label")?.querySelector("span")?.textContent?.trim() || value;
+    const valueLabel = match?.closest("label")?.querySelector("span")?.textContent?.trim() || value;
     return `${groupLabel}: ${valueLabel}`;
   }
 
@@ -548,10 +580,7 @@ function renderActiveFilters() {
     removeIcon.textContent = "×";
     chip.append(removeIcon);
     chip.addEventListener("click", () => {
-      const next = withoutFilterValue(activeFilterParams, key, value);
-      hydrateForm(form, next);
-      updateFilterIndicators();
-      load(next);
+      applyFilters(withoutFilterValue(activeFilterParams, key, value));
     });
     activeFilterChips.append(chip);
   }
@@ -927,10 +956,7 @@ async function load(
         ? `Showing ${data.returned_count} of ${data.result_count} matching assets. Narrow the filters to see every result.`
         : "",
     );
-    if (changeUrl) {
-      updateUrl(analysisState ? currentMapParams() : requestedFilterParams);
-      closeDrawer({ restoreFocus: Boolean(explorer) && form.contains(document.activeElement) });
-    }
+    if (changeUrl) updateUrl(analysisState ? currentMapParams() : requestedFilterParams);
   } catch (error) {
     if (requestId !== loadRequestId) return;
     allFeatures = [];
@@ -970,7 +996,10 @@ async function load(
   } finally {
     window.clearTimeout(timeout);
     // A canceled older search must not clear the current request's indicator.
-    if (requestId === loadRequestId) setAssetsLoading(false);
+    if (requestId === loadRequestId) {
+      setAssetsLoading(false);
+      if (changeUrl) closeDrawer({ restoreFocus: form.contains(document.activeElement) });
+    }
   }
 }
 
@@ -986,7 +1015,7 @@ load(initialFilterParams, {
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  load(paramsFromForm(form));
+  applyFilters(paramsFromForm(form));
 });
 form.addEventListener("reset", (event) => {
   event.preventDefault();

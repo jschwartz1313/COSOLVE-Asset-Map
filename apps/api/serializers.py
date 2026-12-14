@@ -1,3 +1,5 @@
+from django.db.models import Prefetch
+
 from apps.assets.discovery import TEST_SPEC_FIELDS
 from apps.assets.models import Asset
 from apps.assets.testing import STRUCTURED_TEST_FIELDS, evidence_usable
@@ -134,6 +136,28 @@ def public_asset_dict(asset, include_detail=True):
     return data
 
 
+MAP_TAXONOMIES = ("strategic_categories", "platform_domains", "capabilities", "missions")
+
+
+def map_records(queryset):
+    # The map loads the whole inventory. Avoid fetching long profile text and
+    # constructing a related queryset per taxonomy for every marker.
+    return queryset.only(
+        "name", "display_name", "slug", "activity_status", "record_type",
+        "vipc_portfolio_sector", "short_description", "latitude", "longitude",
+        "location_role", "location_method", "location_notes", "location_source_url",
+        "address_line", "city", "state", "postal_code", "location_precision",
+        "region__name", "region__slug",
+    ).prefetch_related(*(Prefetch(key, to_attr=f"map_{key}") for key in MAP_TAXONOMIES))
+
+
+def map_terms(asset, key):
+    items = getattr(asset, f"map_{key}", None)
+    if items is None:
+        return names(getattr(asset, key))
+    return [{"name": item.name, "slug": item.slug} for item in items]
+
+
 def asset_feature(asset):
     if not asset.has_public_coordinates:
         geometry = None
@@ -166,10 +190,7 @@ def asset_feature(asset):
             "region": asset.region.name if asset.region else None,
             "region_slug": asset.region.slug if asset.region else None,
         },
-        "strategic_categories": names(asset.strategic_categories),
-        "platform_domains": names(asset.platform_domains),
-        "capabilities": names(asset.capabilities),
-        "missions": names(asset.missions),
+        **{key: map_terms(asset, key) for key in MAP_TAXONOMIES},
         "detail_url": asset.get_absolute_url(),
     }
     return {"type": "Feature", "id": str(asset.pk), "geometry": geometry, "properties": properties}

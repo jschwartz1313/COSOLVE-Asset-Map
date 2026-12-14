@@ -70,6 +70,11 @@ class PeerAccessTests(TestCase):
         request.user = self.denied
         return request
 
+    def test_peer_picker_uses_its_state_when_no_city_or_region_is_known(self):
+        self.client.force_login(self.allowed[0])
+        options = self.client.get("/states/ohio/compare/options/").json()["assets"]
+        self.assertEqual([item["location"] for item in options], ["Ohio", "Ohio"])
+
     def test_only_named_accounts_can_preview_even_among_superusers(self):
         for user in self.allowed:
             self.assertTrue(can_preview_peer_states(user))

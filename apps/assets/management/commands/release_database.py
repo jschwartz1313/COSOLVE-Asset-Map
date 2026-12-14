@@ -4,7 +4,7 @@ import re
 from django.conf import settings
 from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
-from django.db import connection
+from django.db import DatabaseError, InterfaceError, connection
 
 from apps.core.models import CompletedRelease
 
@@ -26,8 +26,15 @@ class Command(BaseCommand):
             raise CommandError("The release identifier must be a full commit SHA.")
         if not version and getattr(settings, "REQUIRE_RELEASE_REVISION", False):
             raise CommandError("Set APP_RELEASE_SHA to the deployed commit before releasing.")
-        version = version.lower()
-        if options["check_only"]:
+        try:
+            self._release(version.lower(), check_only=options["check_only"], force=options["force"])
+        except (DatabaseError, InterfaceError) as exc:
+            raise CommandError(
+                "Database error during release or verification; server will not start."
+            ) from exc
+
+    def _release(self, version, *, check_only, force):
+        if check_only:
             if not version:
                 raise CommandError("Set APP_RELEASE_SHA before checking the database release.")
             if (
@@ -49,14 +56,16 @@ class Command(BaseCommand):
             self.stdout.flush()
         try:
             table_exists = CompletedRelease._meta.db_table in connection.introspection.table_names()
-            if (
-                version and table_exists and not options["force"]
-                and CompletedRelease.objects.filter(pk=version).exists()
-            ):
-                self.stdout.write(
-                    "Database release already completed; starting without data updates."
-                )
-                return
+            if version and table_exists:
+                marker = CompletedRelease.objects.filter(pk=version)
+                if force:
+                    # The steps are not atomic. A partial rerun invalidates the prior success.
+                    marker.delete()
+                elif marker.exists():
+                    self.stdout.write(
+                        "Database release already completed; starting without data updates."
+                    )
+                    return
             try:
                 call_command("apply_release_steps", stdout=self.stdout, stderr=self.stderr)
             except CommandError as exc:

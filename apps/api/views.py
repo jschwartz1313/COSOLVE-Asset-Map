@@ -13,7 +13,7 @@ from apps.assets.testing import ACCESS_CHOICES
 from apps.catalog.models import Capability, MissionArea, PlatformDomain, Region, StrategicCategory
 
 from .query import VERIFICATION_CHOICES, active_filters, filter_public_assets, public_localities
-from .serializers import asset_feature, public_asset_dict
+from .serializers import asset_feature, map_records, public_asset_dict
 
 
 def taxonomy_values(model):
@@ -62,7 +62,9 @@ def asset_list(request):
 @gzip_page
 def asset_geojson(request):
     allowed = can_view_asset_verification(request.user)
-    queryset = filter_public_assets(request.GET, allow_verification=allowed, include_sources=False)
+    queryset = map_records(filter_public_assets(
+        request.GET, allow_verification=allowed, include_related=False,
+    ))
     limit = requested_limit(request, 2000, 5000)
     assets, result_count = limited_assets(queryset, limit)
     features = [asset_feature(asset) for asset in assets]

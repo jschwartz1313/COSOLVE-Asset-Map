@@ -751,6 +751,19 @@ class SavedViewTests(TestCase):
         self.owner = get_user_model().objects.create_user("owner", password="test-password")
         self.other = get_user_model().objects.create_user("other", password="test-password")
 
+    def test_long_saved_view_is_not_silently_truncated(self):
+        self.client.force_login(self.owner)
+        url = reverse("core:saved-views")
+        query = "q=" + "a" * 3998 + "&record_type=university"
+        response = self.client.get(url, {"query": query})
+        value = response.context["form"]["query_string"].value()
+        self.assertEqual(value, query)
+        response = self.client.post(url, {
+            "name": "Large view", "view_type": "map", "query_string": value,
+        })
+        self.assertIn("query_string", response.context["form"].errors)
+        self.assertFalse(SavedView.objects.exists())
+
     def test_saved_view_is_private_until_sharing_is_enabled(self):
         self.client.force_login(self.owner)
         response = self.client.post(
@@ -825,6 +838,29 @@ class SavedViewTests(TestCase):
         saved = SavedView.objects.get(owner=self.owner)
         response = self.client.get(reverse("core:open-saved-view", args=[saved.share_token]))
         self.assertRedirects(response, f"/map/?{query_string}", fetch_redirect_response=False)
+
+    def test_saved_map_accepts_the_full_zoom_range_of_the_selected_basemap(self):
+        self.client.force_login(self.owner)
+        for basemap, zoom, valid in (
+            ("light", 20, True), ("street", 0, True), ("street", 20, False),
+            ("light", 21, False), ("street", -1, False),
+        ):
+            with self.subTest(basemap=basemap, zoom=zoom):
+                query = f"map_lat=37&map_lon=-77&map_zoom={zoom}&map_basemap={basemap}"
+                response = self.client.post(reverse("core:saved-views"), {
+                    "name": f"{basemap} {zoom}", "view_type": SavedView.ViewType.MAP,
+                    "query_string": query,
+                })
+                if valid:
+                    self.assertRedirects(response, reverse("core:saved-views"))
+                    saved = SavedView.objects.get(owner=self.owner, query_string=query)
+                    self.assertRedirects(
+                        self.client.get(reverse("core:open-saved-view", args=[saved.share_token])),
+                        f"/map/?{query}", fetch_redirect_response=False,
+                    )
+                else:
+                    self.assertContains(response, "Invalid map_zoom value.")
+                    self.assertFalse(SavedView.objects.filter(query_string=query).exists())
 
     def test_saved_map_rejects_unknown_basemap(self):
         self.client.force_login(self.owner)

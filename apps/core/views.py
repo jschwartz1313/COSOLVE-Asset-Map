@@ -222,7 +222,7 @@ def directory_view(request):
 @require_safe
 def asset_detail(request, slug):
     public_assets = Asset.public.all()
-    asset = public_assets.select_related("region").prefetch_related(
+    asset = public_assets.select_related("region", "manufacturing_profile").prefetch_related(
         "strategic_categories", "platform_domains", "capabilities", "missions", "sources"
     ).filter(slug=slug).first()
     if asset is None:
@@ -235,21 +235,24 @@ def asset_detail(request, slug):
             )
             return redirect(garrison)
         return redirect_consolidated_profile(public_assets, slug)
-    relationships = asset.outgoing_relationships.filter(
+    relationships = list(asset.outgoing_relationships.filter(
         is_public=True,
-        to_asset__status__in=Asset.public_status_values(),
-        to_asset__visibility=Asset.Visibility.PUBLIC,
         to_asset__in=public_assets,
-    ).select_related("to_asset")
-    incoming_relationships = asset.incoming_relationships.filter(
+        to_asset__visibility=Asset.Visibility.PUBLIC,
+    ).select_related("to_asset").only(
+        "from_asset_id", "relationship_type", "to_asset__name", "to_asset__display_name",
+        "to_asset__slug",
+    ))
+    incoming_relationships = list(asset.incoming_relationships.filter(
         is_public=True,
-        from_asset__status__in=Asset.public_status_values(),
-        from_asset__visibility=Asset.Visibility.PUBLIC,
         from_asset__in=public_assets,
-    ).select_related("from_asset")
-    related_ids = list(relationships.values_list("to_asset_id", flat=True)) + list(
-        incoming_relationships.values_list("from_asset_id", flat=True)
-    )
+        from_asset__visibility=Asset.Visibility.PUBLIC,
+    ).select_related("from_asset").only(
+        "to_asset_id", "relationship_type", "from_asset__name", "from_asset__display_name",
+        "from_asset__slug",
+    ))
+    related_ids = {edge.to_asset_id for edge in relationships}
+    related_ids.update(edge.from_asset_id for edge in incoming_relationships)
     similar_assets = (
         Asset.public.exclude(pk=asset.pk)
         .exclude(pk__in=related_ids)
@@ -277,9 +280,9 @@ def asset_detail(request, slug):
             "asset": asset,
             "about_paragraphs": about_paragraphs,
             "relationships": relationships,
-            "relationship_count": relationships.count(),
+            "relationship_count": len(relationships),
             "incoming_relationships": incoming_relationships,
-            "incoming_relationship_count": incoming_relationships.count(),
+            "incoming_relationship_count": len(incoming_relationships),
             "similar_assets": similar_assets,
             "public_sources": public_sources,
             "site_diagrams": asset.site_diagrams.filter(
@@ -324,7 +327,7 @@ def _browsable_saved_views(queryset, user):
 def saved_views(request):
     initial = {
         "view_type": request.GET.get("view_type", SavedView.ViewType.MAP),
-        "query_string": request.GET.get("query", "")[:4000],
+        "query_string": request.GET.get("query", ""),
     }
     form = SavedViewForm(request.POST or None, initial=initial)
     if request.method == "POST" and form.is_valid():

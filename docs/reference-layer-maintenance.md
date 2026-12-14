@@ -76,6 +76,18 @@ FAA records retain their own effective/edit dates. MAAP outlines and curated
 test-site specifications were not re-dated. These are reference snapshots, not
 live flight permissions.
 
+## December 14, 2026
+
+The four FAA layers were downloaded and validated again. Compared with November 2,
+all 7,002 UAS Facility Map cell footprints matched, with 134 lower and 223 higher
+values in the November 26 effective edition. The other three layers retained the
+same geometries and popup values (33 controlled-airspace features, 139 constraints
+and 128 heliports). No curated facility or MAAP review date was changed.
+
+Weekly workflow summaries now compare grid footprints, not unstable object IDs.
+Review changed values and new or removed footprints even if totals are unchanged.
+The validator stops publication on duplicate footprints or unexpected grid values.
+
 ## Basemap requests
 
 Leaflet tile images use `strict-origin` as their referrer policy: providers receive

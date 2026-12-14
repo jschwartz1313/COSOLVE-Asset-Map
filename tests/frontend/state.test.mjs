@@ -60,6 +60,26 @@ test("directory paging, sorting, tracking parameters and empty values are not ma
   )).toString(), "q=airport");
 });
 
+test("saved filters count each checkbox once without dropping other choices", () => {
+  const filters = filterParamsFromMapUrl(new URLSearchParams(
+    "category=research&category=test&category=+research+&domain=research",
+  ));
+  assert.equal(filters.toString(), "category=research&category=test&domain=research");
+});
+
+test("saved views restore both ends of the map zoom controls", () => {
+  for (const [basemap, zoom] of [["street", 0], ["light", 20]]) {
+    const saved = paramsWithMapState(new URLSearchParams(), {
+      latitude: 37, longitude: -77, zoom, basemap, layers: ["assets"],
+    });
+    const restored = mapStateFromParams(saved);
+    assert.equal(restored.hasValidCenter, true);
+    assert.equal(restored.zoom, zoom);
+  }
+  const invalid = new URLSearchParams("map_lat=37&map_lon=-77&map_zoom=21&map_basemap=light");
+  assert.equal(mapStateFromParams(invalid).hasValidCenter, false);
+});
+
 test("blank coordinates do not become zero-valued map centers or polygons", () => {
   assert.equal(mapStateFromParams(new URLSearchParams(
     "map_lat=&map_lon=&map_zoom=8",

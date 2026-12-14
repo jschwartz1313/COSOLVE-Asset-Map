@@ -112,7 +112,7 @@ class ReleaseScriptTests(SimpleTestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("Production requires PostgreSQL", result.stderr)
 
-    def run_script(self, name, *args, failure=""):
+    def run_script(self, name, *args, failure="", **environment):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             log = root / "commands.log"
@@ -127,11 +127,11 @@ class ReleaseScriptTests(SimpleTestCase):
                 path.chmod(0o700)
             result = subprocess.run(
                 ["bash", name, *args], cwd=settings.BASE_DIR, capture_output=True, text=True,
-                env={**os.environ, "PATH": f"{root}:{os.environ['PATH']}",
+                env={**environment, "PATH": f"{root}:{os.environ['PATH']}",
                      "COMMAND_LOG": str(log), "FAIL_COMMAND": failure, "PORT": "8123"},
                 check=False,
             )
-            return result.returncode, log.read_text().splitlines()
+            return result.returncode, log.read_text().splitlines() if log.exists() else []
 
     def test_build_never_mutates_database(self):
         code, commands = self.run_script("build.sh")
@@ -148,12 +148,24 @@ class ReleaseScriptTests(SimpleTestCase):
         self.assertEqual(len(commands), 1)
 
     def test_start_checks_release_before_serving(self):
-        code, commands = self.run_script("start.sh")
-        self.assertEqual(code, 0)
-        self.assertEqual(commands, [
-            "python manage.py release_database",
-            "gunicorn config.wsgi:application --bind 0.0.0.0:8123",
-        ])
+        for args in ([], ["--check-only"]):
+            with self.subTest(args=args):
+                release = " ".join(["python manage.py release_database", *args])
+                launch = "python manage.py check_public_launch --if-public"
+                serve = "gunicorn config.wsgi:application --bind 0.0.0.0:8123"
+                self.assertEqual(self.run_script("start.sh", *args, REQUIRE_SITE_LOGIN="true"),
+                                 (0, [release, serve]))
+                self.assertEqual(self.run_script("start.sh", *args, REQUIRE_SITE_LOGIN="false"),
+                                 (0, [release, launch, serve]))
+                # Unset in the shell can still mean public in Django's .env.
+                self.assertEqual(self.run_script("start.sh", *args, failure="check_public_launch"),
+                                 (23, [release, launch]))
+                self.assertEqual(self.run_script("start.sh", *args, failure="release_database"),
+                                 (23, [release]))
+
+    def test_start_rejects_local_settings_before_database_work(self):
+        result = self.run_script("start.sh", DJANGO_SETTINGS_MODULE="config.settings.local")
+        self.assertEqual(result, (2, []))
 
     def test_release_never_recovers_accounts(self):
         code, commands = self.run_script("release.sh")
@@ -161,19 +173,9 @@ class ReleaseScriptTests(SimpleTestCase):
         self.assertEqual(commands[0], "python manage.py migrate --noinput")
         self.assertEqual(commands[-1], "python manage.py ensure_admin_user --skip-recovery")
 
-    def test_failed_release_does_not_start_server(self):
-        code, commands = self.run_script("start.sh", failure="release_database")
-        self.assertEqual(code, 23)
-        self.assertEqual(commands, ["python manage.py release_database"])
-
     def test_separate_release_host_checks_before_listening(self):
         for template in ("Procfile", "render.production.yaml"):
             self.assertIn("bash start.sh --check-only", (settings.BASE_DIR / template).read_text())
-        check = "python manage.py release_database --check-only"
-        self.assertEqual(self.run_script("start.sh", "--check-only"),
-                         (0, [check, "gunicorn config.wsgi:application --bind 0.0.0.0:8123"]))
-        self.assertEqual(self.run_script("start.sh", "--check-only", failure="--check-only"),
-                         (23, [check]))
 
     def test_failed_migration_stops_catalog_updates(self):
         code, commands = self.run_script("release.sh", failure="migrate")

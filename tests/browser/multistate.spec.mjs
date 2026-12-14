@@ -98,7 +98,12 @@ test("comparison, profile links, export and saved views retain the chosen state"
   await page.locator(".directory-row h3 a").first().click();
   await expect(page).toHaveURL(/\/states\/ohio\/assets\//);
   await fits(page);
-  await page.goto("/states/ohio/saved-views/?view_type=map&query=q%3Dautonomy");
+  await page.goto("/states/ohio/map/?q=autonomy");
+  await expect(page.locator("[data-map-app]")).toHaveAttribute("aria-busy", "false");
+  await expect(page.locator("#export-link")).toHaveAttribute("href", "/states/ohio/admin/imports/export/?q=autonomy");
+  await page.getByText("Save / export", { exact: true }).click();
+  await page.getByRole("link", { name: "Save to my views", exact: true }).click();
+  await expect(page).toHaveURL(/\/states\/ohio\/saved-views\//);
   await page.getByLabel("Name", { exact: true }).fill(`Ohio UI view ${info.project.name} ${Date.now()}`);
   await page.getByRole("button", { name: "Save view", exact: true }).click();
   await page.locator(".saved-view-row").first().getByRole("link", { name: "Open map", exact: true }).click();

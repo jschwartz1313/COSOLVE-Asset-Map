@@ -118,7 +118,8 @@ def comparison_options(request):
             "assets": [{**_selection_label(asset), "record_type": asset.record_type,
                         "record_type_label": asset.get_record_type_display(),
                         "location": ", ".join(filter(None, (asset.city, asset.state)))
-                        if asset.city else asset.region.name if asset.region else "Virginia"}
+                        if asset.city else asset.region.name if asset.region
+                        else request.inventory_state.name}
                        for asset in page],
             "count": page.paginator.count, "page": page.number,
             "pages": page.paginator.num_pages,
