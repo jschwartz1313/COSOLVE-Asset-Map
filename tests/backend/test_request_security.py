@@ -16,6 +16,7 @@ from allauth.mfa.totp.internal.auth import (
 from django.contrib.auth import get_user_model
 from django.core.cache import cache, caches
 from django.core.cache.backends.redis import RedisCache
+from django.core.management import CommandError, call_command
 from django.test import Client, RequestFactory, SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
 from redis.exceptions import ConnectionError as RedisConnectionError
@@ -156,6 +157,34 @@ class RequestSecurityTests(TestCase):
         self.assertEqual(self.client.get("/admin/").status_code, 200)
         factor.delete()
         self.assertEqual(self.client.get("/admin/").status_code, 403)
+
+    @override_settings(
+        REQUIRE_STAFF_MFA=True, REQUIRE_SITE_LOGIN=True,
+        PRIVATE_OPTIONAL_MFA_OWNER="preview-owner",
+    )
+    def test_optional_enrollment_is_limited_to_the_private_unenrolled_owner(self):
+        users = get_user_model().objects
+        owner = users.create_superuser("preview-owner", password="test-only-owner-password")
+        response = self.client.post("/login/", {
+            "login": owner.username, "password": "test-only-owner-password",
+        })
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(self.client.get("/admin/").status_code, 200)
+        self.assertNotIn(STAFF_MFA_SESSION_KEY, self.client.session)
+        with override_settings(REQUIRE_SITE_LOGIN=False):
+            self.assertEqual(self.client.get("/admin/").status_code, 403)
+        with override_settings(PRIVATE_OPTIONAL_MFA_OWNER=""):
+            self.assertEqual(self.client.get("/admin/").status_code, 403)
+        with self.assertRaisesMessage(CommandError, "Remove PRIVATE_OPTIONAL_MFA_OWNER"):
+            call_command("check_public_launch")
+        TOTP.activate(owner, generate_totp_secret())
+        self.assertEqual(self.client.get("/admin/").status_code, 403)
+        self.client.force_login(users.create_superuser("other-owner", password=None))
+        self.assertEqual(self.client.get("/admin/").status_code, 403)
+        staff = users.create_user("other-staff", is_staff=True)
+        self.client.force_login(staff)
+        with override_settings(PRIVATE_OPTIONAL_MFA_OWNER=staff.username):
+            self.assertEqual(self.client.get("/admin/").status_code, 403)
 
     @override_settings(REQUIRE_STAFF_MFA=True)
     def test_real_mfa_sign_in_unlocks_admin(self):

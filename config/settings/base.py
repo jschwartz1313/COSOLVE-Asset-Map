@@ -182,6 +182,7 @@ PUBLIC_SITE_URL = os.getenv("PUBLIC_SITE_URL", "http://127.0.0.1:8000")
 STALE_VERIFICATION_DAYS = int(os.getenv("STALE_VERIFICATION_DAYS", "180"))
 REQUIRE_SITE_LOGIN = os.getenv("REQUIRE_SITE_LOGIN", "false").lower() == "true"
 REQUIRE_STAFF_MFA = os.getenv("REQUIRE_STAFF_MFA", "false").lower() == "true"
+PRIVATE_OPTIONAL_MFA_OWNER = ""
 ENABLE_REQUEST_BUDGETS = os.getenv("ENABLE_REQUEST_BUDGETS", "false").lower() == "true"
 PROTECT_BROWSER_RESPONSES = os.getenv("PROTECT_BROWSER_RESPONSES", "false").lower() == "true"
 MAX_REQUEST_PATH_LENGTH = 2048

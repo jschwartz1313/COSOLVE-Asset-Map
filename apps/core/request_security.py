@@ -199,9 +199,19 @@ class RequestBudgetMiddleware:
 
 
 def staff_mfa_ready(request):
-    return not settings.REQUIRE_STAFF_MFA or (
-        request.session.get(STAFF_MFA_SESSION_KEY) == str(request.user.pk)
-        and is_mfa_enabled(request.user, types=["totp"])
+    if not settings.REQUIRE_STAFF_MFA:
+        return True
+    user = request.user
+    if request.session.get(STAFF_MFA_SESSION_KEY) == str(user.pk):
+        return is_mfa_enabled(user, types=["totp"])
+    # Optional enrollment never authorizes an unverified session for an
+    # account with an authenticator, or marks a session as MFA-verified.
+    return (
+        settings.REQUIRE_SITE_LOGIN
+        and bool(settings.PRIVATE_OPTIONAL_MFA_OWNER)
+        and user.is_authenticated and user.is_active and user.is_staff and user.is_superuser
+        and user.get_username() == settings.PRIVATE_OPTIONAL_MFA_OWNER
+        and not is_mfa_enabled(user)
     )
 
 

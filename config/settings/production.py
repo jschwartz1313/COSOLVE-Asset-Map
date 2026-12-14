@@ -27,8 +27,17 @@ DATABASES["default"].setdefault("OPTIONS", {}).setdefault("connect_timeout", 5) 
 REQUIRE_SITE_LOGIN = os.getenv("REQUIRE_SITE_LOGIN", "true").lower() != "false"
 ENABLE_REQUEST_BUDGETS = True
 PROTECT_BROWSER_RESPONSES = True
-# Administrative access needs a verified second factor even on the private preview.
+# Require MFA by default, including on private deployments. Only an explicitly
+# named preview owner can defer enrollment; never carry this into public launch.
 REQUIRE_STAFF_MFA = True
+_owner = os.getenv("DJANGO_SUPERUSER_USERNAME", "").strip()
+if (
+    _owner and os.getenv("PRIVATE_OPTIONAL_MFA_OWNER") == _owner
+    and os.getenv("REQUIRE_SITE_LOGIN", "").lower() == "true"
+    and os.getenv("PUBLIC_LAUNCH_APPROVED", "false").lower() == "false"
+    and os.getenv("REQUIRE_STAFF_MFA", "false").lower() == "false"
+):
+    PRIVATE_OPTIONAL_MFA_OWNER = _owner
 if not REQUIRE_SITE_LOGIN:
     if (
         os.getenv("PUBLIC_LAUNCH_APPROVED", "").lower() != "true"

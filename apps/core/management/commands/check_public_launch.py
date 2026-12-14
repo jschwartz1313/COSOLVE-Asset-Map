@@ -30,6 +30,8 @@ class Command(BaseCommand):
                 problems.append("Shared cache is unavailable or not accepting writes.")
         if not settings.ALLAUTH_TRUSTED_PROXY_COUNT:
             problems.append("Confirm and configure the trusted proxy count.")
+        if settings.PRIVATE_OPTIONAL_MFA_OWNER:
+            problems.append("Remove PRIVATE_OPTIONAL_MFA_OWNER before public launch.")
         staff = get_user_model().objects.filter(is_active=True, is_staff=True)
         if not staff.filter(is_superuser=True).exists():
             problems.append("No active owner administrator exists.")

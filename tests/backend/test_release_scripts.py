@@ -69,6 +69,38 @@ class ReleaseScriptTests(SimpleTestCase):
                     self.assertEqual(result.returncode, 0, result.stderr)
                     self.assertEqual(result.stdout.strip(), expected)
 
+    def test_optional_owner_enrollment_requires_explicit_private_settings(self):
+        environment = {
+            "DJANGO_SECRET_KEY": "test-only-long-secret-used-for-private-setting-tests",
+            "DJANGO_ALLOWED_HOSTS": "preview.example.org",
+            "DATABASE_URL": "postgresql://localhost/test",
+            "DJANGO_SUPERUSER_USERNAME": "owner",
+            "REQUIRE_SITE_LOGIN": "true",
+            "PRIVATE_OPTIONAL_MFA_OWNER": "owner",
+        }
+        for changes, expected in [
+            ({}, "owner"),
+            ({"PRIVATE_OPTIONAL_MFA_OWNER": ""}, ""),
+            ({"PRIVATE_OPTIONAL_MFA_OWNER": "other"}, ""),
+            ({"DJANGO_SUPERUSER_USERNAME": ""}, ""),
+            ({"REQUIRE_SITE_LOGIN": ""}, ""),
+            ({"REQUIRE_STAFF_MFA": "true"}, ""),
+            ({"PUBLIC_LAUNCH_APPROVED": "true"}, ""),
+            ({"PUBLIC_LAUNCH_APPROVED": "true", "REQUIRE_SITE_LOGIN": "false",
+              "CACHE_URL": "redis://localhost:6379", "DJANGO_TRUSTED_PROXY_COUNT": "1"}, ""),
+        ]:
+            with self.subTest(changes=changes):
+                result = subprocess.run(
+                    [sys.executable, "-c", "from unittest.mock import patch\n"
+                     "with patch('dotenv.load_dotenv'):\n"
+                     " from config.settings import production as s\n"
+                     " assert s.REQUIRE_STAFF_MFA\n"
+                     " print(s.PRIVATE_OPTIONAL_MFA_OWNER)"],
+                    cwd=settings.BASE_DIR, env={**environment, **changes},
+                    capture_output=True, text=True, check=True,
+                )
+                self.assertEqual(result.stdout.strip(), expected)
+
     def test_private_deployment_also_requires_postgres(self):
         result = subprocess.run(
             [sys.executable, "-c", "from unittest.mock import patch\n"
