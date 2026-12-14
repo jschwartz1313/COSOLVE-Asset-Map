@@ -271,8 +271,6 @@ export function createMap(root) {
       });
     },
   });
-  let regionLayerLoaded = false;
-  let regionLayerVisible = false;
 
   map.createPane("maritime-prosperity-zones");
   map.getPane("maritime-prosperity-zones").style.zIndex = 345;
@@ -344,8 +342,6 @@ export function createMap(root) {
       });
     },
   });
-  let mpzLayerLoaded = false;
-  let mpzLayerVisible = false;
 
   map.createPane("state-boundary-casing");
   map.getPane("state-boundary-casing").style.zIndex = 352;
@@ -354,7 +350,7 @@ export function createMap(root) {
     pane: "state-boundary-casing",
     interactive: false,
     style: { color: "#ffffff", fill: false, opacity: 0.9, weight: 4 },
-  }).addTo(map);
+  });
   map.createPane("state-boundary");
   map.getPane("state-boundary").style.zIndex = 353;
   map.getPane("state-boundary").style.pointerEvents = "none";
@@ -362,21 +358,7 @@ export function createMap(root) {
     pane: "state-boundary",
     interactive: false,
     style: { color: "#5c686f", fill: false, opacity: 0.95, weight: 2 },
-  }).addTo(map);
-  let printBoundaryState = "pending";
-  fetch(root.dataset.stateBoundaryUrl, {
-    headers: { Accept: "application/geo+json, application/json" },
-  })
-    .then((response) => {
-      if (!response.ok) throw new Error(`State boundary request failed: ${response.status}`);
-      return response.json();
-    })
-    .then((data) => {
-      stateBoundaryCasing.addData(data);
-      stateBoundaryLayer.addData(data);
-      printBoundaryState = "ready";
-    })
-    .catch((error) => { printBoundaryState = "failed"; console.error(error); });
+  });
 
   map.createPane("county-boundaries");
   map.getPane("county-boundaries").style.zIndex = 350;
@@ -397,8 +379,6 @@ export function createMap(root) {
       });
     },
   });
-  let countyLayerLoaded = false;
-  let countyLayerVisible = false;
 
   map.createPane("locality-boundaries");
   map.getPane("locality-boundaries").style.zIndex = 352;
@@ -411,13 +391,10 @@ export function createMap(root) {
       boundary.bindTooltip(label, { direction: "center", sticky: true });
     },
   });
-  let localityData = null;
 
   map.createPane("heliports");
   map.getPane("heliports").style.zIndex = 360;
   const heliportLayer = window.L.layerGroup();
-  let heliportLayerLoaded = false;
-  let heliportLayerVisible = false;
 
   map.createPane("controlled-airspace");
   map.getPane("controlled-airspace").style.zIndex = 342;
@@ -456,8 +433,6 @@ export function createMap(root) {
       );
     },
   });
-  let controlledAirspaceLoaded = false;
-  let controlledAirspaceVisible = false;
 
   map.createPane("uas-facility-map");
   map.getPane("uas-facility-map").style.zIndex = 344;
@@ -515,8 +490,6 @@ export function createMap(root) {
       );
     },
   });
-  let uasFacilityMapLoaded = false;
-  let uasFacilityMapVisible = false;
 
   map.createPane("flight-constraints");
   map.getPane("flight-constraints").style.zIndex = 346;
@@ -574,14 +547,10 @@ export function createMap(root) {
       );
     },
   });
-  let flightConstraintsLoaded = false;
-  let flightConstraintsVisible = false;
 
   map.createPane("uas-test-sites");
   map.getPane("uas-test-sites").style.zIndex = 365;
   const uasTestSitesLayer = window.L.layerGroup();
-  let uasTestSitesLoaded = false;
-  let uasTestSitesVisible = false;
 
   map.createPane("maap-flight-areas");
   map.getPane("maap-flight-areas").style.zIndex = 360;
@@ -625,8 +594,6 @@ export function createMap(root) {
       });
     },
   });
-  let maapFlightAreasLoaded = false;
-  let maapFlightAreasVisible = false;
 
   function heliportPopup(properties) {
     const popup = document.createElement("section");
@@ -922,16 +889,6 @@ export function createMap(root) {
     map.invalidateSize({ animate: false });
   }
 
-  function setStateBoundaryVisible(visible) {
-    if (visible) {
-      stateBoundaryCasing.addTo(map);
-      stateBoundaryLayer.addTo(map);
-    } else {
-      stateBoundaryCasing.removeFrom(map);
-      stateBoundaryLayer.removeFrom(map);
-    }
-  }
-
   function setAssetLayerVisible(visible) {
     assetLayerVisible = visible;
     if (visible) layer.addTo(map);
@@ -943,179 +900,65 @@ export function createMap(root) {
     refreshMarkerIcons();
   }
 
-  async function setCountyLayerVisible(visible) {
-    countyLayerVisible = visible;
-    if (!visible) {
-      countyLayer.removeFrom(map);
-      return;
-    }
-    if (!countyLayerLoaded) {
-      const response = await fetch(root.dataset.countiesUrl, {
-        headers: { Accept: "application/geo+json, application/json" },
-      });
-      if (!response.ok) throw new Error(`County boundary request failed: ${response.status}`);
-      countyLayer.addData(await response.json());
-      countyLayerLoaded = true;
-    }
-    if (countyLayerVisible) countyLayer.addTo(map);
-  }
-
-  async function setLocalityLayerVisible(visible) {
-    if (!visible) {
-      localityLayer.removeFrom(map);
-      return;
-    }
-    if (!localityData) {
-      localityData = fetch(root.dataset.localitiesUrl, {
-        headers: { Accept: "application/geo+json, application/json" },
-      }).then(async (response) => {
-        if (!response.ok) throw new Error(`Locality boundary request failed: ${response.status}`);
-        localityLayer.addData(await response.json());
-      }).catch((error) => {
-        localityData = null;
-        throw error;
-      });
-    }
-    await localityData;
-    if (root.querySelector("#locality-layer-toggle").checked) localityLayer.addTo(map);
-  }
-
-  async function setRegionLayerVisible(visible) {
-    regionLayerVisible = visible;
-    if (!visible) {
-      regionLayer.removeFrom(map);
-      return;
-    }
-    if (!regionLayerLoaded) {
-      const response = await fetch(root.dataset.regionsUrl, {
-        headers: { Accept: "application/geo+json, application/json" },
-      });
-      if (!response.ok) throw new Error(`Region boundary request failed: ${response.status}`);
-      regionLayer.addData(await response.json());
-      regionLayerLoaded = true;
-    }
-    if (regionLayerVisible) regionLayer.addTo(map);
-  }
-
-  async function setMpzLayerVisible(visible) {
-    mpzLayerVisible = visible;
-    if (!visible) {
-      mpzLayer.removeFrom(map);
-      return;
-    }
-    if (!mpzLayerLoaded) {
-      const response = await fetch(root.dataset.mpzCandidatesUrl, {
-        headers: { Accept: "application/geo+json, application/json" },
-      });
-      if (!response.ok) {
-        throw new Error(`Potential MPZ tract request failed: ${response.status}`);
+  // One outstanding request per overlay. History can change the requested
+  // layers even while the checkbox is disabled or a response is being parsed.
+  function referenceLayer(target, url, populate) {
+    const layers = Array.isArray(target) ? target : [target];
+    let loaded = false;
+    let pending = null;
+    return async (visible) => {
+      pending?.abort();
+      pending = null;
+      if (!visible) {
+        for (const item of layers) item.removeFrom(map);
+        return;
       }
-      mpzLayer.addData(await response.json());
-      mpzLayerLoaded = true;
-    }
-    if (mpzLayerVisible) mpzLayer.addTo(map);
+      if (!loaded) {
+        const controller = new AbortController();
+        pending = controller;
+        const timeout = window.setTimeout(() => controller.abort(), 30000);
+        try {
+          const response = await fetch(url, {
+            headers: { Accept: "application/geo+json, application/json" },
+            signal: controller.signal,
+          });
+          if (!response.ok) throw new Error(`Layer request failed: ${response.status}`);
+          const data = await response.json();
+          if (pending !== controller) return;
+          if (populate) {
+            populate(data);
+          } else {
+            for (const item of layers) item.addData(data);
+          }
+          // A boundary can be a single geometry or a collection of features.
+          if (layers.some(item => !item.getLayers().length)) throw new Error("Missing layer features");
+          loaded = true;
+        } catch (error) {
+          if (pending !== controller) return;
+          for (const item of layers) item.clearLayers();
+          throw error;
+        } finally {
+          window.clearTimeout(timeout);
+          if (pending === controller) pending = null;
+        }
+      }
+      for (const item of layers) item.addTo(map);
+    };
   }
 
-  async function setHeliportLayerVisible(visible) {
-    heliportLayerVisible = visible;
-    if (!visible) {
-      heliportLayer.removeFrom(map);
-      return;
-    }
-    if (!heliportLayerLoaded) {
-      const response = await fetch(root.dataset.heliportsUrl, {
-        headers: { Accept: "application/geo+json, application/json" },
-      });
-      if (!response.ok) throw new Error(`Heliport request failed: ${response.status}`);
-      addHeliports(await response.json());
-      heliportLayerLoaded = true;
-    }
-    if (heliportLayerVisible) heliportLayer.addTo(map);
-  }
-
-  async function toggleGeoJsonLayer({ visible, loaded, layer: targetLayer, url, errorLabel }) {
-    if (!visible) {
-      targetLayer.removeFrom(map);
-      return loaded;
-    }
-    if (!loaded) {
-      const response = await fetch(url, {
-        headers: { Accept: "application/geo+json, application/json" },
-      });
-      if (!response.ok) throw new Error(`${errorLabel} request failed: ${response.status}`);
-      targetLayer.addData(await response.json());
-      loaded = true;
-    }
-    targetLayer.addTo(map);
-    return loaded;
-  }
-
-  async function setControlledAirspaceVisible(visible) {
-    controlledAirspaceVisible = visible;
-    controlledAirspaceLoaded = await toggleGeoJsonLayer({
-      visible,
-      loaded: controlledAirspaceLoaded,
-      layer: controlledAirspaceLayer,
-      url: root.dataset.controlledAirspaceUrl,
-      errorLabel: "Controlled airspace",
-    });
-  }
-
-  async function setUasFacilityMapVisible(visible) {
-    uasFacilityMapVisible = visible;
-    uasFacilityMapLoaded = await toggleGeoJsonLayer({
-      visible,
-      loaded: uasFacilityMapLoaded,
-      layer: uasFacilityMapLayer,
-      url: root.dataset.uasFacilityMapUrl,
-      errorLabel: "FAA UAS Facility Map",
-    });
-  }
-
-  async function setFlightConstraintsVisible(visible) {
-    flightConstraintsVisible = visible;
-    flightConstraintsLoaded = await toggleGeoJsonLayer({
-      visible,
-      loaded: flightConstraintsLoaded,
-      layer: flightConstraintsLayer,
-      url: root.dataset.flightConstraintsUrl,
-      errorLabel: "Flight constraints",
-    });
-  }
-
-  async function setUasTestSitesVisible(visible) {
-    uasTestSitesVisible = visible;
-    if (!visible) {
-      uasTestSitesLayer.removeFrom(map);
-      return;
-    }
-    if (!uasTestSitesLoaded) {
-      const response = await fetch(root.dataset.uasTestSitesUrl, {
-        headers: { Accept: "application/geo+json, application/json" },
-      });
-      if (!response.ok) throw new Error(`UAS test-site request failed: ${response.status}`);
-      addUasTestSites(await response.json());
-      uasTestSitesLoaded = true;
-    }
-    if (uasTestSitesVisible) uasTestSitesLayer.addTo(map);
-  }
-
-  async function setMaapFlightAreasVisible(visible) {
-    maapFlightAreasVisible = visible;
-    if (!visible) {
-      maapFlightAreasLayer.removeFrom(map);
-      return;
-    }
-    if (!maapFlightAreasLoaded) {
-      const response = await fetch(root.dataset.maapFlightAreasUrl, {
-        headers: { Accept: "application/geo+json, application/json" },
-      });
-      if (!response.ok) throw new Error(`MAAP flight-area request failed: ${response.status}`);
-      maapFlightAreasLayer.addData(await response.json());
-      maapFlightAreasLoaded = true;
-    }
-    if (maapFlightAreasVisible) maapFlightAreasLayer.addTo(map);
-  }
+  const setStateBoundaryVisible = referenceLayer(
+    [stateBoundaryCasing, stateBoundaryLayer], root.dataset.stateBoundaryUrl,
+  );
+  const setCountyLayerVisible = referenceLayer(countyLayer, root.dataset.countiesUrl);
+  const setLocalityLayerVisible = referenceLayer(localityLayer, root.dataset.localitiesUrl);
+  const setRegionLayerVisible = referenceLayer(regionLayer, root.dataset.regionsUrl);
+  const setMpzLayerVisible = referenceLayer(mpzLayer, root.dataset.mpzCandidatesUrl);
+  const setHeliportLayerVisible = referenceLayer(heliportLayer, root.dataset.heliportsUrl, addHeliports);
+  const setControlledAirspaceVisible = referenceLayer(controlledAirspaceLayer, root.dataset.controlledAirspaceUrl);
+  const setUasFacilityMapVisible = referenceLayer(uasFacilityMapLayer, root.dataset.uasFacilityMapUrl);
+  const setFlightConstraintsVisible = referenceLayer(flightConstraintsLayer, root.dataset.flightConstraintsUrl);
+  const setUasTestSitesVisible = referenceLayer(uasTestSitesLayer, root.dataset.uasTestSitesUrl, addUasTestSites);
+  const setMaapFlightAreasVisible = referenceLayer(maapFlightAreasLayer, root.dataset.maapFlightAreasUrl);
 
   map.createPane("analysis-selection");
   map.getPane("analysis-selection").style.zIndex = 390;
@@ -1378,7 +1221,6 @@ export function createMap(root) {
     finishPolygonSelection,
     getViewState,
     printLayerState() {
-      if (map.hasLayer(stateBoundaryLayer) && printBoundaryState !== "ready") return printBoundaryState;
       // Match Leaflet 1.9 GridLayer._update: the active tile zoom can differ
       // from the map zoom, and out-of-world rows never enter the tile registry.
       const zoom = basemapLayer._tileZoom;

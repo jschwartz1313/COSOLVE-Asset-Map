@@ -6,8 +6,9 @@ from urllib.parse import urlencode
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
-from django.db import InterfaceError, OperationalError, connection
+from django.db import IntegrityError, InterfaceError, OperationalError, connection, transaction
 from django.db.models import Count, Q
 from django.http import Http404, HttpResponse, HttpResponseBadRequest, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -331,17 +332,20 @@ def saved_views(request):
     }
     form = SavedViewForm(request.POST or None, initial=initial)
     if request.method == "POST" and form.is_valid():
-        duplicate = request.user.saved_asset_views.filter(
-            name=form.cleaned_data["name"], view_type=form.cleaned_data["view_type"],
-            state=getattr(request, "inventory_state", BY_CODE["VA"]).code,
-        ).exists()
-        if duplicate:
+        saved_view = form.save(commit=False)
+        saved_view.owner = request.user
+        saved_view.state = getattr(request, "inventory_state", BY_CODE["VA"]).code
+        try:
+            with transaction.atomic():
+                saved_view.save()
+        except (ValidationError, IntegrityError):
+            # A concurrent save can win between model validation and INSERT.
+            if not request.user.saved_asset_views.filter(
+                name=saved_view.name, view_type=saved_view.view_type, state=saved_view.state,
+            ).exists():
+                raise
             form.add_error("name", "You already have a saved view with this name and type.")
         else:
-            saved_view = form.save(commit=False)
-            saved_view.owner = request.user
-            saved_view.state = getattr(request, "inventory_state", BY_CODE["VA"]).code
-            saved_view.save()
             messages.success(request, f'Saved "{saved_view.name}".')
             return redirect("core:saved-views")
     return render(

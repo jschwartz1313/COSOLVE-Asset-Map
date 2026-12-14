@@ -119,6 +119,7 @@
           <div class="map-action-options">
             {% if user.is_authenticated %}<a class="text-link" id="save-view-link" href="{% url 'core:saved-views' %}?view_type=map">Save to my views</a>{% endif %}
             <button class="text-link" id="copy-view-link" type="button">Copy view link</button>
+            <input type="text" id="manual-view-link" aria-label="Map view link" readonly hidden>
             <button class="text-link" id="print-view" type="button">Print / save PDF</button>
             <button class="text-link" id="presentation-view" type="button">Presentation mode</button>
             <span class="visually-hidden" id="view-action-status" role="status" aria-live="polite"></span>
@@ -275,6 +276,6 @@
 </main>
 <script src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
 <script src="{% static 'vendor/leaflet-markercluster/leaflet.markercluster.js' %}"></script>
-<script type="module" src="{% static 'js/map-viewer.js' %}?v=20261214-1"></script>
+<script type="module" src="{% static 'js/map-viewer.js' %}?v=20261214-2"></script>
 {% endblock %}
 {% block site_footer %}{% endblock %}

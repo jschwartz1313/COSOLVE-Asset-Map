@@ -1,4 +1,5 @@
 from datetime import date
+from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.test import TestCase, override_settings
@@ -750,6 +751,21 @@ class SavedViewTests(TestCase):
     def setUp(self):
         self.owner = get_user_model().objects.create_user("owner", password="test-password")
         self.other = get_user_model().objects.create_user("other", password="test-password")
+
+    def test_same_name_save_race_keeps_original_and_returns_form_error(self):
+        self.client.force_login(self.owner)
+        original = SavedView.objects.create(
+            owner=self.owner, name="Demo", view_type="map", query_string="q=original",
+        )
+        data = {"name": "Demo", "view_type": "map", "query_string": "q=second"}
+        # The competing save may commit just before validation or just after it.
+        url = reverse("core:saved-views")
+        response = self.client.post(url, data)
+        self.assertContains(response, "You already have a saved view with this name and type.")
+        with patch.object(SavedView, "validate_constraints", return_value=None):
+            response = self.client.post(url, data)
+        self.assertContains(response, "You already have a saved view with this name and type.")
+        self.assertEqual(SavedView.objects.get().query_string, original.query_string)
 
     def test_long_saved_view_is_not_silently_truncated(self):
         self.client.force_login(self.owner)

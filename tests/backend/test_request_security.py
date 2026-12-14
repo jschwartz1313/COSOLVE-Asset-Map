@@ -60,6 +60,35 @@ class RequestSecurityTests(TestCase):
         self.now.return_value = 6060
         self.assertEqual(self.client.get("/api/assets.geojson").status_code, 200)
 
+    @override_settings(REQUIRE_SITE_LOGIN=True, PRIVATE_SHARED_VIEWER_USERNAME="demo")
+    def test_shared_viewer_reads_have_session_and_aggregate_limits(self):
+        user = get_user_model().objects.create_user("demo")
+        clients = [Client() for _ in range(6)]
+        for client in clients:
+            client.force_login(user)
+        for client in clients[:5]:
+            for path in ("/map/", "/api/assets.geojson"):
+                self.assertEqual(client.get(path).status_code, 200)
+            self.assertEqual(client.get("/directory/").status_code, 429)
+        self.assertEqual(clients[5].get("/map/").status_code, 429)
+        self.now.return_value = 6060
+        self.assertEqual(clients[5].get("/map/").status_code, 200)
+        self.assertNotEqual(clients[0].post("/suggest-update/").status_code, 429)
+        self.assertEqual(clients[1].post("/suggest-update/").status_code, 429)
+
+    @override_settings(PRIVATE_SHARED_VIEWER_USERNAME="demo")
+    def test_shared_viewer_exception_is_private_and_never_for_staff(self):
+        user = get_user_model().objects.create_user("demo")
+        for private, staff in [(False, False), (True, True)]:
+            with self.subTest(private=private), override_settings(REQUIRE_SITE_LOGIN=private):
+                cache.clear()
+                user.is_staff = staff
+                user.save()
+                for expected in (200, 200, 429):
+                    client = Client()
+                    client.force_login(user)
+                    self.assertEqual(client.get("/map/").status_code, expected)
+
     def test_paths_form_sizes_and_filter_complexity_are_bounded(self):
         self.assertEqual(self.client.get("/directory/?q=" + "x" * 8192).status_code, 414)
         self.assertEqual(self.client.get("/" + "x" * 2048).status_code, 414)
@@ -123,7 +152,9 @@ class RequestSecurityTests(TestCase):
         self.assertEqual(response["Cache-Control"], "private, no-store")
 
     def test_cache_outage_keeps_reads_available_but_pauses_writes(self):
-        with patch("apps.core.request_security.cache.add", side_effect=RedisConnectionError):
+        with patch("apps.core.request_security.cache.add", side_effect=[
+            RedisConnectionError, TimeoutError, RedisConnectionError, TimeoutError,
+        ]):
             with self.assertLogs("apps.core.request_security", "ERROR") as logs:
                 self.assertEqual(self.client.get("/api/assets.geojson").status_code, 200)
                 self.assertEqual(self.client.get("/api/assets.geojson").status_code, 429)

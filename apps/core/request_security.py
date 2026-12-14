@@ -158,6 +158,13 @@ def take_request_budget(backend, key, window):
         return backend.incr(key)
 
 
+def within_budget(backend, keys, limit, window):
+    return all(
+        take_request_budget(backend, key, window) <= limit * multiplier
+        for key, multiplier in keys
+    )
+
+
 class RequestBudgetMiddleware:
     def __init__(self, get_response):
         self.get_response = get_response
@@ -180,20 +187,37 @@ class RequestBudgetMiddleware:
         identity = rate_identity(request, group)
         if identity == "unknown" and group == "account":
             return retry_response(path, 503, 30)
-        digest = salted_hmac("cosolve-request-budget", identity).hexdigest()
-        key = f"request-budget:{group}:{bucket}:{digest}"
+
+        def budget_key(subject):
+            digest = salted_hmac("cosolve-request-budget", subject).hexdigest()
+            return f"request-budget:{group}:{bucket}:{digest}"
+
+        keys = [(budget_key(identity), 1)]
+        if (
+            group == "browse" and settings.REQUIRE_SITE_LOGIN
+            and settings.PRIVATE_SHARED_VIEWER_USERNAME
+            and request.user.is_authenticated and not request.user.is_staff
+            and not request.user.is_superuser and request.session.session_key
+            and request.user.get_username() == settings.PRIVATE_SHARED_VIEWER_USERNAME
+        ):
+            # Give each signed-in browser its own read budget while still bounding
+            # the whole demonstration account (40 visitors x 15 requests/minute).
+            keys = [
+                (budget_key(f"session:{request.session.session_key}"), 1),
+                (budget_key(f"shared:{request.user.pk}"), 5),
+            ]
         fallback = caches["request_budget_fallback"]
         try:
-            count = take_request_budget(cache, key, window)
-        except (RedisError, ValueError):
+            allowed = within_budget(cache, keys, limit, window)
+        except (RedisError, ValueError, OSError):
             if fallback.add("request-budget:degraded", True, timeout=60):
                 logger.error("Shared request budget store unavailable")
             if group != "browse":
                 return retry_response(path, 503, 30)
             # Keep read access available with a smaller per-worker allowance.
             limit = max(1, limit // 2)
-            count = take_request_budget(fallback, key, window)
-        if count > limit:
+            allowed = within_budget(fallback, keys, limit, window)
+        if not allowed:
             return retry_response(path, 429, window - elapsed)
         return self.get_response(request)
 

@@ -26,12 +26,16 @@ function validNumber(value, minimum, maximum) {
     : null;
 }
 
+const CHECKBOX_FACETS = new Set(["category", "domain", "capability", "mission"]);
+
 export function filterParamsFromMapUrl(params) {
   const filters = new URLSearchParams();
   for (const [key, value] of params) {
-    const trimmed = value.trim();
-    if (FILTER_KEYS.includes(key) && trimmed && !filters.getAll(key).includes(trimmed)) {
-      filters.append(key, trimmed);
+    if (!FILTER_KEYS.includes(key)) continue;
+    const values = CHECKBOX_FACETS.has(key) ? value.split(",") : [value];
+    for (const part of values) {
+      const trimmed = part.trim();
+      if (trimmed && !filters.getAll(key).includes(trimmed)) filters.append(key, trimmed);
     }
   }
   return filters;

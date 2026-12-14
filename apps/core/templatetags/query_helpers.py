@@ -1,11 +1,13 @@
 from django import template
 
+from apps.api.query import requested_values
+
 register = template.Library()
 
 
 @register.filter
 def getlist(querydict, key):
-    return querydict.getlist(key)
+    return requested_values(querydict, key)
 
 
 @register.simple_tag(takes_context=True)

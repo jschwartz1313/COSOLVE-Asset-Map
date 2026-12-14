@@ -7,7 +7,7 @@ import {
   bindFilterIndicators,
   filterPickerIsOpen,
   withoutFilterValue,
-} from "./filters.js?v=20261209-1";
+} from "./filters.js?v=20261214-2";
 import {
   downloadFeatureCsv,
   featuresWithinBounds,
@@ -15,7 +15,7 @@ import {
   featuresWithinRadius,
   summarizeRegion,
 } from "./map-analysis.js?v=20261124-4";
-import { createMap } from "./map.js?v=20261214-1";
+import { createMap } from "./map.js?v=20261214-2";
 import {
   analysisStateFromParams,
   filterParamsFromMapUrl,
@@ -24,7 +24,7 @@ import {
   serializePolygonAnalysis,
   serializeRadiusAnalysis,
   serializeRectangleAnalysis,
-} from "./map-state.js?v=20261214-1";
+} from "./map-state.js?v=20261214-2";
 import { bindPanelResizers } from "./panel-resize.js?v=20260821-1";
 import { captureResultOrigin, restoreResultOrigin } from "./result-navigation.js?v=20261203-1";
 import { bindResultBreakdown, renderResults, selectResult } from "./results.js?v=20261214-1";
@@ -44,6 +44,7 @@ const directoryLink = document.querySelector("#directory-link");
 const exportLink = document.querySelector("#export-link");
 const saveViewLink = document.querySelector("#save-view-link");
 const copyViewButton = document.querySelector("#copy-view-link");
+const manualViewLink = document.querySelector("#manual-view-link");
 const printViewButton = document.querySelector("#print-view");
 const presentationButton = document.querySelector("#presentation-view");
 const exitPresentationButton = document.querySelector("#exit-presentation");
@@ -341,6 +342,7 @@ function updateLegendVisibility() {
 function updateViewActions() {
   updateLegendVisibility();
   const params = currentMapParams();
+  if (!manualViewLink.hidden) manualViewLink.value = currentMapUrl();
   if (saveViewLink) {
     saveViewLink.href = sitePath(`/saved-views/?view_type=map&query=${encodeURIComponent(params)}`);
   }
@@ -448,6 +450,7 @@ function renderFeatureCollection(
 }
 
 function clearAnalysis({ render = true } = {}) {
+  const clearedSelection = render && analysisActive;
   mapController.clearAnalysisGraphics();
   analysisFeatures = [];
   analysisActive = false;
@@ -464,6 +467,7 @@ function clearAnalysis({ render = true } = {}) {
   } else {
     updateViewActions();
   }
+  if (clearedSelection) updateUrl(currentMapParams(), { replace: true });
 }
 
 function applyAnalysisSelection(features, definition = null, { revealResults = true } = {}) {
@@ -474,6 +478,7 @@ function applyAnalysisSelection(features, definition = null, { revealResults = t
   exportAreaButton.disabled = analysisFeatures.length === 0;
   clearAnalysisButton.hidden = false;
   analysisStatus.textContent = `${assetCountLabel(analysisFeatures.length)} selected`;
+  if (revealResults) updateUrl(currentMapParams(), { replace: true });
 }
 
 function applyAreaSelection(bounds) {
@@ -672,10 +677,6 @@ assetLayerToggle.addEventListener("change", () => {
   mapController.setAssetLayerVisible(assetLayerToggle.checked);
   updateViewActions();
 });
-stateBoundaryToggle.addEventListener("change", () => {
-  mapController.setStateBoundaryVisible(stateBoundaryToggle.checked);
-  updateViewActions();
-});
 precisionLayerToggle.addEventListener("change", () => {
   mapController.setPrecisionLayerVisible(precisionLayerToggle.checked);
   updateViewActions();
@@ -693,26 +694,36 @@ root.addEventListener("cosolve:basemap-fallback", () => {
 });
 
 function bindReferenceLayer({ toggle, setVisible, failureMessage }) {
+  let revision = 0;
   async function updateLayer() {
     if (toggle.hasAttribute("data-unavailable-layer")) return;
-    toggle.disabled = true;
+    const current = ++revision;
+    toggle.disabled = toggle.checked;
     updateLegendVisibility();
     try {
       await setVisible(toggle.checked);
-      showLayerError(toggle);
+      if (current === revision) showLayerError(toggle);
     } catch (error) {
+      if (current !== revision) return;
       toggle.checked = false;
       showLayerError(toggle, failureMessage);
       console.error(error);
     } finally {
-      toggle.disabled = false;
-      updateViewActions();
+      if (current === revision) {
+        toggle.disabled = false;
+        updateViewActions();
+      }
     }
   }
   toggle.addEventListener("change", updateLayer);
   return updateLayer;
 }
 
+const updateStateLayer = bindReferenceLayer({
+  toggle: stateBoundaryToggle,
+  setVisible: mapController.setStateBoundaryVisible,
+  failureMessage: `${root.dataset.stateName} boundary could not be loaded. Retry in Layers.`,
+});
 const updateCountyLayer = bindReferenceLayer({
   toggle: countyLayerToggle,
   setVisible: (visible) => mapController.setCountyLayerVisible(visible),
@@ -764,23 +775,34 @@ const updateMaapFlightAreasLayer = bindReferenceLayer({
   failureMessage: "MAAP supplied flight-area outlines could not be loaded.",
 });
 
+let copyStatusTimeout;
 async function copyCurrentView() {
   const url = currentMapUrl();
+  window.clearTimeout(copyStatusTimeout);
   try {
     await navigator.clipboard.writeText(url);
   } catch {
-    const input = document.createElement("textarea");
-    input.value = url;
-    input.setAttribute("readonly", "");
-    input.className = "visually-hidden";
-    document.body.append(input);
-    input.select();
-    document.execCommand("copy");
-    input.remove();
+    manualViewLink.value = url;
+    manualViewLink.hidden = false;
+    manualViewLink.focus();
+    manualViewLink.select();
+    let copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch {
+      // Some browsers block both ways of copying a link.
+    }
+    if (!copied) {
+      copyViewButton.textContent = "Copy view link";
+      viewActionStatus.textContent = "Copy blocked. The map link is selected for manual copying.";
+      return;
+    }
+    copyViewButton.focus();
   }
+  manualViewLink.hidden = true;
   copyViewButton.textContent = "Link copied";
   viewActionStatus.textContent = "A link to this exact map view was copied.";
-  window.setTimeout(() => {
+  copyStatusTimeout = window.setTimeout(() => {
     copyViewButton.textContent = "Copy view link";
     viewActionStatus.textContent = "";
   }, 1800);
@@ -897,11 +919,11 @@ document.addEventListener("keydown", (event) => {
 
 async function syncLayerVisibility() {
   mapController.setAssetLayerVisible(assetLayerToggle.checked);
-  mapController.setStateBoundaryVisible(stateBoundaryToggle.checked);
   mapController.setPrecisionLayerVisible(precisionLayerToggle.checked);
   updateLegendVisibility();
   mapController.setBasemap(selectedBasemap());
   await Promise.all([
+    updateStateLayer(),
     updateRegionLayer(),
     updateMpzLayer(),
     updateCountyLayer(),
@@ -917,7 +939,7 @@ async function syncLayerVisibility() {
 
 async function load(
   params,
-  { changeUrl = true, viewState = null, analysisState = null, resultOrigin = null } = {},
+  { changeUrl = true, viewState = null, analysisState = null, resultOrigin = null, resumeQuery = null } = {},
 ) {
   const requestId = ++loadRequestId;
   assetRequestController?.abort();
@@ -925,6 +947,8 @@ async function load(
   assetRequestController = controller;
   const requestedFilterParams = viewerFilters(params);
   activeFilterParams = requestedFilterParams;
+  // Capture the requested area before clearing the previous drawing, including on retries.
+  const signInQuery = resumeQuery ?? (changeUrl && analysisState ? currentMapParams().toString() : null);
   explorer?.syncFilters(activeFilterParams);
   setAssetsLoading(true);
   setAssetDataReady(false);
@@ -975,7 +999,7 @@ async function load(
     action.className = "button secondary";
     if (signIn) {
       const next = new URL(window.location.href);
-      if (changeUrl) next.search = currentMapParams().toString();
+      if (changeUrl) next.search = signInQuery ?? currentMapParams().toString();
       action.href = `/login/?${new URLSearchParams({ next: next.pathname + next.search })}`;
       action.textContent = "Sign in";
     } else {
@@ -984,7 +1008,7 @@ async function load(
       action.addEventListener("click", () => {
         action.disabled = true;
         assetResultsTitle.focus({ preventScroll: true });
-        load(params, { changeUrl, viewState, analysisState, resultOrigin });
+        load(params, { changeUrl, viewState, analysisState, resultOrigin, resumeQuery: signInQuery });
       }, { once: true });
     }
     empty.append(document.createElement("br"), action);

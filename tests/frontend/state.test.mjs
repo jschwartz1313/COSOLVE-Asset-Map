@@ -67,6 +67,16 @@ test("saved filters count each checkbox once without dropping other choices", ()
   assert.equal(filters.toString(), "category=research&category=test&domain=research");
 });
 
+test("legacy checkbox lists split on commas without splitting a search or locality", () => {
+  const filters = filterParamsFromMapUrl(new URLSearchParams(
+    "domain=air,+ground&domain=air&category=one,two&q=power,+water&locality=Town,+VA",
+  ));
+  assert.deepEqual(filters.getAll("domain"), ["air", "ground"]);
+  assert.deepEqual(filters.getAll("category"), ["one", "two"]);
+  assert.equal(filters.get("q"), "power, water");
+  assert.equal(filters.get("locality"), "Town, VA");
+});
+
 test("saved views restore both ends of the map zoom controls", () => {
   for (const [basemap, zoom] of [["street", 0], ["light", 20]]) {
     const saved = paramsWithMapState(new URLSearchParams(), {

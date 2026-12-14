@@ -41,13 +41,27 @@ export function bindFilterDrawer(root, { alwaysDrawer = false } = {}) {
     else openDrawer();
   });
   closeButton?.addEventListener("click", () => closeDrawer({ restoreFocus: true }));
+  panel.addEventListener("keydown", (event) => {
+    if (!isOpen || !compactLayout.matches || event.key !== "Tab" || event.defaultPrevented) return;
+    const last = panel.querySelector('button[type="reset"]');
+    if (event.shiftKey && event.target === closeButton) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && event.target === last) {
+      event.preventDefault();
+      closeButton.focus();
+    }
+  });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && isOpen && !filterPickerIsOpen()) {
       event.preventDefault();
       closeDrawer({ restoreFocus: true });
     }
   });
-  compactLayout.addEventListener("change", syncAccessibility);
+  compactLayout.addEventListener("change", () => {
+    if (alwaysDrawer) syncAccessibility();
+    else closeDrawer({ restoreFocus: panel.contains(document.activeElement) });
+  });
   syncAccessibility();
   return closeDrawer;
 }
