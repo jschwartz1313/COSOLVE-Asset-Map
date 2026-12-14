@@ -11,13 +11,16 @@ test("airport profiles use the public office rather than unrelated departments",
   await expect(page.locator(".contact-section")).toContainText("757-877-0221");
 });
 
-test("a documented drone product is searchable without inventing a company pin", async ({ page }) => {
+test("Drone FMS search shows the contract office without claiming a development facility", async ({ page }) => {
   await page.goto("/directory/?q=Drone+FMS");
   await expect(page.locator('.directory-row a[href^="/assets/mobius-logic/"]').first()).toBeVisible();
   const response = await page.request.get("/api/assets.geojson?q=Drone+FMS");
   const { features } = await response.json();
-  expect(features.find(row => row.properties.slug === "mobius-logic")?.geometry).toBeNull();
+  expect(features.find(row => row.properties.slug === "mobius-logic")?.geometry.coordinates)
+    .toEqual([-77.221456, 38.923514]);
   await page.goto("/assets/mobius-logic/");
+  await expect(page.locator(".location-section")).toContainText("1775 Tysons Boulevard");
+  await expect(page.locator(".location-section")).toContainText("not a confirmed development facility");
   await expect(page.locator('.contact-section a[href="https://www.mobiuslogic.com/technologies/drone-fms"]')).toBeVisible();
 });
 
