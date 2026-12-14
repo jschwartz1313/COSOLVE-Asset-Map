@@ -21,7 +21,7 @@ body.is-resizing-map-panels, body.is-resizing-map-panels * { cursor: col-resize 
 #asset-filters { min-height: 0; display: flex; flex-direction: column; }
 .filter-fields-scroll { min-height: 0; display: grid; align-content: start; gap: 13px; overflow-y: auto; padding-right: 5px; flex: 1 1 auto; }
 .filter-fields-scroll :is(input[type="search"], input[type="text"], input[type="number"], textarea):focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
-#asset-filters input[type="search"], #asset-filters select { height: var(--control-height); }
+#asset-filters input[type="search"] { height: var(--control-height); }
 #asset-filters details { padding-top: 9px; }
 #asset-filters details summary { margin-bottom: 0; }
 #asset-filters details[open] summary { margin-bottom: 6px; }

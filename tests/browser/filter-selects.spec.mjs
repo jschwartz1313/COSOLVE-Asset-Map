@@ -191,31 +191,30 @@ test("directory filters and sorting preserve native form submissions", async ({ 
   await page.screenshot({ path: testInfo.outputPath("directory-filters.png"), animations: "disabled" });
 });
 
-test("Find combines with Asset type under More filters and restores existing links", async ({ page }, info) => {
+test("Asset type is directly available, combines with Find and restores existing links", async ({ page }, info) => {
   for (const [view, formId] of [["map", "asset-filters"], ["directory", "directory-filters"]]) {
     await page.goto(`/${view}/`);
     const openFilters = page.locator(".filter-open");
     if (await openFilters.isVisible()) await openFilters.click();
     const form = page.locator(`#${formId}`);
     const find = form.getByRole("combobox", { name: "Find", exact: true });
-    const more = form.locator(".asset-type-filter");
-    const type = more.locator('select[name="record_type"]');
+    const type = form.getByRole("combobox", { name: "Asset type", exact: true });
     await expect(find).toBeVisible();
-    await expect(type).toBeHidden();
-    await find.selectOption("testing");
-    await more.locator("summary").click();
     await expect(type).toBeVisible();
+    await expect(face(type)).toHaveText("All asset types");
+    await expectInsetArrow(type);
+    await find.selectOption("testing");
     await type.selectOption("facility");
-    await more.scrollIntoViewIfNeeded();
-    await more.screenshot({ path: info.outputPath(`${view}-more-filters.png`), animations: "disabled" });
+    await expect(face(type)).toHaveText("Facility");
+    await page.screenshot({ path: info.outputPath(`${view}-asset-type.png`), animations: "disabled" });
     await form.getByRole("button", { name: /^Apply filters/ }).click();
     await expect(page).toHaveURL(/purpose=testing.*record_type=facility/);
     const filteredUrl = page.url();
     await page.goto(filteredUrl);
     if (await openFilters.isVisible()) await openFilters.click();
     await expect(find).toHaveValue("testing");
-    await expect(more).toHaveJSProperty("open", true);
     await expect(type).toHaveValue("facility");
+    await expect(face(type)).toHaveText("Facility");
   }
 });
 
