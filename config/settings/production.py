@@ -29,6 +29,9 @@ ENABLE_REQUEST_BUDGETS = True
 PROTECT_BROWSER_RESPONSES = True
 # Administrative access needs a verified second factor even on the private preview.
 REQUIRE_STAFF_MFA = True
+# Private COSOLVE preview only. No grace period for enrolled accounts or public deployments.
+if REQUIRE_SITE_LOGIN and os.getenv("RENDER_EXTERNAL_HOSTNAME") == "cosolve-asset-map.onrender.com":
+    MIC_REVIEW_OWNER = os.getenv("DJANGO_SUPERUSER_USERNAME", "").strip()
 if not REQUIRE_SITE_LOGIN:
     if (
         os.getenv("PUBLIC_LAUNCH_APPROVED", "").lower() != "true"

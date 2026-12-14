@@ -157,6 +157,56 @@ class RequestSecurityTests(TestCase):
         factor.delete()
         self.assertEqual(self.client.get("/admin/").status_code, 403)
 
+    @override_settings(
+        REQUIRE_STAFF_MFA=True, REQUIRE_SITE_LOGIN=True, MIC_REVIEW_OWNER="review-owner",
+        ENABLE_REQUEST_BUDGETS=False,
+    )
+    def test_private_record_review_window(self):
+        from datetime import datetime, timezone
+
+        from apps.assets.models import Asset
+
+        owner = get_user_model().objects.create_superuser("review-owner", password="test-only")
+        other = get_user_model().objects.create_superuser("second-owner", password="test-only")
+        target = Asset.objects.create(
+            name="Hampton Roads Mobility Innovation Center", record_type="operating-environment",
+            short_description="Test project", unmanned_systems_relevance="Education",
+            city="Newport News", state="VA", location_precision="regional",
+            status="source-backed", visibility="public",
+        )
+        editor = reverse("admin:assets_asset_change", args=[target.pk])
+        history = reverse("admin:assets_asset_history", args=[target.pk])
+        with patch("apps.core.request_security.datetime", wraps=datetime) as clock:
+            clock.now.return_value = datetime(2026, 12, 14, 2, 20, tzinfo=timezone.utc)
+            self.assertEqual(self.client.get(editor).status_code, 302)
+            self.client.force_login(other)
+            self.assertEqual(self.client.get(editor).status_code, 403)
+            self.client.force_login(owner)
+            self.assertRedirects(self.client.get("/admin/"), editor, fetch_redirect_response=False)
+            self.assertEqual(self.client.get(editor).status_code, 200)
+            self.assertEqual(self.client.get(history).status_code, 200)
+            self.assertEqual(self.client.post(history).status_code, 403)
+            self.assertEqual(self.client.post(editor, {"_saveasnew": "1"}).status_code, 403)
+            different = reverse("admin:assets_asset_change", args=[uuid4()])
+            delete = reverse("admin:assets_asset_delete", args=[target.pk])
+            self.assertEqual(self.client.get(different).status_code, 403)
+            self.assertEqual(self.client.get(delete).status_code, 403)
+            self.assertEqual(self.client.get("/admin/auth/user/").status_code, 403)
+            self.assertNotIn(STAFF_MFA_SESSION_KEY, self.client.session)
+            with override_settings(REQUIRE_SITE_LOGIN=False):
+                self.assertEqual(self.client.get(editor).status_code, 403)
+            with override_settings(MIC_REVIEW_OWNER=""):
+                self.assertEqual(self.client.get(editor).status_code, 403)
+            factor = Authenticator.objects.create(user=owner, type=Authenticator.Type.TOTP, data={})
+            self.assertEqual(self.client.get(editor).status_code, 403)
+            factor.delete()
+            clock.now.return_value = datetime(2026, 12, 14, 2, 40, tzinfo=timezone.utc)
+            self.assertEqual(self.client.get(editor).status_code, 403)
+            clock.now.return_value = datetime(2026, 12, 14, 2, 21, tzinfo=timezone.utc)
+            target.record_type = "program"
+            target.save()
+            self.assertEqual(self.client.get(editor).status_code, 403)
+
     @override_settings(REQUIRE_STAFF_MFA=True)
     def test_real_mfa_sign_in_unlocks_admin(self):
         password = "test-only-MFA-password"
