@@ -33,7 +33,7 @@ jobs:
           set -o pipefail
           python scripts/review_reference_refresh.py tmp/reference-refresh | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Save snapshots for maintainer review
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: reference-layer-review
           path: tmp/reference-refresh/*.geojson
