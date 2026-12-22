@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "COSOLVE Unmanned Systems Asset Map Viewer"
 requires-python = ">=3.12"
 dependencies = [
-  "Django>=5.2.20,<5.3",
+  "Django>=5.2.20,<6.2",
   "django-allauth[mfa,socialaccount]>=65.23,<66",
   "django-simple-history>=3.13,<4",
   "dj-database-url>=2.3,<3",
