@@ -420,6 +420,35 @@ class CoreViewTests(TestCase):
             html=True,
         )
 
+    def test_profile_and_inquiry_keep_dial_instructions_out_of_phone_links(self):
+        asset = Asset.objects.create(
+            name="Airport with an extension",
+            record_type=Asset.RecordType.FACILITY,
+            short_description="Local airport.",
+            unmanned_systems_relevance="Supports aviation research.",
+            status=Asset.Status.SOURCE_BACKED,
+            visibility=Asset.Visibility.PUBLIC,
+        )
+        inquiry = reverse("core:asset-inquiry", args=[asset.slug])
+        for phone, number in [
+            ("434-555-0100 ext. 0", "434-555-0100"),
+            ("540-555-0101 ext. 4362", "540-555-0101"),
+            ("757-555-0102 option 3", "757-555-0102"),
+            ("+44 20 7946 0123", "+442079460123"),
+            ("757-555-0103 / 757-555-0104", ""),
+        ]:
+            asset.contact_phone = phone
+            asset.save()
+            for path in (asset.get_absolute_url(), inquiry):
+                with self.subTest(phone=phone, path=path):
+                    response = self.client.get(path)
+                    self.assertContains(response, phone)
+                    if number:
+                        link = f'<a href="tel:{number}">{phone}</a>'
+                        self.assertContains(response, link, html=True)
+                    else:
+                        self.assertNotContains(response, 'href="tel:')
+
     def test_profile_layout_keeps_public_details_and_taxonomy_without_editing_data(self):
         asset = Asset.objects.create(
             name="Organized public profile",
