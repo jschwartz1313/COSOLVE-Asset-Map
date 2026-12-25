@@ -24,7 +24,7 @@ choices still win; Grey, Topographic and Aerial remain available.
 
 `VIRGINIA_PRESENTATION_MODE=true` temporarily hides the state selector and
 peer-state saved views, and disables peer-state viewer URLs even for the owner.
-Current, 2.0, and 3.0 still work. No records, saved views, or admin permissions
+The standard layout is unchanged. No records, saved views, or admin permissions
 are changed. Set it to `false` on Render (and in the local `.env` if used there)
 to restore the owner-only preview after the presentation.
 

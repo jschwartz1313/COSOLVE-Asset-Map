@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Build display-only ecosystem region polygons from Virginia locality boundaries."""
 
+import argparse
 import json
-import shutil
-import subprocess
-import tempfile
 from pathlib import Path
+
+import shapely as geo
+from shapely.geometry import mapping, shape
 
 ROOT = Path(__file__).resolve().parents[1]
 COUNTIES_PATH = ROOT / "static" / "data" / "virginia-counties.geojson"
@@ -239,79 +240,75 @@ def region_lookup():
     return lookup
 
 
-def build():
-    counties = json.loads(COUNTIES_PATH.read_text())
+def validate_coverage(polygons):
+    if not all(geo.is_valid(polygons)) or not geo.coverage_is_valid(polygons):
+        raise ValueError("Invalid polygons, overlaps or unmatched boundary edges")
+    outline = geo.coverage_union_all(polygons)
+    if outline.geom_type != "Polygon" or outline.interiors or not outline.is_valid:
+        raise ValueError("Virginia coverage contains gaps or disconnected fragments")
+    return outline
+
+
+def feature(properties, polygon):
+    return {"type": "Feature", "properties": properties, "geometry": mapping(polygon)}
+
+
+def write(path, features, **metadata):
+    data = {"type": "FeatureCollection", **metadata, "features": features}
+    path.write_text(json.dumps(data, separators=(",", ":"), allow_nan=False) + "\n")
+
+
+def build(source=None):
+    localities = json.loads((source or COUNTIES_PATH).read_text())["features"]
+    old_features = json.loads(COUNTIES_PATH.read_text())["features"]
+    expected = {f["properties"]["GEOID"]: f["properties"]["NAME"] for f in old_features}
     lookup = region_lookup()
-    county_names = {feature["properties"]["NAME"] for feature in counties["features"]}
-    missing = sorted(county_names - lookup.keys())
-    unknown = sorted(lookup.keys() - county_names)
-    if missing or unknown:
-        raise ValueError(
-            f"Locality assignments do not match the boundary file. Missing: {missing}; "
-            f"unknown: {unknown}"
-        )
+    names = {f["properties"]["GEOID"]: f["properties"]["NAME"] for f in localities}
+    if names != expected or set(names.values()) != lookup.keys() or len(localities) != len(lookup):
+        raise ValueError("Expected exactly the assigned Virginia counties and independent cities")
 
-    enriched_features = []
-    for feature in counties["features"]:
-        locality = feature["properties"]["NAME"]
-        region = lookup[locality]
-        enriched_features.append(
-            {
-                "type": "Feature",
-                "properties": {
-                    "region_name": region["name"],
-                    "region_slug": region["slug"],
-                    "region_color": region["color"],
-                    "locality_name": locality,
-                },
-                "geometry": feature["geometry"],
-            }
-        )
+    localities.sort(key=lambda f: f["properties"]["GEOID"])
+    polygons = [shape(f["geometry"]) for f in localities]
+    if source:
+        # Repair a self-touching source ring, then simplify shared edges only once.
+        polygons = geo.set_precision(geo.make_valid(polygons), 0.000001)
+        validate_coverage(polygons)
+        polygons = geo.coverage_simplify(polygons, tolerance=0.0015)
+    state = validate_coverage(polygons)
+    by_name = {f["properties"]["NAME"]: p for f, p in zip(localities, polygons, strict=True)}
+    regions = []
+    outlines = []
+    for region in REGIONS:
+        parts = [by_name[name] for name in region["localities"]]
+        outline = geo.coverage_union_all(parts)
+        outlines.append(outline)
+        regions.append(feature({
+            "region_name": region["name"],
+            "region_slug": region["slug"],
+            "region_color": region["color"],
+            "locality_count": len(parts),
+        }, outline))
+    if not validate_coverage(outlines).equals(state):
+        raise ValueError("Region boundaries do not cover the same area as the localities")
 
-    ogr2ogr = shutil.which("ogr2ogr")
-    if not ogr2ogr:
-        raise RuntimeError("ogr2ogr is required to dissolve locality boundaries by region")
-
-    with tempfile.TemporaryDirectory() as temp_dir:
-        temp_path = Path(temp_dir)
-        localities_path = temp_path / "localities.geojson"
-        dissolved_path = temp_path / "regions.geojson"
-        localities_path.write_text(
-            json.dumps({"type": "FeatureCollection", "features": enriched_features})
-        )
-        subprocess.run(
-            [
-                ogr2ogr,
-                "-f",
-                "GeoJSON",
-                str(dissolved_path),
-                str(localities_path),
-                "-dialect",
-                "SQLite",
-                "-sql",
-                (
-                    "SELECT region_name, region_slug, region_color, COUNT(*) AS locality_count, "
-                    "ST_Union(ST_MakeValid(geometry)) AS geometry "
-                    "FROM localities GROUP BY region_name, region_slug, region_color"
-                ),
-                "-nln",
-                "regions",
-                "-lco",
-                "COORDINATE_PRECISION=5",
-            ],
-            check=True,
-        )
-        regions = json.loads(dissolved_path.read_text())
-
-    regions["name"] = "COSOLVE Virginia ecosystem regions"
-    regions["description"] = (
-        "Working analytical groupings derived from 2025 U.S. Census Bureau TIGERweb county "
-        "and independent-city boundaries; not legal or official planning-district boundaries."
+    if source:
+        counties = [feature({"GEOID": code, "NAME": expected[code]}, by_name[expected[code]])
+                    for code in sorted(expected)]
+        write(COUNTIES_PATH, counties)
+        write(COUNTIES_PATH.with_name("virginia-state-boundary.geojson"),
+              [feature({"GEOID": "51", "NAME": "Virginia"}, state)])
+    write(
+        OUTPUT_PATH, sorted(regions, key=lambda f: f["properties"]["region_name"]),
+        name="COSOLVE Virginia ecosystem regions",
+        description=(
+            "Working analytical groupings derived from 2025 U.S. Census Bureau TIGERweb county "
+            "and independent-city boundaries; not legal or official planning-district boundaries."
+        ),
     )
-    regions["features"].sort(key=lambda feature: feature["properties"]["region_name"])
-    OUTPUT_PATH.write_text(json.dumps(regions, separators=(",", ":")) + "\n")
-    print(f"Wrote {len(regions['features'])} regions to {OUTPUT_PATH}")
+    print(f"Wrote {len(regions)} regions to {OUTPUT_PATH}")
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", type=Path, help="Full resolution TIGERweb Virginia counties")
+    build(parser.parse_args().source)

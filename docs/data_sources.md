@@ -257,7 +257,13 @@ The ecosystem-region shading is a COSOLVE analytical layer built by grouping tho
 into the 12 regions used by the asset catalog. The regions support visualization and filtering;
 they are not legal boundaries or official planning-district definitions. Regenerate the dissolved
 display polygons with `python3 scripts/build_region_boundaries.py` after changing a locality
-assignment.
+assignment. This offline build needs Shapely 2.1+ with GEOS 3.12+ (not a server dependency).
+
+For a complete rebuild, download the [full 2025 Virginia county polygons](https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/37/query?where=STATE%3D%2751%27&outFields=NAME%2CGEOID&returnGeometry=true&outSR=4326&f=geojson)
+and run `python3 scripts/build_region_boundaries.py --source counties.geojson`. Verify that the
+layer still describes January 1, 2025 before rebuilding. Do not set a per-feature simplification
+offset: it breaks shared edges. The script simplifies all 133 localities together, checks
+the coverage, then regenerates the county, region and state layers from the same edges.
 
 The optional heliport layer is generated from the FAA Airports Feature Service with
 `python scripts/build_heliport_layer.py`. It contains operational Virginia heliports that the FAA

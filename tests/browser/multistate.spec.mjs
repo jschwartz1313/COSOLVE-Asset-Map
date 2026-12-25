@@ -15,6 +15,7 @@ async function fits(page) {
 }
 
 async function statePicker(page) {
+  await expect(page.locator("[data-map-app]")).toHaveAttribute("aria-busy", "false");
   const picker = page.getByLabel("State inventory");
   if (!await picker.isVisible()) {
     if (await page.locator(".filter-open").isVisible()) {
@@ -23,6 +24,7 @@ async function statePicker(page) {
       await page.locator(".navigation-menu > summary").click();
     }
   }
+  await expect(picker).toBeVisible();
   return picker;
 }
 

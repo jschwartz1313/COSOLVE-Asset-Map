@@ -2,17 +2,16 @@ export function filterPickerIsOpen() {
   return CSS.supports("selector(select:open)") && Boolean(document.querySelector(".filter-select select:open"));
 }
 
-export function bindFilterDrawer(root, { alwaysDrawer = false } = {}) {
+export function bindFilterDrawer(root) {
   const panel = root.querySelector(".filters-panel");
   const openButton = root.querySelector(".filter-open");
   const closeButton = root.querySelector(".filter-close");
   const compactLayout = window.matchMedia("(max-width: 880px)");
-  const usesDrawer = () => alwaysDrawer || compactLayout.matches;
   let isOpen = false;
 
   function syncAccessibility() {
     openButton?.setAttribute("aria-expanded", String(isOpen));
-    if (usesDrawer()) {
+    if (compactLayout.matches) {
       if (isOpen) panel.removeAttribute("inert");
       else panel.setAttribute("inert", "");
       panel.setAttribute("aria-hidden", String(!isOpen));
@@ -33,13 +32,10 @@ export function bindFilterDrawer(root, { alwaysDrawer = false } = {}) {
     isOpen = false;
     panel.classList.remove("is-open");
     syncAccessibility();
-    if (restoreFocus && usesDrawer()) openButton?.focus();
+    if (restoreFocus && compactLayout.matches) openButton?.focus();
   }
 
-  openButton?.addEventListener("click", () => {
-    if (alwaysDrawer && isOpen) closeDrawer({ restoreFocus: true });
-    else openDrawer();
-  });
+  openButton?.addEventListener("click", openDrawer);
   closeButton?.addEventListener("click", () => closeDrawer({ restoreFocus: true }));
   panel.addEventListener("keydown", (event) => {
     if (!isOpen || !compactLayout.matches || event.key !== "Tab" || event.defaultPrevented) return;
@@ -59,8 +55,7 @@ export function bindFilterDrawer(root, { alwaysDrawer = false } = {}) {
     }
   });
   compactLayout.addEventListener("change", () => {
-    if (alwaysDrawer) syncAccessibility();
-    else closeDrawer({ restoreFocus: panel.contains(document.activeElement) });
+    closeDrawer({ restoreFocus: panel.contains(document.activeElement) });
   });
   syncAccessibility();
   return closeDrawer;

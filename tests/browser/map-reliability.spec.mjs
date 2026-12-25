@@ -1,5 +1,42 @@
 import { expect, test } from "@playwright/test";
 
+test("a slow optional basemap preview does not delay page load", async ({ page }) => {
+  let release;
+  const pending = new Promise(resolve => { release = resolve; });
+  let requested = false;
+  await page.route("**/USGSTopo/**", async route => {
+    requested = true;
+    await pending;
+    await route.abort();
+  });
+  try {
+    await page.goto("/map/", { waitUntil: "domcontentloaded" });
+    await expect.poll(() => requested).toBe(true);
+    await page.waitForLoadState("load", { timeout: 10000 });
+    await expect(page.locator(".result-row").first()).toBeVisible();
+  } finally {
+    release();
+  }
+});
+
+test("crowded region labels yield to the hovered region", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/map/?map_layers=regions&map_layers_v=5&map_lat=37.8&map_lon=-79.25&map_zoom=6");
+  const labels = page.locator(".region-map-label");
+  await expect(labels).toHaveCount(12);
+  await expect.poll(() => labels.evaluateAll(items => {
+    const boxes = items.filter(el => getComputedStyle(el).visibility === "visible")
+      .map(el => el.getBoundingClientRect());
+    return boxes.length > 0 && boxes.every((a, i) => boxes.slice(i + 1).every(b =>
+      a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top
+    ));
+  })).toBe(true);
+  const hidden = await page.locator(".region-map-label:not(:visible)").first().textContent();
+  await page.locator(`.leaflet-ecosystem-regions-pane path[aria-label="${hidden} ecosystem region"]`)
+    .dispatchEvent("mouseover");
+  await expect(labels.filter({ hasText: hidden })).toBeVisible();
+});
+
 test("directory navigation does not turn paging or sorting into map filters", async ({ page }) => {
   await page.goto("/directory/?q=airport&sort=type&page=2");
   await page.getByRole("link", { name: "View on map", exact: true }).click();

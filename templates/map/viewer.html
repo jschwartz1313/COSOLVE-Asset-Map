@@ -21,7 +21,7 @@
       data-basemap-topo-url="{{ topo_basemap_tile_url }}" data-basemap-topo-attribution="{{ topo_basemap_attribution }}"
       data-counties-url="{% static county_boundary_path %}?v={{ boundary_version }}"
       {% if inventory_is_virginia %}data-localities-url="{% static 'data/virginia-localities.geojson' %}?v=2025"{% endif %}
-      data-regions-url="{% static 'data/virginia-regions.geojson' %}?v=20260728"
+      data-regions-url="{% static 'data/virginia-regions.geojson' %}?v={{ boundary_version }}"
       data-mpz-candidates-url="{% static 'data/virginia-maritime-prosperity-candidates.geojson' %}?v=20260729"
       data-heliports-url="{% static 'data/virginia-heliports.geojson' %}?v={{ layer_freshness.heliports.version }}"
       data-controlled-airspace-url="{% static 'data/virginia-surface-controlled-airspace.geojson' %}?v={{ layer_freshness.controlled_airspace.version }}"
@@ -35,13 +35,12 @@
       data-faa-security-info-url="https://faa.maps.arcgis.com/apps/webappviewer/index.html?id=9c2e4406710048e19806ebf6a06754ad"
       data-state-boundary-url="{% static state_boundary_path %}?v={{ boundary_version }}"
       data-icon-base-url="{% static 'img/icons/legend/' %}">
-  {% if design_v3 %}{% include 'map/includes/explorer_v3.html' %}{% endif %}
   <aside class="filters-panel" id="asset-filters-panel" aria-label="Asset filters">
     <div class="panel-heading">
-      {% if design_v3 %}<h2>Asset filters</h2>{% else %}<h1>{% if design_v2 %}Explore assets{% else %}Find assets{% endif %}</h1>{% endif %}
+      <h1>{% if design_v2 %}Explore assets{% else %}Find assets{% endif %}</h1>
       <button class="icon-button filter-close" type="button" aria-label="Close filters" title="Close filters">&times;</button>
     </div>
-    {% if not design_v3 %}{% include "includes/state_switcher.html" %}{% endif %}
+    {% include "includes/state_switcher.html" %}
     <form id="asset-filters" autocomplete="off">
       <div class="filter-fields-scroll">
         {% include "includes/filter_fields.html" %}
@@ -67,22 +66,22 @@
       <div class="basemap-tiles">
         <label title="Street basemap">
           <input type="radio" name="map-basemap" value="street"{% if default_basemap == 'street' %} checked{% endif %}>
-          <img data-basemap-preview="street" alt="" width="38" height="38" referrerpolicy="strict-origin">
+          <img loading="lazy" fetchpriority="low" data-basemap-preview="street" alt="" width="38" height="38" referrerpolicy="strict-origin">
           <span>Street</span>
         </label>
         <label title="Grey basemap">
           <input type="radio" name="map-basemap" value="light"{% if default_basemap == 'light' %} checked{% endif %}>
-          <img data-basemap-preview="light" alt="" width="38" height="38" referrerpolicy="strict-origin">
+          <img loading="lazy" fetchpriority="low" data-basemap-preview="light" alt="" width="38" height="38" referrerpolicy="strict-origin">
           <span>Grey</span>
         </label>
         <label title="Topographic basemap">
           <input type="radio" name="map-basemap" value="topo">
-          <img data-basemap-preview="topo" alt="" width="38" height="38" referrerpolicy="strict-origin">
+          <img loading="lazy" fetchpriority="low" data-basemap-preview="topo" alt="" width="38" height="38" referrerpolicy="strict-origin">
           <span>Topo</span>
         </label>
         <label title="Aerial imagery basemap">
           <input type="radio" name="map-basemap" value="imagery">
-          <img data-basemap-preview="imagery" alt="" width="38" height="38" referrerpolicy="strict-origin">
+          <img loading="lazy" fetchpriority="low" data-basemap-preview="imagery" alt="" width="38" height="38" referrerpolicy="strict-origin">
           <span>Aerial</span>
         </label>
       </div>
@@ -112,7 +111,7 @@
     <button class="button compact presentation-exit" id="exit-presentation" type="button" hidden>Exit presentation</button>
     <div class="map-toolbar">
       <div class="map-tools">
-        {% if not design_v3 %}<button class="button compact filter-open" type="button" aria-label="Open filters" aria-controls="asset-filters-panel" aria-expanded="false">Filters <span class="toolbar-filter-count" data-toolbar-filter-count hidden></span></button>{% endif %}
+        <button class="button compact filter-open" type="button" aria-label="Open filters" aria-controls="asset-filters-panel" aria-expanded="false">Filters <span class="toolbar-filter-count" data-toolbar-filter-count hidden></span></button>
         <button class="button compact" id="reset-view" type="button" aria-label="Reset map view">Reset</button>
         <details class="map-actions map-tool-details" data-map-tool-label="Save and export">
           <summary>Save / export</summary>
@@ -126,7 +125,7 @@
           </div>
         </details>
         <details class="map-analysis map-tool-details" data-map-tool-label="Analyze">
-          <summary>{% if design_v2 or design_v3 %}<img class="{% if design_v3 %}v3-tool-icon{% else %}v2-icon{% endif %}" src="{% static 'img/icons/interface/scan.svg' %}" alt="">{% endif %}Analyze</summary>
+          <summary>{% if design_v2 %}<img class="v2-icon" src="{% static 'img/icons/interface/scan.svg' %}" alt="">{% endif %}Analyze</summary>
           <div class="map-analysis-options">
             <fieldset>
               <legend>Nearby assets</legend>
@@ -154,7 +153,7 @@
           </div>
         </details>
         <details class="map-layers map-tool-details" data-map-tool-label="Layers">
-          <summary>{% if design_v2 or design_v3 %}<img class="{% if design_v3 %}v3-tool-icon{% else %}v2-icon{% endif %}" src="{% static 'img/icons/interface/layers.svg' %}" alt="">{% endif %}Layers</summary>
+          <summary>{% if design_v2 %}<img class="v2-icon" src="{% static 'img/icons/interface/layers.svg' %}" alt="">{% endif %}Layers</summary>
           <div class="map-layer-options">
             <strong>Map data</strong>
             <label title="Show mapped asset points"><input id="asset-layer-toggle" type="checkbox" checked><span>Asset points</span></label>
@@ -242,7 +241,7 @@
   <aside class="results-panel" id="map-results-panel" aria-label="Filtered assets">
     <section class="results-view asset-results-view" id="asset-results-view">
       <div class="results-heading">
-        {% if design_v2 %}<span class="v2-results-kicker">Inventory results</span>{% elif design_v3 %}<span class="v3-results-kicker">Catalog results</span>{% endif %}
+        {% if design_v2 %}<span class="v2-results-kicker">Inventory results</span>{% endif %}
         <h2 id="asset-results-title" tabindex="-1" aria-live="polite" aria-atomic="true"><span data-result-count-summary><strong id="result-count">{{ total_assets }}</strong> <span data-result-count-label>asset{{ total_assets|pluralize }}</span></span><span class="assets-loading-label" data-assets-loading hidden></span></h2>
         <div class="results-actions">
           {% if can_export_assets %}<a class="text-link compact-link" id="export-link" href="{% url 'imports:export' %}">Export CSV</a>{% endif %}
@@ -254,7 +253,7 @@
         <div class="active-filter-chips" data-active-filter-chips></div>
         <button class="text-link compact-link active-filter-clear" type="button" data-clear-active-filters>Clear all</button>
       </section>
-      {% if design_v2 or design_v3 %}
+      {% if design_v2 %}
       <div class="results-scroll">
         <details class="result-breakdown" data-result-breakdown hidden>
           <summary><span>Result breakdown</span><span class="breakdown-bar" data-breakdown-bar aria-hidden="true"></span></summary>
@@ -263,7 +262,7 @@
       {% endif %}
         <div id="result-list" class="result-list"></div>
         <template id="map-result-compare"><button type="button" class="text-link compact-link map-result-compare" data-compare-asset="">Add to comparison</button></template>
-      {% if design_v2 or design_v3 %}</div>{% endif %}
+      {% if design_v2 %}</div>{% endif %}
     </section>
     <section class="results-view map-insight-panel" id="map-insight-panel" aria-labelledby="map-insight-title" hidden>
       <div class="results-heading insight-heading">
@@ -276,6 +275,6 @@
 </main>
 <script src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
 <script src="{% static 'vendor/leaflet-markercluster/leaflet.markercluster.js' %}"></script>
-<script type="module" src="{% static 'js/map-viewer.js' %}?v=20261214-2"></script>
+<script type="module" src="{% static 'js/map-viewer.js' %}?v=20261225-1"></script>
 {% endblock %}
 {% block site_footer %}{% endblock %}

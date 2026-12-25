@@ -7,15 +7,15 @@ import {
   bindFilterIndicators,
   filterPickerIsOpen,
   withoutFilterValue,
-} from "./filters.js?v=20261214-2";
+} from "./filters.js?v=20261225-1";
 import {
   downloadFeatureCsv,
   featuresWithinBounds,
   featuresWithinPolygon,
   featuresWithinRadius,
   summarizeRegion,
-} from "./map-analysis.js?v=20261124-4";
-import { createMap } from "./map.js?v=20261214-2";
+} from "./map-analysis.js?v=20261225-1";
+import { createMap } from "./map.js?v=20261225-1";
 import {
   analysisStateFromParams,
   filterParamsFromMapUrl,
@@ -105,8 +105,6 @@ const initialAnalysisState = analysisStateFromParams(initialPageParams);
 const initialFilterParams = viewerFilters(initialPageParams);
 const defaultVisibleLayers = ["assets", "state"];
 const breakdown = bindResultBreakdown(root, (type) => applyQuickFilter("record_type", type));
-const explorer = root.querySelector("[data-explorer-v3]")
-  ? (await import("./experience-v3.js?v=20261202-1")).bindExplorer(root, applyQuickFilter) : null;
 
 function viewerFilters(params) {
   const filters = filterParamsFromMapUrl(params);
@@ -163,12 +161,8 @@ function applyLayerToggleState(state) {
 applyLayerToggleState(initialMapState);
 const mapController = createMap(root);
 mapController.setBasemap(selectedBasemap());
-if (explorer) {
-  new ResizeObserver(() => mapController.refresh()).observe(mapController.map.getContainer());
-} else {
-  bindPanelResizers(root, { onResize: () => mapController.refresh() });
-}
-const closeDrawer = bindFilterDrawer(root, { alwaysDrawer: Boolean(explorer) });
+bindPanelResizers(root, { onResize: () => mapController.refresh() });
+const closeDrawer = bindFilterDrawer(root);
 // A permitted review filter has a removable chip but no visible form control.
 if (root.hasAttribute("data-allow-verification-filter")) {
   const verification = document.createElement("input");
@@ -949,7 +943,6 @@ async function load(
   activeFilterParams = requestedFilterParams;
   // Capture the requested area before clearing the previous drawing, including on retries.
   const signInQuery = resumeQuery ?? (changeUrl && analysisState ? currentMapParams().toString() : null);
-  explorer?.syncFilters(activeFilterParams);
   setAssetsLoading(true);
   setAssetDataReady(false);
   directoryLink.href = requestedFilterParams.toString()

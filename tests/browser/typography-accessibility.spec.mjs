@@ -1,5 +1,4 @@
 import { expect, test } from "@playwright/test";
-import { switchBeta } from "./helpers/beta.mjs";
 
 async function expectPageFits(page) {
   expect(await page.evaluate(() =>
@@ -54,45 +53,31 @@ test("picker paging keeps keyboard focus inside the dialog", async ({ page }) =>
   await expect(opener).toBeFocused();
 });
 
-for (const beta of [false, true]) {
-  test(`${beta ? "Beta" : "Default"} directory and profile actions have usable hit targets`, async ({ page, baseURL }) => {
-    if (beta) {
-      test.skip(!["localhost", "127.0.0.1"].includes(new URL(baseURL).hostname)
-        || !process.env.COSOLVE_MULTISTATE_QA_USERNAME || !process.env.COSOLVE_MULTISTATE_QA_PASSWORD,
-      "Requires a local preview account.");
-      await page.goto("/login/?next=/directory/");
-      await page.locator("input[name=login]").fill(process.env.COSOLVE_MULTISTATE_QA_USERNAME);
-      await page.locator("input[name=password]").fill(process.env.COSOLVE_MULTISTATE_QA_PASSWORD);
-      await page.getByRole("button", { name: "Sign in", exact: true }).click();
-      await switchBeta(page);
-      await expect(page.locator("body")).toHaveClass(/is-v3/);
-    } else {
-      await page.goto("/directory/");
-    }
-    const row = page.locator("article:has(.directory-compare-control)").first();
-    const target = row.locator(".directory-compare-control");
-    const box = await target.boundingBox();
-    expect(box.width).toBeGreaterThanOrEqual(24);
-    expect(box.height).toBeGreaterThanOrEqual(24);
-    await target.click({ position: { x: 1, y: 1 } });
-    await expect(row.getByRole("checkbox")).toBeChecked();
-    await expectPageFits(page);
-    await row.getByRole("heading").getByRole("link").click();
-    const actions = page.locator(".profile-actions");
-    await expect(actions.locator("a,button")).toHaveCount(3);
-    const type = await actions.locator("a,button").evaluateAll(elements => elements.map(el => {
-      const { fontFamily, fontSize, lineHeight } = getComputedStyle(el);
-      return [fontFamily, fontSize, lineHeight].join(" / ");
-    }));
-    expect(new Set(type).size).toBe(1);
-    for (const action of await actions.locator("a,button").all()) {
-      expect((await action.boundingBox()).height).toBeGreaterThanOrEqual(24);
-    }
-    const toggle = actions.getByRole("button");
-    await expect(toggle).toHaveAttribute("aria-pressed", "true");
-    await toggle.press("Space");
-    await expect(toggle).toHaveAttribute("aria-pressed", "false");
-    await expect(toggle).toBeFocused();
-    await expectPageFits(page);
-  });
-}
+test(`Default directory and profile actions have usable hit targets`, async ({ page }) => {
+  await page.goto("/directory/");
+  const row = page.locator("article:has(.directory-compare-control)").first();
+  const target = row.locator(".directory-compare-control");
+  const box = await target.boundingBox();
+  expect(box.width).toBeGreaterThanOrEqual(24);
+  expect(box.height).toBeGreaterThanOrEqual(24);
+  await target.click({ position: { x: 1, y: 1 } });
+  await expect(row.getByRole("checkbox")).toBeChecked();
+  await expectPageFits(page);
+  await row.getByRole("heading").getByRole("link").click();
+  const actions = page.locator(".profile-actions");
+  await expect(actions.locator("a,button")).toHaveCount(3);
+  const type = await actions.locator("a,button").evaluateAll(elements => elements.map(el => {
+    const { fontFamily, fontSize, lineHeight } = getComputedStyle(el);
+    return [fontFamily, fontSize, lineHeight].join(" / ");
+  }));
+  expect(new Set(type).size).toBe(1);
+  for (const action of await actions.locator("a,button").all()) {
+    expect((await action.boundingBox()).height).toBeGreaterThanOrEqual(24);
+  }
+  const toggle = actions.getByRole("button");
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await toggle.press("Space");
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await expect(toggle).toBeFocused();
+  await expectPageFits(page);
+});

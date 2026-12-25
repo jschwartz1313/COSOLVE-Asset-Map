@@ -10,18 +10,16 @@ from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
 from django.db import IntegrityError, InterfaceError, OperationalError, connection, transaction
 from django.db.models import Count, Q
-from django.http import Http404, HttpResponse, HttpResponseBadRequest, JsonResponse
+from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.template.loader import render_to_string
 from django.urls import reverse
-from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
 from apps.api.query import filter_public_assets, public_localities
 from apps.api.search import PUBLIC_NAME_ORDER
 from apps.assets.access import (
     can_browse_peer_states,
-    can_preview_peer_states,
     can_view_asset_verification,
 )
 from apps.assets.consolidations import catalog_consolidations, consolidation_marker
@@ -104,28 +102,6 @@ def select_state(request):
             and not Region.objects.filter(state=state.code, is_active=True).exists()):
         view = "map"
     response = redirect(state.prefix + reverse(f"core:{view}", urlconf="config.urls"))
-    response["Cache-Control"] = "private, no-store"
-    return response
-
-
-@login_required
-@require_POST
-def design_preview(request):
-    if settings.USE_LEGACY_SITE_LAYOUT or not can_preview_peer_states(request.user):
-        raise Http404
-    experience = request.POST.get("experience")
-    if experience not in {"default", "beta"}:
-        return HttpResponseBadRequest("Unknown experience.")
-    if experience == "beta":
-        request.session["design_preview"] = experience
-    else:
-        request.session.pop("design_preview", None)
-    destination = request.POST.get("next", "")
-    if not url_has_allowed_host_and_scheme(
-        destination, allowed_hosts={request.get_host()}, require_https=request.is_secure(),
-    ):
-        destination = reverse("core:map")
-    response = redirect(destination)
     response["Cache-Control"] = "private, no-store"
     return response
 

@@ -1,8 +1,7 @@
 # Standard 2.0 Layout
 
 2.0 is the standard layout for all users. There is no visitor-facing layout
-switch. The owner can access the separate 3.0 preview under **More > Beta version**.
-Retired session preferences no longer affect the layout.
+switch for any account, including the owner. Retired beta session preferences are ignored.
 
 The layout uses the same Django views, asset records, queries, filters, map,
 comparison selection, sources and permissions. No assets are copied or modified.
@@ -14,8 +13,7 @@ styling. Tablet and phone layouts retain the compact navigation and filter drawe
 Printing and presentation mode hide the navigation rail.
 
 Layout-specific CSS is in `static/css/experience-v2.css`. The original layout
-remains in the code for rollback: set `USE_LEGACY_SITE_LAYOUT=true` to restore it
-and disable the beta entry. No schema migration is needed.
+remains in the code for rollback: set `USE_LEGACY_SITE_LAYOUT=true` to restore it. No schema migration is needed.
 
 ## Information Layout Trial, November 24
 

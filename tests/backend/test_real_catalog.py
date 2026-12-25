@@ -3,6 +3,7 @@ from datetime import date
 from io import StringIO
 
 from django.conf import settings
+from django.contrib.gis.geos import GeometryCollection, GEOSGeometry
 from django.core.management import call_command
 from django.test import TestCase
 
@@ -36,6 +37,26 @@ class RealCatalogFileTests(TestCase):
                 for feature in features
             )
         )
+
+    def test_display_boundaries_tile_virginia_without_internal_seams(self):
+        def polygons(layer):
+            path = settings.BASE_DIR / "static" / "data" / f"virginia-{layer}.geojson"
+            features = json.loads(path.read_text())["features"]
+            return [GEOSGeometry(json.dumps(f["geometry"])) for f in features]
+
+        (state,) = polygons("state-boundary")
+        counties = polygons("counties")
+        regions = polygons("regions")
+        self.assertEqual(len(counties), 133)
+        for outline in [state, *regions]:
+            self.assertEqual(outline.geom_type, "Polygon")
+            self.assertEqual(outline.num_interior_rings, 0)
+
+        # Identical unions catch gaps; equal total area also rules out overlaps.
+        for layer in (regions, counties):
+            self.assertTrue(all(p.valid for p in layer))
+            self.assertTrue(GeometryCollection(*layer).unary_union.equals(state))
+            self.assertAlmostEqual(sum(p.area for p in layer), state.area, places=8)
 
     def test_faa_heliport_reference_layer_is_scoped_and_labeled(self):
         path = settings.BASE_DIR / "static" / "data" / "virginia-heliports.geojson"

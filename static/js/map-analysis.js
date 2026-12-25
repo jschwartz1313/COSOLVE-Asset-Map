@@ -107,7 +107,9 @@ export function summarizeRegion(features, regionSlug) {
         (capabilityCounts.get(capability.name) || 0) + 1,
       );
     }
-    if (["exact", "site"].includes(properties.location.precision)) siteLevel += 1;
+    if (feature.geometry && ["exact", "site"].includes(properties.location.precision)) {
+      siteLevel += 1;
+    }
   }
   const descending = (entries) =>
     [...entries].sort((first, second) => second[1] - first[1] || first[0].localeCompare(second[0]));

@@ -6,7 +6,6 @@ from . import decision_tools, manufacturing_views, operator_views, views
 app_name = "core"
 urlpatterns = [
     path("select-state/", views.select_state, name="select-state"),
-    path("design-preview/", views.design_preview, name="design-preview"),
     path("", views.map_view, name="home"),
     # Old preview bookmarks now open the map directly.
     path("virginia-aims/", RedirectView.as_view(pattern_name="core:map")),

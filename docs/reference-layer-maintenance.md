@@ -88,6 +88,15 @@ Weekly workflow summaries now compare grid footprints, not unstable object IDs.
 Review changed values and new or removed footprints even if totals are unchanged.
 The validator stops publication on duplicate footprints or unexpected grid values.
 
+## December 25, 2026
+
+Validated the December 24 FAA grid edition: 7,002 unchanged footprints and
+ceilings, one additional 100-foot grid cell associated with Mercer County (BLF),
+and no removals. Controlled airspace (33) and constraints (139) retained their
+geometries and popup values. Of 128 heliports, only the coordinates of 35VA and
+VG45 changed, each by less than 10 meters. The facility and MAAP snapshots were
+not re-dated.
+
 ## Basemap requests
 
 Leaflet tile images use `strict-origin` as their referrer policy: providers receive

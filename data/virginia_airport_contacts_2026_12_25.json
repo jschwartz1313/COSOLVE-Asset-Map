@@ -1,0 +1,116 @@
+{
+  "reviewed_at": "2026-12-25",
+  "corrections": [
+    {
+      "name": "Lake Anna",
+      "provenance": "faa-public-airport",
+      "reason": "Cite the December 24 FAA manager listing for 7W4.",
+      "before": {
+        "contact_text": "The state directory lists Hank Rempe as manager. Use the manager entry for 7W4, not the separate sponsor phone, and confirm arrangements directly."
+      },
+      "after": {
+        "contact_text": "For Lake Anna (7W4), use the manager number shown here. The FAA and Virginia manager listings agree. Virginia lists a separate sponsor number."
+      },
+      "add_sources": [
+        {
+          "url": "https://aeronav.faa.gov/afd/24dec2026/NE_339_24dec2026.pdf",
+          "title": "FAA Chart Supplement, December 24, 2026: Lake Anna Airport (7W4), manager contact"
+        }
+      ]
+    },
+    {
+      "name": "Mc Laughlin",
+      "provenance": "faa-public-airport",
+      "reason": "Cite the December 24 FAA manager listing for 2G6.",
+      "before": {
+        "contact_url": "https://aeronav.faa.gov/afd/29oct2026/NE_340_29oct2026.pdf"
+      },
+      "after": {
+        "contact_url": "https://aeronav.faa.gov/afd/24dec2026/NE_341_24dec2026.pdf"
+      },
+      "replace_sources": [
+        {
+          "old_url": "https://aeronav.faa.gov/afd/29oct2026/NE_340_29oct2026.pdf",
+          "source": {
+            "url": "https://aeronav.faa.gov/afd/24dec2026/NE_341_24dec2026.pdf",
+            "title": "FAA Chart Supplement, December 24, 2026: Mc Laughlin Seaplane Base (2G6), manager contact"
+          }
+        }
+      ]
+    },
+    {
+      "name": "New London",
+      "provenance": "faa-public-airport",
+      "reason": "Cite the December 24 FAA manager listing for W90.",
+      "before": {
+        "contact_text": "Virginia lists Andrew Wallace of Freedom Aviation as manager. Reference New London (W90) rather than Lynchburg Regional when calling."
+      },
+      "after": {
+        "contact_text": "Ask Freedom Aviation about New London (W90), not Lynchburg Regional. The FAA and Virginia list the same airport manager number."
+      },
+      "add_sources": [
+        {
+          "url": "https://aeronav.faa.gov/afd/24dec2026/NE_348_24dec2026.pdf",
+          "title": "FAA Chart Supplement, December 24, 2026: New London Airport (W90), manager contact"
+        }
+      ]
+    },
+    {
+      "name": "New Market",
+      "provenance": "faa-public-airport",
+      "reason": "Cite the December 24 FAA manager listing for 8W2 separately from the Virginia sponsor number.",
+      "before": {
+        "contact_text": "Use the sponsor email listed by Virginia for 8W2 to confirm arrangements. The phone shown is from the state sponsor directory; the FAA's October 2026 manager listing gives a different number."
+      },
+      "after": {
+        "contact_text": "Virginia's sponsor directory lists the number shown here. The FAA lists 703-327-0444 for the airport manager. Use the sponsor email to confirm arrangements for New Market (8W2)."
+      },
+      "replace_sources": [
+        {
+          "old_url": "https://aeronav.faa.gov/afd/29oct2026/NE_362_29oct2026.pdf",
+          "source": {
+            "url": "https://aeronav.faa.gov/afd/24dec2026/NE_363_24dec2026.pdf",
+            "title": "FAA Chart Supplement, December 24, 2026: New Market Airport (8W2), manager contact"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Smith Mountain Lake",
+      "provenance": "faa-public-airport",
+      "reason": "Cite the December 24 FAA manager listing for W91 separately from the Virginia sponsor number.",
+      "before": {
+        "contact_text": "Use the sponsor email listed by Virginia for W91 to confirm arrangements. The phone shown is from the state sponsor directory; the FAA's October 2026 manager listing gives a different number."
+      },
+      "after": {
+        "contact_text": "Virginia's sponsor directory lists the number shown here. The FAA lists 540-296-4950 for the airport manager. Use the sponsor email to confirm arrangements for Smith Mountain Lake (W91)."
+      },
+      "replace_sources": [
+        {
+          "old_url": "https://aeronav.faa.gov/afd/29oct2026/NE_361_29oct2026.pdf",
+          "source": {
+            "url": "https://aeronav.faa.gov/afd/24dec2026/NE_362_24dec2026.pdf",
+            "title": "FAA Chart Supplement, December 24, 2026: Smith Mountain Lake Airport (W91), manager contact"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tangier Island",
+      "provenance": "faa-public-airport",
+      "reason": "Cite the December 24 FAA manager listing for TGI.",
+      "before": {
+        "contact_text": "Ask the Town of Tangier about airport (TGI) arrangements. The town form is for general inquiries; the sponsor phone and email come from Virginia's airport directory."
+      },
+      "after": {
+        "contact_text": "For Tangier Island Airport (TGI), the FAA manager number matches the Town of Tangier sponsor listing. Ask the town about airport access; its web form is for general inquiries."
+      },
+      "add_sources": [
+        {
+          "url": "https://aeronav.faa.gov/afd/24dec2026/NE_381_24dec2026.pdf",
+          "title": "FAA Chart Supplement, December 24, 2026: Tangier Island Airport (TGI), manager contact"
+        }
+      ]
+    }
+  ]
+}

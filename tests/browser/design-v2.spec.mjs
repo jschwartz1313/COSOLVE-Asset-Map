@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test';
-import { switchBeta } from './helpers/beta.mjs';
 
 test.skip(!process.env.COSOLVE_MULTISTATE_QA_USERNAME || !process.env.COSOLVE_MULTISTATE_QA_PASSWORD,
   'Requires the isolated owner preview account.');
@@ -36,11 +35,11 @@ test('2.0 is the default, preserves data and loads its navigation assets', async
   await expect(activeNav).toHaveCSS('background-color', page.viewportSize().width > 1100
     ? 'rgb(220, 240, 233)' : 'rgb(156, 231, 206)');
   await expect(page.locator('.filters-panel .button.primary')).toHaveCSS('background-color', 'rgb(0, 105, 92)');
-  await expect(page.getByRole('button',{name:'Beta version',exact:true})).toBeHidden();
+  await expect(page.getByRole('button',{name:'Beta version',exact:true})).toHaveCount(0);
   await expect(page.getByRole('button',{name:'Current',exact:true})).toHaveCount(0);
   const more = page.locator('.navigation-menu > summary');
   await more.click();
-  const menuFonts = await page.locator('.header-menu-panel :is(a, .nav-logout button, .beta-switch button)')
+  const menuFonts = await page.locator('.header-menu-panel :is(a, .nav-logout button)')
     .evaluateAll(items => [...new Set(items.map(item => getComputedStyle(item).font))]);
   expect(menuFonts).toHaveLength(1);
   await more.click();
@@ -55,12 +54,11 @@ test('2.0 is the default, preserves data and loads its navigation assets', async
   const tools=await page.locator('.map-tools').boundingBox();
   expect(tools.y+tools.height).toBeLessThanOrEqual(toolbar.y+toolbar.height+1);
   await page.screenshot({path:info.outputPath('v2-map.png'),animations:'disabled'});
-  await switchBeta(page);
-  await expect(page.locator('body')).toHaveClass(/is-v3/);
+  await expect(page.locator('[data-beta-switch]')).toHaveCount(0);
   const toolFonts = await page.locator('#reset-view, .map-tool-details > summary')
     .evaluateAll(items => [...new Set(items.map(item => getComputedStyle(item).font))]);
   expect(toolFonts).toHaveLength(1);
-  await switchBeta(page,false);
+  await page.reload();
   await expect(page.locator('body')).toHaveClass(/is-v2/);
   await ready(page);
   expect((await (await page.request.get('/api/assets.geojson')).json()).features).toEqual(original.features);
@@ -157,9 +155,7 @@ test('information layout retains complete profile content, links and filtered ex
   expect(await record.locator('.v2-profile-link').getAttribute('href')).toBe(await name.getAttribute('href'));
   await name.click();
   expect(await content()).toEqual(original);
-  await switchBeta(page);
-  expect(await content()).toEqual(original);
-  await switchBeta(page,false);
+  await page.reload();
   expect(await content()).toEqual(original);
 });
 

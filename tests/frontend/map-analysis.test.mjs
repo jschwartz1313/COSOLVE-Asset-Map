@@ -104,9 +104,12 @@ test("regional summaries report mix, precision, and capabilities without interna
     feature("two", 36.87, -76.3, {
       capabilities: [{ name: "Autonomy and AI", slug: "autonomy-ai" }],
     }),
+    feature("unmapped-campus", null, null, {
+      location: { precision: "site", region_slug: "hampton-roads" },
+    }),
   ];
   const summary = summarizeRegion(features, "hampton-roads");
-  assert.equal(summary.total, 2);
+  assert.equal(summary.total, 3);
   assert.equal(Object.hasOwn(summary, "reviewed"), false);
   assert.equal(summary.siteLevel, 1);
   assert.deepEqual(summary.capabilities[0], ["Autonomy and AI", 2]);

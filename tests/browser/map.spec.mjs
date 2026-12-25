@@ -54,6 +54,7 @@ test("map layers toggle without moving the reset control", async ({ page }) => {
   await regionToggle.check();
   await expect(page.locator(".leaflet-ecosystem-regions-pane path")).toHaveCount(12);
   await expect(page.locator(".region-map-label")).toHaveCount(12);
+  await expect(page.locator(".leaflet-county-boundaries-pane path")).toHaveCount(0);
   await regionToggle.uncheck();
   await expect(page.locator(".leaflet-ecosystem-regions-pane path")).toHaveCount(0);
 

@@ -211,7 +211,7 @@ class MultiStateTests(TestCase):
                     page = self.client.get(url)
                     self.assertNotContains(page, "data-state-switcher")
                     self.assertNotContains(page, 'value="ohio"')
-                    self.assertContains(page, 'data-beta-switch')
+                    self.assertNotContains(page, "data-beta-switch")
             for url in (
                 "/select-state/?state=ohio", "/states/ohio/map/", "/states/california/directory/",
                 "/states/ohio/api/assets.geojson", saved_link,

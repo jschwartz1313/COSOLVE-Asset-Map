@@ -230,6 +230,29 @@ export function createMap(root) {
   }
 
   let regionSelectCallback = () => {};
+  let hoveredRegion = null;
+  let labelFrame;
+  function layoutRegionLabels() {
+    if (!map.hasLayer(regionLayer) || labelFrame) return;
+    labelFrame = window.requestAnimationFrame(() => {
+      labelFrame = null;
+      // Keep full names, giving the hovered region priority at crowded zooms.
+      const labels = regionLayer.getLayers()
+        .sort((a, b) => Number(b === hoveredRegion) - Number(a === hoveredRegion))
+        .map(layer => layer.getTooltip()?.getElement())
+        .filter(el => el?.isConnected)
+        .map(el => ({ el, box: el.getBoundingClientRect() }));
+      const placed = [];
+      for (const { el, box } of labels) {
+        const overlaps = placed.some(other =>
+          box.left < other.right + 3 && box.right + 3 > other.left &&
+          box.top < other.bottom + 3 && box.bottom + 3 > other.top
+        );
+        el.style.visibility = overlaps ? "hidden" : "";
+        if (!overlaps) placed.push(box);
+      }
+    });
+  }
   map.createPane("ecosystem-regions");
   map.getPane("ecosystem-regions").style.zIndex = 340;
   const regionLayer = window.L.geoJSON(null, {
@@ -259,9 +282,13 @@ export function createMap(root) {
           regionSelectCallback(feature.properties);
         },
         mouseover() {
+          hoveredRegion = boundary;
+          layoutRegionLabels();
           boundary.setStyle({ fillOpacity: 0.34, weight: 2.4 });
         },
         mouseout() {
+          hoveredRegion = null;
+          layoutRegionLabels();
           regionLayer.resetStyle(boundary);
         },
         add() {
@@ -271,6 +298,10 @@ export function createMap(root) {
       });
     },
   });
+
+  regionLayer.on("add", layoutRegionLabels);
+  regionLayer.on("remove", () => { hoveredRegion = null; });
+  map.on("zoomend resize", layoutRegionLabels);
 
   map.createPane("maritime-prosperity-zones");
   map.getPane("maritime-prosperity-zones").style.zIndex = 345;
