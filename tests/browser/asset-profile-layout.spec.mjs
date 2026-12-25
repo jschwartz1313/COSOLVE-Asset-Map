@@ -46,6 +46,10 @@ test("short and detailed profiles wrap cleanly at desktop, tablet and phone size
         expect((await page.locator(".detail-header").boundingBox()).height).toBeLessThan(300);
       }
       await page.locator(".supporting-disclosure summary").click();
+      const emptyFields = await page.locator(".detail-page dl, .detail-page dd")
+        .evaluateAll(elements => elements.filter(el => !el.textContent.trim())
+          .map(el => el.previousElementSibling?.textContent.trim() || el.tagName));
+      expect(emptyFields, `${slug} at ${width}px`).toEqual([]);
       const overflow = await page.locator(".detail-page h1, .detail-page h2, .detail-page p, .detail-page li, .detail-page dd, .detail-page summary")
         .evaluateAll(elements => elements.filter(el => el.getClientRects().length > 0
           && el.scrollWidth > el.clientWidth + 1).map(el => el.textContent));

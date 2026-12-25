@@ -57,7 +57,9 @@
           </dl>{% endif %}
           {% if asset.test_source_url %}<p class="section-note"><a href="{{ asset.test_source_url }}" target="_blank" rel="noopener noreferrer">Operator specification source</a></p>{% endif %}
           <p class="field-note">Published specifications are not flight authorization or confirmation that a particular aircraft can operate here. Confirm suitability, availability, and approvals with the operator.</p>
-          {% if test_criteria_supported %}<details class="detail-disclosure"><summary>Searchable site criteria</summary>
+          {% if test_criteria_supported %}
+          {% if asset.test_max_weight_lb or asset.test_max_span_ft or test_launch_labels or test_activity_labels %}
+          <details class="detail-disclosure"><summary>Searchable site criteria</summary>
             <dl class="test-spec-list">
               {% if asset.test_max_weight_lb %}<div><dt>Published weight limit</dt><dd>{% if asset.test_max_weight_exclusive %}Under{% else %}Maximum{% endif %} {{ asset.test_max_weight_lb|floatformat:"-2" }} lb</dd></div>{% endif %}
               {% if asset.test_max_span_ft %}<div><dt>Published span / width limit</dt><dd>{{ asset.test_max_span_ft|floatformat:"-2" }} ft</dd></div>{% endif %}
@@ -66,7 +68,14 @@
             </dl>
             <p class="section-note"><a href="{{ asset.test_suitability_source_url }}" target="_blank" rel="noopener noreferrer">Criteria source</a></p>
             <a href="{% url 'core:test-sites' %}">Compare aircraft requirements</a>
-          </details>{% endif %}
+          </details>
+          {% else %}
+          <p class="section-note">
+            {% if asset.test_suitability_source_url != asset.test_source_url %}<a href="{{ asset.test_suitability_source_url }}" target="_blank" rel="noopener noreferrer">Criteria source</a> &middot; {% endif %}
+            <a href="{% url 'core:test-sites' %}">Compare aircraft requirements</a>
+          </p>
+          {% endif %}
+          {% endif %}
         </div>
         {% endif %}
         {% if asset.owner_operator or asset.available_acreage or asset.development_status or asset.development_notes or asset.infrastructure_access %}
@@ -94,7 +103,13 @@
           {% for diagram in site_diagrams %}<section class="site-diagram-section"><h3>{{ diagram.title }}</h3><figure class="site-diagram"><img src="{{ diagram.image_url }}" alt="{{ diagram.alt_text }}" loading="lazy" referrerpolicy="no-referrer"><figcaption>{% if diagram.caption %}{{ diagram.caption }}<br>{% endif %}{{ diagram.credit }} &middot; <a href="{{ diagram.source_url }}" target="_blank" rel="noopener noreferrer">Diagram source</a></figcaption></figure></section>{% endfor %}
           <section class="classification-section">
             <h3>Classification</h3>
-            <dl><dt>Strategic categories</dt><dd>{% for item in asset.strategic_categories.all %}<span>{{ item.name }}</span>{% endfor %}</dd><dt>Platform domains</dt><dd>{% for item in asset.platform_domains.all %}<span>{{ item.name }}</span>{% endfor %}</dd><dt>Region</dt><dd>{{ asset.region.name|default:"Not assigned" }}</dd></dl>
+            {% with categories=asset.strategic_categories.all domains=asset.platform_domains.all %}
+            <dl>
+              {% if categories %}<dt>Strategic categories</dt><dd>{% for item in categories %}<span>{{ item.name }}</span>{% endfor %}</dd>{% endif %}
+              {% if domains %}<dt>Platform domains</dt><dd>{% for item in domains %}<span>{{ item.name }}</span>{% endfor %}</dd>{% endif %}
+              <dt>Region</dt><dd>{{ asset.region.name|default:"Not assigned" }}</dd>
+            </dl>
+            {% endwith %}
           </section>
           {% if asset.location_method or asset.location_source_url %}
           <section class="location-evidence">

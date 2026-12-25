@@ -121,6 +121,7 @@ class CoreViewTests(TestCase):
         self.assertContains(profile, "Published Jan 2, 2024")
         self.assertContains(profile, 'href="https://operator.example/specifications"')
         self.assertContains(profile, "Operator specification source")
+        self.assertContains(profile, "Searchable site criteria")
         self.assertContains(profile, "Criteria source")
         asset.refresh_from_db()
         for field in (
@@ -322,6 +323,9 @@ class CoreViewTests(TestCase):
         self.assertContains(response, "Contact and location")
         self.assertContains(response, "757-555-0100")
         self.assertContains(response, "contact@example.org")
+        self.assertNotContains(response, "<dt>Platform domains</dt>")
+        self.assertNotContains(response, "<dt>Strategic categories</dt>")
+        self.assertContains(response, "<dt>Region</dt>")
         self.assertContains(response, "Current activity and collaboration")
         self.assertContains(response, "A current source-backed pilot is underway")
         self.assertContains(response, "Site readiness")
@@ -510,6 +514,8 @@ class CoreViewTests(TestCase):
             'class="location-evidence"',
         )
         self.assertContains(response, 'class="classification-section"')
+        self.assertContains(response, "<dt>Strategic categories</dt>")
+        self.assertContains(response, "<dt>Platform domains</dt>")
         self.assertContains(response, "<h2>About this asset</h2>", html=True)
         self.assertContains(response, "<h2>Capabilities and uses</h2>", html=True)
         self.assertContains(
@@ -519,6 +525,43 @@ class CoreViewTests(TestCase):
         self.assertEqual(response.content.count(b">Visit website</a>"), 1)
         self.assertEqual(Asset.objects.filter(pk=asset.pk).values().get(), before)
         self.assertEqual(asset.history.count(), history_count)
+
+    def test_access_only_profile_preserves_links_without_empty_lists(self):
+        url = "https://operator.example/access"
+        asset = Asset.objects.create(
+            name="Research site with access evidence",
+            record_type=Asset.RecordType.FACILITY,
+            short_description="Access requires a research partner.",
+            unmanned_systems_relevance="Supports partner-led unmanned aircraft research.",
+            website_url="https://operator.example/",
+            test_access_types=["partnership"],
+            test_suitability_source_url=url,
+            test_suitability_reviewed_at=timezone.localdate(),
+            status=Asset.Status.SOURCE_BACKED,
+            visibility=Asset.Visibility.PUBLIC,
+        )
+        Source.objects.create(asset=asset, title="Access requirements", url=url, is_public=True)
+        asset.strategic_categories.create(name="Research and testing")
+
+        response = self.client.get(asset.get_absolute_url())
+        self.assertContains(response, "Visit website")
+        self.assertNotContains(response, "<dl></dl>", html=True)
+        self.assertContains(response, "<dt>Strategic categories</dt>")
+        self.assertNotContains(response, "<dt>Platform domains</dt>")
+        self.assertContains(response, "Partner approval required")
+        self.assertNotContains(response, "Searchable site criteria")
+        self.assertNotContains(response, '<dl class="test-spec-list"></dl>', html=True)
+        self.assertContains(response, "Criteria source")
+        self.assertContains(response, "Compare aircraft requirements")
+
+        asset.test_source_url = url
+        asset.test_access = "Contact the operator to confirm eligibility."
+        asset.test_last_verified_at = timezone.localdate()
+        asset.save()
+        response = self.client.get(asset.get_absolute_url())
+        self.assertContains(response, "Operator specification source")
+        self.assertNotContains(response, "Criteria source")
+        self.assertContains(response, "Compare aircraft requirements")
 
     def test_profile_removes_only_complete_repeated_opening_text_from_presentation(self):
         asset = Asset.objects.create(
