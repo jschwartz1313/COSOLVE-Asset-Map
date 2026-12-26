@@ -74,9 +74,18 @@ test('map access filter survives URL reload and clearing', async ({page}) => {
 });
 
 test('access filter is also a directory control and new links do not replace the site', async ({page}) => {
+  const inventory = await page.request.get('/api/assets.geojson?access=restricted');
+  expect(inventory.ok()).toBeTruthy();
+  const {features} = await inventory.json();
+  const names = features.map(feature => feature.properties.name);
+  expect(names).toEqual(expect.arrayContaining([
+    'MARS Unmanned Aircraft Systems Airfield',
+    'Hanover RC Club Drone Field',
+    'Northern Virginia Radio Control Poplar Ford Quinn Field',
+  ]));
+  expect(names).not.toContain('Virginia Tech Drone Park');
   await page.goto('/directory/?access=restricted');
-  await expect(page.locator('.directory-row')).toHaveCount(1);
-  await expect(page.locator('.directory-row')).toContainText('MARS');
+  await expect(page.locator('.directory-row h3')).toHaveText(names);
   await expect(page.getByLabel('Documented test-site access')).toHaveValue('restricted');
   await page.getByRole('link',{name:'Compare aircraft requirements'}).click();
   await expect(page).toHaveURL(/\/test-sites\/$/);
