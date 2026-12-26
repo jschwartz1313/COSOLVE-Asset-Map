@@ -1,0 +1,24 @@
+{
+  "reviewed_at": "2026-12-26",
+  "corrections": [
+    {
+      "name": "Longbow Unmanned Systems Research and Test Center",
+      "provenance": "curated-public-source",
+      "reason": "The operator publishes a dedicated Fort Monroe site using the USRTC name. Link it directly without inferring present-day availability or changing the historical classification.",
+      "before": {
+        "website_url": "",
+        "search_aliases": ""
+      },
+      "after": {
+        "website_url": "https://www.usrtc.org/",
+        "search_aliases": "Longbow Fort Monroe\nUSRTC\nUnmanned Systems Research and Technology Center"
+      },
+      "add_sources": [
+        {
+          "url": "https://www.usrtc.org/",
+          "title": "Longbow Fort Monroe: Unmanned Systems Research and Technology Center (USRTC)"
+        }
+      ]
+    }
+  ]
+}

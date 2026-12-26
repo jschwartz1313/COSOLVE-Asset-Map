@@ -103,4 +103,7 @@ python manage.py apply_catalog_corrections --corrections data/virginia_contact_s
 python manage.py apply_catalog_corrections --corrections data/virginia_activity_contacts_locations_2026_12_14.json
 python manage.py apply_catalog_corrections --corrections data/virginia_profile_evidence_followup_2026_12_14.json
 python manage.py apply_catalog_corrections --corrections data/virginia_airport_contacts_2026_12_25.json
+python manage.py seed_real_data --add-missing --catalog data/asset_expansion_2026_12_26.json
+python manage.py seed_manufacturing_fit --seed data/manufacturing_fit_2026_12_26.json --apply
+python manage.py apply_catalog_corrections --corrections data/virginia_longbow_website_2026_12_26.json
 python manage.py ensure_admin_user --skip-recovery

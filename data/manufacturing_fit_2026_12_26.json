@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "asset": {
+        "name": "Advanced Technologies, Inc. Newport News Prototype Aircraft Facility",
+        "city": "Newport News",
+        "state": "VA",
+        "record_type": "facility",
+        "provenance": "curated-public-source"
+      },
+      "profile": {
+        "processes": [
+          "cnc-machining",
+          "metrology",
+          "composite-fabrication"
+        ],
+        "materials": [
+          "composites"
+        ],
+        "service_modes": [
+          "prototyping",
+          "custom-products"
+        ],
+        "access_types": [
+          "commercial"
+        ],
+        "source_url": "https://advancedtechnologiesinc.com/aerospace-product-fabrication-facility/",
+        "reviewed_at": "2026-12-26",
+        "notes": "The Newport News shop lists CNC machining, composite fabrication and dimensional inspection. ATI offers prototype work for commercial customers; confirm tolerances, materials and availability for the specific job."
+      },
+      "source": {
+        "title": "ATI: fabrication and measurement equipment",
+        "url": "https://advancedtechnologiesinc.com/aerospace-product-fabrication-facility/",
+        "notes": "The Newport News shop lists CNC machining, composite fabrication and dimensional inspection. ATI offers prototype work for commercial customers; confirm tolerances, materials and availability for the specific job."
+      }
+    },
+    {
+      "asset": {
+        "name": "Global Technical Systems (GTS)",
+        "city": "Virginia Beach",
+        "state": "VA",
+        "record_type": "company",
+        "provenance": "curated-public-source"
+      },
+      "profile": {
+        "processes": [],
+        "materials": [],
+        "service_modes": [
+          "prototyping"
+        ],
+        "access_types": [],
+        "source_url": "https://subseacraft.com/subsea-global-technical-systems/",
+        "reviewed_at": "2026-12-26",
+        "notes": "SubSea Craft documents access to GTS's Virginia Beach facility for prototyping, manufacture and integration. The partner announcement does not establish open contract manufacturing, a particular production method or spare capacity."
+      },
+      "source": {
+        "title": "SubSea Craft: Virginia Beach production facility and scope of collaboration",
+        "url": "https://subseacraft.com/subsea-global-technical-systems/",
+        "notes": "SubSea Craft documents access to GTS's Virginia Beach facility for prototyping, manufacture and integration. The partner announcement does not establish open contract manufacturing, a particular production method or spare capacity."
+      }
+    }
+  ]
+}
