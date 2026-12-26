@@ -63,13 +63,21 @@ class VirginiaAdditionsTests(TestCase):
 
     def test_practice_and_wind_tunnel_listings_are_not_commercial_flight_ranges(self):
         sites = testing_candidates(Asset.public.all())
-        tank = Asset.public.get(name="Virginia Tech Towing Tank")
-        self.assertTrue(tank.platform_domains.filter(name="Undersea systems").exists())
-        self.assertFalse(sites.filter(pk=tank.pk).exists())
+        self.assertEqual(sites.count(), 6)
+        for name in ("Virginia Tech Towing Tank", "Element Rustburg Underwater Test Facility"):
+            tank = Asset.public.get(name=name)
+            self.assertTrue(tank.platform_domains.filter(name="Undersea systems").exists())
+            self.assertFalse(sites.filter(pk=tank.pk).exists())
         research = filter_access(sites, "research")
-        self.assertEqual(research.count(), 2)
-        self.assertEqual({a.location_role for a in research}, {Asset.LocationRole.CAMPUS})
-        self.assertEqual(len({(a.latitude, a.longitude) for a in research}), 1)
+        self.assertEqual(research.count(), 4)
+        langley = research.filter(name__startswith="NASA Langley")
+        self.assertEqual(langley.count(), 2)
+        self.assertEqual({a.location_role for a in langley}, {Asset.LocationRole.CAMPUS})
+        self.assertEqual(len({(a.latitude, a.longitude) for a in langley}), 1)
+        robots = research.get(city="Charlottesville")
+        tunnel = research.get(city="Norfolk")
+        self.assertEqual(compare_site(robots, {"activity": "autonomy"})["state"], "match")
+        self.assertEqual(compare_site(tunnel, {"activity": "autonomy"})["state"], "unknown")
         self.assertEqual(filter_access(sites, "restricted").count(), 2)
         self.assertFalse(filter_access(sites, "commercial").exists())
         for site in sites:
@@ -110,7 +118,7 @@ class VirginiaAdditionsTests(TestCase):
 
     def test_manufacturing_matches_need_evidence_not_just_a_company_address(self):
         makers = manufacturing_candidates(Asset.public.all())
-        self.assertEqual(makers.count(), 2)
+        self.assertEqual(makers.count(), 4)
         shop = makers.get(city="Newport News")
         supplier = makers.get(city="Virginia Beach")
         self.assertEqual(shop.location_role, Asset.LocationRole.MANUFACTURING)
@@ -121,6 +129,25 @@ class VirginiaAdditionsTests(TestCase):
         self.assertEqual(compare_manufacturing(shop, request)["state"], "match")
         self.assertEqual(compare_manufacturing(supplier, request)["state"], "unknown")
         self.assertFalse(Asset.public.get(name="HALO Aeronautics, LLC").has_public_coordinates)
+
+    def test_components_and_offices_do_not_imply_a_working_factory(self):
+        makers = manufacturing_candidates(Asset.public.all())
+        motor = makers.get(city="Radford")
+        electronics = makers.get(city="Amherst")
+        requested = {"process": "motor-manufacturing", "access": "commercial"}
+        self.assertEqual(compare_manufacturing(motor, requested)["state"], "match")
+        self.assertEqual(compare_manufacturing(electronics, requested)["state"], "unknown")
+        requested = {"process": "electronics-assembly", "mode": "contract-manufacturing"}
+        self.assertEqual(compare_manufacturing(electronics, requested)["state"], "match")
+        developer = Asset.public.get(name="Gwaihir Robotics")
+        self.assertEqual(developer.activity_status, Asset.ActivityStatus.DEVELOPING)
+        self.assertFalse(developer.has_public_coordinates)
+        self.assertFalse(makers.filter(pk=developer.pk).exists())
+        for name in ("Silent Falcon UAS Technologies", "Highlands Aero Flight Center"):
+            office = Asset.public.get(name=name)
+            self.assertEqual(office.location_role, Asset.LocationRole.OFFICE)
+            self.assertFalse(makers.filter(pk=office.pk).exists())
+            self.assertFalse(testing_candidates(Asset.public.all()).filter(pk=office.pk).exists())
 
     def test_replay_preserves_edits_and_does_not_recreate_old_identities(self):
         company = Asset.objects.get(name="Lincoln Surveying")

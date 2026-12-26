@@ -59,6 +59,69 @@
         "url": "https://subseacraft.com/subsea-global-technical-systems/",
         "notes": "SubSea Craft documents access to GTS's Virginia Beach facility for prototyping, manufacture and integration. The partner announcement does not establish open contract manufacturing, a particular production method or spare capacity."
       }
+    },
+    {
+      "asset": {
+        "name": "Aslan Motion Technologies Radford Manufacturing Facility",
+        "city": "Radford",
+        "state": "VA",
+        "record_type": "facility",
+        "provenance": "curated-public-source"
+      },
+      "profile": {
+        "processes": [
+          "motor-manufacturing",
+          "electronics-assembly"
+        ],
+        "materials": [],
+        "service_modes": [
+          "product-manufacturing",
+          "prototyping",
+          "custom-products"
+        ],
+        "access_types": [
+          "commercial"
+        ],
+        "source_url": "https://aslanmotion.com/",
+        "reviewed_at": "2026-12-26",
+        "notes": "Aslan makes motors and drive electronics in Radford and works with customers on new designs from prototype to production. Confirm the manufacturing steps and quantities offered for a specific part."
+      },
+      "source": {
+        "title": "Aslan: motor and electronics applications across air, ground and maritime platforms",
+        "url": "https://aslanmotion.com/",
+        "notes": "Aslan makes motors and drive electronics in Radford and works with customers on new designs from prototype to production. Confirm the manufacturing steps and quantities offered for a specific part."
+      }
+    },
+    {
+      "asset": {
+        "name": "Triumph Manufacturing Corporation",
+        "city": "Amherst",
+        "state": "VA",
+        "record_type": "facility",
+        "provenance": "curated-public-source"
+      },
+      "profile": {
+        "processes": [
+          "electronics-assembly"
+        ],
+        "materials": [],
+        "service_modes": [
+          "product-manufacturing",
+          "custom-products",
+          "contract-manufacturing"
+        ],
+        "access_types": [
+          "commercial"
+        ],
+        "source_url": "https://triumphmanufacturing.com/faq",
+        "reviewed_at": "2026-12-26",
+        "notes": "Triumph invites quotes for its FPV products and customer-specific electronics builds, including assembly, testing and repeat production. Confirm the scope and timing of each order."
+      },
+      "source": {
+        "title": "Triumph: Amherst operations, assembly, inspection and production requirements",
+        "url": "https://triumphmanufacturing.com/faq",
+        "notes": "Triumph invites quotes for its FPV products and customer-specific electronics builds, including assembly, testing and repeat production. Confirm the scope and timing of each order."
+      }
     }
   ]
 }

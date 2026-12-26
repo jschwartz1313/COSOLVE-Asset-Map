@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-12-26",
-  "record_count": 18,
+  "record_count": 26,
   "methodology": "Virginia operators, manufacturers and research or practice sites with an explicit unmanned systems or advanced air mobility role. Listings distinguish customer or campus references from operating sites, exclude unsupported commercial access, and leave mobile services and unconfirmed street locations unpinned.",
   "records": [
     {
@@ -1273,6 +1273,599 @@
         {
           "title": "Parker Design Group: project inquiries and office phone numbers",
           "url": "https://www.parkerdg.com/contact-us/"
+        }
+      ]
+    },
+    {
+      "state": "VA",
+      "provenance": "curated-public-source",
+      "record_type": "facility",
+      "name": "Aslan Motion Technologies Radford Manufacturing Facility",
+      "city": "Radford",
+      "region": "New River Valley",
+      "address_line": "113 Corporate Drive",
+      "postal_code": "24141",
+      "latitude": 37.095326,
+      "longitude": -80.57379,
+      "location_precision": "site",
+      "location_role": "manufacturing",
+      "location_method": "geocoded",
+      "location_source_url": "https://dsfmportal.dcr.virginia.gov/server/rest/services/CivilReference/Civil_Reference_Layers/MapServer/1/query?where=ZIP_5%3D24141%20AND%20ADDRNUM%3D%27113%27%20AND%20UPPER(STREET_NAME)%20LIKE%20%27%25CORPORATE%25%27&outFields=FULLADDR%2CPO_NAME%2CZIP_5%2CLAT%2CLONG%2CPOINTTYPE%2CSTATUS&outSR=4326&returnGeometry=true&f=html",
+      "location_last_verified_at": "2026-12-26",
+      "identity_guard_terms": [
+        "Aslan Motion Technologies",
+        "Aslan Motion Radford",
+        "113 Corporate Drive"
+      ],
+      "activity_status": "active",
+      "activity_last_verified_at": "2026-12-26",
+      "location_notes": "Aslan identifies Radford as its manufacturing base. The address matches the company's business registration and represents the site, not a visitor entrance.",
+      "website_url": "https://aslanmotion.com/",
+      "contact_url": "https://aslanmotion.com/pages/contact",
+      "contact_email": "info@aslanmotion.com",
+      "contact_text": "Ask Aslan about a catalog component or a custom engineering project. Use a nonconfidential description for the initial inquiry.",
+      "search_aliases": "Aslan Motion Technologies LLC\nAslan Radford\nDrone motors\nBrushless motors\nMotor controllers",
+      "short_description": "Radford manufacturer of motors and control electronics for unmanned aircraft, ground robots and maritime vehicles.",
+      "overview": "Aslan combines motor design, power electronics, tooling and production at its Radford facility. A team sourcing propulsion components can compare a standard motor and controller with a custom design, then discuss how to move from prototype to production.\n\nAsk about evaluation units, qualification documentation, production lead times and minimum quantities. Confirm which processes are performed in Radford for the part you need.",
+      "unmanned_systems_relevance": "The company specifically supplies drone propulsion and control components, traction motors for ground robots and motor and pump systems for unmanned vessels.",
+      "current_activity": "Aslan offers both catalog parts and custom engineering. Its October 2026 product announcement identifies Radford production of navigation electronics for unmanned systems.",
+      "activity_source_url": "https://aslanmotion.com/blogs/news/aslan-launches-ndaa-drone-gps-escs-fcs-motors",
+      "strategic_categories": [
+        "Manufacturing facilities",
+        "Manufacturing and supply chain",
+        "Core unmanned-systems asset"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems",
+        "Ground vehicles and robotics",
+        "Maritime surface systems",
+        "Undersea systems"
+      ],
+      "capabilities": [
+        "Manufacturing, materials, and prototyping",
+        "Propulsion, batteries, fuels, and energy systems",
+        "Systems engineering and integration"
+      ],
+      "missions": [],
+      "owner_operator": "Aslan Motion Technologies LLC",
+      "development_status": "operational",
+      "infrastructure_access": "The manufacturer describes in-house tooling and prototype-to-production work. Contact its engineering team to discuss project acceptance and any visit arrangements.",
+      "development_source_url": "https://aslanmotion.com/pages/about",
+      "development_last_verified_at": "2026-12-26",
+      "sources": [
+        {
+          "title": "Aslan: motor and electronics applications across air, ground and maritime platforms",
+          "url": "https://aslanmotion.com/"
+        },
+        {
+          "title": "Aslan: manufacturing and engineering in Radford",
+          "url": "https://aslanmotion.com/pages/about"
+        },
+        {
+          "title": "Aslan: introduction of its unmanned systems catalog and Radford production",
+          "url": "https://aslanmotion.com/blogs/news/aslan-launches-ndaa-drone-gps-escs-fcs-motors"
+        },
+        {
+          "title": "Aslan: custom development and proposal requirements",
+          "url": "https://aslanmotion.com/pages/custom-engineering"
+        },
+        {
+          "title": "Aslan: customer and engineering inquiries",
+          "url": "https://aslanmotion.com/pages/contact"
+        },
+        {
+          "title": "Aslan: federal supplier identity and entity number",
+          "url": "https://aslanmotion.com/pages/defense-government"
+        },
+        {
+          "title": "OpenGovUS: federal registration address for the same Aslan entity",
+          "url": "https://opengovus.com/sam-entity/D6W4GXG93ZY9"
+        }
+      ]
+    },
+    {
+      "state": "VA",
+      "provenance": "curated-public-source",
+      "record_type": "facility",
+      "name": "Triumph Manufacturing Corporation",
+      "city": "Amherst",
+      "region": "Lynchburg Region",
+      "address_line": "2155 S Amherst Highway, Suite 100",
+      "postal_code": "24521",
+      "latitude": 37.528116,
+      "longitude": -79.105765,
+      "location_precision": "site",
+      "location_role": "manufacturing",
+      "location_method": "geocoded",
+      "location_source_url": "https://dsfmportal.dcr.virginia.gov/server/rest/services/CivilReference/Civil_Reference_Layers/MapServer/1/query?where=ZIP_5%3D24521%20AND%20ADDRNUM%3D%272155%27%20AND%20UPPER(STREET_NAME)%20LIKE%20%27%25AMHERST%25%27&outFields=FULLADDR%2CPO_NAME%2CZIP_5%2CLAT%2CLONG%2CPOINTTYPE%2CSTATUS&outSR=4326&returnGeometry=true&f=html",
+      "location_last_verified_at": "2026-12-26",
+      "identity_guard_terms": [
+        "Triumph Manufacturing Corporation",
+        "Triumph Manufacturing Amherst",
+        "2155 S Amherst Highway"
+      ],
+      "activity_status": "active",
+      "activity_last_verified_at": "2026-12-26",
+      "location_notes": "Triumph identifies Amherst as its manufacturing base. Its customer Team BlackSheep lists the Suite 100 address for its U.S. manufacturing partner. Arrange any visit with Triumph first.",
+      "website_url": "https://triumphmanufacturing.com/",
+      "contact_url": "https://triumphmanufacturing.com/contact",
+      "contact_text": "Use Triumph's quote form for component sourcing, assembly and production testing. Include the expected order size and the types of checks needed.",
+      "search_aliases": "Triumph Manufacturing Amherst\nFPV electronics\nFirst person view drone parts\nRadio frequency electronics\nDrone receivers",
+      "short_description": "Amherst electronics manufacturer supplying first-person-view (FPV) drone parts, including radio receivers and transmitters.",
+      "overview": "Manufacturers can ask Triumph about producing a repeat order of drone electronics, customizing an existing product or sourcing and assembling parts. The company describes options for functional tests, radio checks, inspection and tracking individual units.\n\nFor a quote, outline the expected volume, testing, packaging and delivery requirements. Confirm whether the required checks are included and what records will accompany each batch.",
+      "unmanned_systems_relevance": "Triumph makes communication components for FPV aircraft and supplies drone and robotics manufacturers. It is a component supplier, not an airframe assembly line.",
+      "current_activity": "Triumph accepts production inquiries and lists custom electronics assembly and quality checks for drone and robotics customers.",
+      "activity_source_url": "https://triumphmanufacturing.com/faq",
+      "strategic_categories": [
+        "Manufacturing facilities",
+        "Manufacturing and supply chain",
+        "Core unmanned-systems asset"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "capabilities": [
+        "Manufacturing, materials, and prototyping",
+        "Command, control, and communications",
+        "Testing, evaluation, verification, and validation"
+      ],
+      "missions": [],
+      "owner_operator": "Triumph Manufacturing Corporation",
+      "development_status": "operational",
+      "infrastructure_access": "Ask for production and testing terms through the company's quote process. Public information does not establish direct access to the shop floor.",
+      "development_source_url": "https://triumphmanufacturing.com/faq",
+      "development_last_verified_at": "2026-12-26",
+      "sources": [
+        {
+          "title": "Triumph: first-person-view drone component manufacturing",
+          "url": "https://triumphmanufacturing.com/"
+        },
+        {
+          "title": "Triumph: Amherst operations, assembly, inspection and production requirements",
+          "url": "https://triumphmanufacturing.com/faq"
+        },
+        {
+          "title": "Triumph: electronics product catalog",
+          "url": "https://triumphmanufacturing.com/our-products"
+        },
+        {
+          "title": "Triumph: production and quote requests",
+          "url": "https://triumphmanufacturing.com/contact"
+        },
+        {
+          "title": "Team BlackSheep: U.S. manufacturing partner and Amherst address",
+          "url": "https://www.blacksheep.com.sg/contact"
+        }
+      ]
+    },
+    {
+      "state": "VA",
+      "provenance": "curated-public-source",
+      "record_type": "facility",
+      "name": "UVA Autonomous Mobile Robots Laboratory",
+      "city": "Charlottesville",
+      "region": "Central Virginia",
+      "address_line": "Rice Hall, 85 Engineer's Way",
+      "postal_code": "22904",
+      "latitude": 38.031633,
+      "longitude": -78.510763,
+      "location_precision": "site",
+      "location_role": "research",
+      "location_method": "geocoded",
+      "location_source_url": "https://dsfmportal.dcr.virginia.gov/server/rest/services/CivilReference/Civil_Reference_Layers/MapServer/1/query?where=ZIP_5%3D22904%20AND%20ADDRNUM%3D%2785%27%20AND%20UPPER(STREET_NAME)%20LIKE%20%27%25ENGINEER%25%27&outFields=FULLADDR%2CPO_NAME%2CZIP_5%2CLAT%2CLONG%2CPOINTTYPE%2CSTATUS&outSR=4326&returnGeometry=true&f=html",
+      "location_last_verified_at": "2026-12-26",
+      "identity_guard_terms": [
+        "UVA Autonomous Mobile Robots",
+        "Autonomous Mobile Robots Lab",
+        "UVA AMR Lab",
+        "Bezzo Robotics"
+      ],
+      "activity_status": "active",
+      "activity_last_verified_at": "2026-12-26",
+      "location_notes": "UVA identifies Rice Hall rooms 028-030 as the laboratory. The pin represents Rice Hall, not the faculty office or the broader Link Lab in Olsson Hall.",
+      "website_url": "https://www.bezzorobotics.com/lab-robots",
+      "contact_url": "https://www.bezzorobotics.com/",
+      "contact_email": "nbezzo@virginia.edu",
+      "contact_phone": "434-924-1365",
+      "contact_text": "Contact Professor Nicola Bezzo about a research collaboration. Describe the proposed experiment and the robot or data you would bring.",
+      "search_aliases": "UVA AMR Lab\nUniversity of Virginia Autonomous Mobile Robots Lab\nBezzo Robotics\nRice Hall Robotics\nVicon motion capture",
+      "short_description": "Charlottesville research lab where teams can measure how accurately drones and ground robots navigate in a controlled indoor space.",
+      "overview": "The lab pairs mobile robots and small quadrotors with a Vicon motion capture system. Researchers can compare a robot's estimate of its position with an independent measurement of where it moved, or track several robots during the same experiment.\n\nFor a potential collaboration, identify the navigation or sensing question and the type of measurements you need. Ask the research group whether its equipment is suitable and whether an outside team can participate.",
+      "unmanned_systems_relevance": "This is a dedicated aerial and ground robotics facility within UVA's Link Lab research community. The listed robots and tracking system support repeatable autonomy experiments.",
+      "current_activity": "UVA lists the lab's air and ground platforms in Rice Hall. The research group publishes its motion capture and robot inventory.",
+      "activity_source_url": "https://www.bezzorobotics.com/lab-robots",
+      "strategic_categories": [
+        "Test and operational environments",
+        "Research and technical depth",
+        "Core unmanned-systems asset"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems",
+        "Ground vehicles and robotics"
+      ],
+      "capabilities": [
+        "Autonomy and artificial intelligence",
+        "Navigation and positioning",
+        "Perception, sensing, and sensor fusion",
+        "Testing, evaluation, verification, and validation"
+      ],
+      "missions": [
+        "Training and experimentation"
+      ],
+      "test_aircraft": "Small research quadrotors and mobile ground robots in an indoor motion capture lab.",
+      "test_access": "Propose a research collaboration to the lab. Confirm equipment compatibility and permission for outside participants before visiting. No public flight range or aircraft limits are advertised.",
+      "test_source_url": "https://www.bezzorobotics.com/lab-robots",
+      "test_last_verified_at": "2026-12-26",
+      "test_access_types": [
+        "research"
+      ],
+      "test_activities": [
+        "autonomy"
+      ],
+      "test_suitability_source_url": "https://engineering.virginia.edu/labs-groups/link-lab-research-day/agenda",
+      "test_suitability_reviewed_at": "2026-12-26",
+      "sources": [
+        {
+          "title": "UVA Autonomous Mobile Robots Lab: robots and tracking equipment",
+          "url": "https://www.bezzorobotics.com/lab-robots"
+        },
+        {
+          "title": "Nicola Bezzo: research interests and laboratory contact",
+          "url": "https://www.bezzorobotics.com/"
+        },
+        {
+          "title": "UVA Engineering: laboratory rooms and faculty affiliation",
+          "url": "https://engineering.virginia.edu/faculty/nicola-bezzo"
+        },
+        {
+          "title": "UVA Link Lab: research demonstrations in the Autonomous Mobile Robots Lab",
+          "url": "https://engineering.virginia.edu/labs-groups/link-lab-research-day/agenda"
+        },
+        {
+          "title": "UVA Engineering: Rice Hall street address",
+          "url": "https://engineering.virginia.edu/office-directory"
+        }
+      ]
+    },
+    {
+      "state": "VA",
+      "provenance": "curated-public-source",
+      "record_type": "facility",
+      "name": "Old Dominion University Wind Tunnels Laboratory",
+      "city": "Norfolk",
+      "region": "Hampton Roads",
+      "address_line": "Kaufman Hall, 1230 W 45th Street",
+      "postal_code": "23508",
+      "latitude": 36.885822,
+      "longitude": -76.304916,
+      "location_precision": "site",
+      "location_role": "research",
+      "location_method": "geocoded",
+      "location_source_url": "https://dsfmportal.dcr.virginia.gov/server/rest/services/CivilReference/Civil_Reference_Layers/MapServer/1/query?where=ZIP_5%3D23508%20AND%20ADDRNUM%3D%271230%27%20AND%20UPPER(STREET_NAME)%20LIKE%20%27%2545%25%27&outFields=FULLADDR%2CPO_NAME%2CZIP_5%2CLAT%2CLONG%2CPOINTTYPE%2CSTATUS&outSR=4326&returnGeometry=true&f=html",
+      "location_last_verified_at": "2026-12-26",
+      "identity_guard_terms": [
+        "Old Dominion University Wind Tunnels",
+        "ODU Wind Tunnels Laboratory",
+        "Kaufman Hall 143"
+      ],
+      "activity_status": "active",
+      "activity_last_verified_at": "2026-12-26",
+      "location_notes": "The pin is Kaufman Hall on Old Dominion University's Norfolk campus. The department locates the wind tunnels in room 143.",
+      "website_url": "https://www.odu.edu/mechanical-aerospace-engineering/research/wind-tunnels",
+      "contact_url": "https://www.odu.edu/directory/colin-britcher",
+      "contact_email": "cbritche@odu.edu",
+      "contact_phone": "757-683-4916",
+      "contact_text": "ODU directs prospective users to Dr. Colin Britcher or Dr. Drew Landman. The listed phone and email reach Dr. Britcher.",
+      "search_aliases": "ODU Wind Tunnels Laboratory\nOld Dominion University Wind Tunnel\nKaufman Hall Wind Tunnel\nUAV propeller testing\nQuadrotor stability",
+      "short_description": "Norfolk wind tunnels for studying quadrotor stability, measuring propeller loads and evaluating aircraft models in controlled airflow.",
+      "overview": "ODU describes a test stand that measures propeller speed, forces and moments. Its published project examples include drone propeller tests and studies of quadrotor stability. These measurements can help a team compare model behavior with predicted performance before outdoor trials.\n\nContact the lab with the model dimensions, mounting arrangement and measurements you need. Confirm which tunnel and instruments are appropriate, how the project would be arranged and whether staff time is available.",
+      "unmanned_systems_relevance": "The department documents work on unmanned aircraft propellers and multirotor dynamics in this lab. It offers controlled aerodynamic testing, not access to outdoor airspace.",
+      "current_activity": "ODU lists three wind tunnels in Kaufman Hall and invites inquiries about laboratory use.",
+      "activity_source_url": "https://www.odu.edu/mechanical-aerospace-engineering/research/wind-tunnels",
+      "strategic_categories": [
+        "Test and operational environments",
+        "Research and technical depth",
+        "Supporting ecosystem asset"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "capabilities": [
+        "Testing, evaluation, verification, and validation",
+        "Propulsion, batteries, fuels, and energy systems"
+      ],
+      "missions": [
+        "Training and experimentation"
+      ],
+      "test_aircraft": "Aircraft models, quadrotor test articles and propellers on instrumented fixtures.",
+      "test_dimensions": "The closed-circuit tunnel has test sections measuring 3 by 4 feet and 7 by 8 feet. These are flow-section dimensions, not allowable aircraft sizes.",
+      "test_access": "Contact the university's wind tunnel team about research use and project terms. An invitation to inquire does not establish open booking or free flight.",
+      "test_source_url": "https://www.odu.edu/mechanical-aerospace-engineering/research/wind-tunnels",
+      "test_last_verified_at": "2026-12-26",
+      "test_access_types": [
+        "research"
+      ],
+      "test_activities": [],
+      "test_suitability_source_url": "https://www.odu.edu/mechanical-aerospace-engineering/research/wind-tunnels",
+      "test_suitability_reviewed_at": "2026-12-26",
+      "sources": [
+        {
+          "title": "ODU: test sections, propeller stand, project examples and user inquiries",
+          "url": "https://www.odu.edu/mechanical-aerospace-engineering/research/wind-tunnels"
+        },
+        {
+          "title": "ODU: Colin Britcher, research contact",
+          "url": "https://www.odu.edu/directory/colin-britcher"
+        },
+        {
+          "title": "ODU: Kaufman Hall campus address",
+          "url": "https://www.odu.edu/facilities/buildings-list"
+        },
+        {
+          "title": "ODU research repository: 2025 wind tunnel study of a quadrotor design",
+          "url": "https://digitalcommons.odu.edu/mae_etds/776/"
+        }
+      ]
+    },
+    {
+      "state": "VA",
+      "provenance": "curated-public-source",
+      "record_type": "facility",
+      "name": "Element Rustburg Underwater Test Facility",
+      "city": "Rustburg",
+      "region": "Lynchburg Region",
+      "address_line": "3915 Sunnymeade Road",
+      "postal_code": "24588",
+      "latitude": 37.328613,
+      "longitude": -79.119304,
+      "location_precision": "site",
+      "location_role": "test-site",
+      "location_method": "geocoded",
+      "location_source_url": "https://dsfmportal.dcr.virginia.gov/server/rest/services/CivilReference/Civil_Reference_Layers/MapServer/1/query?where=ZIP_5%3D24588%20AND%20ADDRNUM%3D%273915%27%20AND%20UPPER(STREET_NAME)%20LIKE%20%27%25SUNNY%25%27&outFields=FULLADDR%2CPO_NAME%2CZIP_5%2CLAT%2CLONG%2CPOINTTYPE%2CSTATUS&outSR=4326&returnGeometry=true&f=html",
+      "location_last_verified_at": "2026-12-26",
+      "identity_guard_terms": [
+        "Element Rustburg",
+        "Element U.S. Space & Defense Rustburg",
+        "3915 Sunnymeade"
+      ],
+      "activity_status": "active",
+      "activity_last_verified_at": "2026-12-26",
+      "location_notes": "The pin represents the operator's published Rustburg facility address in Campbell County, not a waterfront access or launch point.",
+      "website_url": "https://www.elementdefense.com/locations/rustburg",
+      "contact_url": "https://www.elementdefense.com/locations",
+      "contact_phone": "434-846-0244",
+      "contact_text": "Call Element's Rustburg laboratory or use the facility page to request a quote. Ask the site team about project eligibility and required arrangements.",
+      "search_aliases": "Element U.S. Space & Defense Rustburg\nElement US Space and Defense Rustburg\nRustburg underwater testing\nUncrewed underwater vehicle testing\nUUV testing",
+      "short_description": "Rustburg laboratory with a freshwater quarry for supervised underwater vehicle trials and environmental testing of equipment.",
+      "overview": "Developers can approach Element about evaluating underwater equipment in a controlled freshwater setting. The Rustburg laboratory also lists temperature, humidity and other environmental tests that may help qualify components before field deployment.\n\nAsk which services are appropriate for the project, what records the lab will provide and what restrictions apply to personnel and equipment. Test work is arranged with the operator; the quarry is not a public launch site.",
+      "unmanned_systems_relevance": "Element reported a completed uncrewed underwater vehicle trial at Rustburg in 2025. It is evidence of site experience, not a standing offer of open-water access.",
+      "current_activity": "Element lists Rustburg as an operating test facility and provides a project quote route.",
+      "activity_source_url": "https://www.elementdefense.com/locations/rustburg",
+      "strategic_categories": [
+        "Test and operational environments",
+        "Research and technical depth",
+        "Supporting ecosystem asset"
+      ],
+      "platform_domains": [
+        "Undersea systems"
+      ],
+      "capabilities": [
+        "Testing, evaluation, verification, and validation"
+      ],
+      "missions": [
+        "Training and experimentation"
+      ],
+      "owner_operator": "Element U.S. Space & Defense",
+      "development_status": "operational",
+      "infrastructure_access": "Request a scoped test through the facility. Confirm whether the lab can accept the work and whether on-site participation is permitted.",
+      "development_source_url": "https://www.elementdefense.com/locations/rustburg",
+      "development_last_verified_at": "2026-12-26",
+      "sources": [
+        {
+          "title": "Element: Rustburg facility, environmental tests and quote request",
+          "url": "https://www.elementdefense.com/locations/rustburg"
+        },
+        {
+          "title": "Element: Rustburg street address and direct telephone",
+          "url": "https://www.elementdefense.com/locations"
+        },
+        {
+          "title": "Element: September 2025 underwater vehicle trial in Rustburg",
+          "url": "https://www.elementdefense.com/resources/element-u-s-space-defense-facilitates-weaponized-uuv-testing-in-rustburg-va-to-accelerate-mission-critical-underwater-systems-for-u-s-defense-missions"
+        }
+      ]
+    },
+    {
+      "state": "VA",
+      "provenance": "curated-public-source",
+      "record_type": "company",
+      "name": "Gwaihir Robotics",
+      "city": "Richmond",
+      "region": "Greater Richmond",
+      "latitude": null,
+      "longitude": null,
+      "location_precision": "locality",
+      "location_role": "office",
+      "location_method": "unmapped",
+      "location_source_url": "https://gwaihirrobotics.com/",
+      "location_last_verified_at": "2026-12-26",
+      "identity_guard_terms": [
+        "Gwaihir Robotics",
+        "American Stator",
+        "Gwaihir Robotics Corp"
+      ],
+      "activity_status": "developing",
+      "activity_last_verified_at": "2026-12-26",
+      "location_notes": "Gwaihir lists Richmond as its base. No street address or operating factory is identified here; this listing has no map pin.",
+      "website_url": "https://gwaihirrobotics.com/",
+      "contact_url": "https://gwaihirrobotics.com/contact",
+      "contact_email": "mason@gwaihirrobotics.com",
+      "contact_text": "Contact founder Mason Hensley about engineering samples or supplier discussions. Confirm availability and timing directly.",
+      "search_aliases": "Gwaihir Robotics Corp\nAmerican Stator\nDrone motor stators\nStator lamination stacks",
+      "short_description": "Richmond company developing motor components for drone and robotics suppliers through its American Stator line.",
+      "overview": "Gwaihir describes a line of laminated stator stacks, the stationary cores used in electric motors. The American Stator catalog identifies designs intended for small drone propulsion and robotics. It also describes future production milestones, so it is best used to start an engineering discussion.\n\nAsk whether suitable samples are available, when a design could be evaluated and what evidence of production readiness the company can provide. The published plans do not establish current volume manufacturing.",
+      "unmanned_systems_relevance": "The planned line explicitly identifies drone motor manufacturers as customers. American Stator is included here under Gwaihir rather than counted as a separate facility.",
+      "current_activity": "American Stator describes a product rollout with first production runs on its roadmap. Confirm current sample and shipment availability with the company.",
+      "activity_source_url": "https://americanstator.com/products/stator-stacks",
+      "strategic_categories": [
+        "Companies and solution providers",
+        "Manufacturing and supply chain",
+        "Core unmanned-systems asset"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "capabilities": [
+        "Propulsion, batteries, fuels, and energy systems",
+        "Manufacturing, materials, and prototyping"
+      ],
+      "missions": [],
+      "sources": [
+        {
+          "title": "Gwaihir Robotics: Richmond base, founder and motor component businesses",
+          "url": "https://gwaihirrobotics.com/"
+        },
+        {
+          "title": "American Stator: affiliation, planned products, drone applications and production roadmap",
+          "url": "https://americanstator.com/products/stator-stacks"
+        },
+        {
+          "title": "Gwaihir Robotics: Richmond business inquiries",
+          "url": "https://gwaihirrobotics.com/contact"
+        }
+      ]
+    },
+    {
+      "state": "VA",
+      "provenance": "curated-public-source",
+      "record_type": "company",
+      "name": "Highlands Aero Flight Center",
+      "city": "Abingdon",
+      "region": "Southwest Virginia",
+      "address_line": "18521 Lee Highway, East Room, Terminal",
+      "postal_code": "24210",
+      "latitude": 36.685204,
+      "longitude": -82.033625,
+      "location_precision": "site",
+      "location_role": "office",
+      "location_method": "geocoded",
+      "location_source_url": "https://dsfmportal.dcr.virginia.gov/server/rest/services/CivilReference/Civil_Reference_Layers/MapServer/1/query?where=ZIP_5%3D24210%20AND%20ADDRNUM%3D%2718521%27%20AND%20UPPER(STREET_NAME)%20LIKE%20%27%25LEE%25%27&outFields=FULLADDR%2CPO_NAME%2CZIP_5%2CLAT%2CLONG%2CPOINTTYPE%2CSTATUS&outSR=4326&returnGeometry=true&f=html",
+      "location_last_verified_at": "2026-12-26",
+      "identity_guard_terms": [
+        "Highlands Aero Flight Center",
+        "Highlands Aero Drone Operations"
+      ],
+      "activity_status": "active",
+      "activity_last_verified_at": "2026-12-26",
+      "location_notes": "Highlands Aero lists the airport terminal in Abingdon as its business address. The pin represents the office, not a drone flight area or permission to operate at the airport.",
+      "website_url": "https://www.highlandsaero.com/drone-operations",
+      "contact_url": "https://www.highlandsaero.com/drone-operations",
+      "contact_email": "info@highlandsaero.com",
+      "contact_phone": "423-482-1710",
+      "contact_text": "Contact Highlands Aero for drone service bookings. Include the project location, intended deliverable and preferred dates.",
+      "search_aliases": "Highlands Aero Flight Center LLC\nHighlands Aero Drone Operations\nAbingdon drone photography\nSouthwest Virginia drone pilots",
+      "short_description": "Abingdon flight services company offering drone photography, aerial mapping, contract pilots and advice on adopting drones.",
+      "overview": "Highlands Aero offers on-site photography and video for property documentation, inspections and marketing across Southwest Virginia and Northeast Tennessee. Organizations considering a drone program can also ask about hiring a pilot or evaluating a new use case.\n\nDescribe the site and the images or mapping output you need. Ask whether the provider can meet the required accuracy, timing and access conditions. Confirm the scope of any technical survey separately from ordinary aerial imagery.",
+      "unmanned_systems_relevance": "The flight center advertises a distinct drone service alongside its crewed aircraft training. This entry describes the operator and its work, separate from Virginia Highlands Airport infrastructure.",
+      "current_activity": "Highlands Aero publishes a booking contact for drone operators, aerial photography and consulting in the Appalachian Highlands.",
+      "activity_source_url": "https://www.highlandsaero.com/drone-operations",
+      "strategic_categories": [
+        "Companies and solution providers",
+        "Core unmanned-systems asset"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "capabilities": [
+        "Operations, maintenance, and sustainment",
+        "Payloads and mission systems"
+      ],
+      "missions": [
+        "Surveying and mapping",
+        "Infrastructure inspection"
+      ],
+      "sources": [
+        {
+          "title": "Highlands Aero: drone services, coverage area and bookings",
+          "url": "https://www.highlandsaero.com/drone-operations"
+        },
+        {
+          "title": "Highlands Aero: airport base, aerial mapping and UAS consulting",
+          "url": "https://www.highlandsaero.com/about-us"
+        },
+        {
+          "title": "Highlands Aero Flight Center: business information and terminal address",
+          "url": "https://www.highlandsaero.com/"
+        }
+      ]
+    },
+    {
+      "state": "VA",
+      "provenance": "curated-public-source",
+      "record_type": "company",
+      "name": "Silent Falcon UAS Technologies",
+      "city": "Vienna",
+      "region": "Northern Virginia",
+      "address_line": "8607 Westwood Center Drive, Suite 380",
+      "postal_code": "22182",
+      "latitude": 38.928505,
+      "longitude": -77.245868,
+      "location_precision": "site",
+      "location_role": "office",
+      "location_method": "geocoded",
+      "location_source_url": "https://dsfmportal.dcr.virginia.gov/server/rest/services/CivilReference/Civil_Reference_Layers/MapServer/1/query?where=ZIP_5%3D22182%20AND%20ADDRNUM%3D%278607%27%20AND%20UPPER(STREET_NAME)%20LIKE%20%27%25WESTWOOD%25%27&outFields=FULLADDR%2CPO_NAME%2CZIP_5%2CLAT%2CLONG%2CPOINTTYPE%2CSTATUS&outSR=4326&returnGeometry=true&f=html",
+      "location_last_verified_at": "2026-12-26",
+      "identity_guard_terms": [
+        "Silent Falcon UAS Technologies",
+        "Silent Falcon Vienna",
+        "PavPrint"
+      ],
+      "activity_status": "active",
+      "activity_last_verified_at": "2026-12-26",
+      "location_notes": "Silent Falcon publishes this Vienna address for business inquiries. The pin represents an office, not a manufacturing plant, airfield or flight test site.",
+      "website_url": "https://silentfalconuas.com/",
+      "contact_url": "https://silentfalconuas.com/contact",
+      "contact_phone": "888-724-5010",
+      "contact_email": "info@silentfalconuas.com",
+      "contact_text": "Contact the Vienna office to request a pavement assessment or a project quote. Identify the segments to survey and how the results will be used.",
+      "search_aliases": "Silent Falcon UAS\nPavPrint\nSilent Falcon pavement survey\nDrone pavement condition inspection",
+      "short_description": "Provider with a Vienna office offering pavement surveys and digital models for locating damage and prioritizing maintenance at airports and on roads.",
+      "overview": "Silent Falcon combines surface imagery with spatial analysis to identify and map pavement distress. Its PavPrint service creates a digital model that can help an airport or roadway operator locate defects, compare conditions and plan maintenance.\n\nAsk for the collection method proposed for the site, required access, reporting format and how results can be compared with previous inspections. The company has used drones on documented projects, but the method for a new survey must be agreed with the provider.",
+      "unmanned_systems_relevance": "The Charleston Executive Airport pavement report documents Silent Falcon's use of drone photogrammetry and image analysis to evaluate pavement condition. That example describes the service, not a Virginia flight location.",
+      "current_activity": "The company offers pavement scanning, digital modeling and condition reports and provides a quote route for airfields and roads.",
+      "activity_source_url": "https://silentfalconuas.com/",
+      "strategic_categories": [
+        "Companies and solution providers",
+        "Core unmanned-systems asset"
+      ],
+      "platform_domains": [
+        "Unmanned aircraft systems"
+      ],
+      "capabilities": [
+        "Perception, sensing, and sensor fusion",
+        "Data engineering, analytics, and edge computing",
+        "Simulation, digital twins, and synthetic environments"
+      ],
+      "missions": [
+        "Infrastructure inspection",
+        "Surveying and mapping"
+      ],
+      "sources": [
+        {
+          "title": "Silent Falcon: pavement assessment and PavPrint digital models",
+          "url": "https://silentfalconuas.com/"
+        },
+        {
+          "title": "Silent Falcon: imagery, analysis and reporting workflow",
+          "url": "https://silentfalconuas.com/how-it-works"
+        },
+        {
+          "title": "Silent Falcon: Vienna office and project inquiries",
+          "url": "https://silentfalconuas.com/contact"
+        },
+        {
+          "title": "Charleston Executive Airport pavement report: drone survey and analysis by Silent Falcon (page 3)",
+          "url": "https://aeronautics.sc.gov/sites/default/files/2024-07/JZI%20-%20Airport%20Pavement%20Evaluation%20Report.pdf#page=3"
         }
       ]
     }
